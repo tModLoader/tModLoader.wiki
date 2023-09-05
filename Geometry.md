@@ -16,7 +16,9 @@ Rotation is expressed in radians, not degrees. If you would like to use degrees,
 # Vector2
 `Vector2` is a struct that represents a 2 dimensional vector as taught in geometry. A `Vector2` contains 2 fields, `X` and `Y`, representing the magnitude of the `X` and `Y` components of the 2 dimensional vector. In tModLoader, Vector2 are used for two main purposes. The first purpose is locations. A `Vector2` is used to represent the position of many game elements, such as a `Player`, `Projectile`, `Dust`, or `NPC`. `Vector2` are also used to represent velocity. Velocity is the speed that something is traveling in both the X and Y directions. For example, if a players position is `3, 7` and the player has a velocity of `4, 8`, then the players position will move each time the game updates positions by its velocity. In this example, after 1 update, the players new position will be `7, 15` as `3 + 4 = 7` and `7 + 8 = 15`. As you can see, adding vectors is done by adding each individual component. If Vector A represents a position, and Vector B represents a velocity, then after X units of time, the new position will be equal to `A + X * B`. Here are some diagrams teaching this concept in the Terraria coordinate system. Notice in the video how each tick the position is changed equal to the velocity of the player. Remember that the game runs at 60 updates per second, so velocity values are in world space units per update, not world space units per second.    
 
-![](https://i.imgur.com/GCqPyFc.png)    ![](https://thumbs.gfycat.com/BoldFatFantail-size_restricted.gif)     
+![](https://i.imgur.com/GCqPyFc.png)    
+
+https://github.com/tModLoader/tModLoader/assets/4522492/e5c11e4c-b6d8-43c0-bbe5-9feb07105ced
 
 We can also use vectors to represent the difference between two points. A common example of this is an enemy shooting a projectile at the player. If you want to program an enemy to shoot at the player, your code needs to know what direction to shoot at. We can calculate that direction by subtracting the player.position from the npc.position. Subtraction of vectors works the same as addition, the X components are subtracted from each other and the Y components of the vector are subtracted from each other. The vector from A to B is calculated by the following: `vector = B - A`. Imagine an enemy at `14, 4` and a player at `3, 12`. By subtracting the enemy position from the player position, we get a result of `-11, 8`. In our code, we can't use this vector directly, as it represents the raw difference in position, not a direction. To turn this vector into a direction and subsequently use it to spawn a projectile, read the Vector2.Normalize section below. The diagram below shows the resulting vector from the enemy to the player. 
 
@@ -46,9 +48,9 @@ When a projectile collides with a solid tile, the velocity instantly reverses di
 
 ### Acceleration Visualization Examples
 
-In the gif below, we can see a summary of most of the topics above. Red arrows represent velocity, and the blue arrows represent acceleration. In the Shuriken examples, we can see that the acceleration forces point slightly to the left and down. The left force is caused by wind resistance and the down force is caused by gravity. Also notable is that for one third of a second immediately after being spawned, the Shuriken does not have any forces acting on it. This is done through a timer such as shown in the [delayed gravity](https://github.com/tModLoader/tModLoader/wiki/Basic-Projectile#delayed-gravity) section and gives the Shuriken an interesting movement behavior. The grenade does not have the same wind resistance force, so we only see a gravity force. When the grenade collides with a tile, we see a large force for an instant. This is the collision force which reverses the projectile velocity.    
+In the video below, we can see a summary of most of the topics above. Red arrows represent velocity, and the blue arrows represent acceleration. In the Shuriken examples, we can see that the acceleration forces point slightly to the left and down. The left force is caused by wind resistance and the down force is caused by gravity. Also notable is that for one third of a second immediately after being spawned, the Shuriken does not have any forces acting on it. This is done through a timer such as shown in the [delayed gravity](https://github.com/tModLoader/tModLoader/wiki/Basic-Projectile#delayed-gravity) section and gives the Shuriken an interesting movement behavior. The grenade does not have the same wind resistance force, so we only see a gravity force. When the grenade collides with a tile, we see a large force for an instant. This is the collision force which reverses the projectile velocity.    
 
-![](https://thumbs.gfycat.com/LittleLeanHalcyon-size_restricted.gif)     
+https://github.com/tModLoader/tModLoader/assets/4522492/c6ee3ea3-1485-419b-b113-41cf2a23ea07
 
 ## Vector2.Normalize
 When working with vectors, much of the time the size of the vector isn't relevant, only the direction that the vector represents. Imagine a player 100 units away from an enemy and another player 1000 units away from the enemy in the same direction. If we calculate the vectors from the enemy to each of these players, those vectors will point in the same direction but one will be 10 times longer. If we used these vectors as-is in our `AI` method for spawning a projectile to shoot at the players, the second projectile will travel 10 times faster! We don't want this, we want enemy projectiles to have a consistent speed no matter how far away the player is. (Right now we are imagining a bullet style projectile, if your enemy is lobbing something like a grenade, you would want to take distance into account up to the max intended throw speed of your enemy, but that kind of advanced AI behaviors is not what we are talking about here.) 
@@ -122,7 +124,12 @@ Vector2 speed = Main.rand.NextVector2Unit((float)MathHelper.Pi / 4, (float)MathH
 Vector2 speed = Main.rand.NextVector2Circular(0.5f, 1f);
 ```    
 ![](https://i.imgur.com/RJZuLoA.png)     ![](https://i.imgur.com/N6XF5CZ.png)    ![](https://i.imgur.com/wGW3hFn.png)    
-![](https://thumbs.gfycat.com/MeaslyRecklessFantail-size_restricted.gif)    ![](https://thumbs.gfycat.com/FoolhardyQuerulousBluewhale-size_restricted.gif)    ![](https://thumbs.gfycat.com/FlakyEvilBrontosaurus-size_restricted.gif)
+
+https://github.com/tModLoader/tModLoader/assets/4522492/07341fea-ad1f-4418-b464-c0a28093e96d
+
+https://github.com/tModLoader/tModLoader/assets/4522492/d330ee58-8bda-4cc6-b37c-16b71daf321b
+
+https://github.com/tModLoader/tModLoader/assets/4522492/80677a4e-6719-4a75-9d20-9665415b4a49
 
 ## Random Vector Along Circle Edge
 By generating a random vector that reaches the edges, a modder can generate a random vectors with a consistent length or magnitude.    
@@ -132,7 +139,9 @@ Vector2 speed = Main.rand.NextVector2Unit();
 // Optional parameters allow for specifying a range of rotations. In this example, the start rotation is  MathHelper.Pi / 4 and it can be up to MathHelper.Pi / 2 more than that.
 Vector2 speed = Main.rand.NextVector2Unit((float)MathHelper.Pi / 4, (float)MathHelper.Pi / 2);
 ```    
-![](https://thumbs.gfycat.com/BlandDismalGnu-size_restricted.gif)   ![](https://thumbs.gfycat.com/PlainImpressionableCricket-size_restricted.gif)   
+https://github.com/tModLoader/tModLoader/assets/4522492/ada40247-d17c-4dc0-a7cd-87b531e0cd74
+
+https://github.com/tModLoader/tModLoader/assets/4522492/35c9caa2-a907-4e97-91c7-731e62a317b5
 
 ## Random Vector Within Square
 A lot of old Terraria code uses a strange approach to randomizing vectors. Each component, X and Y, are randomly generated in the following manner:   
@@ -142,10 +151,10 @@ float ySpeed = Main.rand.NextFloat(-1f, 1f);
 // Another approach
 Vector2 speed = Utils.RandomVector2(Main.rand, -1f, 1f);
 ```
-On first glance, this seems like it should work fine, but this approach actually has a strange distribution that may be unwanted, it actually can generate vectors longer than intended extending out towards the corners of an imaginary square. In the image and gif below, note the odd shape that forms.   
+On first glance, this seems like it should work fine, but this approach actually has a strange distribution that may be unwanted, it actually can generate vectors longer than intended extending out towards the corners of an imaginary square. In the image and video below, note the odd shape that forms.   
 ![](https://i.imgur.com/rmPZlwk.png)    
-![](https://thumbs.gfycat.com/LightCircularBluefish-size_restricted.gif)    
 
+https://github.com/tModLoader/tModLoader/assets/4522492/5bd85be8-15a8-4a1f-bea3-8a5d4a9e6809
 ## Random Vector Square Edge
 Not very useful.
 
@@ -168,8 +177,8 @@ We can use some simple geometry to change the spawn location away from the same 
 Dust d = Dust.NewDustPerfect(Main.LocalPlayer.Top + speed * 32, DustID.BlueCrystalShard, speed * 2, Scale: 1.5f);
 ```
 The speed has been reduced to more easily visualize the effect.    
-![](https://thumbs.gfycat.com/ImaginativeMenacingIbex-size_restricted.gif)    
 
+https://github.com/tModLoader/tModLoader/assets/4522492/9b9913f2-afaa-487d-ab7c-df3b81739fcb
 ## Shoot at a Target
 In [Example Worm](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/NPCs/Worm.cs#L36), the basic pattern of an enemy shooting a projectile at the player is shown.
 
