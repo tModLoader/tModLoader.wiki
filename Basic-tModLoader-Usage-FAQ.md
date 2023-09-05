@@ -22,14 +22,22 @@ If you are on `1.4.4-preview` tModLoader, there is a greater possibility of tMod
 In Steam, right click on `tModLoader`, select `Properties`, select `Betas`, then select `1.4.4-preview` or `None` in the dropdown. Ignore the access code section. Close the Properties window, you should see tModLoader downloading an update, once it finishes you can launch it.    
 ![image](https://i.imgur.com/aoy3HEp.png)     
 
-([Video instructions](https://gfycat.com/AcidicDangerousAmericanwirehair))     
+Video instructions:
+
+https://github.com/tModLoader/tModLoader/assets/4522492/bfcacae5-00e2-4488-a778-d2cf214299af    
 
 If you switched to `1.4.4-preview` and your issue is resolved, remember that `1.4.4-preview` is mostly for mod makers and testers and you may find that some mods you use are now broken. The fixes being tested in `1.4.4-preview` will arrive in stable tModLoader near the start of each month (unless there is an extended preview window). If you can avoid the issue, waiting until the start of next month might be better than staying on `1.4.4-preview`.
 
 </blockquote></details>
 
 ## Verify Game Integrity
-Verifying game integrity will restore all files installed by tModLoader in the install folder to their original state. In Steam right click on `tModLoader` in the library, then click on `Properties` click on `Local Files`. Click on `Verify integrity of game files...`. ([Video instructions](https://gfycat.com/ScaredOrdinaryBangeltiger)). This should start a download of the now missing files. Once that is done, try tModLoader again to see if you issue is resolved. If it isn't, or you are on GOG, follow the [Fresh Install](#fresh-install) instructions.
+Verifying game integrity will restore all files installed by tModLoader in the install folder to their original state. In Steam right click on `tModLoader` in the library, then click on `Properties` click on `Local Files`. Click on `Verify integrity of game files...`. This should start a download of the now missing files. Once that is done, try tModLoader again to see if you issue is resolved. If it isn't, or you are on GOG, follow the [Fresh Install](#fresh-install) instructions.
+
+<details><summary>Verify integrity of game files video instructions</summary><blockquote>
+
+https://github.com/tModLoader/tModLoader/assets/4522492/8040d0db-41ae-4ec9-a4a2-38a7f2267b5b
+
+</blockquote></details>
 
 ## Verify Game Integrity Terraria
 tModLoader loads files from the Terraria install folder. Do the same steps above but for Terraria.
@@ -101,7 +109,13 @@ If your issue is not solved by this guide and you still need help first check [t
 It might also be useful to add a comment to the issue with `client.log` and other useful information you can provide to help identify the cause of the issue. There might also be a workaround in the comments that you can follow to fix the issue on your end.
 
 ### Discord Support
-If you do not find your issue in the issue tracker, you should visit the `#support-forum` channel on the [tModLoader discord](http://www.discord.me/tModLoader). Discord is a free chat service you can access in your browser. We will not provide support for support issues here on GitHub. Once you find the `#support-forum` channel, make a new thread and describe your issue. You'll also need to post all your logs by opening up the [logs folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#logs) and dragging the files into the chat. ([Video example](https://gfycat.com/CarefreeVastFrillneckedlizard)). Someone there should be able to help you.
+If you do not find your issue in the issue tracker, you should visit the `#support-forum` channel on the [tModLoader discord](http://www.discord.me/tModLoader). Discord is a free chat service you can access in your browser. We will not provide support for support issues here on GitHub. Once you find the `#support-forum` channel, make a new thread and describe your issue. You'll also need to post all your logs by opening up the [logs folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#logs) and dragging the files into the chat. Someone there should be able to help you.
+
+<details><summary>Post logs to Discord video instructions</summary><blockquote>
+
+https://github.com/tModLoader/tModLoader/assets/4522492/3f4efa43-753f-4733-b630-ba85e711340c
+
+</blockquote></details>
 
 ## Mod Issues
 If a specific mod is causing your issue, you should visit the [mod's workshop page](https://steamcommunity.com/app/1281930/workshop/). Read the `Description` and see if the mod maker has a preferred contact method for bugs, such as a `GitHub` or `Discord`. If there is one, use it. If not, making a comment on the workshop page with your issue should let the creator know. If the bug is game-breaking, you will have to disable the mod or wait for it to be fixed by the author.
@@ -388,23 +402,25 @@ if you get the **Item is/was already installed** message and/or a red `!` next t
 7) start the game
 
 # Save Data File Issues
-### Windows 10+ Onedrive
-By default, Microsoft has forced Onedrive on to the 'My Documents' folder, which can mess with some games.
+### Windows 10+ OneDrive
+By default, Microsoft has forced OneDrive on to the 'My Documents' folder, which can mess with some games when improperly configured.
 
 Error Message: The Cloud File Provider is Not Running    
 ![image](https://github.com/tModLoader/tModLoader/assets/59670736/2e17cd93-a44a-43f6-a169-c045d2c7f094)    
 
 <details>
-<Summary>Solution 1: Uninstall Onedrive.</Summary>
+<Summary>Solution 1: Uninstall OneDrive.</Summary>
+
+**Note:** Only follow these instructions if you actually want to get rid of OneDrive from your computer. 
 
 * On Windows Searchbar, search Programs, and select 'Add or Remove Programs'
-* Uninstall Onedrive.
+* Uninstall OneDrive.
 * Problem solved.
 
 </details>
 
 <details>
-<summary>Solution 2: Get Onedrive up and running</summary>
+<summary>Solution 2: Get OneDrive up and running</summary>
 
 * Follow the instructions in [Sync files with OneDrive in Windows](https://support.microsoft.com/en-gb/office/sync-files-with-onedrive-in-windows-615391c4-2bd3-4aae-a42a-858262e42a49) to turn on OneDrive. 
 * Then turn off 'Documents' syncing in Manage Access menu    
