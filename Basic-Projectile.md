@@ -304,16 +304,22 @@ Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.ToRadians(90
 ```
 Our goal is to have the yellow part of this projectile be the hitbox. The yellow area is 8 by 8 pixels, so we set `width` and `height` to 8 already. The `Projectile.rotation` code there sets the rotation to the velocity while adding 90 degrees of rotation, since the sprite we happen to be using faces up instead of to the right as is expected by the game. In this guide, we'll be using the [Modders Toolkit](https://steamcommunity.com/sharedfiles/filedetails/?id=2573569299) mod to visualize hitboxes. This is very useful.
 
-Here we see the hitbox, the yellow square, doesn't match up with the tip of our sprite: [High Quality Video](https://gfycat.com/SimpleMinorImperialeagle)    
-![](https://thumbs.gfycat.com/SimpleMinorImperialeagle-small.gif)    
+Here we see the hitbox, the yellow square, doesn't match up with the tip of our sprite:
+
+https://github.com/tModLoader/tModLoader/assets/4522492/8efa67d9-5565-4076-b0af-5e1688dfde84
+
 The math for what vanilla code is doing is a little confusing, but basically we need to set `DrawOffsetX` and `DrawOriginOffsetY` to values that offset the drawing of our sprite in an attempt to properly place the sprite over the hitbox. If you are attempting this, either use [Modders Toolkit](https://steamcommunity.com/sharedfiles/filedetails/?id=2573569299) to change the offset values in-game or use [Edit and Continue](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#edit-and-continue) to adjust the values in-game. Another approach is to just measure it out on the sprite itself in your graphics program:    
 ![](https://i.imgur.com/m5DxkBm.png)   
-Here we see testing various values with Modders Toolkit. Make sure to replicate these values in your `SetDefaults` code: [High Quality Video](https://gfycat.com/MintyCharmingCopperhead)    
-![](https://thumbs.gfycat.com/MintyCharmingCopperhead-small.gif)     
+Here we see testing various values with Modders Toolkit. Make sure to replicate these values in your `SetDefaults` code:     
+
+https://github.com/tModLoader/tModLoader/assets/4522492/a21ae4df-e79f-4878-84ff-d8e30dd59583
+
 After some experimentation or measuring, we know that adding `DrawOffsetX = -20;` to this `ModProjectile.SetDefaults` will fix the positioning of the drawing relative to the hitbox.
 
-Lets now try to position the hitbox over the blue portion of our sprite. This time, lets use [Edit and Continue](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#edit-and-continue) to accomplish this. In the clip below, you can see how quickly we can test out new values: [High Quality Video](https://gfycat.com/WebbedUntimelyHarborseal)      
-![](https://thumbs.gfycat.com/WebbedUntimelyHarborseal-small.gif)    
+Lets now try to position the hitbox over the blue portion of our sprite. This time, lets use [Edit and Continue](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#edit-and-continue) to accomplish this. In the clip below, you can see how quickly we can test out new values:    
+
+https://github.com/tModLoader/tModLoader/assets/4522492/d17b18ad-1d4b-46fb-90ee-dfa43789e484
+
 As you saw, we added `DrawOriginOffsetY = -16;` to position the hitbox lower on the sprite.
 
 ### Fixing upside-down sprite problem
@@ -329,9 +335,10 @@ Things change a little if your sprite is oriented horizontally. Here is our new 
 ![](https://i.imgur.com/etzbzs0.png)
 
 Once again, we can see that the hitbox doesn't line up:    
-![](https://thumbs.gfycat.com/ConfusedSardonicCowbird-small.gif)     
 
-Unlike the horizontal example, this time we set `Projectile.rotation = Projectile.velocity.ToRotation();` directly instead of adding additional 90 degrees. After some experimentation, we arrive at the following for a hitbox on the tip:
+https://github.com/tModLoader/tModLoader/assets/4522492/50312b6e-ecc8-46fe-b356-f50b9164290e
+
+Unlike the vertical example, this time we set `Projectile.rotation = Projectile.velocity.ToRotation();` directly instead of adding additional 90 degrees. After some experimentation, we arrive at the following for a hitbox on the tip:
 ```cs
 DrawOffsetX = -62;
 DrawOriginOffsetY = -20; 
