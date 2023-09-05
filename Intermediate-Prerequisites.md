@@ -10,8 +10,10 @@ We recommend installing the latest [Visual Studio Community](https://www.visuals
 Simply download from the above link and run the downloaded file to install. During install, you will be prompted to choose which capabilities and programming languages you want to install. Be sure to select ".Net Desktop Environment" so that you can write code in C#.
 
 ### IntelliSense
-TODO
-Video: https://gfycat.com/PowerlessEqualFeline
+TODO    
+Video:    
+
+https://github.com/tModLoader/tModLoader/assets/4522492/0e682781-5094-4a1d-bb7f-40634f26816b
 
 ### Usage
 To use Visual Studio, open the .csproj file that was included when we made our first mod in the Basic Guide. To make a new mod project, please see [Developing with Visual Studio](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Visual-Studio)
