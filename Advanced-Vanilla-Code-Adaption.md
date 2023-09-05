@@ -279,8 +279,8 @@ Before:
 After:    
 ![](https://i.imgur.com/3jGCdYb.png)    
 
-If you test in game now, you'll notice that they behave very odd. This is because all the code that use to dictate Hoplite specific behavior is now inaccessible because npc.type does not equal 481 any more. Lets fix this. Use find to find all and replace checks for `npc.type == 481` with `(npc.type == 481 || true)`. Doing this will keep 481 around which will make it easier to find in the next sections. 
-![](https://i.imgur.com/XATbFHQ.png)    
+If you test in game now, you'll notice that they behave very odd. This is because all the code that use to dictate Hoplite specific behavior is now inaccessible because npc.type does not equal 481 any more. Lets fix this. Use find to find all and replace checks for `npc.type == 481` with `(npc.type == 481 || true)`. Doing this will keep 481 around which will make it easier to find in the next sections.     
+![](https://i.imgur.com/XATbFHQ.png)     
 
 Save and rebuild, then go in game. It works!...almost. Comparing Hoplite and our Hoplite clone, our clone has a little bit different behavior. Search again in the AI code we copied over for 481 and you'll find `npc.type != 481`. This is falsely evaluating to true, so lets replace this with `false`. Now test, and our clone is perfect. 
 
@@ -302,7 +302,9 @@ Ahah, using the VS hotkey of `ctrl+shift+space` or `ctrl+K, P`, we see that `num
 Lets test in game:    
 ![](https://i.imgur.com/kPfkhCs.png)    
 
-Well, it all works. Results [video.](https://gfycat.com/UnsteadyAcrobaticCurassow)
+Well, it all works. Results video:    
+
+https://github.com/tModLoader/tModLoader/assets/4522492/7031a703-89b1-4ceb-bd96-f0be412da07f
 
 ### Change Throw Distance, Accuracy, and Aim
 Looking at the Projectile.NewProjectile code, we can find that num147 and num149 refer to SpeedX and SpeedY:    
@@ -437,9 +439,9 @@ namespace ExampleMod.Tiles
 }
 ```
 
-Lets take a look in game! 
+Lets take a look in game!     
 
-![](https://thumbs.gfycat.com/FluffyGrizzledGordonsetter-small.gif)    
+https://github.com/tModLoader/tModLoader/assets/4522492/30d7164c-c0bf-4ed1-9039-ab189f219c00
 
 Looks like we have several problems still: We can't toggle it, we can't mine it to recover it, the flame texture is totally messed up, it isn't actually lighting up anything, the tile doesn't alternate orientation, and we are missing the tiny sparks that randomly spawn sometimes. Looking at these 6, we'll find results for 5 of these in the remaining search results. For the mining problem, just follow other tiles in ExampleMod.
 
@@ -461,5 +463,4 @@ Finally, the last relevant result relates to drawing the Flame texture. Looking 
 ### Final Code and Result
 Here is the [final code](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/Tiles/ExampleLamp.cs) and result, see ExampleMod for the sprites.
 
-![](https://thumbs.gfycat.com/ImportantMixedAmericanwarmblood-small.gif)
-
+https://github.com/tModLoader/tModLoader/assets/4522492/d269da77-3e24-4e6c-9576-dfaa089ecad0
