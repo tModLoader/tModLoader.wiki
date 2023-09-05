@@ -13,7 +13,7 @@ public static int NewDust(Vector2 Position, int Width, int Height, int Type, flo
 public static Dust NewDustDirect(Vector2 Position, int Width, int Height, int Type, float SpeedX = 0f, float SpeedY = 0f, int Alpha = 0, Color newColor = default(Color), float Scale = 1f);
 public static Dust NewDustPerfect(Vector2 Position, int Type, Vector2? Velocity = null, int Alpha = 0, Color newColor = default(Color), float Scale = 1f);
 ```
-NewDust is most commonly used, but NewDustPerfect foregoes the randomization of spawn position and can be useful. Also note that NewDust returns the index of the dust in the Main.dust array while the other 2 return the Dust instance directly.
+`NewDust` is most commonly used, but `NewDustPerfect` foregoes the randomization of spawn position and can be useful. Also note that `NewDust` returns the index of the dust in the `Main.dust` array while the other 2 return the `Dust` instance directly.
 
 Here are some examples:
 ```c#
@@ -44,7 +44,7 @@ for (int d = 0; d < 70; d++)
 }
 ```
 
-Some notes: Position, Width, and Height define a rectangle from which the dust will randomly spawn. The only difference between spawning vanilla dust and modded dust is replacing 4th parameter, which is usually just a number or `DustID` entry, with `ModContent.DustType<DustName>()`. You can omit optional parameters if you want.
+Some notes: `Position`, `Width`, and `Height` define a rectangle from which the dust will randomly spawn. The only difference between spawning vanilla dust and modded dust is replacing 4th parameter, which is usually just a number or `DustID` entry, with `ModContent.DustType<DustName>()`. You can omit optional parameters if you want.
 
 ## Special Patterns
 Use your knowledge of [Geometry](https://github.com/tModLoader/tModLoader/wiki/Geometry) to spawn a number of dust at the same time or over several game updates to make special patterns using dust.
@@ -59,10 +59,14 @@ This diagram should help explain how to read the image.
 
 ![](https://i.imgur.com/n4iScrV.png)
 
-A list of all of the dusts can also be found on the [Terraria Wiki](https://terraria.wiki.gg/wiki/Dust_IDs). Some vanilla dust do not have official names, so tModLoader has added names for them. If an internal name is not listed on the official wiki, consult [DustID.TML.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ID/DustID.TML.cs) to find the name of the missing dust.
+A list of all of the dusts can also be found on the [Terraria Wiki](https://terraria.wiki.gg/wiki/Dust_IDs). Some vanilla dust do not have official names, so tModLoader has added names for them. If an internal name is not listed on the official wiki, consult [DustID.TML.cs](https://github.com/tModLoader/tModLoader/blob/stable/patches/tModLoader/Terraria/ID/DustID.TML.cs) to find the name of the missing dust.
 
-The easiest way to try out Dust, however, is to download [Modders Toolkit](https://forums.terraria.org/index.php?threads/modders-toolkit-a-mod-for-modders-doing-modding.55738/) and use the Dust spawning tool to find the dust you need. [Video of Dust Tool](https://gfycat.com/VengefulDearBluetonguelizard)
+The easiest way to try out Dust, however, is to download [Modders Toolkit](https://forums.terraria.org/index.php?threads/modders-toolkit-a-mod-for-modders-doing-modding.55738/) and use the Dust spawning tool to find the dust you need.
+
+Video of Dust Tool:    
+
+https://github.com/tModLoader/tModLoader/assets/4522492/0d42395f-3b38-43c6-9693-c096ce71ac7c
 
 ## ModDust
 
-While vanilla dust are all 10x30 pixel images comprising 3 frames of animation, ModDust can be any size and any amount of frames. See ExampleMod for many different dusts.
+While vanilla dust are all 10x30 pixel images comprising 3 frames of animation, `ModDust` can be any size and any amount of frames. See ExampleMod for many different dusts.
