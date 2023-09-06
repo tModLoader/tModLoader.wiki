@@ -15,18 +15,18 @@ If you pirated Terraria, we can't help you. tModLoader won't work. Please don't 
 These steps should be followed if your specific issue is not found in the later sections of this guide.
 
 ## Switch to Stable tModLoader or to Preview tModLoader
-If you are on `1.4.4-preview` tModLoader, there is a greater possibility of tModLoader breaking, so you should switch back to `None` (Stable tModLoader) to see if that solves your problem. Conversely, sometimes bugs are fixed in `1.4.4-preview`, so you can switch to `1.4.4-preview` from `None` to test and see if the upcoming monthly release has a fix for your issue.
+If you are on a `preview` version of tModLoader, there is a greater possibility of tModLoader breaking, so you should switch back to `stable` tModLoader (The `None` beta branch) to see if that solves your problem. Conversely, sometimes bugs are fixed in `preview` versions, so you can switch to the `preview-v2023.X` from `None` to test and see if the upcoming monthly release has a fix for your issue.
 
 <details><summary>Switching tModLoader branches</summary><blockquote>
 
-In Steam, right click on `tModLoader`, select `Properties`, select `Betas`, then select `1.4.4-preview` or `None` in the dropdown. Ignore the access code section. Close the Properties window, you should see tModLoader downloading an update, once it finishes you can launch it.    
+In Steam, right click on `tModLoader`, select `Properties`, select `Betas`, then select `preview-v2023.X` or `None` in the dropdown. Ignore the access code section. Close the Properties window, you should see tModLoader downloading an update, once it finishes you can launch it.    
 ![image](https://i.imgur.com/aoy3HEp.png)     
 
 Video instructions:
 
 https://github.com/tModLoader/tModLoader/assets/4522492/bfcacae5-00e2-4488-a778-d2cf214299af    
 
-If you switched to `1.4.4-preview` and your issue is resolved, remember that `1.4.4-preview` is mostly for mod makers and testers and you may find that some mods you use are now broken. The fixes being tested in `1.4.4-preview` will arrive in stable tModLoader near the start of each month (unless there is an extended preview window). If you can avoid the issue, waiting until the start of next month might be better than staying on `1.4.4-preview`.
+If you switched to a `preview` version and your issue is resolved, remember that `preview` is mostly for mod makers and testers and you may find that some mods you use are now broken. The fixes being tested in `preview` versions will arrive in `stable` tModLoader near the start of each month (unless there is an extended preview window). If you can avoid the issue, waiting until the start of next month might be better than staying on a `preview` version.
 
 </blockquote></details>
 
