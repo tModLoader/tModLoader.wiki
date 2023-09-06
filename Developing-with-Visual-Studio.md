@@ -76,7 +76,7 @@ Setting up a project for your mod manually is not recommended. Modders should us
 1. Click OK
     1. Your output should look similar to [this](https://i.imgur.com/8JBLt1A.png). Note, your window may look different, this is the window for VS 2019. 
 1. Go to the Solution Explorer tab, right click on Solution -> ModName -> References and click Add Reference... ([example](https://i.imgur.com/oM30lfT.png))
-1. Click Browse... and select the tModLoader executable (likely: `C:\Program Files (x86)\Steam\steamapps\common\tModLoader\tModLoader.exe`, if you're not on Windows check out [this video](https://gfycat.com/SelfreliantAssuredIsabellineshrike))
+1. Click Browse... and select the tModLoader executable (likely: `C:\Program Files (x86)\Steam\steamapps\common\tModLoader\tModLoader.exe`, if you're not on Windows check out [this video](https://github.com/tModLoader/tModLoader/assets/4522492/74a6bc40-5dd0-46a6-a947-2a76fbd4135c))
 1. Add a new txt file named `build.txt` to the root of your project
 1. `buildIgnore = *.csproj, *.user, obj\*, bin\*, .vs\*` to your build.txt
 1. Add the XNA references to your project. You should have these if you can play Terraria, otherwise see [here](https://www.microsoft.com/en-us/download/details.aspx?id=20914)
