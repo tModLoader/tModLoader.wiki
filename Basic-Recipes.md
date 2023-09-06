@@ -201,7 +201,7 @@ namespace ExampleMod.Content.Items.Accessories
 }
 ```
 
-## Mod Example
+## ModSystem Example
 Remember that in `ModSystem`, we must pass in the recipe result item type.
 ```cs
 using Terraria;
