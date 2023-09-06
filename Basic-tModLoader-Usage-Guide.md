@@ -33,7 +33,13 @@ Now, open tModLoader and attempt to load the World. If it succeeds, great, if it
 Here are some useful default paths:
 
 ## Install
-In Steam right click on `tModLoader` in the library, then hover over `Manage` and click on `Browse local files`. The folder that opens is the install folder. [Video example](https://giant.gfycat.com/SoulfulImpoliteBigmouthbass.mp4)
+In Steam right click on `tModLoader` in the library, then hover over `Manage` and click on `Browse local files`. The folder that opens is the install folder.
+
+<details><summary>Video instructions</summary><blockquote>
+
+https://github.com/tModLoader/tModLoader/assets/4522492/ca074436-df34-4e51-93e8-7a91da898c14
+
+</blockquote></details>
 
 If you use GOG, the game is installed wherever you installed it, most likely `"C:\GOG Games\tModLoader"`. 
 
