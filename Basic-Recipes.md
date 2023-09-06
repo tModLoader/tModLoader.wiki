@@ -182,43 +182,35 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace ExampleMod.Items.Abomination
+namespace ExampleMod.Content.Items.Accessories
 {
-	public class FoulOrb : ModItem
+	public class ExampleShield : ModItem
 	{
-		public override void SetDefaults()
-		{
-			// other code
-		}
+		// Other methods and fields here...
 
 		public override void AddRecipes()
 		{
-			Recipe recipe = CreateRecipe();
-			recipe.AddIngredient(ItemID.BeetleHusk);
-			recipe.AddIngredient(ItemID.Ectoplasm, 5);
-			recipe.AddTile(TileID.MythrilAnvil);
-			recipe.Register();
-
-			recipe = CreateRecipe(20);
-			recipe.AddIngredient<Content.Items.ExampleItem>(10);
-			recipe.AddTile<Content.Tiles.Furniture.ExampleWorkbench>();
-			recipe.AddCondition(Condition.NearLava)
-			recipe.Register();
+			// This example showcases the more modern "chaining style" for recipe creation.
+			// For a simpler example, see the ModSystem code below.
+			CreateRecipe()
+				.AddIngredient<ExampleItem>()
+				.AddTile<ExampleWorkbench>()
+				.Register();
 		}
 	}
 }
 ```
 
 ## Mod Example
-Remember that in `Mod` or `ModSystem`, we must pass in the recipe result item type.
+Remember that in `ModSystem`, we must pass in the recipe result item type.
 ```cs
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace ExampleMod
+namespace ExampleMod.Content
 {
-	public class ExampleMod : ModSystem
+	public class ExampleRecipes : ModSystem
 	{
 		// Other methods and fields here...
 
