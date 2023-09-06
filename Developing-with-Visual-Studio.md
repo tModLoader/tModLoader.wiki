@@ -20,7 +20,7 @@ If you are updating a mod from before 1.4, you can use the "Upgrade .csproj file
 ![](https://i.imgur.com/woTP4Sf.png)
 
 # Opening your Project
-It is very important that you open the `.csproj` file from the file explorer. If you open individual `.cs` files, Visual Studio will be completely useless. To open the `.csproj`, navigate to `Documents\My Games\Terraria\tModLoader\ModSources\[ModName]\` and double-click on `[ModName].csproj`. Make sure you aren't opening the `[ModName].csproj.user` or `[ModName].cs` files. This will likely happen if you do not have file extensions shown. Watch [this](https://gfycat.com/SleepyDisfiguredGuanaco) to see how to toggle file extensions. Now that Visual Studio is open, make sure you see the following:    
+It is very important that you open the `.csproj` file from the file explorer. If you open individual `.cs` files, Visual Studio will be completely useless. To open the `.csproj`, navigate to `Documents\My Games\Terraria\tModLoader\ModSources\[ModName]\` and double-click on `[ModName].csproj`. Make sure you aren't opening the `[ModName].csproj.user` or `[ModName].cs` files. This will likely happen if you do not have file extensions shown. Watch [this](https://github.com/tModLoader/tModLoader/assets/4522492/7ae18fe2-f9cf-4bcf-b3af-67bfce7495f2) to see how to toggle file extensions. Now that Visual Studio is open, make sure you see the following:    
 ![](https://i.imgur.com/NreIujY.png)    
 Click the `Solution Explorer` button to see the `.cs` files in your mod. You must open `.cs` files from here in order to correctly use Visual Studio. Let's make sure autocomplete is working. Open up `Items\TutorialSword.cs` and type `item.` on a new line after the existing `item.autoReuse = true;`. You should see the autocomplete popup show up:    
 ![](https://i.imgur.com/2WOzFND.png)    
@@ -63,7 +63,7 @@ The [HLSL Tools extension](https://github.com/tgjones/HlslTools) greatly improve
 ![image](https://github.com/tModLoader/tModLoader/assets/4522492/b298659f-69ac-48ba-be44-5a27eec55d5e)    
 
 # Manual Setup
-Setting up a project for your mod manually is not recommended. Modders should use the automatic mod project generation. The info in this section is for informational purposes only.
+Setting up a project for your mod manually is not recommended. Modders should use the automatic mod project generation. The info in this section is for informational purposes only and likely only applies to outdated tModLoader versions.
 
 <details><summary>Expand for Manual Setup instructions</summary><blockquote>
 
