@@ -71,29 +71,29 @@ For this guide, many gifs will refer to this tile sprite:
 
 ## Main.tileSolid[Type] = true;
 Setting this to true means the tile will be solid. Projectiles will collide with it and NPC and Players can stand on it.    
-True:    
-![](https://thumbs.gfycat.com/VelvetyComposedBellfrog-size_restricted.gif)    
-False (default):    
-![](https://thumbs.gfycat.com/LinedWatchfulElectriceel-size_restricted.gif)    
+
+| `false` (default) | `true` |
+| - | - |
+| ![](https://github.com/tModLoader/tModLoader/assets/4522492/11d25d26-0d2d-4a8f-bab5-7092e87ea122) | ![](https://github.com/tModLoader/tModLoader/assets/4522492/b973894a-1d4f-470c-9104-adc5e6052af7) |
 
 ## Main.tileSolidTop[Type] = true;
-Many tiles, such as placed bars, tables, anvils, etc can be stood on but aren't solid. These tiles all set this value.    
-True:    
-![](https://thumbs.gfycat.com/PartialMedicalCaterpillar-size_restricted.gif)       
+Many tiles, such as placed bars, tables, anvils, etc. can be stood on but aren't solid. These tiles all set this value.    
+`true`:    
+![tileSolidTop true](https://github.com/tModLoader/tModLoader/assets/4522492/e608ddf4-faa0-48c7-b8cd-f48d82d834b6)    
 
 ## Main.tileTable[Type] = true;
 Some tiles, such as bottles, can only be placed on "tables". Be sure to set this for flat topped furniture tiles.    
-True:    
-![](https://thumbs.gfycat.com/CostlyFluffyArabianwildcat-size_restricted.gif)    
-False (default):    
-![](https://thumbs.gfycat.com/HighlevelMagnificentBlacklab-size_restricted.gif)   
+
+| `false` (default) | `true` |
+| - | - |
+| ![tileTable false](https://github.com/tModLoader/tModLoader/assets/4522492/d66d85e0-40a6-42a8-8880-7f2eda41a4c4) |  ![tileTable true](https://github.com/tModLoader/tModLoader/assets/4522492/5b063bac-cf0d-47f2-b626-7e39e1d9a4e3) |
 
 ## Main.tileMergeDirt[Type] = true;
 This tile will merge with dirt using the extra sprites provided in the spritesheet.    
-true:    
-![](https://i.imgur.com/4RvCh3p.png)    
-false (default):    
-![](https://i.imgur.com/6UjS77f.png)    
+
+| `false` (default) | `true` |
+| - | - |
+| ![](https://i.imgur.com/6UjS77f.png) | ![](https://i.imgur.com/4RvCh3p.png) |
 
 ## Main.tileSpelunker[Type] = true;	
 ## Main.tileShine[Type] = true;
@@ -102,25 +102,25 @@ false (default):
 These are related to Metal Detector and ore shining. See [ExampleOre](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Tiles/ExampleOre.cs)
 
 ## Main.tileBlockLight[Type] = true;	
-If set to true, light is blocked by this tile and the light will decrease as it passes through.     
+If set to `true`, light is blocked by this tile and the light will decrease as it passes through.     
 ![](https://i.imgur.com/BVIl2Fl.png)    
 
 ## Main.tileLighted[Type] = true;
 TODO
 
 ## Main.tileLavaDeath[Type] = true;
-Set to True if you'd like your tile to die if hit by lava.    
-![](https://thumbs.gfycat.com/OblongEsteemedDoctorfish-size_restricted.gif)    
-
+Set to `true` if you'd like your tile to die if hit by lava.    
+![tileLavaDeath true](https://github.com/tModLoader/tModLoader/assets/4522492/61610046-f13b-4d53-9654-c65f57b042d2)    
+ 
 ## Main.tileWaterDeath[Type] = true;
-Set to True if you'd like your tile to die if hit by water.    
+Set to `true` if you'd like your tile to die if hit by water.    
 
 ## Main.tileNoAttach[Type] = true;
 Prevents tiles from attaching to this tile.    
-True:    
-![](https://thumbs.gfycat.com/AcidicSparseBumblebee-size_restricted.gif)    
-False (default):    
-![](https://thumbs.gfycat.com/AshamedHoarseAnt-size_restricted.gif)    
+
+| `false` (default) | `true` |
+| - | - |
+| ![tileNoAttach false](https://github.com/tModLoader/tModLoader/assets/4522492/7de72b32-7696-4d54-b946-97a3512509c5) | ![tileNoAttach true](https://github.com/tModLoader/tModLoader/assets/4522492/5c31bd62-9872-4add-aaf2-451000fe78fd) |
 
 ### Main.tileCut[Type] = true;
 The tile can be destroyed by weapons.
@@ -152,7 +152,7 @@ These are more rarely used and won't be explained. See vanilla source code if yo
 ### Main.tileFrameCounter[Type] = true;
 
 ## Main.tileFrameImportant[Type] = true;
-This indicates that a tile is a FrameImportant tile. The frame important part of the name suggest that the frame is important, but what is frame? Frame is the coordinates within the spritesheet that the current tile should draw. For Framed tiles, the frame is never saved since the coordinate frame of a Framed tile is calculated when the world is loaded. For FrameImportant tiles, the world needs to save those coordinates, hence, "important". For modders, just remember to set this to true when you make a tile that uses a `TileObjectData`, or basically all tiles that aren't like dirt, ores, or other basic building tiles. See [TileObjectData](#tileobjectdata) below for details.
+This indicates that a tile is a FrameImportant tile. The frame important part of the name suggest that the frame is important, but what is frame? Frame is the coordinates within the spritesheet that the current tile should draw. For Framed tiles, the frame is never saved since the coordinate frame of a Framed tile is calculated when the world is loaded. For FrameImportant tiles, the world needs to save those coordinates, hence, "important". For modders, just remember to set this to `true` when you make a tile that uses a `TileObjectData`, or basically all tiles that aren't like dirt, ores, or other basic building tiles. See [TileObjectData](#tileobjectdata) below for details.
 	
 ## ModTile properties: DustType, AdjTiles, etc
 These are explained in the [documentation](http://tmodloader.github.io/tModLoader/docs/1.4-stable/class_terraria_1_1_mod_loader_1_1_mod_tile.html#pub-attribs). You may need to press on "Inherits [Terraria.ModLoader.ModBlockType](https://tmodloader.github.io/tModLoader/docs/1.4-stable/class_terraria_1_1_mod_loader_1_1_mod_block_type.html)" to see other available methods and properties.
@@ -244,10 +244,10 @@ Modifies the height of the tiles in tile coordinates:
 ## Origin
 Modifies which part of the tile is centered on the mouse, in tile coordinates, from the top right corner:    
 `TileObjectData.newTile.Origin = new Point16(0, 0); // default`    
-![](https://thumbs.gfycat.com/DeficientNastyImperialeagle-small.gif)    
+![TileObjectData Origin 0 0](https://github.com/tModLoader/tModLoader/assets/4522492/c4c5cb05-ce17-40b1-ab63-cd54f6acfc8a)    
 `TileObjectData.newTile.Origin = new Point16(2, 0); // To the right 2 tiles`     
 Note how the cursor is placing the tile using the area marked "3" which is 2 to the right:    
-![](https://thumbs.gfycat.com/BouncyBriskBurro-small.gif)     
+![TileObjectData Origin 2 0](https://github.com/tModLoader/tModLoader/assets/4522492/301a6441-879b-4cba-a37b-a1f81dc8f1c2)    
 
 ## CoordinateHeights
 This int array defines how tall each row of individual tiles within the tile should be. This array must be exactly the same number of elements as the value of Height or errors will happen. Note that these values don't include the padding pixels.
@@ -294,7 +294,7 @@ Here is an example of a custom `AnchorBottom`. The 2nd variable in the `AnchorDa
 ```cs
 TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile, TileObjectData.newTile.Width - 1, 0);
 ```    
-![](https://thumbs.gfycat.com/InferiorAfraidAbyssiniangroundhornbill-small.gif)
+![AnchorBottom 2 of 3](https://github.com/tModLoader/tModLoader/assets/4522492/1001a752-3f23-445d-937d-58872e58e9dd)    
 
 Here is an example of an `AnchorTop` that requires the tile above to be empty. Place a tile above Coral and you'll see the coral break because of this code:    
 ```cs
@@ -330,7 +330,7 @@ Coral also randomly places a style:
 ![](https://i.imgur.com/y23Gc7T.png)    
 
 ## UsesCustomCanPlace
-Should always be true. If you copied a template it will already be true, but be sure you set it if you aren't copying from a template.
+Should always be `true`. If you copied a template it will already be `true`, but be sure you set it if you aren't copying from a template.
 
 ## Wires, Toggles, Changing Frame
 Sometimes we use extra frames in the spritesheet to allow our tile to toggle between off and on. The placement of extra sprites depends on StyleLineSkip, if necessary, and StyleHorizontal. These extra "states" for our tiles should still be the same style if set up correctly. See [ExampleLamp.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Tiles/ExampleLamp.cs) to see how HitWire changes the TileFrameX to change which sprite is drawn.    
