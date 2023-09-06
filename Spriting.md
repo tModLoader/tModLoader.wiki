@@ -37,10 +37,15 @@ Before getting started, we recommend extracting the vanilla sprites to a folder 
 If you just need a reference for how big various vanilla textures are, you can consult this [text file](https://forums.terraria.org/index.php?attachments/sprite-information-spreadsheet-tsv.384515/). 
 
 ## Live Editing Sprites
-If you need to make slight adjustments to a tile or armor texture, it can be very time consuming to make sprite changes, rebuild the mod, reload mods, then test in-game to see if the changes were correct. You can use a mod called "Modders Toolkit" to edit textures live in-game. Follow the video below to see how that is done. After making changes, you'll need to copy the changed png back to the mod sources folder.
+If you need to make slight adjustments to a tile or armor texture, it can be very time consuming to make sprite changes, rebuild the mod, reload mods, then test in-game to see if the changes were correct. You can use a mod called "Modders Toolkit" to edit textures live in-game. Follow the video below to see how that is done. After making changes, you'll need to rebuild the mod for the changes to persist.
 
-![](https://thumbs.gfycat.com/KaleidoscopicClosedBeardeddragon-max-1mb.gif)
-[HQ Version](https://gfycat.com/KaleidoscopicClosedBeardeddragon)
+<details><summary>Live editing sprites showcase video</summary><blockquote>
+
+**Instructions:** Download and enable the [Modders Toolkit](https://steamcommunity.com/sharedfiles/filedetails/?id=2573569299) mod. In-game, click the small icon in the bottom left, then find the button that says "Click to toggle Texture Tool" and click it. The texture tool should be showing. Click the mod you are working on in the listing, then check "Watch Mod Sources". Use your image editing program to make adjustments. When you save your changes in the image editing program, Modders Toolkit will notice the changes and update the in-game texture for you. 
+
+https://github.com/tModLoader/tModLoader/assets/4522492/9da8b20d-3fa8-4fd8-9724-8e844364e868
+
+</blockquote></details>
 
 ## Making Sprites
 
