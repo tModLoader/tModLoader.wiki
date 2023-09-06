@@ -41,7 +41,7 @@ Projectile IDs are typically used in `Projectile.NewProjectile` methods to spawn
 
 # Projectile AI Style IDs
 
-[ProjAIStyleID.cs on the tModLoader GitHub](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ID/ProjAIStyleID.cs)    
+[ProjAIStyleID.cs on the tModLoader GitHub](https://github.com/tModLoader/tModLoader/blob/stable/patches/tModLoader/Terraria/ID/ProjAIStyleID.cs)    
 
 Projectile AI styles (use for `Projectile.aiStyle`) do not have official names. Included in tModLoader is the `Terraria.ID.ProjAIStyleID` class which gives names to each.
 
@@ -53,7 +53,7 @@ Negative IDs represent NPCs that share a `type` with an NPC with a positive NPC.
 
 # NPC AI Style IDs
 
-[NPCAIStyleID.cs on the tModLoader GitHub](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ID/NPCAIStyleID.cs)    
+[NPCAIStyleID.cs on the tModLoader GitHub](https://github.com/tModLoader/tModLoader/blob/stable/patches/tModLoader/Terraria/ID/NPCAIStyleID.cs)    
 [AI page on the official Terraria wiki](https://terraria.wiki.gg/wiki/AI)    
 
 NPC AI styles (use for `NPC.aiStyle`) do not have official names. Included in tModLoader is the `Terraria.ID.NPCAIStyleID` class which which gives names to each. The official wiki has another listing with more detailed descriptions. Use both pages to find the information desired.

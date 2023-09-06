@@ -133,7 +133,7 @@ tModLoader автоматически назначает ключи перево
 
 Например, в игре уже есть перевод текста `«Нажмите правую клавишу мыши, чтобы открыть»`, хранящийся в ключе `CommonItemTooltip.RightClickToOpen`. Модификация может использовать заменители для повторного использования этого значения. Запись `Tooltip: "{$CommonItemTooltip.RightClickToOpen}"` будет содержать текст `«Нажмите правую клавишу мыши, чтобы открыть»` на языке пользователя этого предмета. Другие существующие переводы, такие как названия элементов и другие общие всплывающие подсказки, также доступны для использования.
 
-Также можно использовать переводы из самого мода. Например, в [(англ.) файлах локализации ExampleMod](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Localization/en-US.hjson), `MapObject.ExamplePylonTile: "{$Mods.ExampleMod.ItemName.ExamplePylonItem}"` используется для повторного использования переводов, содержащихся в ключе `Mods.ExampleMod.ItemName.ExamplePylonItem`.
+Также можно использовать переводы из самого мода. Например, в [(англ.) файлах локализации ExampleMod](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson), `MapObject.ExamplePylonTile: "{$Mods.ExampleMod.ItemName.ExamplePylonItem}"` используется для повторного использования переводов, содержащихся в ключе `Mods.ExampleMod.ItemName.ExamplePylonItem`.
 
 Многие заменители содержат `{0}` или `{1}`, которые являются заполнителями для значений, которые могут предоставить авторы. Эта функция описана в разделе [«Форматирования строк»](#Форматирование-строк).
 
@@ -245,7 +245,7 @@ tModLoader автоматически назначает ключи перево
 
 ### Упрощение области видимости
 
-Если заменяющие ключи имеют общую область видимости со значением ключа локализации, в котором они используются, то заменяющий ключ может быть упрощён. Например, в [(англ.) файлах локализации ExampleMod](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Localization/en-US.hjson) значение ключа `Mods.ExampleMod.ExamplePetItem.DisplayName` установлено в `"{$Common.PaperAirplane}"`. В этом случае игра знает, что нужно проверить наличие ключей в текущей области видимости, в результате чего значение ключа `Mods.ExampleMod.Common.PaperAirplane` будет найдено и подставлено. Используя эту технику, можно, например, опустить `Mods.ModName` из ключей замены.
+Если заменяющие ключи имеют общую область видимости со значением ключа локализации, в котором они используются, то заменяющий ключ может быть упрощён. Например, в [(англ.) файлах локализации ExampleMod](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson) значение ключа `Mods.ExampleMod.ExamplePetItem.DisplayName` установлено в `"{$Common.PaperAirplane}"`. В этом случае игра знает, что нужно проверить наличие ключей в текущей области видимости, в результате чего значение ключа `Mods.ExampleMod.Common.PaperAirplane` будет найдено и подставлено. Используя эту технику, можно, например, опустить `Mods.ModName` из ключей замены.
 
 ### Переопределение ключей локализации содержимого
 Если многие элементы модификации имеют общий перевод, можно сделать так, чтобы все они указывали на один и тот же ключ перевода. Для этого переопределите свойство и верните результат `Language.GetText`, используя тот ключ перевода, который вы хотите использовать:
@@ -287,7 +287,7 @@ public class ExampleMinionBoostAccessory : ModItem
 }
 ```
 ### Многочисленные форматируемые заменители
-Когда локализация ссылается на несколько заменителей, может возникнуть проблема повторяющихся заполнителей. Например, аксессуар, использующий `CommonItemTooltip.IncreasesMaxManaBy` и `CommonItemTooltip.IncreasesMaxMinionsBy`, обнаружит, что они оба используют заполнитель `{0}`. Попытка привязать значения к всплывающей подсказке, использующей обе эти текстовые заменители, не будет работать без дополнительной работы. Авторы могут использовать специальный синтаксис для смещения индексов в пределах определённого ключа заменителя. Добавление символа `@`, за которым следует число, после ключа-заменителя увеличивает количество мест в этом ключе на указанное число. Вкратце, синтаксис выглядит так: `{$КлючТут@ЗначениеСмещенияТут}`. В качестве наглядного примера этой возможности можно привести пример [ExampleBreastplate.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Items/Armor/ExampleBreastplate.cs):
+Когда локализация ссылается на несколько заменителей, может возникнуть проблема повторяющихся заполнителей. Например, аксессуар, использующий `CommonItemTooltip.IncreasesMaxManaBy` и `CommonItemTooltip.IncreasesMaxMinionsBy`, обнаружит, что они оба используют заполнитель `{0}`. Попытка привязать значения к всплывающей подсказке, использующей обе эти текстовые заменители, не будет работать без дополнительной работы. Авторы могут использовать специальный синтаксис для смещения индексов в пределах определённого ключа заменителя. Добавление символа `@`, за которым следует число, после ключа-заменителя увеличивает количество мест в этом ключе на указанное число. Вкратце, синтаксис выглядит так: `{$КлючТут@ЗначениеСмещенияТут}`. В качестве наглядного примера этой возможности можно привести пример [ExampleBreastplate.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Armor/ExampleBreastplate.cs):
 
 **Существующие записи CommonItemTooltip**
 ```
@@ -331,7 +331,7 @@ public class ExampleBreastplate : ModItem
 
 Это может показаться несколько сложным, проще вообще игнорировать заменитель текста и `WithFormatArgs` и просто набирать текст подсказки непосредственно в файле локализации, но преимущества такого подхода могут быть значительными при правильном использовании. При таком подходе большая часть вашего мода будет автоматически локализована на другие языки. Кроме того, такой подход значительно снижает вероятность того, что опечатка приведёт к путанице в дальнейшем.
 
-Ещё более сложный пример использования этой функции см. в [ExampleStatBonusAccessory.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Items/Accessories/ExampleStatBonusAccessory.cs) и соответствующей записи [en-US.hjson](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Localization/en-US.hjson#L160).
+Ещё более сложный пример использования этой функции см. в [ExampleStatBonusAccessory.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Accessories/ExampleStatBonusAccessory.cs) и соответствующей записи [en-US.hjson](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson#L164).
 
 ### Комбинирование переводов для динамического содержимого
 В редких ситуациях может потребоваться перевод, в котором упоминается название содержимого другой модификации, но создать конкретный перевод невозможно, поскольку комбинации создаются во время выполнения.
@@ -356,13 +356,13 @@ public class InfiniteAmmoItem : ModItem
 ```
 
 ### Использование ModConfig
-Атрибуты `Label` и `Tooltip`, используемые в элементах `ModConfig`, могут быть снабжены текстовыми заменителями аналогичным образом. Через атрибуты `LabelArgs` и `TooltipArgs` можно передавать значения соответствующему переводу. Обратите внимание, что строки, начинающиеся с «$», интерпретируются как ключи перевода. Эту возможность демонстрируют примеры `InterpolatedTextA`, `InterpolatedTextB` и `InterpolatedTextC` в [ModConfigShowcaseLabels.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Common/Configs/ModConfigShowcases/ModConfigShowcaseLabels.cs).
+Атрибуты `Label` и `Tooltip`, используемые в элементах `ModConfig`, могут быть снабжены текстовыми заменителями аналогичным образом. Через атрибуты `LabelArgs` и `TooltipArgs` можно передавать значения соответствующему переводу. Обратите внимание, что строки, начинающиеся с «$», интерпретируются как ключи перевода. Эту возможность демонстрируют примеры `InterpolatedTextA`, `InterpolatedTextB` и `InterpolatedTextC` в [ModConfigShowcaseLabels.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Common/Configs/ModConfigShowcases/ModConfigShowcaseLabels.cs).
 
 ## Множественное число
 При использовании заполнителей для чисел, например, в `{0} minutes ago`, в английском языке возникают проблемы, когда число равно 1. Если число равно 1, то в тексте должно быть написано «1 minute ago», а не «1 minutes ago». Эта проблема может быть решена с помощью множественного числа. Более подробная информация об этой возможности содержится в [(англ.) разделе Plurals](https://github.com/tModLoader/tModLoader/wiki/Contributing-Localization#plurals). 
 
 ## Метки чата (Chat tag)
-Значки цветов и элементов могут быть добавлены к значениям локализации с помощью [(англ.) меток чата Tags](https://terraria.wiki.gg/wiki/Chat#Tags). В качестве примера можно привести `ExampleTooltipsItem` в [(англ.) файлах локализации ExampleMod](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Localization/en-US.hjson).
+Значки цветов и элементов могут быть добавлены к значениям локализации с помощью [(англ.) меток чата Tags](https://terraria.wiki.gg/wiki/Chat#Tags). В качестве примера можно привести `ExampleTooltipsItem` в [(англ.) файлах локализации ExampleMod](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson).
 
 # Автоматические файлы локализации
 tModLoader будет автоматически обновлять файлы `.hjson` при появлении нового содержимого или ключей перевода. Английские файлы будут использоваться в качестве шаблона для других языков, которые будут автоматически наследовать комментарии и оформление. 
@@ -534,7 +534,7 @@ Mods: {
 ## Добавление свойств локализации
 Авторы могут добавлять свойства `LocalizedText` в свои классы для различных целей. При правильной реализации эти свойства будут автоматически заполнять файлы `.hjson` и будут готовы к работе над локализацией. 
 
-В примере [ExampleHealingPotion.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Items/Consumables/ExampleHealingPotion.cs) показано одно из таких применений. В `ExampleHealingPotion` используется свойство `LocalizedText` под названием `RestoreLifeText`, которое используется в динамической всплывающей подсказке.
+В примере [ExampleHealingPotion.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Consumables/ExampleHealingPotion.cs) показано одно из таких применений. В `ExampleHealingPotion` используется свойство `LocalizedText` под названием `RestoreLifeText`, которое используется в динамической всплывающей подсказке.
 
 Основной подход заключается в следующем:
 1. Добавьте статическое свойство `LocalizedText` в свой класс
@@ -628,7 +628,7 @@ ClassB: {
 
 ### Другой пример
 
-[ExampleChest.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Tiles/Furniture/ExampleChest.cs) служит примером использования своего ключа. По умолчанию tModLoader регистрирует для каждого `ModTile` единственный ключ трансляции в виде `Mods.{НазваниеМодификации}.Tiles.{НазваниеСодержимого}.MapEntry`. Этот ключ позволяет легко добавить элемент карты к плитке. (Записи карты управляют текстом, отображаемым пользователю при наведении курсора на плитку в полноэкранной карте). Однако для `ExampleChest` требуется 2 записи карты. Используя `GetLocalization`, можно легко добавить новые ключи в файлы локализации:
+[ExampleChest.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/Furniture/ExampleChest.cs) служит примером использования своего ключа. По умолчанию tModLoader регистрирует для каждого `ModTile` единственный ключ трансляции в виде `Mods.{НазваниеМодификации}.Tiles.{НазваниеСодержимого}.MapEntry`. Этот ключ позволяет легко добавить элемент карты к плитке. (Записи карты управляют текстом, отображаемым пользователю при наведении курсора на плитку в полноэкранной карте). Однако для `ExampleChest` требуется 2 записи карты. Используя `GetLocalization`, можно легко добавить новые ключи в файлы локализации:
 
 ```cs
 AddMapEntry(new Color(200, 200, 200), this.GetLocalization("MapEntry0"), MapChestName);

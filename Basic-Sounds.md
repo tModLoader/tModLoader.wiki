@@ -10,7 +10,7 @@ There are 2 concepts to be aware of. The first is the actual sound asset. This c
 
 ## Sound Assets
 
-Sound assets can be found in your ModSources folder and in the Terraria install directory. Sound assets can be many different sound file formats including .wav, .ogg, .mp3, and .xnb. For example, [ExampleMod](https://github.com/tModLoader/tModLoader/tree/1.4.4/ExampleMod/Assets/Sounds/Items/Guns) has an `ExampleGun.ogg` file found in `ExampleMod\Assets\Sounds\Items\Guns\ExampleGun.ogg`. In your Terraria install folder, you'll find hundreds of sound files in the `C:\Program Files (x86)\Steam\steamapps\common\Terraria\Content\Sounds` folder. These files are .xnb files, which is a special format that you can't listen to directly by double clicking. To listen to these sounds on your computer, see the [Extract](#Extract) section below.
+Sound assets can be found in your ModSources folder and in the Terraria install directory. Sound assets can be many different sound file formats including .wav, .ogg, .mp3, and .xnb. For example, [ExampleMod](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod/Assets/Sounds/Items/Guns) has an `ExampleGun.ogg` file found in `ExampleMod\Assets\Sounds\Items\Guns\ExampleGun.ogg`. In your Terraria install folder, you'll find hundreds of sound files in the `C:\Program Files (x86)\Steam\steamapps\common\Terraria\Content\Sounds` folder. These files are .xnb files, which is a special format that you can't listen to directly by double clicking. To listen to these sounds on your computer, see the [Extract](#Extract) section below.
 
 ## SoundStyle
 
@@ -144,7 +144,7 @@ There are, however, situations that warrant tracking the sound as it is playing 
 
 tModLoader refers to these sounds as "Active Sounds".    
 
-The [ActiveSoundShowcaseProjectile.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Projectiles/ActiveSoundShowcaseProjectile.cs) file can be used as a hand-on guide and reference to active sounds. It is highly recommended to use `ExampleMod` to experiment with the `ActiveSoundShowcase` item in-game. `ActiveSoundShowcaseProjectile.cs` can be seen as a companion guide to this wiki section.    
+The [ActiveSoundShowcaseProjectile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ActiveSoundShowcaseProjectile.cs) file can be used as a hand-on guide and reference to active sounds. It is highly recommended to use `ExampleMod` to experiment with the `ActiveSoundShowcase` item in-game. `ActiveSoundShowcaseProjectile.cs` can be seen as a companion guide to this wiki section.    
 
 To properly use active sounds, first we need to familiarize ourselves with the following classes:
 
@@ -235,7 +235,7 @@ public class MyProjectile : ModProjectile
 
 ```
 
-**Note:** when dealing with `Projectile`s tracking a sound, the `ProjectileAudioTracker` instance is required in order to avoid rare edge cases. The examples in [ActiveSoundShowcaseProjectile.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Projectiles/ActiveSoundShowcaseProjectile.cs) show the proper way to use them. For `NPC`, checking `.active` should be sufficient. For other situations, make sure the logic allows the sound to properly stop at some point.  
+**Note:** when dealing with `Projectile`s tracking a sound, the `ProjectileAudioTracker` instance is required in order to avoid rare edge cases. The examples in [ActiveSoundShowcaseProjectile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ActiveSoundShowcaseProjectile.cs) show the proper way to use them. For `NPC`, checking `.active` should be sufficient. For other situations, make sure the logic allows the sound to properly stop at some point.  
 
 # Adapting Vanilla Code or Code From Past tModLoader Versions
 Previous versions of tModLoader and code taken from decompiled Terraria do not use the same `SoundStyle` approach to playing sounds. To use code using old approaches, you'll need to fix the code. For example you might find code like `SoundEngine.PlaySound(12);` or `SoundEngine.PlaySound(4, (int)base.position.X, (int)base.position.Y, 7);`, but attempting to use this code in a mod will result in errors such as `No overload for method 'PlaySound' takes 4 arguments`.

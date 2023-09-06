@@ -11,7 +11,7 @@ It is important to clearly understand tiles in your mind. Starting out, you migh
 Confusingly, tiles exist alongside walls and wires in the `Tile` struct. Every tile coordinate in the game world corresponds to a `Tile` struct. `Main.tile` contains all of those `Tile`s. Keep in mind if you work with the `Tile` struct directly that they contain more than just the tile data. If you are curious about the `Tile` struct itself, or need to directly work with it, please see [Tile Class Documentation](https://docs.tmodloader.net/docs/stable/struct_tile.html)
 
 ## Tile-Item Pairing
-An Item will place a specific Tile when `Item.createTile` is set to the `TileType` of the `ModTile`. If a Tile has multiple styles, setting `Item.placeStyle` allows you to specify that style. See [Multiple Styles](#multiple-styles) for more details. The `ModTile` will return the `ModItem` when mined as well. This process is automated, but can be customized for special tiles if needed. Modders can use `ModTile.RegisterItemDrop` to manually register drops for specific styles. `ModTile.GetItemDrops` can be used for full control of the drops. [ExampleTrap.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Tiles/ExampleTrap.cs) is an example of a tile that uses custom styles, so custom item drop code is used.
+An Item will place a specific Tile when `Item.createTile` is set to the `TileType` of the `ModTile`. If a Tile has multiple styles, setting `Item.placeStyle` allows you to specify that style. See [Multiple Styles](#multiple-styles) for more details. The `ModTile` will return the `ModItem` when mined as well. This process is automated, but can be customized for special tiles if needed. Modders can use `ModTile.RegisterItemDrop` to manually register drops for specific styles. `ModTile.GetItemDrops` can be used for full control of the drops. [ExampleTrap.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleTrap.cs) is an example of a tile that uses custom styles, so custom item drop code is used.
 
 # Making a Tile
 To add a tile to Terraria, we must first create a "class" that "inherits" from `ModTile`. To do so, make a .cs file in your mod's source directory (My Games\Terraria\tModLoader\ModSources\MyModName) and then open that file in your text editor. Paste the following into that file, replacing `NameHere` with the internal name of your tile and `ModNamespaceHere` with your mod's foldername/namespace. (A common mistake is to use apostrophes or spaces in internal names, don't do this, the computer won't understand.)
@@ -99,7 +99,7 @@ This tile will merge with dirt using the extra sprites provided in the spriteshe
 ## Main.tileShine[Type] = true;
 ## Main.tileShine2[Type] = true;
 ## Main.tileValue[Type] = true;
-These are related to Metal Detector and ore shining. See [ExampleOre](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Tiles/ExampleOre.cs)
+These are related to Metal Detector and ore shining. See [ExampleOre](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleOre.cs)
 
 ## Main.tileBlockLight[Type] = true;	
 If set to `true`, light is blocked by this tile and the light will decrease as it passes through.     
@@ -210,7 +210,7 @@ Style3x3Wall
 ```
 
 Typically, you'll want to start out by copying a template, and modifying it as needed.
-For example, [ExampleChair.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Tiles/Furniture/ExampleChair.cs) first does:
+For example, [ExampleChair.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/Furniture/ExampleChair.cs) first does:
 `TileObjectData.newTile.CopyFrom(TileObjectData.Style1x2);`    
 ....and then it makes adjustments such as:     
 ```cs
@@ -333,7 +333,7 @@ Coral also randomly places a style:
 Should always be `true`. If you copied a template it will already be `true`, but be sure you set it if you aren't copying from a template.
 
 ## Wires, Toggles, Changing Frame
-Sometimes we use extra frames in the spritesheet to allow our tile to toggle between off and on. The placement of extra sprites depends on StyleLineSkip, if necessary, and StyleHorizontal. These extra "states" for our tiles should still be the same style if set up correctly. See [ExampleLamp.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Tiles/ExampleLamp.cs) to see how HitWire changes the TileFrameX to change which sprite is drawn.    
+Sometimes we use extra frames in the spritesheet to allow our tile to toggle between off and on. The placement of extra sprites depends on StyleLineSkip, if necessary, and StyleHorizontal. These extra "states" for our tiles should still be the same style if set up correctly. See [ExampleLamp.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleLamp.cs) to see how HitWire changes the TileFrameX to change which sprite is drawn.    
 ![](https://i.imgur.com/Xq13Slr.png)     
 
 ## Other
@@ -370,7 +370,7 @@ Be sure to call this or your mod won't load properly.
 You may have noticed that things like `Main.tileWaterDeath` are indexed by the tile type. You may have also remembered that both Cursed Torch and Ichor Torch work underwater and are not destroyed when touched by water. If you look in the code, you'll see that Cursed Torch and Ichor Torch are the same tile type as all the other torches. How is this possible? This is possible through `TileObjectData`. `TileObjectData` is a data structure that allows different properties to be applied to different "styles" or "alternates" of the same tile type. Doing this type of conditional behavior is best learned from studying the source and will not be explained further in this guide. Just be aware that it is possible.
 
 # Animation
-Do not change TileFrameX or TileFrameY of the tile for animation. The tile and its values should stay the same as it is animating. [ExampleAnimatedGlowmaskTile.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Tiles/ExampleAnimatedGlowmaskTile.cs) shows changing state and animating a tile. [ExampleAnimatedTile.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Tiles/ExampleAnimatedTile.cs) shows more animated tile options.
+Do not change TileFrameX or TileFrameY of the tile for animation. The tile and its values should stay the same as it is animating. [ExampleAnimatedGlowmaskTile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleAnimatedGlowmaskTile.cs) shows changing state and animating a tile. [ExampleAnimatedTile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleAnimatedTile.cs) shows more animated tile options.
 
 # Full Examples
 ## Framed Tile

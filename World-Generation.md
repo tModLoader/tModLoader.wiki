@@ -790,4 +790,4 @@ This code affect terrain methods like Cavinator and TileRunner. Tiles marked fal
 
 # IL Editing
 Since vanilla world generation passes are all anonymous methods, they are IL edited in a slightly different way, which is demonstrated here in ExampleMod:
-[ExampleWorldGenHookingSystem](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Common/Systems/ExampleWorldGenHookingSystem.cs)
+[ExampleWorldGenHookingSystem](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Common/Systems/ExampleWorldGenHookingSystem.cs)

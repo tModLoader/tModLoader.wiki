@@ -26,9 +26,9 @@ Each condition has a predicate. The predicate is a `Func<bool>` that defines whe
 
 There are many useful conditions that we can use. These including checking which biome the player is in and which bosses have been defeated in the world. Look at the Condition class for all of the pre-defined Conditions:
 
-* [Condition.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/Condition.cs)
+* [Condition.cs](https://github.com/tModLoader/tModLoader/blob/stable/patches/tModLoader/Terraria/Condition.cs)
   * This file has all of the pre-defined Conditions as well as their predicates.
-* [Localization file for the descriptions](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/Localization/Content/en-US/tModLoader.json#L577)
+* [Localization file for the descriptions](https://github.com/tModLoader/tModLoader/blob/stable/patches/tModLoader/Terraria/Localization/Content/en-US/tModLoader.json#L630)
   * The descriptions for each of the pre-defined conditions can be found in the tModLoader localization file.
 
 # Combining Multiple Conditions
@@ -117,7 +117,7 @@ public static class OurModConditions
 
 Now, we can just use `OurModConditions.DownedPlanteraOrGolem` to get that specific condition when we need it.
 
-See also: [ExampleConditions.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Common/ExampleConditions.cs)
+See also: [ExampleConditions.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Common/ExampleConditions.cs)
 
 # In Recipes
 
@@ -150,7 +150,7 @@ npcShop.Add(ItemID.MoonCharm, Condition.MoonPhases04);
 npcShop.Add(ItemID.CrystalShard, Condition.InHallow, Condition.InBelowSurface);
 ```
 
-See also: [Example Person's shop](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/NPCs/ExamplePerson.cs#L281)
+See also: [Example Person's shop](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/NPCs/ExamplePerson.cs#L281)
 
 # In NPC Loot
 
@@ -181,7 +181,7 @@ public override IEnumerable<Condition> GetUnlockConditions() {
 ```
 
 If you want your hairstyle to be always available, simply don't override `GetUnlockConditions()`.
-See [ExampleHair](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Hairs/ExampleHair.cs) for more information on Mod Hair.
+See [ExampleHair](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Hairs/ExampleHair.cs) for more information on Mod Hair.
 
 # Other Uses For Conditions
 

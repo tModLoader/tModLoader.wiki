@@ -55,7 +55,7 @@ Dust.QuickDust(player.BottomRight, Color.Blue);
 ![image](https://github.com/tModLoader/tModLoader/assets/4522492/97ef7aa3-7d1b-4d71-a481-9afde3de11c6)    
 
 ## How to use Text Debugging
-Now that we know how to output text, lets go through an example. This exercise will help teach how to use Text Debugging. Consider the following code in a healing potion item similar to [ExampleHealingPotion](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Items/Consumables/ExampleHealingPotion.cs):
+Now that we know how to output text, lets go through an example. This exercise will help teach how to use Text Debugging. Consider the following code in a healing potion item similar to [ExampleHealingPotion](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Consumables/ExampleHealingPotion.cs):
 ```cs
 public override void GetHealLife(Player player, bool quickHeal, ref int healValue) {
 	int numberOfDiamonds = player.CountItem(ItemID.DiamondRing);

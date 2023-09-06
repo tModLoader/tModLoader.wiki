@@ -133,7 +133,7 @@ If there is text that repeats often in your localization files, or if you wish t
 
 For example, the game already has translations for the text `Right Click To Open`, stored in the `CommonItemTooltip.RightClickToOpen` key. A mod can utilize substitutions to reuse that value. The entry `Tooltip: "{$CommonItemTooltip.RightClickToOpen}"` would end up with the text `Right Click To Open` in the users language for this item. Other existing translations such as item names and other common tooltips are also available for use.
 
-Translations from within the mod can also be used. For example in [ExampleMod's localization files](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Localization/en-US.hjson), `MapObject.ExamplePylonTile: "{$Mods.ExampleMod.ItemName.ExamplePylonItem}"` is used to reuse the translations contained in the `Mods.ExampleMod.ItemName.ExamplePylonItem` key.
+Translations from within the mod can also be used. For example in [ExampleMod's localization files](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson), `MapObject.ExamplePylonTile: "{$Mods.ExampleMod.ItemName.ExamplePylonItem}"` is used to reuse the translations contained in the `Mods.ExampleMod.ItemName.ExamplePylonItem` key.
 
 Many substitutions have `{0}` or `{1}` in them, these are placeholders for values modders can provide. This functionality is explained in the [String Formatting section](#string-formatting).
 
@@ -245,7 +245,7 @@ Note that modded translation keys do not follow the same key pattern as Terraria
 
 ### Scope Simplification
 
-If substitution keys share a scope with the value for a localization key they are being used in, the substitution key can be simplified. For example, in [ExampleMod's localization files](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Localization/en-US.hjson), the value of the `Mods.ExampleMod.ExamplePetItem.DisplayName` key is set to `"{$Common.PaperAirplane}"`. In this case, the game knows to check for keys within the current scope resulting in the value of the key `Mods.ExampleMod.Common.PaperAirplane` being found and substituted in. Using this technique, for example, `Mods.ModName` can be omitted from substitution keys.
+If substitution keys share a scope with the value for a localization key they are being used in, the substitution key can be simplified. For example, in [ExampleMod's localization files](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson), the value of the `Mods.ExampleMod.ExamplePetItem.DisplayName` key is set to `"{$Common.PaperAirplane}"`. In this case, the game knows to check for keys within the current scope resulting in the value of the key `Mods.ExampleMod.Common.PaperAirplane` being found and substituted in. Using this technique, for example, `Mods.ModName` can be omitted from substitution keys.
 
 ### Overriding Content Localization Keys
 If many items in your mod share a common translation, you can have them all point to the same translation key. To do this, override the property and return the result of `Language.GetOrRegister` using the translation key you wish to use:
@@ -287,7 +287,7 @@ public class ExampleMinionBoostAccessory : ModItem
 }
 ```
 ### Multiple Formattable Substitutions
-When a localization references multiple substitutions, there might be an issue of repeated placeholders. For example, an accessory that uses `CommonItemTooltip.IncreasesMaxManaBy` and `CommonItemTooltip.IncreasesMaxMinionsBy` will find that they both use the `{0}` placeholder. Attempting to bind values to a tooltip that uses both of these text substitutions will not work without additional work. Modders can use special syntax to offset indexes within a specific substitution key. Adding an `@` followed by a number after a substitution key will increase the placeholders within that key by the number specified. In short, the syntax is `{$KeyHere@OffsetNumberHere}`. [ExampleBreastplate.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Items/Armor/ExampleBreastplate.cs) serves as a good example of this feature:
+When a localization references multiple substitutions, there might be an issue of repeated placeholders. For example, an accessory that uses `CommonItemTooltip.IncreasesMaxManaBy` and `CommonItemTooltip.IncreasesMaxMinionsBy` will find that they both use the `{0}` placeholder. Attempting to bind values to a tooltip that uses both of these text substitutions will not work without additional work. Modders can use special syntax to offset indexes within a specific substitution key. Adding an `@` followed by a number after a substitution key will increase the placeholders within that key by the number specified. In short, the syntax is `{$KeyHere@OffsetNumberHere}`. [ExampleBreastplate.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Armor/ExampleBreastplate.cs) serves as a good example of this feature:
 
 **Existing CommonItemTooltip Entries**
 ```
@@ -331,7 +331,7 @@ From this example, we can see that `Tooltip.WithFormatArgs(MaxManaIncrease, MaxM
 
 This may seem a bit complicated, it might be simpler to ignore text substitutions and `WithFormatArgs` altogether and just type out the tooltip text directly in the localization file, but the benefits of this approach can be significant if used correctly. With this approach, much of your mod will automatically be localized to other languages. This approach also significantly reduces the chance of a typo causing confusion at a later date.
 
-See [ExampleStatBonusAccessory.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Items/Accessories/ExampleStatBonusAccessory.cs) and the corresponding [en-US.hjson](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Localization/en-US.hjson#L160) entry for an even more complex example of this feature.
+See [ExampleStatBonusAccessory.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Accessories/ExampleStatBonusAccessory.cs) and the corresponding [en-US.hjson](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson#L164) entry for an even more complex example of this feature.
 
 ### Combining Translations for Dynamic Content
 In rare situations, you may need a translation which references the name of content from another mod, but you are unable to create a specific translation because the combinations are generated at runtime.
@@ -356,13 +356,13 @@ public class InfiniteAmmoItem : ModItem
 ```
 
 ### ModConfig Usage
-The `Label` and `Tooltip` attributes used on `ModConfig` elements can be supplied text substitutions in a similar manner. Through the `LabelArgs` and `TooltipArgs` attributes, values can be provided to the corresponding translation. Note that strings starting with "$" are interpreted as translation keys. The `InterpolatedTextA`, `InterpolatedTextB`, and `InterpolatedTextC` examples in [ModConfigShowcaseLabels.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Common/Configs/ModConfigShowcases/ModConfigShowcaseLabels.cs) show off this capability.
+The `Label` and `Tooltip` attributes used on `ModConfig` elements can be supplied text substitutions in a similar manner. Through the `LabelArgs` and `TooltipArgs` attributes, values can be provided to the corresponding translation. Note that strings starting with "$" are interpreted as translation keys. The `InterpolatedTextA`, `InterpolatedTextB`, and `InterpolatedTextC` examples in [ModConfigShowcaseLabels.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Common/Configs/ModConfigShowcases/ModConfigShowcaseLabels.cs) show off this capability.
 
 ## Pluralization
 When using placeholders for numbers, such as in `{0} minutes ago`, you'll run into issues in English when the number is exactly 1. When the number is 1, the text should say "1 minute ago" instead of "1 minutes ago". This issue can be solved with pluralization. The [Plurals section](https://github.com/tModLoader/tModLoader/wiki/Contributing-Localization#plurals) has more info on this feature. 
 
 ## Chat Tags
-Color and item icons can be added to localization values using [Chat Tags](https://terraria.wiki.gg/wiki/Chat#Tags). Find `ExampleTooltipsItem` in [ExampleMod's localization files](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Localization/en-US.hjson) for an example of this.
+Color and item icons can be added to localization values using [Chat Tags](https://terraria.wiki.gg/wiki/Chat#Tags). Find `ExampleTooltipsItem` in [ExampleMod's localization files](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson) for an example of this.
 
 # Automatic Localization Files
 tModLoader will automatically update `.hjson` files when new content or translation keys are used. The English files will be used as the template for other languages, which will inherit comments and layout automatically. 
@@ -536,7 +536,7 @@ Do note that when the localization files are automatically updated, tModLoader w
 ## Adding Localizable Properties
 Modders can add `LocalizedText` properties to their classes, for a variety of purposes. When correctly implemented, these properties will automatically populate the `.hjson` files and be ready for localization work. 
 
-[ExampleHealingPotion.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Items/Consumables/ExampleHealingPotion.cs) shows one such use for this. `ExampleHealingPotion` uses a `LocalizedText` property called `RestoreLifeText` that is used in a dynamic tooltip.
+[ExampleHealingPotion.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Consumables/ExampleHealingPotion.cs) shows one such use for this. `ExampleHealingPotion` uses a `LocalizedText` property called `RestoreLifeText` that is used in a dynamic tooltip.
 
 The basic approach is the following:
 1. Add a static `LocalizedText` property to your class
@@ -630,7 +630,7 @@ The key `GetLocalization` generates will be of the form `Mods.{ModName}.{Localiz
 
 ### Another Example
 
-[ExampleChest.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Tiles/Furniture/ExampleChest.cs) serves as an example of using a custom key. By default, tModLoader will register a single translation key for each `ModTile` in the form `Mods.{ModName}.Tiles.{ContentName}.MapEntry`. This key makes it easy to add a map entry to a tile. (Map entries control the text shown to the user when the tile is hovered over in the fullscreen map.) `ExampleChest`, however, needs 2 map entries. Using `GetLocalization`, new keys can easily be added to the localization files:
+[ExampleChest.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/Furniture/ExampleChest.cs) serves as an example of using a custom key. By default, tModLoader will register a single translation key for each `ModTile` in the form `Mods.{ModName}.Tiles.{ContentName}.MapEntry`. This key makes it easy to add a map entry to a tile. (Map entries control the text shown to the user when the tile is hovered over in the fullscreen map.) `ExampleChest`, however, needs 2 map entries. Using `GetLocalization`, new keys can easily be added to the localization files:
 
 ```cs
 AddMapEntry(new Color(200, 200, 200), this.GetLocalization("MapEntry0"), MapChestName);

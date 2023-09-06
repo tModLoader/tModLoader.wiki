@@ -69,4 +69,4 @@ For maximum compatibility with mods which add custom entity sources, use `is` wi
 - `is IEntitySource_OnHit` instead of `is EntitySource_OnHit`
 - `is IEntitySource_OnHurt` instead of `is EntitySource_OnHurt`
 
-Note that for most things, you'll have to manually sync changes. OnSpawn happens on the client or server that spawns the entity, any changes that should reflect on other clients need to by synced in some manner. The files in [ExampleMod/Common/EntitySources](https://github.com/tModLoader/tModLoader/tree/1.4.4/ExampleMod/Common/EntitySources) show examples of this.
+Note that for most things, you'll have to manually sync changes. OnSpawn happens on the client or server that spawns the entity, any changes that should reflect on other clients need to by synced in some manner. The files in [ExampleMod/Common/EntitySources](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod/Common/EntitySources) show examples of this.

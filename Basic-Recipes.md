@@ -142,7 +142,7 @@ recipe.AddCondition(Condition.NearShimmer);
 Note that `NearWater` is also satisfied by Sinks, so don't add the Sink tile separately.
 
 ## Other Vanilla Conditions
-The [Conditions.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/Condition.cs) page lists all other vanilla conditions. Use them in a similar manner.
+The [Conditions.cs](https://github.com/tModLoader/tModLoader/blob/stable/patches/tModLoader/Terraria/Condition.cs) page lists all other vanilla conditions. Use them in a similar manner.
 
 ## Custom Condition
 Mods can also use custom conditions, those are discussed in the [Custom Conditions section of the Intermediate Recipes guide](https://github.com/tModLoader/tModLoader/wiki/Intermediate-Recipes#custom-conditions).

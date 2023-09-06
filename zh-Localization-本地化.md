@@ -142,7 +142,7 @@ public override LocalizedText Tooltip => Language.GetOrRegister("Mods.ExampleMod
 
 比如说, 游戏里已经有 "右键以打开" 的翻译, 储存在键`CommonItemTooltip.RightClickToOpen`中. 模组可以使用换元复用它的值. HJSON条目`Tooltip: "{$CommonItemTooltip.RightClickToOpen}"`将被展示为用户语言的 "右键以打开" 翻译. 其它已有翻译, 诸如物品名称和常用描述也都可以这样使用. 
 
-模组内的翻译也可以换元. 比如[示例模组本地化文件](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Localization/en-US.hjson)中的例子, `MapObject.ExamplePylonTile: "{$Mods.ExampleMod.ItemName.ExamplePylonItem}"`就复用了键`Mods.ExampleMod.ItemName.ExamplePylonItem`对应的翻译. 
+模组内的翻译也可以换元. 比如[示例模组本地化文件](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson)中的例子, `MapObject.ExamplePylonTile: "{$Mods.ExampleMod.ItemName.ExamplePylonItem}"`就复用了键`Mods.ExampleMod.ItemName.ExamplePylonItem`对应的翻译. 
 
 许多替换里有`{0}`或`{1}`, 它们是可供模组作者传值的占位符. 这一点在[格式化字符串](#格式化字符串)有解释. 
 
@@ -237,7 +237,7 @@ public override LocalizedText Tooltip => Language.GetOrRegister("Mods.ExampleMod
 请注意，模组本地化键与原版格式不同。如示例模组中的  `PartyZombie` 有本地化键 `Mods.ExampleMod.NPCs.PartyZombie.DisplayName`。写码时要注意，模组内容的键名不一定遵守默认的格式。
 
 ### 简化作用域声明
-如果用于换元的键与其所在的值有重合的作用域, 相同的部分可以被省去. 例如, 在[示例模组本地化文件](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Localization/en-US.hjson)中, `Mods.ExampleMod.ExamplePetItem.DisplayName`的值是`"{$Common.PaperAirplane}"`. 在这个例子中, tML知道在当前作用域检索, 结果是键`Mods.ExampleMod.ExamplePetItem.DisplayName`的值被检索到并且被替换进去. 在此情况下, `Mods.模组名`可以被省去. 
+如果用于换元的键与其所在的值有重合的作用域, 相同的部分可以被省去. 例如, 在[示例模组本地化文件](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson)中, `Mods.ExampleMod.ExamplePetItem.DisplayName`的值是`"{$Common.PaperAirplane}"`. 在这个例子中, tML知道在当前作用域检索, 结果是键`Mods.ExampleMod.ExamplePetItem.DisplayName`的值被检索到并且被替换进去. 在此情况下, `Mods.模组名`可以被省去. 
 
 ## 格式化字符串
 模组作者可以使用[字符串格式化](https://learn.microsoft.com/en-us/dotnet/api/system.string.format?view=net-7.0#insert-a-string)在翻译中给要填的文本留出空位. 这是个C#的普通特性. 你可以用方法`string.Format`或`Language.GetTextValue`来格式化字符串. 章节[占位符](https://github.com/tModLoader/tModLoader/wiki/Contributing-Localization#placeholders)有关于此特性的更多信息. 
@@ -269,7 +269,7 @@ public class ExampleMinionBoostAccessory : ModItem
 ```
 
 ### 多个占位替换
-当一个本地化条目中包含多个替换引用时, 可能会有替换名重复的问题. 例如, 一个描述用了`CommonItemTooltip.IncreasesMaxManaBy`和`CommonItemTooltip.IncreasesMaxMinionsBy`的饰品会有两个占位符`{0}`. 直接传值是无效的. 模组作者可以使用特殊语法修改特定替换中的占位符. 在一个换元键后加上`@数值`可以使其中的占位符增加其所声明的`数值`. 简单来说, 就是`{$键@增加的数值}`. [示例胸甲](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Items/Armor/ExampleBreastplate.cs)是个很好的例子: 
+当一个本地化条目中包含多个替换引用时, 可能会有替换名重复的问题. 例如, 一个描述用了`CommonItemTooltip.IncreasesMaxManaBy`和`CommonItemTooltip.IncreasesMaxMinionsBy`的饰品会有两个占位符`{0}`. 直接传值是无效的. 模组作者可以使用特殊语法修改特定替换中的占位符. 在一个换元键后加上`@数值`可以使其中的占位符增加其所声明的`数值`. 简单来说, 就是`{$键@增加的数值}`. [示例胸甲](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Armor/ExampleBreastplate.cs)是个很好的例子: 
 
 **已有的CommonItemTooltip条目**
 ```
@@ -312,7 +312,7 @@ public class ExampleBreastplate : ModItem
 
 或许这看着有点复杂, 你可能觉得 "我不管什么替换, 直接写出描述不是更简单吗?". 若使用得当, 替换是大有优势的. 有了这些已有的条目, 你模组的许多文本将自动完成本地化. 这还能显著减少人工失误. 
 
-更复杂的示例参见[ExampleStatBonusAccessory.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Items/Accessories/ExampleStatBonusAccessory.cs)和与之对应的[en-US.hjson](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Localization/en-US.hjson#L160)
+更复杂的示例参见[ExampleStatBonusAccessory.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Accessories/ExampleStatBonusAccessory.cs)和与之对应的[en-US.hjson](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson#L164)
 
 ### 为动态内容组合翻译
 
@@ -337,13 +337,13 @@ public class InfiniteAmmoItem : ModItem
 ```
 
 ### 在ModConfig中的使用
-`ModConfig`的元素的特性`Label`和`Tooltip`也可以接受文本换元。值可以通过特性`LabelArgs`和`TooltipArgs`分配给对应的翻译。注意，以“$”开头的文本会被当作本地化键。[ModConfigShowcaseLabels.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Common/Configs/ModConfigShowcases/ModConfigShowcaseLabels.cs)中的 `InterpolatedTextA` `InterpolatedTextB` 和 `InterpolatedTextC` 展示了这一用法。
+`ModConfig`的元素的特性`Label`和`Tooltip`也可以接受文本换元。值可以通过特性`LabelArgs`和`TooltipArgs`分配给对应的翻译。注意，以“$”开头的文本会被当作本地化键。[ModConfigShowcaseLabels.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Common/Configs/ModConfigShowcases/ModConfigShowcaseLabels.cs)中的 `InterpolatedTextA` `InterpolatedTextB` 和 `InterpolatedTextC` 展示了这一用法。
 
 ## 复数化
 现代汉语采用词汇手段（名词前加数词和量词）和语法手段（名词后加“们”）表示名词的复数, 故不存在诸如`{0} minutes ago`导致的复数化问题. 但是由中文翻译成其它语言时可能要注意这一点. 参阅章节[复数化](https://github.com/tModLoader/tModLoader/wiki/Contributing-Localization#plurals)
 
 ## 聊天标签 (Chat tag)
-本地化值中可以加入颜色和物品图标等 (译注: 可以参考译者的[内置本地化指南](https://github.com/lyc-Lacewing/tMLAllInOne/blob/master/Explained/LocalizationExplained/InternalLocalization.md)或[泰拉瑞亚中文维基](https://terraria.wiki.gg/zh/wiki/%E8%81%8A%E5%A4%A9)) 聊天标签. 参考[示例模组的本地化文件](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Localization/en-US.hjson)中的`ExampleTooltipsItem`. 
+本地化值中可以加入颜色和物品图标等 (译注: 可以参考译者的[内置本地化指南](https://github.com/lyc-Lacewing/tMLAllInOne/blob/master/Explained/LocalizationExplained/InternalLocalization.md)或[泰拉瑞亚中文维基](https://terraria.wiki.gg/zh/wiki/%E8%81%8A%E5%A4%A9)) 聊天标签. 参考[示例模组的本地化文件](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson)中的`ExampleTooltipsItem`. 
 
 # 自动更新本地化
 tML会在有新内容或本地化键加入时自动更新`.hjson`文件. 英语的文件`en-US.hjson`将会被用作其它语言的模板, 注释和排版将会被自动继承. 
@@ -519,7 +519,7 @@ Mods: {
 ## 添加可本地化的属性
 模组作者可以向他们的类中添加`LocalizedText`属性以达到多种目的. 正确地实现之后, 这些属性会被自动添加进`.hjson`文件里且可以被本地化. 
 
-[示例治疗药水](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Items/Consumables/ExampleHealingPotion.cs) 展示了一种用法. `ExampleHealingPotion`把一个叫做`RestoreLifeText`的`LocalizedText`属性用于动态物品描述.
+[示例治疗药水](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Consumables/ExampleHealingPotion.cs) 展示了一种用法. `ExampleHealingPotion`把一个叫做`RestoreLifeText`的`LocalizedText`属性用于动态物品描述.
 
 基本的套路是: 
 
@@ -632,7 +632,7 @@ Main.NewText(Language.GetTextValue(this.GetLocalizationKey("随便什么信息")
 
 ### 另一个示例
 
-[示例箱子](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Tiles/Furniture/ExampleChest.cs)是一个使用自定义键的例子. 默认情况下, tML会为每个`ModTile`注册一个`Mods.{模组名}.Tiles.{内容名}.MapEntry`格式的键. 这使得为物块添加地图条目变得简单. (地图条目控制大地图中鼠标停留在物块上时显示的文字.) 然而, `ExampleChest`需要两个地图条目. 新的键可以被轻易地添加进本地化文件中: 
+[示例箱子](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/Furniture/ExampleChest.cs)是一个使用自定义键的例子. 默认情况下, tML会为每个`ModTile`注册一个`Mods.{模组名}.Tiles.{内容名}.MapEntry`格式的键. 这使得为物块添加地图条目变得简单. (地图条目控制大地图中鼠标停留在物块上时显示的文字.) 然而, `ExampleChest`需要两个地图条目. 新的键可以被轻易地添加进本地化文件中: 
 
 ```cs
 AddMapEntry(new Color(200, 200, 200), this.GetLocalization("MapEntry0"), MapChestName);
