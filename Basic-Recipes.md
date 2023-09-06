@@ -218,7 +218,7 @@ using Terraria.ModLoader;
 
 namespace ExampleMod
 {
-	public class ExampleMod : Mod
+	public class ExampleMod : ModSystem
 	{
 		// Other methods and fields here...
 
