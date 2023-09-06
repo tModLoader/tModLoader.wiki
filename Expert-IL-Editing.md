@@ -23,8 +23,9 @@ You can put patches anywhere you want, but `Mod.Load` or any of the `Autoload` m
 ## Goal
 The goal that this guide will work toward is making the various bee related items stronger when wearing an upgrade to the [Hive Pack](https://terraria.wiki.gg/wiki/Hive_Pack). Various items will spawn bees as weapons. If the player is wearing the Hive Pack, `player.strongBees` will be true and spawned bees will have a random chance of spawning as GiantBee instead. To implement our Hive Pack upgrade, we need to modify the code referencing `player.strongBees` to give it a chance to spawn a Beenade as well.
 
-Here is how Bee weapons currently work while the Hive Pack is equipped ([video](https://gfycat.com/MagnificentLividHuia)):    
-![](https://thumbs.gfycat.com/MagnificentLividHuia-size_restricted.gif)    
+Here is how Bee weapons currently work while the Hive Pack is equipped:    
+
+https://github.com/tModLoader/tModLoader/assets/4522492/6ca23d26-ce33-4089-8f92-fd09b1d4487f
 
 Notice how about half of the bees spawn as GiantBees.
 
@@ -197,7 +198,7 @@ IL_0042: ret
 By annotating the new IL code, we can see that our logic is neatly contained all before the original `return 566` code. Now lets work on the patch code. Finally!    
 
 ## Patch Code
-Since this IL editing will be fairly straightforward, we will detail 3 separate approaches to this patch. Hopefully the repetition will give insight into different ways to approach IL editing. The full code can be explored on [WaspNest.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Items/Accessories/WaspNest.cs).
+Since this IL editing will be fairly straightforward, we will detail 3 separate approaches to this patch. Hopefully the repetition will give insight into different ways to approach IL editing. The full code can be explored on [WaspNest.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Accessories/WaspNest.cs).
 
 ### Common Ideas
 The first concept to explore is loading our patch. Since this patch pertains to a new ModItem in our mod, lets add the patch to `ModItem.Autoload`. Simply override `Autoload` and type `IL_Player.beeType += HookBeeType;` and then allow Visual Studio to generate the HookBeeType method for us. If Visual Studio doesn't understand `IL_Player` class, make sure to add a dll reference to the MonoMod and TerrariaHooks dlls found in `Documents\My Games\Terraria\ModLoader\references`. 
@@ -283,12 +284,12 @@ c.MarkLabel(label); // The cursor is still pointing to the ldc.i4 566 instructio
 ```
 
 ## Results
-The full code can be explored on [WaspNest.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Items/Accessories/WaspNest.cs).    
-Lets watch a Bee weapon in action after applying our patch ([video](https://gfycat.com/QuerulousParchedJaguar)):    
-![](https://thumbs.gfycat.com/QuerulousParchedJaguar-size_restricted.gif)    
+The full code can be explored on [WaspNest.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Accessories/WaspNest.cs).    
+Lets watch a Bee weapon in action after applying our patch:
 
-As a reminder, this is how it used to act ([video](https://gfycat.com/MagnificentLividHuia)):    
-![](https://thumbs.gfycat.com/MagnificentLividHuia-size_restricted.gif)    
+https://github.com/tModLoader/tModLoader/assets/4522492/44a205f8-5e32-4330-ab1b-bce7671614ff
+
+As a reminder, [this is how it used to act](https://github.com/tModLoader/tModLoader/assets/4522492/6ca23d26-ce33-4089-8f92-fd09b1d4487f).
 
 # Example - Lava Snail Statue Spawn
 See [ExampleCritter.cs (Outdated)](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/NPCs/ExampleCritter.cs) for another IL editing patch example. This example is much trickier as the method we want to patch is very large. The example is well commented and shows a more complex example of instruction targeting. Keep in mind this is for 1.3, and IL editing conventions have changed since then.
