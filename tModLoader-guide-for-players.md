@@ -25,15 +25,16 @@ Here are the available options:
 * `default/None` - This is the stable version that we expect players to use. It is currently based on Terraria 1.4.4.9 content. Users in the middle of a 1.4.3 playthrough should switch back to to `1.4.3-legacy`.
 * `1.3-legacy` - This is the latest 1.3 release. There are a few fondly remembered mods only available on 1.3 tModLoader.
 * `1.4.3-legacy` - This is the latest 1.4.3 release. This is where many users currently playing the game should be, especially those waiting for mods to update to 1.4.4. 
-* `1.4.4-preview` - This version contains upcoming changes. This is where we test new features. Users should be aware that playing through the game on a preview version is not recommended.
+* `preview-v2023.X` - This version contains upcoming changes. This is where we test new features. Users should be aware that playing through the game on a preview version is not recommended.
 
 ### To access 1.3 (Legacy tModLoader) and other Beta options
 Follow the instructions below to switch to a different version of tModLoader in Steam. If you are a GOG user or otherwise need to manually install a specific version, use the [Manual Installation](https://github.com/tModLoader/tModLoader/wiki/tModLoader-guide-for-players#manual-installation) instructions instead.
 
 **Video Instructions:**
 
-If these [Video instructions](https://gfycat.com/AcidicDangerousAmericanwirehair) are unclear, read the **Written Instructions** below.     
-![](https://thumbs.gfycat.com/AcidicDangerousAmericanwirehair-size_restricted.gif)     
+If these video instructions are unclear, read the **Written Instructions** below.     
+
+https://github.com/tModLoader/tModLoader/assets/4522492/4ac8e231-c409-48e9-a3e0-9024b78f2af1
 
 <details><summary>Written Instructions:</summary><blockquote>
 
@@ -92,8 +93,7 @@ Installing tModLoader is relatively easy.
     3. `1.4.3`: Visit the [releases page](https://github.com/tModLoader/tModLoader/releases) and find the latest entry that mentions 1.4.3. Expand the section labeled "Assets" and click to download the "tModLoader.zip" file.
     4. `1.4.4-preview`: The download for the preview version of tModLoader for can be found by visiting the [releases page](https://github.com/tModLoader/tModLoader/releases). Find the most recent entry that has "preview" in the name. Expand the section labeled "Assets" and click to download the "tModLoader.zip" file. You'll need to regularly manually install new versions of 1.4.4-preview if you want to keep up to date with changes. 
 2. Unzip the **contents** of the zip you downloaded to a folder named `tModLoader` either next to or nested inside the Terraria install folder. 
-On 1.4, if the folder contains a 'Build' folder, you will need to remove this intermediate folder and bring the contents up one level. (GOG usually installs to `C:\GOG Games`, and Steam to `C:\Program Files (x86)\Steam\steamapps\common\Terraria`. See [this video](https://gfycat.com/SelfreliantAssuredIsabellineshrike) to find the steam installation location if you customized it.) (If you are on linux and own the game on GOG, the nested option inside `Terraria\game` is preferred) If you don't know how to unzip a zip file, get someone who knows how to use a computer to help you.
-
+On 1.4, if the folder contains a 'Build' folder, you will need to remove this intermediate folder and bring the contents up one level. (GOG usually installs to `C:\GOG Games`, and Steam to `C:\Program Files (x86)\Steam\steamapps\common\Terraria`. See [this video](https://github.com/tModLoader/tModLoader/assets/4522492/c49b8252-b48a-4cdd-b4cb-b032a22fa812) to find the steam installation location if you customized it.) (If you are on Linux and own the game on GOG, the nested option inside `Terraria\game` is preferred) If you don't know how to unzip a zip file, get someone who knows how to use a computer to help you.
     * **Option 1, side-by-side (Recommended)**:    
 ![](https://i.imgur.com/gmrBMSO.png)    
     * **Option 2, nested**:    
@@ -113,7 +113,7 @@ On 1.4, if the folder contains a 'Build' folder, you will need to remove this in
    1. Special Note for Linux: If your steam installation is not recognized (Error "unable to access steam workshop"), try uninstalling it and reinstalling Steam from the APT repositories via the terminal
 6. Done. You can now make a desktop shortcut for tModLoader and launch tModLoader from that. (The file `start-tModLoader.bat` launches the game, that is what you could make a shortcut to.)
 
-Tip: Here is an easy way to find where your Terraria files are located: ([video example](https://gfycat.com/SelfreliantAssuredIsabellineshrike))
+Tip: Here is an easy way to find where your Terraria files are located: ([video example](https://github.com/tModLoader/tModLoader/assets/4522492/c49b8252-b48a-4cdd-b4cb-b032a22fa812))
 
 1. Locate Terraria in your Steam game library, right click it and click 'Properties'
 2. Browse to the 'Local Files' tab and click on the 'Browse local files...' button
@@ -133,9 +133,9 @@ Windows 1.3 only: If the game doesn't launch at all, you might not have .NET 4.5
 If you use GOG, simply delete the tModLoader folder you made before. Your worlds and players will be saved.
 
 ## Downgrade tModLoader
-1.4 tModLoader updates every month. Sometimes a mod you are using fails to update in a timely manner and will cease to work with the latest tModLoader 1.4 release. You can manually downgrade if this is the case. To manually downgrade, find the latest release for the version you used to use on **[releases](https://github.com/tModLoader/tModLoader/releases)** page and download it. It is a `tModLoader.zip` file. For example, if you launch tModLoader and it recently updated to `v2022.06+` and it stopped working with an important mod, you can find the latest `v2022.05+` release and download it. After downloading, open up the tModLoader install directory and delete all the files. Make sure you are in the install folder and not the saves folder. To find the install directory, right click on tModLoader, click `Manage`, then `Browse Local Files`. This [video](https://giant.gfycat.com/SoulfulImpoliteBigmouthbass.mp4) shows that process. After deleting the original files, you can take the files from the .zip you downloaded and put them in the install folder. This [video](https://giant.gfycat.com/RashHardAmurstarfish.mp4) shows this process. Once you know the outdated mod updated, you can delete all files in the install directory and use steam to verify game integrity to upgrade back to the current tModLoader release.  
+1.4 tModLoader updates every month. Sometimes a mod you are using fails to update in a timely manner and will cease to work with the latest tModLoader 1.4 release. You can manually downgrade if this is the case. To manually downgrade, find the latest release for the version you used to use on **[releases](https://github.com/tModLoader/tModLoader/releases)** page and download it. It is a `tModLoader.zip` file. For example, if you launch tModLoader and it recently updated to `v2022.06+` and it stopped working with an important mod, you can find the latest `v2022.05+` release and download it. After downloading, open up the tModLoader install directory and delete all the files. Make sure you are in the install folder and not the saves folder. To find the install directory, right click on tModLoader, click `Manage`, then `Browse Local Files`. This [video](https://github.com/tModLoader/tModLoader/assets/4522492/c49b8252-b48a-4cdd-b4cb-b032a22fa812) shows that process. After deleting the original files, you can take the files from the .zip you downloaded and put them in the install folder. This [video](https://github.com/tModLoader/tModLoader/assets/4522492/fd4fca84-725f-4b97-862d-8f659fc3abdb) shows this process. Once you know the outdated mod updated, you can delete all files in the install directory and use steam to verify game integrity to upgrade back to the current tModLoader release.  
 
-To use 1.3, simply select `1.3-legacy` in the tModLoader betas menu: [video](https://giant.gfycat.com/ConsiderateClutteredBorer.mp4)
+To use 1.3, simply select `1.3-legacy` in the tModLoader betas menu: [video](https://github.com/tModLoader/tModLoader/assets/4522492/3b398cd6-8652-48eb-bd6f-99e8f89672fd)
 
 ## Dual Install - Have 1.3 and 1.4 tModLoader installed at the same time
 You can keep 1.3 and 1.4 tModLoader installed at the same time if you utilize Steams ability to add non-Steam games. To do this, first switch to `1.3-legacy` and make sure the download finished. Open the install folder and copy all the files. Go up one level and make a tModLoader13 folder. Go into the tModLoader13 folder and paste the files. In Steam, switch back to the default beta branch on tModLoader. Next, click on the `Games` menu and click `Add a Non-Steam Game to My Library`. Click `Browse...` and navigate to the tModLoader13 folder, most likely this will be "C:\Program Files (x86)\Steam\steamapps\common\tModLoader13". Click on "tModLoader.exe", click "Open", then click "Add Selected Programs". Finally, right click on the 2nd tModLoader entry in your library and click properties, then change "tModLoader" to "tModLoader 1.3" and close the window. Now you have the legacy tModLoader and the auto-updating 1.4 tModLoader both in your library. 
