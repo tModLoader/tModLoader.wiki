@@ -715,7 +715,11 @@ structures.AddStructure(new Rectangle(point.X - (int)(20f * xScale), point.Y - 2
 return true;
 }
 ```
-Click to view [HQ Video](https://gfycat.com/ForcefulImmediateAsiaticlesserfreshwaterclam) of Enchanted Sword Shrine
+<details><summary>Enchanted Sword Shrine Steps Video</summary><blockquote>
+
+https://github.com/tModLoader/tModLoader/assets/4522492/00ded2ae-8cdb-47ec-a04e-3fa9fe1a4903
+
+</blockquote></details>
 
 # Useful Methods
 
@@ -723,9 +727,11 @@ Click to view [HQ Video](https://gfycat.com/ForcefulImmediateAsiaticlesserfreshw
 This method places small splotches of the specified tile (`type`) starting at the coordinates (`x` and `y` in tile coordinates). This method is typically used for placing ores or other non-frameimportant tiles, like sand, dirt, or stones. Special values of type have special effects. `-1` will remove tiles rather than place tiles, and `-2` will do the same but add lava if the coordinates are below the lava line. The shape and size are controlled by the `strength` and `steps` parameters. `strength` guides how big the splotch of tiles is, and `steps` indicates how many times the process will repeat. For example, a small `strength` and small `steps` would result in a small splotch, a large `strength` and a small `steps` would result in a large splotch, and a small `strength` and a large `steps` would result in a long but skinny path of tiles. `speedX` and `speedY` drive the initial direction that the path of individual steps will take, but the method will randomly adjust the direction as well. `noYChange` when true seems to place dirt wall behind tiles at surface level, and also has some effect on the variance of the vertical movement. `addTile` when true places additional tiles in the world. `overRide` when true changes existing tiles to the specified tile. 
 TileRunner is NOT SAFE to use when multitiles are in the world with the `overRide` parameter as `true`, as it will corrupt them. It is also not safe to use in multiplayer, as it does not "frame" the tiles nor does it sync the tile changes. The latest vanilla step that uses this method is the "Gems" step, so the latest position to place a step using this method with `overRide` parameter as `true` would be immediately after the "Gems" step. If you have a tile that shouldn't be overridden by ores and gems spawning, set `TileID.Sets.CanBeClearedDuringGeneration[Type]` to false for that ModTile. As multitiles shouldn't be in the world when TileRunner is called, you should only need to set this for terrain tiles that you don't want ores bleeding into.    
 
-![](https://thumbs.gfycat.com/WigglyJauntyHydatidtapeworm-small.gif)     
-[HQ Version](https://gfycat.com/wigglyjauntyhydatidtapeworm)  
+<details><summary>TileRunner showcase video</summary><blockquote>
 
+https://github.com/tModLoader/tModLoader/assets/4522492/5a1c3078-252e-4b1b-96d8-defbe7daa1c4
+
+</blockquote></details>
 
 ## [Terraria.WorldGen] public static void OreRunner(int i, int j, double strength, int steps, ushort type)
 Similar to `TileRunner`, but without many of the options. OreRunner places small splotches of the specified tile (`type`) starting at the coordinates (`x` and `y` in tile coordinates). OreRunner only replaces active tiles that are either `TileID.Sets.CanBeClearedDuringOreRunner` or `Main.tileMoss`, making it suitable to be used even after frameimportant tiles exist in the world. If you have a tile that should be suseptible to being replaced when additional ores are spawned in the world, set `TileID.Sets.CanBeClearedDuringOreRunner` to `true` for that ModTile. Vanilla code only uses this method when spawning hardmode ores. This method is suitable for use in-game and in multiplayer as it both frames and syncs tile changes.
@@ -736,9 +742,14 @@ The method attempts to place a chest at the given coordinates. The coordinate pr
 
 ## [Terraria.WorldGen] public static bool AddBuriedChest(int i, int j, int contain = 0, bool notNearOtherChests = false, int Style = -1)
 The method attempts to place a chest and fill it typical loot according to the style and depth. Without any parameters, a regular, gold, or locked shadow chest will be created, depending on the depth. You can pass in an item type for `contain` and the first item in the chest will be that item. Unlike `PlaceChest`, the resulting chest will be placed with the bottom right corner at the given coordinates. In addition, if the given `j` coordinate isn't suitable, AddBuriedChest will search down from the given coordinate to find the first solid tile it encounters and attempt to place there. This method returns true if a chest was successfully placed, but be aware that the chest might not be exactly at the coordinates you provide. Here is an example of running the method with the default parameters `WorldGen.AddBuriedChest(x, y);`. Notice how the chest style changes according to depth and how the chest is placed on the floor directly below the provided coordinates if possible:    
-![](https://thumbs.gfycat.com/UncomfortableLightheartedEastrussiancoursinghounds-small.gif)    
-[HQ Version](https://gfycat.com/wigglyjauntyhydatidtapeworm)  
-See [Placing Items in Chests](Placing Items in Chests) for info on placing items in the chest.
+
+<details><summary>AddBuriedChest showcase video</summary><blockquote>
+
+https://github.com/tModLoader/tModLoader/assets/4522492/d2243d92-a3fb-400c-9e5c-d1412a6073cc
+
+</blockquote></details>
+
+See [Placing Items in Chests](placing-items-in-chests) for info on placing items in the chest.
 
 ## [Terraria.WorldGen] public static bool InWorld(int x, int y, int fluff = 0)
 When dealing with random coordinates combined with addition or subtraction, there is a chance you might construct coordinates outside the bounds of the world. This will crash world generation, so it is important that you check that the coordinates are suitable before attempting to do things at those coordinates. Use this method to check if the given coordinates fall inside the world. The `fluff` parameter further checks that the coordinates are at least that many tiles away from the edge, which is useful for world generation actions that could affect large areas of tiles.
