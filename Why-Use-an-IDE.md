@@ -31,7 +31,7 @@ A common problem with new modders is that they don't know all the Terraria varia
 https://github.com/tModLoader/tModLoader/assets/4522492/8565bfed-b085-416c-841a-b5c409b0339c
 
 ### ItemIDs, NPCIDs, ProjectilesIDs, etc...
-While you can waste your time looking up various vanilla IDs in our [reference pages](https://github.com/tModLoader/tModLoader/wiki/Vanilla-Item-IDs), it is much easier to just let Autocomplete do the work for us! Simply start typing your guess for the ID name and you will quickly see suggestions. You can select a suggestion to autocomplete it. How nice is that?    
+While you can waste your time looking up various vanilla IDs in our [reference pages](https://github.com/tModLoader/tModLoader/wiki/Vanilla-Content-IDs), it is much easier to just let Autocomplete do the work for us! Simply start typing your guess for the ID name and you will quickly see suggestions. You can select a suggestion to autocomplete it. How nice is that?    
 ![](https://i.imgur.com/8VpUJFF.png)
 
 ## Method names and parameters

@@ -344,7 +344,7 @@ Run your .wav through [Audacity](http://www.audacityteam.org/download/) using `F
 4. Sample rate must be between 8,000 Hz and 48,000 Hz
 
 ## Relevant References
-* [Vanilla SoundIDs](https://github.com/tModLoader/tModLoader/wiki/Vanilla-Sound-IDs)
+* [Vanilla SoundIDs](https://github.com/tModLoader/tModLoader/wiki/Vanilla-Content-IDs#sound-ids)
 
 ## Not covered in Basic level
 Music -- Music is handled in a separate manner.

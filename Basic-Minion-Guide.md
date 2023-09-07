@@ -338,7 +338,7 @@ Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Fi
 }
 ```
 
-You can see the full code [here](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/Projectiles/Minions/ExampleSimpleMinion/ExampleSimpleMinion.cs#L97).
+You can see the full code [here](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/Minions/ExampleSimpleMinion.cs#L100).
 
 ## FAQ
 
