@@ -8,7 +8,7 @@ The following covers a list of useful resources, adapted from the [help thread o
 * [tModloader TCF thread](https://forums.terraria.org/index.php?threads/.23726/)
 * [tConfig wiki](http://tconfig.wikia.com/wiki/TConfig_Wiki) | This is an old wikipedia, used with tConfig
 * [tAPI docs](http://tapi.axxim.net/docs/) | This is an old documentation site, used with tAPI (WARNING: SSL SECURITY ISSUE)
-* [tModloader Discord Server](http://discord.gg/tmodloader) | You can chat with developers and fellow modders on our Discord server
+* [tModloader Discord Server](http://discord.gg/tmodloader) | You can chat with developers and fellow modders on our Discord server. This is the **best place** for feedback, issues, collaboration, help, and interacting with the tModLoader community.
 * [tModloader TCF help thread](https://forums.terraria.org/index.php?threads/official-tmodloader-help-thread.28901/)
 
 ## Utilities/Other

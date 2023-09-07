@@ -8,6 +8,7 @@ ___
 - [Vanilla references](https://github.com/tModLoader/tModLoader/wiki#Vanilla-references)
 - [Source documentation](http://tmodloader.github.io/tModLoader/)
 - [Workshop guide](Workshop)
+- [tModloader Discord Server](http://discord.gg/tmodloader)
 - [tModLoader on Terraria Forums](https://forums.terraria.org/index.php?threads/1-3-tmodloader-a-modding-api.23726/)
 ___
 - [Getting started Guides](https://github.com/tModLoader/tModLoader/wiki#getting-started)

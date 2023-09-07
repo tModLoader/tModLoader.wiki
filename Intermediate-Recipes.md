@@ -287,5 +287,7 @@ As you can see, this recipe takes `ExampleMod`'s `ExampleWings` item if `Example
 # Relevant References
 * [Vanilla ItemIDs](https://github.com/tModLoader/tModLoader/wiki/Vanilla-Content-IDs#item-ids)
 * [Vanilla TileIDs](https://github.com/tModLoader/tModLoader/wiki/Vanilla-Content-IDs#tile-ids)
-* [ModRecipe Documentation](http://tmodloader.github.io/tModLoader/docs/1.4-stable/class_terraria_1_1_mod_loader_1_1_mod_recipe.html)
-* [Mod Documentation](http://tmodloader.github.io/tModLoader/docs/1.4-stable/class_terraria_1_1_mod_loader_1_1_mod.html)
+* [Recipe Documentation](http://docs.tmodloader.net/docs/stable/class_recipe.html)
+* [ModSystem Documentation](http://docs.tmodloader.net/docs/stable/class_mod_system.html)
+* [ModItem Documentation](http://docs.tmodloader.net/docs/stable/class_mod_item.html)
+* [GlobalItem Documentation](http://docs.tmodloader.net/docs/stable/class_global_item.html)

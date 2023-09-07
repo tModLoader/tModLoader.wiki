@@ -155,7 +155,7 @@ These are more rarely used and won't be explained. See vanilla source code if yo
 This indicates that a tile is a FrameImportant tile. The frame important part of the name suggest that the frame is important, but what is frame? Frame is the coordinates within the spritesheet that the current tile should draw. For Framed tiles, the frame is never saved since the coordinate frame of a Framed tile is calculated when the world is loaded. For FrameImportant tiles, the world needs to save those coordinates, hence, "important". For modders, just remember to set this to `true` when you make a tile that uses a `TileObjectData`, or basically all tiles that aren't like dirt, ores, or other basic building tiles. See [TileObjectData](#tileobjectdata) below for details.
 	
 ## ModTile properties: DustType, AdjTiles, etc
-These are explained in the [documentation](http://tmodloader.github.io/tModLoader/docs/1.4-stable/class_terraria_1_1_mod_loader_1_1_mod_tile.html#pub-attribs). You may need to press on "Inherits [Terraria.ModLoader.ModBlockType](https://tmodloader.github.io/tModLoader/docs/1.4-stable/class_terraria_1_1_mod_loader_1_1_mod_block_type.html)" to see other available methods and properties.
+These are explained in the [documentation](https://docs.tmodloader.net/docs/stable/class_mod_tile.html#properties). You will need to expand the "Properties inherited from [ModBlockType](https://docs.tmodloader.net/docs/stable/class_mod_block_type.html)" section to see inherited properties such as `DustType` and `HitSound`.
 
 ## AddToArray(ref TileID.Sets.RoomNeeds.????);
 Used to make a ModTile act as a lightsource, chair or table for the purposes of housing. Some examples:    
@@ -378,8 +378,9 @@ Do not change TileFrameX or TileFrameY of the tile for animation. The tile and i
 ## FrameImportant Tile
 
 ## Relevant References
-* [Vanilla TileIDs](https://github.com/tModLoader/tModLoader/wiki/Vanilla-Tile-IDs)
-* [ModTile Documentation](http://tmodloader.github.io/tModLoader/docs/1.4-stable/class_terraria_1_1_mod_loader_1_1_mod_tile.html)
+* [Vanilla TileIDs](https://github.com/tModLoader/tModLoader/wiki/Vanilla-Content-IDs#tile-ids)
+* [ModTile Documentation](https://docs.tmodloader.net/docs/stable/class_mod_tile.html)
+* [ModBlockType Documentation](https://docs.tmodloader.net/docs/stable/class_mod_block_type.html) - Contains other methods and properties that both `ModTile` and `ModWall` inherit.
 
 ## Not covered in Basic level
 There are other aspects of ModTiles that will be covered in more advanced guides:

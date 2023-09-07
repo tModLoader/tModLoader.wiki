@@ -89,3 +89,8 @@ Here is the comparison between this example and WallID.Cog, which has a similar 
 
 ## Don't use for Game Logic
 Make sure not to use wall framing for game logic, only visuals. Wall framing is not synced and each player sees their own pattern of wall framing.
+
+# Relevant References
+* [Vanilla WallIDs](https://github.com/tModLoader/tModLoader/wiki/Vanilla-Content-IDs#wall-ids)
+* [ModWall Documentation](https://docs.tmodloader.net/docs/stable/class_mod_wall.html)
+* [ModBlockType Documentation](https://docs.tmodloader.net/docs/stable/class_mod_block_type.html) - Contains other methods and properties that both `ModTile` and `ModWall` inherit.

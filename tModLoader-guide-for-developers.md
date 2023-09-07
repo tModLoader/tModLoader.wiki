@@ -32,5 +32,5 @@ The following links might be useful for you:
 2. tModLoader wiki (useful information and guides) -- **you are here right now.**
 3. [Join our Discord server](https://discord.gg/tmodloader) (requires a Discord account)
 4. [Basic tModLoader Modding Guide](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Modding-Guide)
-5. [Example Mod](https://github.com/tModLoader/tModLoader/tree/1.4-stable/ExampleMod) - A mod showcasing and teaching various tModLoader mod capabilities
+5. [Example Mod](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod) - A mod showcasing and teaching various tModLoader mod capabilities
 6. [tModLoader's official release thread on TCF](http://forums.terraria.org/index.php?threads/.23726/)
