@@ -35,7 +35,7 @@ Verifying game integrity will restore all files installed by tModLoader in the i
 
 <details><summary>Verify integrity of game files video instructions</summary><blockquote>
 
-https://github.com/tModLoader/tModLoader/assets/4522492/8040d0db-41ae-4ec9-a4a2-38a7f2267b5b
+https://github.com/tModLoader/tModLoader/assets/4522492/650c43d3-1bac-49e9-aa5e-32aa91f076cf
 
 </blockquote></details>
 
