@@ -2,26 +2,26 @@ The following covers a list of useful resources, adapted from the [help thread o
 
 ## Sites
 * [Our website](https://tmodloader.net/)
-* tModloader Github wiki | You are here
+* tModloader Github wiki - You are here
 * [tModloader documentation](http://tmodloader.github.io/tModLoader/)
 * [tModloader Github repository](https://github.com/tModLoader/tModLoader)
 * [tModloader TCF thread](https://forums.terraria.org/index.php?threads/.23726/)
-* [tConfig wiki](http://tconfig.wikia.com/wiki/TConfig_Wiki) | This is an old wikipedia, used with tConfig
-* [tAPI docs](http://tapi.axxim.net/docs/) | This is an old documentation site, used with tAPI (WARNING: SSL SECURITY ISSUE)
-* [tModloader Discord Server](http://discord.gg/tmodloader) | You can chat with developers and fellow modders on our Discord server. This is the **best place** for feedback, issues, collaboration, help, and interacting with the tModLoader community.
+* [tConfig wiki](http://tconfig.wikia.com/wiki/TConfig_Wiki) - This is an old wikipedia, used with tConfig
+* [tAPI docs](http://tapi.axxim.net/docs/) - This is an old documentation site, used with tAPI (WARNING: SSL SECURITY ISSUE)
+* [tModloader Discord Server](http://discord.gg/tmodloader) - You can chat with developers and fellow modders on our Discord server. This is the **best place** for feedback, issues, collaboration, help, and interacting with the tModLoader community.
 * [tModloader TCF help thread](https://forums.terraria.org/index.php?threads/official-tmodloader-help-thread.28901/)
 
 ## Utilities/Other
 
-* [TConvert](https://forums.terraria.org/index.php?threads/tconvert-extract-content-files-and-convert-them-back.61706/) | Extract images and sounds from Terraria. Useful for viewing various sprites.
-* [TPadder](https://github.com/MdTanjeemHaider/TPadder) | Add padding to multi-block tile textures with this tool
-* [tSpritePadder](https://forums.terraria.org/index.php?threads/tspritepadder-ready-to-use-sprites-for-terraria-tiles.96177/) | Ready-to-use sprites for Terraria tiles. Similar to **TPadder** but with more customization options
-* [ArmorHelper](https://forums.terraria.org/index.php?threads/armorhelper-sprite-armor-sets-30x-times-faster.68744/) | Quickly create armor animation sprites with this tool (body/chestplate/shirt is broken since Tmod1.4 changed how the sprite sheet of it works)
-* [Terraria Tile Generator](https://forums.terraria.org/index.php?threads/terraria-tile-generator.70088/) | Quickly makes tile textures for ores.
-* [tModLoaderHelper](https://forums.terraria.org/index.php?threads/tmodloaderhelper.73330/) | Allows for quick evaluation and debugging for armor, items, etc. against character models and other stuff.
+* [TConvert](https://forums.terraria.org/index.php?threads/tconvert-extract-content-files-and-convert-them-back.61706/) - Extract images and sounds from Terraria. Useful for viewing various sprites.
+* [TPadder](https://github.com/MdTanjeemHaider/TPadder) - Add padding to multi-block tile textures with this tool
+* [tSpritePadder](https://forums.terraria.org/index.php?threads/tspritepadder-ready-to-use-sprites-for-terraria-tiles.96177/) - Ready-to-use sprites for Terraria tiles. Similar to **TPadder** but with more customization options
+* [ArmorHelper](https://forums.terraria.org/index.php?threads/armorhelper-sprite-armor-sets-30x-times-faster.68744/) - Quickly create armor animation sprites with this tool (body/chestplate/shirt is broken since Tmod1.4 changed how the sprite sheet of it works)
+* [Terraria Tile Generator](https://forums.terraria.org/index.php?threads/terraria-tile-generator.70088/) - Quickly makes tile textures for ores.
+* [tModLoaderHelper](https://forums.terraria.org/index.php?threads/tmodloaderhelper.73330/) - Allows for quick evaluation and debugging for armor, items, etc. against character models and other stuff.
 * [Terraria c# crash course](https://docs.google.com/document/d/1xRz3kFNbewb8DI29AKXuyi6O327IcxlgihZ7sdK_IuE/edit?usp=sharing)
 * [Quick C# structure guide](http://i.imgur.com/oDfE6d6.png)
-* [NBTExplorer](https://github.com/jaquadro/NBTExplorer/releases/tag/v2.7.6.-win) | This can be used to visualize and verify ModPlayer/ModWorld saves
+* [NBTExplorer](https://github.com/jaquadro/NBTExplorer/releases/tag/v2.7.6.-win) - This can be used to visualize and verify ModPlayer/ModWorld saves
 * ["I have a problem with tModLoader" solution graph](https://cdn.discordapp.com/attachments/466247288331829249/481464717043564554/Untitled_Diagram1.png)
 
 ## External mod wikis
