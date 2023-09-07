@@ -307,9 +307,17 @@ Well, it all works. Results video:
 https://github.com/tModLoader/tModLoader/assets/4522492/7031a703-89b1-4ceb-bd96-f0be412da07f
 
 ### Change Throw Distance, Accuracy, and Aim
-Looking at the Projectile.NewProjectile code, we can find that num147 and num149 refer to SpeedX and SpeedY:    
+Looking at the `Projectile.NewProjectile` code, we can find that `num147` and `num149` refer to `SpeedX` and `SpeedY`:    
 ![](https://i.imgur.com/vvZkdK2.png)    
 Lets use `F2` to quickly make the source code more readable by renaming those variables, then search source for 481 again to find code specific to the original Hoplite. Going through the Find results again, you'll notice that one of the results seems to signify the NPC aiming above the head of the player, another seems to determine throw strength, and another seems to tweak the speedX and speedY to make the projectile a little inaccurate. I'll leave this as an exercise to the reader. Use `F2` to rename variables as you figure out their purpose to begin to understand little pieces of the AI code.
+
+<details><summary>Using rename to quickly make code readable video</summary><blockquote>
+
+**Note:** This video shows using `F2` to rename variables for readability, it will not match the Hoplite AI code the above section is discussing.
+
+https://github.com/tModLoader/tModLoader/assets/4522492/5625a1b8-a57c-453a-a8d1-f51e4bd668d3
+
+</blockquote></details>
 
 ### Change Animation
 This guide will be done later if anyone expresses interest.
