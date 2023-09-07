@@ -1,7 +1,16 @@
 Player item animation seems simple at first, but it begs a few questions.  
-Notably, how does the Clockwork Assault rifle work like it does?  Why can't you switch items for a short while after using some weapons?  
-
+Notably, how does the Clockwork Assault rifle work like it does?  Why can't you switch items for a short while after using some weapons?
 All of these questions will be answered below.
+
+A simple overview of the terminology and system is:
+- `Animation` governs the visuals.
+  - For melee weapons, the hit-box moves with the animation, and the hit rate also resets with the animation, so this affects dps
+- `Use` governs the effect of the weapon (shooting, mining, building, consuming etc)
+- `Speed` refers to a multiplier that uniformly affects both animation and use
+  - This is why, by default, `AttackSpeed` also increases use speed (fire rate, digging rate etc)
+- Weapon prefixes which increase speed modify `Item.useTime` and `Item.animationTime` directly, so in this sense they are 'speed' modifiers, but since they directly affect the item stats, rather than making a separate multiplier they are distinct from `UseSpeed` hooks and the player `AttackSpeed` stat
+- For some items (such as tools) it may be desirable for `AttackSpeed` and `UseSpeed` to only affect the animation of the weapon. tML provides `Item.attackSpeedOnlyAffectsWeaponAnimation` for this purpose.
+  - Note that for whatever historical reason, vanilla sets this on most melee projectile weapons (like beam sword). Prior to the 'true melee' rework in 1.4.4, this was more widespread.
 
 ## itemTime, itemAnimation and reuseDelay
 In order to keep track of when the player is using an item, the game uses three variables in `Player`: `itemTime`, `itemAnimation` and `reuseDelay`.
