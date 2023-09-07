@@ -16,7 +16,7 @@ These mods are mods that add common things such as items, enemies, furniture, pe
 * [Dragon Ball Terraria](https://github.com/NuovaPrime/DBZMOD) -- Adds a custom energy system with some UI elements, a custom damage type, quite a few unique weapons and transformational effects.
 * [Elemental Unleash Mod](https://github.com/blushiemagic/ElementalUnleash) -- Good resource for learning how to code Boss AI
 * [Enigma](https://github.com/Laugic/Laugicality) -- Adds a new level-up system, a few bosses, weapons, and accessories. 
-* [Example Mod](https://github.com/tModLoader/tModLoader/tree/master/ExampleMod) -- Offers a wide variety of code examples covering Beginner to Expert.
+* [Example Mod](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod) -- Offers a wide variety of code examples covering Beginner to Expert.
 * [Fargo's Soul Mod](https://github.com/Fargowilta/FargowiltasSouls) -- A new mode that overrides vanilla boss AI
 * [Kalciphoz's RPG Mod](https://github.com/Kalciphoz/kRPG) -- This mod aims to overhaul Terraria by adding RPG elements, and includes a leveling system, an item upgrade system, an elemental damage system, procedurally generated weapons, and much more. For more detailed information, see the [wiki](http://krpgmod.wikidot.com/)
 * [Magic Storage](https://github.com/blushiemagic/MagicStorage) -- A lot of UI, inheritance, and networking.
@@ -58,7 +58,7 @@ These mods cover everything except mods that are primarily about new content. So
 * [Terraria Sound Suite](https://github.com/direwolf420/TerrariaSoundSuite) -- Everything Terraria sounds: Lets see sounds, their exact values, etc. without needing to search in the source code. You can also select any sound you want and play it in its extensive config. Uses TerrariaHooks' detours (On.) and reflection.
 * [The Deconstructor](https://github.com/Jofairden/TheDeconstructor) -- Deconstruct _any_ item back into its recipe (showcases custom UI, sound effects and more).
 * [Vanilla Tweaks](https://github.com/goldenapple3/VanillaTweaks) -- Various tweaks using GlobalItem, GlobalNPC etc, recipe editing, options system with JSON.
-* [Wireless](https://github.com/goldenapple3/Wireless) -- Wiring related code, storing custom tile information using ModWorld.
+* [Wireless](https://github.com/goldenapple3/Wireless) -- Wiring related code, storing custom tile information using ModSystem.
 
 
 ## Too Advanced/Specific

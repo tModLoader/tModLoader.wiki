@@ -38,12 +38,12 @@ It is vital to remember that tiles in Terraria come in two basic varieties. Ther
 The other tiles, known as FrameImportant or multitiles, have a defined look that doesn't change. The important thing to know is that replacing Framed tiles with other Framed tiles is easy, simply set `Tile.type` to the new Tile type. Attempting to manually place FrameImportant tiles or replace them is much harder. 
 
 ## Framing
-Framing is the process where the game adjusts the `Tile.frameX` and `Tile.frameY` values of tiles to adjust their look to fit their context. In world generation code, you do not need to worry about framing because the game frames all tiles automatically when loading the world. If you are changing Tiles in-game, you do need to tell the game to frame nearby tiles. [ExampleSolution.cs](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/Projectiles/ExampleSolution.cs#L68) shows a situation where tile framing and syncing is needed.
+Framing is the process where the game adjusts the `Tile.TileFrameX` and `Tile.TileFrameY` values of tiles to adjust their look to fit their context. In world generation code, you do not need to worry about framing because the game frames all tiles automatically when loading the world. If you are changing Tiles in-game, you do need to tell the game to frame nearby tiles. [ExampleSolution.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Ammo/ExampleSolution.cs#L93) shows a situation where tile framing and syncing is needed.
 Here is an example of unframed tiles. In this example, all the gemspark blocks have `tile.frameX` and `tile.frameY` values of 0. If you ever see tiles like this in-game, then you have buggy code.    
 ![](https://i.imgur.com/ap0wDKH.png)    
 This is the result after tile framing.    
 ![](https://i.imgur.com/N5pRkQi.png)    
-Here we can see how tiles use `frameX` and `frameY` to determine the portion of their spritesheet to draw. For example, the tile outlined in red has frameX of 36 and frameY or 0, meaning that the 16x16 section of the sprite starting at the pixel coordinates 36, 0 is drawn for this Tile.     
+Here we can see how tiles use `TileFrameX` and `TileFrameY` to determine the portion of their spritesheet to draw. For example, the tile outlined in red has TileFrameX of 36 and TileFrameY or 0, meaning that the 16x16 section of the sprite starting at the pixel coordinates 36, 0 is drawn for this Tile.     
 ![](https://i.imgur.com/K9kRYXI.png)    
 
 # Debugging World Generation
@@ -412,7 +412,7 @@ if(chestIndex != -1) {
 ```
 
 ### Placing Items in Other Existing Chests
-ExampleWorld.cs shows an example of placing a single item in a chest placed by other code. [Place some items in Ice Chests](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/ExampleWorld.cs#L380). You can also use techniques shown above if you want to place multiple items, you just need to make sure to follow the logic to find an empty item slot in Chest so you don't overwrite the existing items.
+ChestItemWorldGen.cs shows an example of placing a single item in a chest placed by other code. [Place some items in Frozen Chests](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Common/Systems/ChestItemWorldGen.cs#L16). You can also use techniques shown above if you want to place multiple items, you just need to make sure to follow the logic to find an empty item slot in Chest so you don't overwrite the existing items.
 
 ## Liquids
 Liquids are stored in the Tile object coexisting with the actual tile, if it exists.
@@ -428,15 +428,15 @@ TODO:
 * Many methods are not designed to be use in multiplayer. 
 * Example on how to sync tile changes. Example of methods that don't send tile changes to avoid.
 * Save corruption when leaving too early. (tModLoader needs WorldGen.IsGeneratingHardMode equivalent hook)
-* Server crashing due to syncronous code. (needs example of async code, thread static warning)
+* Server crashing due to synchronous code. (needs example of async code, thread static warning)
 * Always use Framing.GetTileSafely in-game
 * Make sure code runs on server
 
 # Stamp Tiles
-Sometimes a mod wishes to place a well designed building or other designed feature into the world. Writing code to manually place each tile individually is quite cumbersome. There is a way to "stamp" a selection of tiles into the world. How it works is you first design the structure in-game, then you use the TODOMETHODNAME method to export a binary file that represents that selection of tiles. You can add that file to your mod and reference it in a worldgen pass. You can use the TODOMETHODNAME method to convert that file to a 2d array of Tiles. Once you have the tiles, you can find a suitable location and copy the tiles over to that location, like you were stamping the tiles over that location. When using this approach, you might want to spend some effort making sure the choosen location merges well with the tiles you are placing.
+Sometimes a mod wishes to place a well designed building or other designed feature into the world. Writing code to manually place each tile individually is quite cumbersome. There is a way to "stamp" a selection of tiles into the world. How it works is you first design the structure in-game, then you use the TODOMETHODNAME method to export a binary file that represents that selection of tiles. You can add that file to your mod and reference it in a worldgen pass. You can use the TODOMETHODNAME method to convert that file to a 2d array of Tiles. Once you have the tiles, you can find a suitable location and copy the tiles over to that location, like you were stamping the tiles over that location. When using this approach, you might want to spend some effort making sure the chosen location merges well with the tiles you are placing.
 
 # Procedural Syntax
-A more powerful approach to typical world generation code can be seen in many of the more recent world generation additions in vanilla code. This approach makes the more impressive world generation features of Terraria possible. The organic flow of the Living Mahogany Tree and the Enchanted Sword Shrine are good examples of the power of this approach. This procedural approach provides a means of chaining conditions and actions together in a more consise and less error prone way. The syntax is confusing if you are not familiar with advanced C# syntax patterns, but once you get the hang of it, this approach can be extremely powerful and efficient.
+A more powerful approach to typical world generation code can be seen in many of the more recent world generation additions in vanilla code. This approach makes the more impressive world generation features of Terraria possible. The organic flow of the Living Mahogany Tree and the Enchanted Sword Shrine are good examples of the power of this approach. This procedural approach provides a means of chaining conditions and actions together in a more concise and less error prone way. The syntax is confusing if you are not familiar with advanced C# syntax patterns, but once you get the hang of it, this approach can be extremely powerful and efficient.
 
 ## Quick Example
 As a quick primer on this approach, here is a quick example:
@@ -623,13 +623,13 @@ WorldUtils.Gen(point, new ModShapes.InnerOutline(shapeData, true), new Actions.S
 ![](https://i.imgur.com/MYGRYmt.png)
 
 ## GenCondition
-`GenCondition`s are classes that determine if an area or coordinate satify a condition. By default, they only check the provided coordinate, but can be used to find areas that satisfy conditions. Areas are measured as a rectangle with the provided coordinate as the top left corner. GenConditions are typically used in conjunction with `WorldUtils.Find` to find a suitable location for a step.
+`GenCondition`s are classes that determine if an area or coordinate satisfy a condition. By default, they only check the provided coordinate, but can be used to find areas that satisfy conditions. Areas are measured as a rectangle with the provided coordinate as the top left corner. GenConditions are typically used in conjunction with `WorldUtils.Find` to find a suitable location for a step.
 
 ### AreaAnd
 By modifying a `GenCondition` with `AreaAnd`, all coordinates within the area must satisfy the condition to be considered a success. For example, `new Conditions.IsSolid().AreaAnd(6, 2)` checks that all tiles in a 6 tile wide by 2 tile high area are all solid.
 
 ### AreaOr
-`AreaOr` checks if any tile in the area satisfies the condition. For example, `new Conditions.IsSolid().AreaOr(3, 1)` attemps to determine if any tile in a 3x1 area is solid.
+`AreaOr` checks if any tile in the area satisfies the condition. For example, `new Conditions.IsSolid().AreaOr(3, 1)` attempts to determine if any tile in a 3x1 area is solid.
 
 ### Not
 `Not` can be applied to `AreaAnd`, `AreaOr`, or a `GenCondition` without an area. `Not` applied without an area will invert the condition. For example, `new Conditions.IsSolid().Not()` will be a success only if the tile is NOT solid. `Not` applied to `AreaOr` acts as a NOR operation, as in none of the tiles in the area satisfy the condition. `new Conditions.IsSolid().Not().AreaOr(3, 5)` would attempt to find a 3x5 area without any Solid tiles in it. `Not` applied to `AreaAnd` acts as a NAND operation, returning true only if not all tiles satisfy the condition, or in other words, at least 1 tile doesn't satisfy the condition.

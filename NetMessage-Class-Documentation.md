@@ -223,7 +223,7 @@ Use this `MessageID` whenever anything about the world has changed, including, b
 | `byte`   | 1    | A `BitsByte` set to the values of `NPC.downedMoonlord`, `NPC.downedHalloweenKing`, `NPC.downedHalloweenTree`, `NPC.downedChristmasIceQueen`, `NPC.downedChristmasSantank`, `NPC.downedChristmasTree`, `NPC.downedGolemBoss` and `BirthdayParty.PartyIsUp`
 | `byte`   | 1    | A `BitsByte` set to the values of `NPC.downedPirates`, `NPC.downedFrost`, `NPC.downedGoblins`, `Sandstorm.Happening`, `DD2Event.Ongoing`, `DD2Event.DownedInvasionT1`, `DD2Event.DownedInvasionT2` and `DD2Event.DownedInvasionT3`
 | `sbyte`  | 1    | `Main.invasionType`
-| ?        | ?    | The result of calling `WorldIO.SendModData(BinaryWriter)`.  `ModWorld.NetSend(BinaryWriter)` is called here.
+| ?        | ?    | The result of calling `WorldIO.SendModData(BinaryWriter)`.  `ModSystem.NetSend(BinaryWriter)` is called here.
 | `ulong`  | 8    | If `SocialAPI.Network` isn't `null`, then the result of `SocialAPI.Network.GetLobbyId()` is written.  Otherwise, a `0` is written instead.
 | `float`  | 4    | `Sandstorm.IntendedSeverity`
 

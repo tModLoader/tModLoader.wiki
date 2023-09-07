@@ -33,7 +33,7 @@ ___
 
 **NOTE: The decompilation doesn't work on Mac or Linux. You need Windows Terraria.exe.**
 
-* When you're done, PR to 1.4.4, and *not* `master`
+* When you're done, PR to 1.4.4, and *not* `master`, `preview`, or `stable`
 
 tModLoader uses its own code patcher. If you want to contribute to tModLoader, you will have to use this tool. We need to use a patches system, because we are not allowed to upload vanilla source code publicly. It also allows for relatively easy code maintenance. [Here's what the tool looks like](https://i.imgur.com/u9Yy1rl.png)
 
@@ -64,7 +64,7 @@ ___
 2. Click on 'Diff x' where x is your workspace
     * **Your workspace is tModLoader 99% of the time.** If it isn't, we imply you know what you're doing.
 3. Create a new commit to commit the patches/ folder
-    * Before you push your commit, please check our [contribution article](https://github.com/tModLoader/tModLoader/blob/master/.github/CONTRIBUTING.md). Thanks.
+    * Before you push your commit, please check our [contribution article](https://github.com/tModLoader/tModLoader/blob/stable/.github/CONTRIBUTING.md). Thanks.
 
 ## Getting Example Mod into the ModSources folder
 ___
@@ -81,7 +81,7 @@ mklink /D "C:\Documents\My Games\Terraria\tModLoader\ModSources\ExampleMod" "C:\
 ![](https://i.imgur.com/pHVnAYN.png)  
 6. To properly open ExampleMod.csproj, you need to navigate to `C:\Documents\My Games\Terraria\tModLoader\ModSources\ExampleMod` and open the ExampleMod.csproj file from File Explorer. Opening it from within Visual Studio with `File->Open->Project/Solution...` won't work, it will have the wrong working directory. Build ExampleMod once it is open to make sure there are no problems before starting.
 
-Before you're about to make a contribution, please check [this article](https://github.com/tModLoader/tModLoader/blob/master/.github/CONTRIBUTING.md). Thanks in advance.
+Before you're about to make a contribution, please check [this article](https://github.com/tModLoader/tModLoader/blob/stable/.github/CONTRIBUTING.md). Thanks in advance.
 
 ### Keeping your code up-to-date
 ___

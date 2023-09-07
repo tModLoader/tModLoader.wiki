@@ -84,7 +84,7 @@ npc.rotation = npc.rotation.AngleTowards(desiredRotation, 0.02f);
 ## Multiplying Vectors
 We can scale vectors by simply multiplying them by a float. We typically scale normalized vectors, such as in the `Vector2.Normalize` example above. In that example, we had a unit vector representing a direction to the player that we intended to shoot at. By multiplying that vector by our intended shoot velocity, we made a vector that was in the same direction as before but much longer. Since we are using that Vector2 in the `velocity` parameter of the `Projectile.NewProjectile` method, the result is the projectile will spawn with the desired speed in the desired direction.
 
-You can also multiply vectors for other reasons. For example, in [ExampleFlailProjectile.cs](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/Projectiles/ExampleFlailProjectile.cs#L139) we multiply a projectile velocity vector by `0.2f`, effectively cutting the velocity of the projectile to a fifth of its original velocity. This gives the flail a weighty feel as it bounces off tiles.
+You can also multiply vectors for other reasons. For example, in [ExampleAdvancedFlailProjectile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ExampleAdvancedFlailProjectile.cs#L328) we multiply a projectile velocity vector by `0.2f` or `0.4f` (the `bounceFactor` variable), effectively cutting the velocity of the projectile to a fraction of it's original velocity. This gives the flail a weighty feel as it bounces off tiles.
 
 ## Vector2 Length
 We can determine the length of a Vector easily without resorting to the Pythagorean theorem. Calculating the length of a vector can be very useful in many situations. An example is an enemy that won't shoot until the player gets within a specific range. By checking the length of the vector from the enemy to the player, we can have the enemy decide whether or not to spawn the projectile.
@@ -104,9 +104,9 @@ if(distanceBetweenPlayerAndNpc < 300) {
 If you are doing something computer intensive like iterating over many entities to find the closest one, you should be aware that using the length squared methods are more efficient. Using `Vector2.DistanceSquared` or `Vector2.LengthSquared` in this situation is more efficient if you desire.
 
 ## Vector2 rotation
-Rotating a vector can be useful for many purposes. A common example is giving a weapon inaccuracy. By taking an original Vector2 and calling the `RotatedByRandom` method on it, we can calculate a new Vector2 that has been rotated at most the provided radians. See [ExampleGun.cs](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/Items/Weapons/ExampleGun.cs#L61) to see this in action in the Shotgun and Chain gun examples. Note that the resulting distribution is not evenly distributed, which works well for this effect.
+Rotating a vector can be useful for many purposes. A common example is giving a weapon inaccuracy. By taking an original Vector2 and calling the `RotatedByRandom` method on it, we can calculate a new `Vector2` that has been rotated at most the provided radians. See [ExampleShotgun.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Weapons/ExampleShotgun.cs#L38) to see this in action. Note that the resulting distribution is not evenly distributed, which works well for this effect.
 
-We can also rotate a vector by a non-random amount. The `RotatedBy` method does this. For example, we could rotate a vector by `MathHelper.Pi / 2` or `MathHelper.ToRadians(90)` to calculate a vector that is perpendicular to the original vector. We could use that vector to create a splitting projectile. By repeatedly rotating a vector, we can calculate several vectors representing an arc. See [ExampleGun.cs](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/Items/Weapons/ExampleGun.cs#L87) to see this in action in the Vampire Knives example. 
+We can also rotate a vector by a non-random amount. The `RotatedBy` method does this. For example, we could rotate a vector by `MathHelper.Pi / 2` or `MathHelper.ToRadians(90)` to calculate a vector that is perpendicular to the original vector. We could use that vector to create a splitting projectile. By repeatedly rotating a vector, we can calculate several vectors representing an arc. See [ExampleGun.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Weapons/ExampleGun.cs#L79) to see this in action in the Vampire Knives example. 
 
 // Others?
 
@@ -180,7 +180,7 @@ The speed has been reduced to more easily visualize the effect.
 
 https://github.com/tModLoader/tModLoader/assets/4522492/9b9913f2-afaa-487d-ab7c-df3b81739fcb
 ## Shoot at a Target
-In [Example Worm](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/NPCs/Worm.cs#L36), the basic pattern of an enemy shooting a projectile at the player is shown.
+In [ExampleWormHead](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/NPCs/ExampleWorm.cs#L73), the basic pattern of an enemy shooting a projectile at the player is shown.
 
 ## Face toward a Target
 You can face a target by using [Vector2.ToRotation](https://github.com/tModLoader/tModLoader/wiki/Geometry#vector2torotation). If your entity texture is not oriented to face to the right, you may have to add `MathHelper.Pi / 2` to rotate the entity an additional 90 degrees. Also be aware that sometimes projectile or npc flip the sprite when facing left. This is done via the `spriteDirection` bool. If this bool is true, you may need to add an additional 180 degrees of rotation to compensate by adding `MathHelper.Pi`:

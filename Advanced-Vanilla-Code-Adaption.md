@@ -461,6 +461,6 @@ One of the results is near code relating to SpriteEffects. If you have looked at
 Finally, the last relevant result relates to drawing the Flame texture. Looking at the code around this result, it becomes clear that `Main.tileFlame` uses hard-coded TileIDs to draw different flame textures. We'll need to re-implement this ourselves and delete `Main.tileFlame[Type] = true;` from our code to get this working. The closest TileLoader result tells us that `ModTile.PostDraw` is the hook we will need to use. In addition to adapting this code, we will make a new Flame texture in our mod.
 
 ### Final Code and Result
-Here is the [final code](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/Tiles/ExampleLamp.cs) and result, see ExampleMod for the sprites.
+Here is the [final code](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleLamp.cs) and result, see ExampleMod for the sprites.
 
 https://github.com/tModLoader/tModLoader/assets/4522492/d269da77-3e24-4e6c-9576-dfaa089ecad0

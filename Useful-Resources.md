@@ -21,7 +21,7 @@ The following covers a list of useful resources, adapted from the [help thread o
 * [tModLoaderHelper](https://forums.terraria.org/index.php?threads/tmodloaderhelper.73330/) - Allows for quick evaluation and debugging for armor, items, etc. against character models and other stuff.
 * [Terraria c# crash course](https://docs.google.com/document/d/1xRz3kFNbewb8DI29AKXuyi6O327IcxlgihZ7sdK_IuE/edit?usp=sharing)
 * [Quick C# structure guide](http://i.imgur.com/oDfE6d6.png)
-* [NBTExplorer](https://github.com/jaquadro/NBTExplorer/releases/tag/v2.7.6.-win) - This can be used to visualize and verify ModPlayer/ModWorld saves
+* [NBTExplorer](https://github.com/jaquadro/NBTExplorer/releases/tag/v2.7.6.-win) - This can be used to visualize and verify `ModPlayer`/`ModSystem` saves
 * ["I have a problem with tModLoader" solution graph](https://cdn.discordapp.com/attachments/466247288331829249/481464717043564554/Untitled_Diagram1.png)
 
 ## External mod wikis

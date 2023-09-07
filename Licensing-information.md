@@ -31,7 +31,7 @@ Trademark protects distinctive words, phrases, symbols, sounds and designs.
 Trademarks identify and distinguish the source of the goods (and services) of one party from those of another party.
 
 # About tModLoader's license
-TML uses the [MIT License](https://raw.githubusercontent.com/tModLoader/tModLoader/master/LICENSE), also known as the Expat license.
+TML uses the [MIT License](https://raw.githubusercontent.com/tModLoader/tModLoader/stable/LICENSE), also known as the Expat license.
 The MIT License is a very permissive license, and it was actually meant to be read by ordinary people and not just lawyers and attorneys.
 
 According to ["Understanding Open Source and Free Software Licensing" by By Andrew M. St. Laurent](http://oreilly.com/openbook/osfreesoft/book/):

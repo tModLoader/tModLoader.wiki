@@ -152,7 +152,7 @@ Note: If an entry is missing, an empty list rather than null will be returned fr
 Saving and loading a dictionary can be done, but take a little effort. One approach is to save the keys and values as lists and then reconstruct the `Dictionary` by using the `Zip` method:
 
 ```cs
-// This code can be found in TEScoreBoard in ExampleMod: https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/Tiles/TEScoreBoard.cs
+// This code can be found in TEScoreBoard in ExampleMod: https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Old/Tiles/TEScoreBoard.cs
 // NOTE: TEScoreBoard hasn't been updated to 1.4 yet, the linked example is 1.3 code.
 using System.Linq;
 

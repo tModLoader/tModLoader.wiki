@@ -42,7 +42,7 @@ You can assign these fields to give your `ModProjectile` various values. Typical
 | [minion](#minion)<a name="minion"></a>| bool | false | Indicates that this projectile is a minion |
 | [minionSlots](#minionslots)<a name="minionslots"></a>| float | 0f | Set to 1f on a minion to count it towards the minion limit of the summoning player (Optic Staff summons two minions at once with 0.5f each) |
 | [spriteDirection](#spritedirection)<a name="spritedirection"></a>| int | |  |
-| [hide](#hide)<a name="hide"></a>| bool | | Projectile is not drawn normally. See (TODO) [ExampleBehindTilesProjectile](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/Projectiles/ExampleBehindTilesProjectile.cs#L30) |
+| [hide](#hide)<a name="hide"></a>| bool | | Projectile is not drawn normally. See (TODO) [ExampleBehindTilesProjectile](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Old/Projectiles/ExampleBehindTilesProjectile.cs#L22) |
 | [lavaWet](#lavawet)<a name="lavawet"></a>| bool | false | Indicates that this projectile is currently in lava |
 | [wetCount](#wetcount)<a name="wetcount"></a>| | |  |
 | [wet](#wet)<a name="wet"></a>| bool | false | Indicates that this projectile is currently in water |

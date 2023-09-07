@@ -18,7 +18,7 @@ To summarize:
 This sounds like much, but it really isn't. The majority is going to be the same as the examples (latter two classes)
 and most of your own code is going to be in the `ModProjectile` which dictates how your minion behaves.
 The only 'confusing' part is understanding how all those classes mesh together.
-Therefore in the accompanying [ExampleMinion](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/Projectiles/Minions/ExampleSimpleMinion) all these classes are in the same folder/file for easier organization.
+Therefore in the accompanying [ExampleSimpleMinion](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod/Content/Projectiles/Minions) all these classes are in the same folder/file for easier organization.
 It is highly advised to use an [IDE](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE) for this guide,
 because you will see the relationship between the classes easier.
 
@@ -27,11 +27,11 @@ This class is responsible for the minion to be actually summoned and stay alive,
 aswell as being able to be unsummoned by right clicking the icon.
 In addition to that, the buff reapplies itself, guaranteeing infinite duration.
 If you forget to implement the `Update()` code, it might lead to
-* your minion still being alive after cancelling the buff
+* your minion still being alive after canceling the buff
 * the buff being active even though your minion is not summoned
 
-It will be the same code for most of the minions you will create, just replace `ExampleMinion` in the provided example accordingly.
-You can see the full code [here](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/Projectiles/Minions/ExampleSimpleMinion/ExampleSimpleMinion.cs#L24).
+It will be the same code for most of the minions you will create, just replace `ExampleSimpleMinion` in the provided example accordingly.
+You can see the full code [here](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/Minions/ExampleSimpleMinion.cs#L21).
 
 ## ModItem
 This is your weapon that you use to summon the minion.
@@ -43,21 +43,29 @@ This is your weapon that you use to summon the minion.
 Item.noMelee = true;
 // The damage type of this weapon
 Item.DamageType = DamageClass.Summon;
-Item.buffType = BuffType<ExampleMinionBuff>();
-Item.shoot = ProjectileType<ExampleMinion>();
+Item.buffType = ModContent.BuffType<ExampleSimpleMinionBuff>();
+Item.shoot = ModContent.ProjectileType<ExampleSimpleMinion>();
 ```
-Notice how there is no `item.buffTime` and `item.shootSpeed` usually associated with the bottom two lines.
+Notice how there is no `Item.buffTime` and `Item.shootSpeed` usually associated with the bottom two lines.
 It is because buff time would be displayed on the item tooltip ('1 minute duration' for example, which doesn't make sense because minion duration is infinite),
 and the minion has its own movement code rendering shoot speed useless in most cases.
 
 ```csharp
-public override bool Shoot(Player player, ref Vector2 position, ref float speedX, ref float speedY, ref int type, ref int damage, ref float knockBack) {
-	player.AddBuff(item.buffType, 2, true);
+public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback) {
 	position = Main.MouseWorld;
-	return true;
 }
+
+public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+	player.AddBuff(Item.buffType, 2);
+
+	var projectile = Projectile.NewProjectileDirect(source, position, velocity, type, damage, knockback, Main.myPlayer);
+	projectile.originalDamage = Item.damage;
+
+	return false;
+}
+
 ```
-This is needed so the buff that keeps your minion alive and allows you to despawn it properly applies. You can see the full code [here](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/Projectiles/Minions/ExampleSimpleMinion/ExampleSimpleMinion.cs#L44).
+This is needed so the buff that keeps your minion alive and allows you to despawn it properly applies. You can see the full code [here](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/Minions/ExampleSimpleMinion.cs#L40).
 
 ## ModProjectile
 This is your actual minion file where most of your code will be. It is advised to read up on
@@ -70,12 +78,15 @@ First of all we need a bunch of code that makes the projectile classify as a min
 #### Defaults
 In `SetStaticDefaults()`:
 ```csharp
-// Denotes that this projectile is a pet or minion
-Main.projPet[Projectile.type] = true;
-// This is needed so your minion can properly spawn when summoned and replaced when other minions are summoned
-ProjectileID.Sets.MinionSacrificable[Projectile.type] = true;
-// Don't mistake this with "if this is true, then it will automatically home". It is just for damage reduction for certain NPCs
-ProjectileID.Sets.Homing[Projectile.type] = true;
+// Sets the amount of frames this minion has on its spritesheet
+Main.projFrames[Projectile.type] = 4;
+// This is necessary for right-click targeting
+ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true;
+
+Main.projPet[Projectile.type] = true; // Denotes that this projectile is a pet or minion
+
+ProjectileID.Sets.MinionSacrificable[Projectile.type] = true; // This is needed so your minion can properly spawn when summoned and replaced when other minions are summoned
+ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true; // Make the cultist resistant to this projectile, as it's resistant to all homing projectiles.
 ```
 In `SetDefaults()`:
 ```csharp 
@@ -83,6 +94,8 @@ In `SetDefaults()`:
 Projectile.friendly = true;
 // Only determines the damage type
 Projectile.minion = true;
+// Declares the damage type (needed for it to deal damage)
+Projectile.DamageType = DamageClass.Summon; 
 // Amount of slots this minion occupies from the total minion slots available to the player (more on that later)
 Projectile.minionSlots = 1f;
 // Needed so the minion doesn't despawn on collision with enemies or tiles
@@ -106,13 +119,13 @@ And in `AI()`, you need to set `Projectile.friendly` to the boolean that says if
 This is needed so the minion doesn't damage target dummies while idling.
 
 #### 'Active Check'
-In `AI()`, the first code you write should always be this, just replace `ExampleMinionBuff` accordingly:
+In `AI()`, the first code you write should always be this, just replace `ExampleSimpleMinionBuff` accordingly:
 ```csharp
 Player player = Main.player[Projectile.owner];
 if (player.dead || !player.active) {
-	player.ClearBuff(BuffType<ExampleMinionBuff>());
+	player.ClearBuff(ModContent.BuffType<ExampleSimpleMinionBuff>());
 }
-if (player.HasBuff(BuffType<ExampleMinionBuff>())) {
+if (player.HasBuff(ModContent.BuffType<ExampleSimpleMinionBuff>())) {
 	Projectile.timeLeft = 2;
 }
 ```
@@ -123,7 +136,7 @@ This is technically all you need for your minion to now be summoned properly. Bu
 
 There are two ways minions can attack: Directly dealing contact damage to the enemy, or shooting other projectiles at it.
 There are also two ways a minion can move: Affected by gravity, or not.
-The `ExampleMinion` showcases the simplest type of minion: contact damage + flying (and not colliding with tiles, which makes it even easier).
+The `ExampleSimpleMinion` showcases the simplest type of minion: contact damage + flying (and not colliding with tiles, which makes it even easier).
 
 Even a simple minion requires a fair bit of code to do its job properly.
 Most of the time it boils down to the same few general 'operations' it performs. These are:
@@ -133,7 +146,7 @@ Most of the time it boils down to the same few general 'operations' it performs.
 * Animation and visual effects
 
 If your minion does something more complex, you may want to look into designing your AI with states in mind.
-An example for an NPC that uses states is [here](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/NPCs/FlutterSlime.cs), same concepts can be applied to a minion.
+An example for an NPC that uses states is [here](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/NPCs/ExampleCustomAISlimeNPC.cs), same concepts can be applied to a minion.
 
 The following code is all written inside the `AI()` hook (short for `public override void AI()`).
 
@@ -141,7 +154,7 @@ The following code is all written inside the `AI()` hook (short for `public over
 Tasks falling under this category include:
 * Setting up certain variables 
 * Aligning itself to other minions (notice how most minions reorder themselves behind you)
-* Teleporting back to the player if the player or the minion got too far away from eachother
+* Teleporting back to the player if the player or the minion got too far away from each other
 
 You probably want your minion to be close to you if it isn't fighting? Then you need to give it an 'idle position'
 where it goes to if there are no suitable targets. Such an idle position might be:
@@ -160,7 +173,7 @@ idlePosition.X += minionPositionOffsetX;
 Vector2 vectorToIdlePosition = idlePosition - Projectile.Center;
 float distanceToIdlePosition = vectorToIdlePosition.Length();
 ```
-For more things that can be done here, look at `ExampleMinion's` `General behavior` region.
+For more things that can be done here, look at `ExampleSimpleMinion's` `General behavior` region.
 
 Now we can move on to the important bits: Actually doing something!
 
@@ -252,7 +265,7 @@ And this in your `SetStaticDefaults()`:
 ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true;
 ```
 
-Finally, the full code can be seen in the `ExampleMinion's` `Find target` region.
+Finally, the full code can be seen in the `ExampleSimpleMinion's` `Find target` region.
 
 #### Movement And Attack
 
@@ -267,24 +280,24 @@ direction *= speed;
 Projectile.velocity = (Projectile.velocity * (inertia - 1) + direction) / inertia;
 ```
 `speed` is self-explanatory: its desired speed when it's flying straight.
-`inertia` is how 'slow' the minion accellerates towards its `direction`.
+`inertia` is how 'slow' the minion accelerates towards its `direction`.
 Higher values means it will turn 'slower', lower values means its movement will be more twitchy.
 `end` should be the `Vector2` of its destination (enemy target or idle position),
 while `start` should preferably always be `Projectile.Center`.
 
-We can put this simply into code if we concider `foundTarget` (then we use `targetCenter` as the `end`, 
+We can put this simply into code if we consider `foundTarget` (then we use `targetCenter` as the `end`, 
 else we use `vectorToIdlePosition` as `direction`),
 and some nifty checks with distances that we calculated earlier so our minion doesn't 'glue itself' to its destination.
 
-For the following movement technique (and shooting) you will need timers, [this guide](https://github.com/blushiemagic/tModLoader/wiki/Time-and-Timers) will help you out.
+For the following movement technique (and shooting) you will need timers, [this guide](https://github.com/tModLoader/tModLoader/wiki/Time-and-Timers) will help you out.
 
 If your minion is supposed to dash (like deadly sphere), that means a timed, high increase in velocity in a certain direction, combined with an additional slowdown for a certain time.
-Since `ExampleMinion` is kept simple, this isn't covered there.
+Since `ExampleSimpleMinion` is kept simple, this isn't covered there.
 
 Because minions that do contact damage 'attack' while moving, but minions that shoot don't, we need proper shooting code.
-This isn't in `ExampleMinion` but in `HoverShooter` at the end of `AI()`, [another minion example](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/Projectiles/Minions/HoverShooter.cs).
+This isn't in `ExampleSimpleMinion` but in `HoverShooter` at the end of `AI()`, [another minion example](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Old/Projectiles/Minions/HoverShooter.cs). (Note: `HoverShooter` has not been ported to 1.4 ExampleMod yet. Adjust the code accordingly.)
 
-You can see the full movement code in `ExampleMinion's` `Movement` region.
+You can see the full movement code in `ExampleSimpleMinion's` `Movement` region.
 
 #### Animation And Visual Effects
 
@@ -325,7 +338,7 @@ Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Fi
 }
 ```
 
-You can see the full code [here](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/Projectiles/Minions/ExampleSimpleMinion/ExampleSimpleMinion.cs#L100).
+You can see the full code [here](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/Projectiles/Minions/ExampleSimpleMinion/ExampleSimpleMinion.cs#L97).
 
 ## FAQ
 
