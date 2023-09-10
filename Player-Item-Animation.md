@@ -1,3 +1,5 @@
+# Overview
+
 Player item animation seems simple at first, but it begs a few questions.  
 Notably, how does the Clockwork Assault rifle work like it does?  Why can't you switch items for a short while after using some weapons?
 All of these questions will be answered below.
@@ -73,6 +75,63 @@ if (itemAnimation == 0 && reuseDelay > 0){
 ```
 
 Thus, the player has to wait this additional time *and* an additional item use doesn't occur since `player.itemAnimation > 0 && player.itemTime == 0` will never be true after the above code snippet runs.
+
+## Helpful Properties
+tModLoader provides several properties that encapsulate `player.itemTime` and `player.itemAnimation` to allow modders to write code that is easier to comprehend and more expressive. Use these when possible. Doing so will help you avoid typos and logic errors.
+
+### Player.ItemAnimationJustStarted
+Evaluates to `true` if the item animation is in it's first frame. Equivalent to `itemAnimation == itemAnimationMax && itemAnimation > 0`.
+
+### Player.ItemTimeIsZero  
+Evaluates to `true` if the item usage is in it's first frame. Equivalent to `itemTime == 0`. Note that this particular property is only valid to be used in `UseItem` and `UseAnimation` hooks. [ExamplePickaxe](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Tools/ExamplePickaxe.cs) uses this to run code once per swing.
+
+### Player.ItemAnimationActive
+Evaluates to `true` if an item animation is currently running. Equivalent to `itemAnimation > 0`.
+
+### Player.ItemAnimationEndingOrEnded
+Returns `true` if the item animation is on or after it's last frame. Meaning it could (if the player clicks etc) start again next frame. Vanilla uses it to despawn spears, but it's not recommended because it will desync in multiplayer (a remote player could get the packet for a new projectile just as they're finishing a swing). It is recommended to use ai counters for the lifetime of animation bound projectiles instead. Equivalent to `itemAnimation <= 1`. [ExampleJoustingLanceProjectile](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ExampleJoustingLanceProjectile.cs) uses this.
+
+### Player.ItemUsesThisAnimation
+The number of times the item has been used/fired this animation (swing). [ExampleSpecificAmmoGun](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Weapons/ExampleSpecificAmmoGun.cs#L82) uses this to vary the logic for each shot in a multi-shot volley. 
+
+### Item.attackSpeedOnlyAffectsWeaponAnimation
+Dictates whether or not attack speed modifiers on this weapon will actually affect its use time. Defaults to `false`, which allows attack speed modifiers to affect use time. Set this to true to prevent this from happening. Used in vanilla by all melee weapons which shoot a projectile and have `noMelee` set to false. [ExampleHamaxe](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Tools/ExampleHamaxe.cs) and [ExamplePickaxe](https://github.com/tModLoader/tModLoader/blame/stable/ExampleMod/Content/Items/Tools/ExampleHamaxe.cs) use this to match the behavior that melee speed should not affect mining speed.
+
+### Item.shootsEveryUse
+If `true`, this item will shoot it's projectiles each time the weapon animation plays, rather than the use time. Defaults to `false`. [ExampleSwingingEnergySword](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Weapons/ExampleSwingingEnergySword.cs) uses this, as do True Excalibur, The Horseman's Blade, Terra Blade, and others.
+
+### Item.useLimitPerAnimation
+Dictates the amount of times a weapon can be used (shot, etc) each time it animates (is swung, clicked, etc). Defaults to `null`. Used in vanilla by the following: Tome of Infinite Wisdom, Nightglow, Eventide
+
+### Item.consumeAmmoOnFirstShotOnly
+Dictates whether or not this item should only consume ammo on its first shot of each use. Defaults to `false`. Used in vanilla by the following: Flamethrower, Elf Melter.
+
+### Item.consumeAmmoOnLastShotOnly
+Dictates whether or not this item should only consume ammo on its last shot of each use. Defaults to `false`. Used in vanilla by the following: Clockwork Assault Rifle, Clentaminator, Eventide
+
+### Player.channel and Item.channel
+Items that "channel" are items that are in-use as long as the user holds the use button. These weapons commonly spawn a "held projectile" that acts as a weapon item and handles spawning bullets or other secondary projectiles itself. It is up to the logic in the held projectile to properly account for use time and use animation scaling if needed. For example, the Vortex Beater item spawns the Vortex Beater projectile. The Vortex Beater projectile has timers and logic to control how bullets are spawned
+
+# Adjusting Use Speed and Animation Speed
+Never directly modify `Item.useTime` and `Item.useAnimation` dynamically. tModLoader provides hooks to cooperatively adjust use times and animation times. For dynamic effects and accessories, please use the hooks as designed for maximum compatibility.
+
+### (ModPlayer|ModItem|GlobalItem).UseTimeMultiplier
+Allows you to change the effective `useTime` of an item.
+
+### (ModPlayer|ModItem|GlobalItem).UseAnimationMultiplier
+Allows you to change the effective `useAnimation` of an item.
+
+### Player.GetWeaponAttackSpeed
+Gets the total attack speed for the provided weapon for the player. Takes into account `GetTotalAttackSpeed` of the items damage class.
+
+### Player.GetTotalAttackSpeed
+Gets the total attack speed for the provided damage class for the player.
+
+### Player.GetAttackSpeed
+Gets the attack speed modifier for this damage type on this player, for editing. [ExampleStatBonusAccessory](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Accessories/ExampleStatBonusAccessory.cs) uses this to boost ranged attack speed.
+
+### DamageClass.MeleeNoSpeed
+This is a damage class used by various projectile-only vanilla melee weapons. Attack speed has no effect on items with this damage class.
 
 # Other Information
 > How does the Clockwork Assault rifle work like it does?
