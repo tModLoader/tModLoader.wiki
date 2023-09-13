@@ -1,13 +1,13 @@
-tModLoader currently has releases mirroring Terraria 1.3, 1.4.3, and 1.4.4+ content. 
-The 1.3-legacy version will not receive any major updates anymore
-The 1.4.3-legacy version will not receive any major updates anymore
-The 1.4.4+ versions are divided amongst three different locations:
-1. Nightly 1.4.4+ github actions for dev builds, 
-2. Preview github Releases & related Steam Beta for Pre-release builds of tModLoader, not intended for players, but useful for porting mods to upcoming releases
-3. Stable github releases & deployment to the default option in Steam. This is where vast majority of players, will play, and is designed around minimum interruption from tML updates.
+tModLoader currently has releases mirroring Terraria 1.3, 1.4.3, and 1.4.4+ content.     
+The `1.3-legacy` version will not receive any major updates anymore    
+The `1.4.3-legacy` version will not receive any major updates anymore    
+The 1.4.4+ versions are divided amongst three different locations:    
+1. Nightly 1.4.4+ GitHub actions for dev builds, 
+2. Preview GitHub Releases and related Steam Beta (`preview-v2023.X`) for Pre-release builds of tModLoader, not intended for players, but useful for porting mods to upcoming releases
+3. Stable GitHub releases and deployment to the default option in Steam. This is where vast majority of players, will play, and is designed around minimum interruption from tModLoader updates.
 
 # 1.4.4+
-1.4.4+ tModLoader is in active development. This means that the code changes frequenly and that backwards compatibility with earlier releases is not guaranteed. Regular users should stick to the 'Stable' (default) version of tModLoader.
+1.4.4+ tModLoader is in active development. This means that the code changes frequently and that backwards compatibility with earlier releases is not guaranteed. Regular users should stick to the 'Stable' (default) version of tModLoader.
 
 ## Release Cycle V2 (Current)
 At the start of each month, a new version of tModLoader arrives for Stable (default) players. 
@@ -16,10 +16,15 @@ The particular month is known by the YYYY.XX of the tModLoader Version Number
 
 In order to get that to Stable and all the users, it goes through three stages:
 1) Month 1: (Version 2023.6 made in June 2023) consists of building changes in on the Dev Branch in Github
-2) Month 2: (Version 2023.6, current month is July 2023) consists of a Pre-Release / Staging build of tModLoader available for Modder Porting and release testing. This pre-release build will rarely see updates as it is a 'Release Candidate', so any changes are intended to be non-impacting to mods and players. It is available as github Preview branch / Steam Beta 'Preview'
+2) Month 2: (Version 2023.6, current month is July 2023) consists of a Pre-Release / Staging build of tModLoader available for Modder Porting and release testing. This pre-release build will rarely see updates as it is a 'Release Candidate', so any changes are intended to be non-impacting to mods and players. It is available as GitHub Preview branch / Steam Beta (`preview-v2023.X`)
 3) Month 3: Assuming everything is all good, we release the build that's on Preview to Stable, and thus make it available to all players as a stable experience.
 
 As a reminder: Please do not hassle modders to make their mods available on the Preview (Pre-Release) versions of tModLoader. It is intended as an opportunity for them to get their mods ready for the next stable release on their own schedules, not tML or yours.
+
+### Modder Instructions
+Modders should keep an eye on `#⁠preview-update-log` in the [tModLoader Discord](http://discord.gg/tmodloader) and look for breaking changes related to functionality in your mods. If there is something listed with **Runtime Breakage** related to your mod, you should join the `preview-v2023.X` branch and publish an update before the start of the next month so that your users can continue using your mod seamlessly. If related changes are only listed as **Source-code Breakage**, there is no urgency and you will just need to follow the **Porting Notes** section after the changes are live. 
+
+If you don't use Discord, the [Update Migration Guide](https://github.com/tModLoader/tModLoader/wiki/Update-Migration-Guide) will also be updated with the same information.
 
 ## Release Cycle V1 - Used during 1.4.3 era
 At the start of each month, a new version of tModLoader arrives for Stable (default) players. 
@@ -44,7 +49,7 @@ During the freeze period, modders should update their mods and publish them if u
 If curious what's upcoming, these [changes](https://github.com/tModLoader/tModLoader/compare/preview...1.4.4) will be brought into Preview.
 
 # 1.4.3-Legacy
-1.4.3 tModLoader is currently in maintenance mode as all of our efforts are focused on newer tModLoader. If Terraria updates, 1.4.3 tModLoader will be updated to account for new version checks to keep the game working, but no major efforts are being put into 1.4.3 tModLoader.
+1.4.3 tModLoader is currently in maintenance mode as all of our efforts are focused on newer tModLoader. If Terraria updates, 1.4.3 tModLoader will be updated to account for new version checks and broken sprites to keep the game working, but no major efforts are being put into 1.4.3 tModLoader.
 
 # 1.3-Legacy
-1.3 tModLoader is currently in maintenance mode as all of our efforts are focused on newer tModLoader. If Terraria updates, 1.3 tModLoader will be updated to account for new version checks to keep the game working, but no major efforts are being put into 1.3 tModLoader.
+1.3 tModLoader is currently in maintenance mode as all of our efforts are focused on newer tModLoader. If Terraria updates, 1.3 tModLoader will be updated to account for new version checks and broken sprites to keep the game working, but no major efforts are being put into 1.3 tModLoader.
