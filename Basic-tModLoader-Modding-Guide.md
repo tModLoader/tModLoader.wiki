@@ -12,37 +12,42 @@ To start, we will make a very simple mod to get you familiar with how mods are c
 ## Generate a Mod Skeleton
 To begin, we will use tModLoader to generate a basic mod skeleton. Open up tModLoader, then open the "Workshop" menu, then open the "Develop Mods" menu, and click the "Create Mod" button. Now, fill out the input boxes. I suggest `TutorialMod`, `Tutorial Mod`, `NewbieModder`, and `TutorialSword` respectively. Finally, click "Create". If a message comes up, fix the issue, otherwise you'll be taken back to the Mod Sources menu.
 
-![](https://i.imgur.com/QAo0dsd.png)    
+![](https://i.imgur.com/X5x90vD.png)    
 
 ## Mod Skeleton Contents
-Click the "Open Sources" button on the "Develop Mods" menu to open the `ModSources` folder. You can also open the `ModSources` folder in your file browser by navigating to `Documents\My Games\Terraria\tModLoader\ModSources\`. Next open the folder for your mod, if you are following the guide it should be a folder called `TutorialMod`. This folder contains all the code relating to this mod. Currently, there should be 8 basic files added by the mod skeleton generator. Here is an explanation of each of those files:    
+Click the "Open Sources" button on the "Develop Mods" menu to open the `ModSources` folder. You can also open the `ModSources` folder in your file browser by navigating to `Documents\My Games\Terraria\tModLoader\ModSources\`. Next open the folder for your mod, if you are following the guide it should be a folder called `TutorialMod`. This folder contains all the code relating to this mod. Currently, there should be 9 basic files added by the mod skeleton generator. Here is an explanation of each of those files:    
 1. **[ModName].cs** - This is the `Mod` class. It is the central file to any mod. One and only one `Mod` class can exist in every mod. For simple mods this file will be very sparse, but in this class various global things can happen.     
-2. **description.txt** - Contains text for the description of the mod. Click the `More Info` button in the Mod menu to view in game.    
+2. **description.txt** - Contains text for the description of the mod. Click the `More Info` button in the Mod menu to view in game. You can create a separate `description_workshop.txt` file with additional [BBCode formatting](https://steamcommunity.com/comment/ForumTopic/formattinghelp) that will show on the Steam workshop website if you like.    
 3. **build.txt** - Contains the version, author, and display name of your mod. Can contain other [values](https://github.com/tModLoader/tModLoader/wiki/build.txt). Necessary.  
-4. icon.png - The 80x80 icon that will show in-game. You can create a more detailed or higher resolution icon_workshop.png version of your icon for the Steam workshop website. That file can be up to 512x512.
+4. icon.png - The 80x80 icon that will show in-game. You can create a more detailed or higher resolution `icon_workshop.png` version of your icon for the Steam workshop website. That file can be up to 512x512.
 4. **[ModName].csproj** - A project file for Visual Studio set up for debugging your Mod. Debugging is extremely useful but takes a bit of learning, don't delete it.
 5. **Properties/launchSettings.json** - Related to `[ModName].csproj`, contains the path to the tModLoader files for debugging. Don't remove, you'll want it later as you gain experience.  
-6. **Items/[ItemName].cs** - A simple Sword item. Use this as an example as you learn to make additional ModItem classes.  
+6. **Items/[ItemName].cs** - A simple Sword item. Use this as an example as you learn to make additional `ModItem` classes.  
 7. **Items/[ItemName].png** - The corresponding sprite.  
+8. **Localization/en-US_Mods.[ModName].hjson** - Contains the English text for content in your mod. It currently contains the display name and tooltip for the generated sword. This file will automatically update with entries for new content you add to the mod. See [the Localization wiki page](https://github.com/tModLoader/tModLoader/wiki/Localization) to learn more about localization and how to support other languages.
 
-![](https://i.imgur.com/uuHtH71.png)    
+![](https://i.imgur.com/tTmp0bq.png)    
 
 ## Learn how to Build the Mod
 We now have a ready-made mod ready to be built. Start up tModLoader and open the "Workshop" menu, then open the "Develop Mods" menu. You should see an entry with the mod you just created. Now click the "Build + Reload" button. If you didn't get any errors, your mod will show up in the Mods menu!
 
-![](http://i.imgur.com/jbCpSYc.png)
+![](https://i.imgur.com/unoLL8h.png)
 
 Now go in game, make a workbench and mine 10 dirt blocks, and you should see that you can craft a new sword!
 
 ![](http://i.imgur.com/UQb3tXq.png)
 
-Wow! Amazing. But 50 damage isn't enough. We will now do our first actual programming. Open up the `ModSources\[ModName]\Items\TutorialSword.cs` file in Notepad++. Find the line with `Item.damage = 50;` and change 50 to 100. Also at this time, let's change `Tooltip.SetDefault("This is a modded sword.");` just for fun. Remember not to mess up the syntax that you learned in the Basic Prerequisites lesson. Now, save the file! Next, go in game, once again build and reload the mod and acquire the sword again. You should see the new damage and the new tooltip.
+Wow! Amazing. But 50 damage isn't enough. We will now do our first actual programming. Open up the `ModSources\[ModName]\Items\TutorialSword.cs` file in Notepad++. Find the line with `Item.damage = 50;` and change 50 to 100. Now, save the file! Remember not to mess up the syntax that you learned in the Basic Prerequisites lesson. 
 
-Lastly, the mod you built is packaged into a `.tmod` file called `[ModName]`, found in `tModLoader\Mods`. If you want your friends to play your mod but don't want to publish it yet, you can send them this file and have them place it in the same folder. (Or you can publish to the workshop and set it as "Friends Only" to keep it somewhat private)
+Next, open up the `ModSources\[ModName]\Localization\en-US_Mods.[ModName].hjson` file also in Notepad++. Change `Tooltip: ""` to `Tooltip: My first sword` and save that file. 
+
+Next, go in game, once again build and reload the mod and acquire the sword again. You should see the new damage and the new tooltip.
+
+Lastly, the mod you built is packaged into a `.tmod` file called `[ModName]`, found in `tModLoader\Mods`. If you want your friends to play your mod but don't want to publish it yet, you can send them this file and have them place it in the same folder. (Or you can publish to the workshop and set it as "Friends Only" to keep it somewhat private. This approach will allow the mod to update automatically for your friends when you publish updates.)
 
 ## Experiment a little
 
-You can now experiment a little more by changing some of the other item values. Remember, you have to save your changes and build and reload to see your changes in-game.
+You can now experiment a little more by changing some of the other item values. Remember, you have to save your changes and then run `build and reload` to see your changes in-game.
 
 ## Next Steps
 
@@ -58,7 +63,7 @@ One of the first things modders seek to do is shoot a custom projectile from a c
 
 Firstly, they are technically not hooks. We simply call them hooks because it is easy. A 'hook' is a function you can use as a modder. Which hooks are available depends on the class you're working in. For example your `Mod` class has a **[Load Hook](https://docs.tmodloader.net/docs/stable/class_mod.html#ae174f640b4281fa62e475400aad4dad6)**, which is a function special to the `Mod` class. Every one of these functions is `virtual`, this means the function has a basic implementation but can be overridden by the modder if desired. This means when you want to use a hook, you _override_ it, this is why the word `virtual` is replaced with `override`. Since the _virtual_ (partial) implementation is overridden, that implementation will be lost. To see the standard implementation of hooks you should see the **[source documentation](http://tmodloader.github.io/tModLoader/)**.
 
-Hooks are basically opportunities for mods to run code. Each hook is "called" at an appropriate time in the update loop of the game. For example, there is a hook called ModItem.Shoot, this hook is called each time the game determines that the weapon item should shoot a projectile. The modder "overrides" the "hook" by writing code and that code will be executed when the weapon item shoots a projectile.
+Hooks are basically opportunities for mods to run code. Each hook is "called" at an appropriate time in the update loop of the game. For example, there is a hook called `ModItem.Shoot`, this hook is called each time the game determines that the weapon item should shoot a projectile. The modder "overrides" the "hook" by writing code and that code will be executed when the weapon item shoots a projectile.
 
 ## Hook Usage Example
 Let's imagine you want to do something while an item is in the inventory, similar to how the Cell Phone item works. First, we open up the source documentation and search for the [ModItem Documentation](https://docs.tmodloader.net/docs/stable/class_mod_item.html). Having found this page, use `ctrl-f` to search the page for something related to what we want. In this case, searching for `inventory` and reading the results, you might find the `UpdateInventory` method. The documentation tells us that this "hook" lets us make things happen when this item is in the inventory, which is what we want. To use this hook, we copy the method signature into our ModItem class.    
@@ -73,7 +78,7 @@ override void UpdateInventory (Player player)
 }
 ```
 We can greatly simplify the process of overriding hooks by using [Visual Studio](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#override).    
-Now that we have a hook in our ModItem class, we can add code inside it. The code we write will depend on the effects we wish to achieve. ExampleMod and the [Advanced Vanilla Code Adaption](https://github.com/tModLoader/tModLoader/wiki/Advanced-Vanilla-Code-Adaption) guide can be helpful for finding similar snippets of code to experiment with.
+Now that we have a hook in our `ModItem` class, we can add code inside it. The code we write will depend on the effects we wish to achieve. ExampleMod and the [Advanced Vanilla Code Adaption](https://github.com/tModLoader/tModLoader/wiki/Advanced-Vanilla-Code-Adaption) guide can be helpful for finding similar snippets of code to experiment with.
 
 # Index and Type
 There are two big concepts that both correspond to integers. These two usages of integers can be inadvertently mixed up by new modders leading to code that compiles but is buggy. 
@@ -94,7 +99,7 @@ tModLoader provides a number of classes you can use to create your own mod conte
 
 # Learning from Example Mod
 
-Example Mod is a mod made by the tModLoader developers to show off various modding capabilities. It would be wise to enable Example Mod and play around with it for a while. Use a mod like [Cheat Sheet](https://steamcommunity.com/sharedfiles/filedetails/?id=2563784437) to spawn in its various items and find something it does that you want to learn. Next, download the Example Mod source code. To do this, download [1.4-stable.zip](https://github.com/tModLoader/tModLoader/archive/refs/heads/1.4-stable.zip) and then find the ExampleMod folder within. Take that folder and place ModSources folder next to TutorialMod.
+Example Mod is a mod made by the tModLoader developers to show off various modding capabilities. It would be wise to enable Example Mod and play around with it for a while. Use a mod like [Cheat Sheet](https://steamcommunity.com/sharedfiles/filedetails/?id=2563784437) to spawn in its various items and find something it does that you want to learn. Next, download the Example Mod source code. To do this, download [stable.zip](https://github.com/tModLoader/tModLoader/archive/refs/heads/stable.zip) and then find the ExampleMod folder within. Take that folder and place ModSources folder next to TutorialMod.
 
 Find the thing you are interested and try to understand it. Hopefully it is easy to understand. You can also change things in Example Mod and build Example Mod in game.
 
@@ -118,11 +123,11 @@ If you are new to modding, you are probably also new to programming itself and p
 
 ## Slowly learning
 
-There are many resources available so you can become a better modder. First of all, this wiki. On the right side of this page you can find the wiki menu, which houses links to various different tutorials and guides that you can use. These are all separated into their own difficulty level, from basic being the easiest and expert being the hardest. Another source of information is the [modding section on TCF](https://forums.terraria.org/index.php?forums/general-mod-discussion.121/). Many modders collaborate and ask questions on the [tModLoader Discord](https://discord.gg/tmodloader), if you are struggling with anything or have any questions, please come by! And lastly, a variety of helpful tools and guides is available on the [homepage](Home) of this wiki.
+There are many resources available so you can become a better modder. First of all, this wiki. On the right side of this page you can find the wiki menu, which houses links to various different tutorials and guides that you can use. These are all separated into their own difficulty level, from basic being the easiest and expert being the hardest. Another source of information is the [modding section on TCF](https://forums.terraria.org/index.php?forums/general-mod-discussion.121/), but it is not very active. Many modders collaborate and ask questions on the [tModLoader Discord](https://discord.gg/tmodloader), if you are struggling with anything or have any questions, please come by! And lastly, a variety of helpful tools and guides is available on the [homepage](Home) of this wiki.
 
 ## Modding tips and guidelines
 ### Naming convention
-Internal names do not support whitespaces, this means you need to name `My Super Sword` without spaces. People commonly just omit the spaces: `MySuperSword` but sometimes you'll also see `My_Super_Sword`. The former is called `pascal case` and the latter is called `snake case` Remember to use short and descriptive names; if you are making a sword it is likely you should use 'Sword' in the name. Naming convention mostly depends on who your work with/for (if you are employed etc.), if you work on your own it is obviously down to your personal preference. Good to note that `camel case` is similar to `pascal case`, but often you'll find with camel case that the first letter may be lowercase or capitalized and each subsequent concatenated word is capitalized such as backColor and timeUtc. 
+Internal names do not support whitespaces, this means you need to name `My Super Sword` without spaces. People commonly just omit the spaces: `MySuperSword` but sometimes you'll also see `My_Super_Sword`. The former is called `pascal case` and the latter is called `snake case`. `MySuperSword`/`pascal case` is preferred because of how tModLoader automatically populates localization entries. Remember to use short and descriptive names; if you are making a sword it is likely you should use 'Sword' in the name. Naming convention mostly depends on who your work with/for (if you are employed etc.), if you work on your own it is obviously down to your personal preference. Good to note that `camel case` is similar to `pascal case`, but often you'll find with camel case that the first letter may be lowercase or capitalized and each subsequent concatenated word is capitalized such as `backColor` and `timeUtc`. 
 
 ### Keeping code tidy and organized
 Though this is a more advanced topic (part of design patterns, which might be covered in expert tutorials later), it is useful to make sure you abstract your code properly. More on this in the code abstraction guide. For beginners, take this tip: after you've programmed something and it is finished, look at your code and ask yourself what is happening in every place. Now you should ask if the code is tidy. Try to find repeating parts of code and give it a dedicated method. Next, try to separate parts of your code by their logic and give them their own method as well, providing a useful descriptive name (see the previous tip) so it becomes easy to identify what that part of code is doing. This is a brief summary of a part of code abstraction.
