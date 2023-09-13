@@ -21,6 +21,41 @@ In order to get that to Stable and all the users, it goes through three stages:
 
 As a reminder: Please do not hassle modders to make their mods available on the Preview (Pre-Release) versions of tModLoader. It is intended as an opportunity for them to get their mods ready for the next stable release on their own schedules, not tML or yours.
 
+<!--- The code below can be used to generate the .png attached further below on https://mermaid.live/edit. Due to some formatting issues, it had to be manually edited. Use this code to reconstruct if needed.
+```mermaid
+gantt
+    title tModLoader Release Schedule V2
+    dateFormat  YYYY-MM-DD
+    axisFormat  %Y-%m (%B)
+    section 1.4.4 GitHub Branch
+    Contributors make PRs to 1.4.4 branch  : 2023-07-25, 2023-11-01
+    Bug fixes cherry-picked to preview  : active, 2023-08-01, 2023-11-01
+    Critical bug fixes cherry-picked to stable: crit, 2023-08-01, 2023-11-01
+    section preview-v2023.07 Steam Branch
+    preview-v2023.07 created            : milestone, active, 2023-08-01, 0d  
+    Modders test their mod and publish update if broken     :active, 2023-08-01, 2023-09-01
+    preview-v2023.07 deleted            : milestone, crit, 2023-09-01, 0d 
+    section preview-v2023.08 Steam Branch
+    preview-v2023.08 created            : milestone, active, 2023-09-01, 0d  
+    Modders test their mod and publish update if broken     :active, 2023-09-01, 2023-10-01
+    preview-v2023.08 deleted            : milestone, crit, 2023-10-01, 0d 
+    section preview-v2023.09 Steam Branch
+    preview-v2023.09 created            : milestone, active, 2023-10-01, 0d  
+    Modders test their mod and publish update if broken     :active, 2023-10-01, 2023-11-01
+    preview-v2023.09 deleted            : milestone, crit, 2023-11-01, 0d 
+    section default/None/Stable Steam Branch
+    Stable Users play v2023.06          : 2023-08-01 , 2023-09-01
+    preview-v2023.07 Changes Go Live : milestone, 2023-09-01, 0d
+    Stable Users play v2023.07          : 2023-09-01 , 2023-10-01
+    preview-v2023.08 Changes Go Live : milestone, 2023-10-01, 0d
+    Stable Users play v2023.08          : 2023-10-01 , 2023-11-01
+    preview-v2023.09 Changes Go Live : milestone, 2023-11-01, 0d
+    todayMarker off
+    tickInterval 1month
+```
+-->
+![fixedgant2t](https://github.com/tModLoader/tModLoader/assets/4522492/91e17c01-c024-4d7e-bd48-4357df51cabb)
+
 ### Modder Instructions
 Modders should keep an eye on `#⁠preview-update-log` in the [tModLoader Discord](http://discord.gg/tmodloader) and look for breaking changes related to functionality in your mods. If there is something listed with **Runtime Breakage** related to your mod, you should join the `preview-v2023.X` branch and publish an update before the start of the next month so that your users can continue using your mod seamlessly. If related changes are only listed as **Source-code Breakage**, there is no urgency and you will just need to follow the **Porting Notes** section after the changes are live. 
 
