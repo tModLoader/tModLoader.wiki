@@ -364,6 +364,9 @@ When using placeholders for numbers, such as in `{0} minutes ago`, you'll run in
 ## Chat Tags
 Color and item icons can be added to localization values using [Chat Tags](https://terraria.wiki.gg/wiki/Chat#Tags). Find `ExampleTooltipsItem` in [ExampleMod's localization files](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson) for an example of this.
 
+## NetworkText class
+When dealing with text in multiplayer, it is desirable for text to display to each client in their selected language rather than the language of the server or client sending the message. The `NetworkText` class helps facilitate that. You'll notice that methods dealing with network messages use a `NetworkText` parameter for passing in text. The `NetworkText` class can use localization keys or the `LocalizedText` object itself to send a message in multiplayer correctly. See the `NetworkText` documentation and examples to learn mod.
+
 # Automatic Localization Files
 tModLoader will automatically update `.hjson` files when new content or translation keys are used. The English files will be used as the template for other languages, which will inherit comments and layout automatically. 
 
