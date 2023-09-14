@@ -99,11 +99,21 @@ tModLoader provides a number of classes you can use to create your own mod conte
 
 # Learning from Example Mod
 
-Example Mod is a mod made by the tModLoader developers to show off various modding capabilities. It would be wise to enable Example Mod and play around with it for a while. Use a mod like [Cheat Sheet](https://steamcommunity.com/sharedfiles/filedetails/?id=2563784437) to spawn in its various items and find something it does that you want to learn. Next, download the Example Mod source code. To do this, download [stable.zip](https://github.com/tModLoader/tModLoader/archive/refs/heads/stable.zip) and then find the ExampleMod folder within. Take that folder and place ModSources folder next to TutorialMod.
+Example Mod is a mod made by the tModLoader developers to show off various modding capabilities. It would be wise to enable Example Mod and play around with it for a while. Use a mod like [Cheat Sheet](https://steamcommunity.com/sharedfiles/filedetails/?id=2563784437) to spawn in its various items and find something it does that you want to learn. 
 
-Find the thing you are interested and try to understand it. Hopefully it is easy to understand. You can also change things in Example Mod and build Example Mod in game.
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/432af918-22ad-4cf7-b13b-1b265c66b73b)
 
-If you can handle modifying simple things in Example Mod or Tutorial Mod, you should be comfortable with the mod building process. Feel free to explore other guides or help for the next steps.
+Next, download the Example Mod source code. To do this, download [stable.zip](https://github.com/tModLoader/tModLoader/archive/refs/heads/stable.zip) and then find the ExampleMod folder within. Take that folder and place it in the ModSources folder next to the TutorialMod folder. 
+
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/f6899568-4e3d-4cfe-b867-a2aa3cd2876f)
+
+You can also quickly look something up by exploring [stable ExampleMod directly on GitHub](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod). The "Go To File" search field at the left of the screen can be used to quickly find a specific file. Try typing "sword" into the search and you can see how you can quickly find relevant files.
+
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/26f8f518-3744-4bac-b99e-f593106d89d8)    
+
+Find the thing you are interested and try to understand it. Hopefully it is easy to understand. You can also change things in your copy of Example Mod and build Example Mod in game to experiment.
+
+Once you can handle modifying simple things in Example Mod or Tutorial Mod, you should be comfortable with the mod building process. Feel free to explore other guides or help for the next steps.
 
 ## Learning in steps
 
