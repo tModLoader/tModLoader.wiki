@@ -1,6 +1,6 @@
 ___
 
-<p align="center" style="margin-left: 30px;><a href="https://tmodloader.net"><img src="https://forums.terraria.org/index.php?attachments/tml-png.268594/" width="128" height="128" style="display: block;margin-left: auto;margin-right: auto;"/></a></p>
+
 
 ___
 - [**Home**](Home)
