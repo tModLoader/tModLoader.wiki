@@ -68,6 +68,8 @@ using Terraria.GameContent.Generation;
 
 namespace WorldGenTutorial
 {
+	// ModWorld was replaced by ModSystem during the update to 1.4.3.6
+	// If someone smarter than me could update this and the other code snippets in this wiki, that would be much appreciated
 	class WorldGenTutorialWorld : ModWorld
 	{
 		public static bool JustPressed(Keys key) {
