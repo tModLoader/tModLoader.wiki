@@ -160,6 +160,7 @@ If you are still having issues with dotnet, some users have reported that instal
 In the [logs folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#logs), open up `Natives.log`. 
 * If it says "An assembly specified in the application dependencies manifest (Microsoft.NETCore.App.deps.json) was not found" or something similar, double check that you followed all the steps in **Delete `dotnet` folder** suggestion above.    
 * If it says "System.AccessViolationException: Attempted to read or write protected memory.", follow the [Fresh Install](#fresh-install) and [Fresh Install Terraria](#fresh-install-terraria) steps.
+* If it says "Assertion failed: !FAILED(hr) && "Failed to find supported audio format!"" or "Assertion failed: !FAILED(hr) && "Failed to activate audio client!"", follow the **Change audio devices** section of [Audio Troubleshooting](#audio-troubleshooting).
 
 ### Disable Proton    
 Do not use Proton on Linux, it will not work. If you did, you'll have to [Delete dotnet folder](#delete-dotnet-folder) after disabling Proton for tModLoader.
