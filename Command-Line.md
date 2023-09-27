@@ -6,6 +6,8 @@ In addition to all the Command Line and Server Config settings available in [van
 3) -experimental
 4) XNA-FNA Args like /gldevice:OpenGL
 5) -steamworkshopfolder
+6) -audiodriver -> Overrides SDL_AUDIODRIVER
+7) -videodriver -> Overrides SDL_VIDEODRIVER
 
 ### savedirectory [pathToSaveDirectoryFolder]
 Server and Client Command Line Argument    
