@@ -19,7 +19,7 @@ World generation is a fairly complex topic, and a good understanding of many top
 
 # Terminology
 ## Pass, Step, and Task
-When a world is generated, the game runs each pass in order. In this guide, the term step will refer to individual sections of code that make up a pass. World Generation is composed of Passes, and Passes are composed of Steps. For example, a Pass that makes a biome could be composed of 2 steps, the first step digging holes, and the 2nd step placing trees. The term Task could be equivalent to Pass, but we will avoid that term in this guide since Task has another meaning that we will need later on in the guide. 
+When a world is generated, the game runs each pass in order. In this guide, the term step will refer to individual sections of code that make up a pass. World Generation is composed of Passes, and Passes are composed of Steps. For example, a Pass that makes a biome could be composed of 2 steps, the first step digging holes, and the 2nd step placing trees. The term `Task` could be equivalent to Pass, but we will avoid that term in this guide since `Task` has another meaning that we will need later on in the guide. 
 
 
 # Prerequisite Knowledge
@@ -27,10 +27,10 @@ When a world is generated, the game runs each pass in order. In this guide, the 
 The very top left of the world is located at `0, 0` in tile coordinates, and the bottom right at `Main.maxTilesX, Main.maxTilesY`. These coordinates directly map into `Main.tile[,]`. See [Coordinates](https://github.com/tModLoader/tModLoader/wiki/Coordinates) for more info. By convention, we use `x` and `y` or `i` and `j` in code for tile coordinates. We need multiple pairs of variables because many times we are working with coordinates derived from other coordinates. 
 
 ## Main.tile[,]
-`Main.tile[,]` is an 2D array containing all the tiles in the world. You can directly access the `Tile` object at a specific `x` and `y` coordinate during worldgen by writing `Tile tile = Main.tile[x, y];`. If you are checking tiles in-game, you must use `Tile tile = Framing.GetTileSafely(x, y);` because the Tile object might be `null`. Be mindful that negative numbers or coordinates outside the bounds of the world will lead to errors. To avoid this, use the [`WorldGen.InWorld`](https://github.com/tModLoader/tModLoader/wiki/World-Generation#terrariaworldgen-public-static-bool-inworldint-x-int-y-int-fluff--0) method.
+`Main.tile[,]` is an 2D array containing all the tiles in the world. You can directly access the `Tile` struct at a specific `x` and `y` coordinate during worldgen by writing `Tile tile = Main.tile[x, y];`. Be mindful that attempting to access tiles at coordinates with negative numbers or outside the bounds of the world will lead to errors. To avoid this, use the [`WorldGen.InWorld`](https://github.com/tModLoader/tModLoader/wiki/World-Generation#terrariaworldgen-public-static-bool-inworldint-x-int-y-int-fluff--0) method to ensure that the coordinates are valid before accessing `Main.tile[x, y]`.
 
 ## Tile class
-The `Tile` class contains all the data at the tile it represents. The most important fields are `type` and `wall`, which represent the TileType and WallType present at the location. See [Tile Class Documentation](https://github.com/tModLoader/tModLoader/wiki/Tile-Class-Documentation) for more details on the various fields and methods of the `Tile` class.
+The `Tile` struct contains all the data at the tile position it represents. The most important fields are `TileType` and `WallType`, which represent the tile and wall types present at the location. See [Tile Struct Documentation](http://docs.tmodloader.net/docs/stable/struct_tile.html) for more details on the various fields and methods of the `Tile` struct.
 
 ## Framed vs FrameImportant Tiles
 It is vital to remember that tiles in Terraria come in two basic varieties. There are normal terrain tiles like dirt, ores, and stone, and there are tiles that are not terrain tiles, like trees, anvils, paintings, and so on. Terrain tiles are known as "Framed" tiles because the game adjusts their look depending on nearby tiles. For example, placing a gemspark block next to an existing gemspark block tile changes the look of the original gemspark block and makes them look like a single deposit of ore.
@@ -39,11 +39,11 @@ The other tiles, known as FrameImportant or multitiles, have a defined look that
 
 ## Framing
 Framing is the process where the game adjusts the `Tile.TileFrameX` and `Tile.TileFrameY` values of tiles to adjust their look to fit their context. In world generation code, you do not need to worry about framing because the game frames all tiles automatically when loading the world. If you are changing Tiles in-game, you do need to tell the game to frame nearby tiles. [ExampleSolution.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Ammo/ExampleSolution.cs#L93) shows a situation where tile framing and syncing is needed.
-Here is an example of unframed tiles. In this example, all the gemspark blocks have `tile.frameX` and `tile.frameY` values of 0. If you ever see tiles like this in-game, then you have buggy code.    
+Here is an example of unframed tiles. In this example, all the gemspark blocks have `tile.TileFrameX` and `tile.TileFrameY` values of 0. If you ever see tiles like this in-game, then you have buggy code.    
 ![](https://i.imgur.com/ap0wDKH.png)    
 This is the result after tile framing.    
 ![](https://i.imgur.com/N5pRkQi.png)    
-Here we can see how tiles use `TileFrameX` and `TileFrameY` to determine the portion of their spritesheet to draw. For example, the tile outlined in red has TileFrameX of 36 and TileFrameY or 0, meaning that the 16x16 section of the sprite starting at the pixel coordinates 36, 0 is drawn for this Tile.     
+Here we can see how tiles use `TileFrameX` and `TileFrameY` to determine the portion of their spritesheet to draw. For example, the tile outlined in red has a `TileFrameX` value of 36 and a `TileFrameY` value of 0, meaning that the 16x16 section of the sprite starting at the pixel coordinates 36, 0 is drawn for this Tile. The image on the right is the sprite sheet for this tile, the colored rectangles show the portions of the sprite sheet drawn for the indicated tiles.     
 ![](https://i.imgur.com/K9kRYXI.png)    
 
 # Debugging World Generation
@@ -51,11 +51,11 @@ Testing world generation code can be very time consuming. First you have to make
 
 To be more productive, it is beneficial to have a setup where code testing can be done quickly. The short videos and pictures shown in this guide were all accomplished with a setup that allowed editing source code in-game, manually triggering world generation steps in-game, and undoing world changes. This setup is not required, but can make writing and testing world generation code require less guesswork and be much more productive.
 
-It is a good idea to test individual steps of a pass before blindly testing a complete pass. Start small and slowly expand the scope of your testing. For example, to test a pass that adds an ore, first test a single `WorldGen.TileRunner` execution using the process below to get the parameters right. Once that is working, test the completed pass independently to verify that the frequency of the ore is correct. Finally, if needed, test the pass in a real world generation scenario to make sure it works completely. 
+It is a good idea to test individual steps of a pass before blindly testing a complete pass. Start small and slowly expand the scope of your testing. For example, to test a pass that adds an ore, first test a single `WorldGen.TileRunner` execution using the process below to get the parameters right. Once that is working, test the completed pass independently to verify that the frequency of the ore is correct. You can then add additional logic to control the placement of the ore and test that it is working. Finally, if needed, test the pass in a real world generation scenario to make sure it works completely. 
 
 ## The Setup
 
-1. Download and enable the following mods: HEROs Mod and Modders Toolkit 
+1. Download and enable the following mods: [HEROs Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2564645933) and [Modders Toolkit](https://steamcommunity.com/sharedfiles/filedetails/?id=2573569299) 
 2. Add the following code to your project, make sure to fix the namespace. You can replace the `WorldGen.TileRunner` method later once you get comfortable with this process:
 ```cs
 using Terraria;
@@ -63,20 +63,17 @@ using Terraria.ModLoader;
 using Microsoft.Xna.Framework.Input;
 using Terraria.ID;
 using Microsoft.Xna.Framework;
-using Terraria.World.Generation;
 using Terraria.GameContent.Generation;
 
 namespace WorldGenTutorial
 {
-	// ModWorld was replaced by ModSystem during the update to 1.4.3.6
-	// If someone smarter than me could update this and the other code snippets in this wiki, that would be much appreciated
-	class WorldGenTutorialWorld : ModWorld
+	public class WorldGenTutorialWorld : ModSystem
 	{
 		public static bool JustPressed(Keys key) {
 			return Main.keyState.IsKeyDown(key) && !Main.oldKeyState.IsKeyDown(key);
 		}
 
-		public override void PostUpdate() {
+		public override void PostUpdateWorld() {
 			if (JustPressed(Keys.D1))
 				TestMethod((int)Main.MouseWorld.X / 16, (int)Main.MouseWorld.Y / 16);
 		}
@@ -90,18 +87,19 @@ namespace WorldGenTutorial
 	}
 }
 ```
-3. Make sure tModLoader is closed, then start debugging your mod. After the mod builds, tModLoader will launch. When tModLoader launches, open a World you don't care about. Place Visual Studio on one side of the screen and tModLoader in windowed mode on the other:
+3. Make sure tModLoader is closed, then start [debugging your mod](https://github.com/tModLoader/tModLoader/wiki/Learn-How-To-Debug#debugger-debugging). After the mod builds, tModLoader will launch. When tModLoader launches, open a World you don't care about. Place Visual Studio on one side of the screen and tModLoader in windowed mode on the other:
 ![](https://i.imgur.com/Kzb5okk.png)    
-4. In HEROsMod, click on the buttons to Disable Enemy Spawns, set Light Hack to 100%, turn on God Mode, and Reveal Map. These settings will let you focus.
+4. In `HEROs Mod`, click on the buttons to "Disable Enemy Spawns", set "Light Hack" to "100%", turn on "God Mode", and "Reveal Map". These settings will let you focus.
 ![](https://i.imgur.com/JWli67V.png)    
-5. With HEROsMod enabled, right clicking on the full screen map will teleport the player. Teleport to an area typical of the area you eventually wish to place your world generation code.
+5. With `HEROs Mod` enabled, right clicking on the full screen map will teleport the player. Teleport to an area typical of the area you eventually wish to place your world generation code.
 6. If the code you are testing is pretty destructive, use the Take World Snapshot button in the Miscellaneous Tool menu in Modders Toolkit to preserve a copy of the world. (The button is near the bottom right of the screen)    
 ![](https://i.imgur.com/n1y9U9n.png)    
-7. Set a breakpoint on the line of code you wish to experiment on. Clicking in the "gutter" of the line you wish to experiment on sets a breakpoint.:    
+7. [Set a breakpoint](https://github.com/tModLoader/tModLoader/wiki/Learn-How-To-Debug#breakpoint) on the line of code you wish to experiment on. Clicking in the "line number margin" of the line you wish to experiment on sets a breakpoint:    
 ![](https://i.imgur.com/HScfJgs.png)    
+<!--- TODO: Replace this section with hot reload instead of break/edit workflow. --->
 8. Repeat the following 
 	1. Hover over the tile you wish to attempt to test your code, then press the `1` key on your keyboard. 
-	2. Visual Studio will immediately take focus, as it has hit the breakpoint we set. This will be indicated by the yellow arrow in the gutter:
+	2. Visual Studio will immediately take focus, as it has hit the breakpoint we set. This will be indicated by the yellow arrow in the "line number margin":
 ![](https://i.imgur.com/AwwumIK.png)    
 	3. Now you can edit the code. If this is your first time, simply press `F5` to continue. Otherwise, change variables and other logic at or below the yellow arrow. Once you have completed your changes press `F5` to continue.
     4. Back in tModLoader, you should briefly see a square of dust indicating the coordinates you ran the code at. You will also see the effect of the code.
@@ -122,9 +120,9 @@ Let's experiment with `Size`, here is the results of `WorldGen.digTunnel(x, y, 0
 ![](https://i.imgur.com/3ayQmwm.png)    
 Let's experiment with `Steps`, here is the results of `WorldGen.digTunnel(x, y, 0, 0, 10, 1, false);`. Its not clear the affect this parameter has, we probably need to test it in conjunction with other parameters:    
 ![](https://i.imgur.com/ettJNfj.png)    
-Let's experiment with `Steps` and `xDir` and `yDir`. From reading vanilla code usages of `WorldGen.DigTunnel`, we can see that `xDir` and `yDir` are usually a number between -1 and 1, so lets try `WorldGen.digTunnel(x, y, 1, 1, 10, 1, false);`. Now we can see that `xDir` and `yDir` seem to affect the direction that the tiles are dug out, and that `Steps` seems to indicate how many times this digging process should iterate.    
+Let's experiment with `Steps` and `xDir` and `yDir`. From reading vanilla code usages of `WorldGen.DigTunnel`, we can see that `xDir` and `yDir` are usually a number between -1 and 1, so lets try `WorldGen.digTunnel(x, y, 1, 1, 10, 1, false);`. Now we can see that `xDir` and `yDir` seem to affect the direction that the tiles are dug out (down and to the right in this case because that is positive x and y coordinates) and that `Steps` seems to indicate how many times this digging process should iterate.    
 ![](https://i.imgur.com/JtJ70jF.png)    
-With the knowledge of the parameters we have gained from experimenting, let's try to make a long hole traveling down. My guess is a high `yDir`, hige `Steps`, and a medium `Size` will do what we want. Let's try `WorldGen.digTunnel(x, y, 0, 1, 30, 3, false);`:    
+With the knowledge of the parameters we have gained from experimenting, let's try to make a long hole traveling down. My guess is a high `yDir`, high `Steps`, and a medium `Size` will do what we want. Let's try `WorldGen.digTunnel(x, y, 0, 1, 30, 3, false);`:    
 ![](https://i.imgur.com/gGcTkc4.png)    
 Looks good. I hope this experiment has shown how testing bits of code live in-game can help decipher the meaning of methods and parameters. You can also read the source code if you are feeling confident. 
 
@@ -132,97 +130,132 @@ Looks good. I hope this experiment has shown how testing bits of code live in-ga
 If you want to really quickly iterate on testing parameters, you can...
 
 ### SkipSelect
+Modders can use the [-skipselect](https://github.com/tModLoader/tModLoader/wiki/Command-Line#skipselect) command line argument to load the game directly into a specific world. This can be useful if you are closing and loading the game frequently.
+
+### Modders Toolkit Quick Tweak
+`TODO`: Instructions on using the `Quick Tweak` tool to iterate even quicker on parameter selection.
 
 # Testing Complete Passes
-If you are happy with the individual steps in a pass, you will need to test the complete pass by generating a new world and seeing if the results are satisfactory. At this stage, you should tweak things that control how many of your world generation structures generate. Using the WorldGen Previewer mod will help visualize the full picture of how prevalent your biomes and structures are in the world. Be mindful that players will be playing with other mods, so try not to cover the world with your structures. Rare world generation features that feel like a real discovery are exciting to players.
+If you are happy with the individual steps in a pass, you will need to test the complete pass by generating a new world and seeing if the results are satisfactory. At this stage, you should tweak things that control how many of your world generation structures generate. Using the [WorldGen Previewer mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2843258712) will help visualize the full picture of how prevalent your biomes and structures are in the world. Be mindful that players will be playing with other mods, so try not to cover the world with your structures. Rare world generation features that feel like a real discovery are exciting to players.
 
 # Code Setup
-Now that you have learned the prerequisites and have a productive setup, it is now time to learn the basic layout of world generation code. All code goes in a class extending `ModWorld`. This example will cover spawning ores, something simple but commonly desired. Please follow along and read the comments.
+Now that you have learned the prerequisites and have a productive setup, it is now time to learn the basic layout of world generation code. The setup code goes in a class extending `ModSystem` and the actual world generation code goes in a class extending from `GenPass`. This example will cover spawning ores, something simple but commonly desired. Please follow along and read the comments. Note that both of these classes are in the same file, but they could easily be broken up into separate files if that is the organization you prefer.
 
 ```cs
-// 1. You'll need various using statments. Visual Studio will suggest these if they are missing, but they are listed here for convinience.
-using System.Collections.Generic;
+// 1. You'll need various using statements. Visual Studio will suggest these if they are missing, but most are listed here for convenience.
 using Terraria;
-using Terraria.GameContent.Generation;
 using Terraria.ModLoader;
-using Terraria.World.Generation;
+using Terraria.ID;
+using Terraria.GameContent.Generation;
+using System.Collections.Generic;
+using Terraria.WorldBuilding;
+using Terraria.IO;
+using Terraria.Localization;
 
-// 2. Our world generation code must start from a class extending ModWorld
-public class WorldGenTutorialWorld : ModWorld
+namespace WorldGenTutorial
 {
-	// 3. We use the ModifyWorldGenTasks method to tell the game the order that our world generation code should run
-	public override void ModifyWorldGenTasks(List<GenPass> tasks, ref float totalWeight) {
-		// 4. We use FindIndex to locate the index of the vanilla world generation task called "Shinies". This ensures our code runs at the correct step.
-		int ShiniesIndex = tasks.FindIndex(genpass => genpass.Name.Equals("Shinies"));
-		if (ShiniesIndex != -1) {
-			// 5. We register our world generation pass by passing in a name and the method that will execute our world generation code.	
-			tasks.Insert(ShiniesIndex + 1, new PassLegacy("World Gen Tutorial Ores", WorldGenTutorialOres));
+	// 2. Our world generation code must start from a class extending ModSystem
+	public class WorldGenTutorialSystem : ModSystem
+	{
+		// 3. These lines setup the localization for the message shown during world generation. Update your localization files after building and reloading the mod to provide values for this.
+		public static LocalizedText WorldGenTutorialOresPassMessage { get; private set; }
+
+		public override void SetStaticDefaults() {
+			WorldGenTutorialOresPassMessage = Language.GetOrRegister(Mod.GetLocalizationKey($"WorldGen.{nameof(WorldGenTutorialOresPassMessage)}"));
+		}
+
+		// 4. We use the ModifyWorldGenTasks method to tell the game the order that our world generation code should run
+		public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight) {
+			// 5. We use FindIndex to locate the index of the vanilla world generation task called "Shinies". This ensures our code runs at the correct step.
+			int ShiniesIndex = tasks.FindIndex(genpass => genpass.Name.Equals("Shinies"));
+			if (ShiniesIndex != -1) {
+				// 6. We register our world generation pass by passing in an instance of our custom GenPass class below. The GenPass class will execute our world generation code.
+				tasks.Insert(ShiniesIndex + 1, new WorldGenTutorialOresPass("World Gen Tutorial Ores", 100f));
+			}
 		}
 	}
 
-	// 6. This is the actual world generation code.
-	private void WorldGenTutorialOres(GenerationProgress progress) {
-		// 7. Setting a progress message is always a good idea. This is the message the user sees during world generation and can be useful for identifying infinite loops.      
-		progress.Message = "World Gen Tutorial Ores";
+	// 7. Make sure to inherit from the GenPass class.
+	public class WorldGenTutorialOresPass : GenPass
+	{
+		public WorldGenTutorialOresPass(string name, float loadWeight) : base(name, loadWeight) {
+		}
 
-		// 8. Here we use a for loop to run the code inside the loop many times. This for loop scales to the product of Main.maxTilesX, Main.maxTilesY, and 2E-05. 2E-05 is scientific notation and equal to 0.00002. Sometimes scientific notation is easier to read when dealing with a lot of zeros.
-		// 9. In a small world, this math results in 4200 * 1200 * 0.00002, which is about 100. This means that we'll run the code inside the for loop 100 times. This is the amount Crimtane or Demonite will spawn. Since we are scaling by both dimensions of the world size, the ammount spawned will adjust automatically to different world sizes for a consistent distribution of ores.
-		for (int k = 0; k < (int)((Main.maxTilesX * Main.maxTilesY) * 6E-05); k++) {
-			// 10. We randomly choose an x and y coordinate. The x coordinate is choosen from the far left to the far right coordinates. The y coordinate, however, is choosen from between WorldGen.worldSurfaceLow and the bottom of the map. We can use this technique to determine the depth that our ore should spawn at.
-			int x = WorldGen.genRand.Next(0, Main.maxTilesX);
-			int y = WorldGen.genRand.Next((int)WorldGen.worldSurfaceLow, Main.maxTilesY);
+		// 8. The ApplyPass method is where the actual world generation code is placed.
+		protected override void ApplyPass(GenerationProgress progress, GameConfiguration configuration) {
+			// 9. Setting a progress message is always a good idea. This is the message the user sees during world generation and can be useful to help users and modders identify passes that are stuck.      
+			progress.Message = WorldGenTutorialSystem.WorldGenTutorialOresPassMessage.Value;
 
-			// 11. Finally, we do the actual world generation code. In this example, we use the WorldGen.TileRunner method. This method spawns splotches of the Tile type we provide to the method. The behavior of TileRunner is detailed in the Useful Methods section below.
-			WorldGen.TileRunner(x, y, WorldGen.genRand.Next(3, 6), WorldGen.genRand.Next(2, 6), TileID.CobaltBrick);
+			// 10. Here we use a for loop to run the code inside the loop many times. This for loop scales to the product of Main.maxTilesX, Main.maxTilesY, and 2E-05. 2E-05 is scientific notation and equal to 0.00002. Sometimes scientific notation is easier to read when dealing with a lot of zeros.
+			// 11. In a small world, this math results in 4200 * 1200 * 0.00002, which is about 100. This means that we'll run the code inside the for loop 100 times. This is the amount Crimtane or Demonite will spawn. Since we are scaling by both dimensions of the world size, the ammount spawned will adjust automatically to different world sizes for a consistent distribution of ores.
+			for (int k = 0; k < (int)((Main.maxTilesX * Main.maxTilesY) * 6E-05); k++) {
+				// 12. We randomly choose an x and y coordinate. The x coordinate is choosen from the far left to the far right coordinates. The y coordinate, however, is choosen from between GenVars.worldSurfaceLow and the bottom of the map. We can use this technique to determine the depth that our ore should spawn at.
+				int x = WorldGen.genRand.Next(0, Main.maxTilesX);
+				int y = WorldGen.genRand.Next((int)GenVars.worldSurfaceLow, Main.maxTilesY);
+
+				// 13. Finally, we do the actual world generation code. In this example, we use the WorldGen.TileRunner method. This method spawns splotches of the Tile type we provide to the method. The behavior of TileRunner is detailed in the Useful Methods section below.
+				WorldGen.TileRunner(x, y, WorldGen.genRand.Next(3, 6), WorldGen.genRand.Next(2, 6), TileID.CobaltBrick);
+			}
 		}
 	}
 }
 ```
-As you can see, `ModifyWorldGenTasks` is used to register each of your world generation passes. Each pass has a corresponding method that does some ammount of edits to the world. We insert our passes into the vanilla world generation pass order to make sure our code executes when appropriate.
+As you can see, `ModifyWorldGenTasks` is used to register each of your world generation passes. Each `GenPass` class has a `ApplyPass` method that does some amount of edits to the world. We insert our passes into the vanilla world generation pass order to make sure our code executes when appropriate.
 
 ## Adding Additional World Generation Code
 To add more world generation code, first determine if you wish to add a step to an existing pass, or if you wish to make a new pass. Making a new pass is useful if the pass has no meaningful connection to the existing passes or if the order of existing modded or vanilla passes requires the new code to exist elsewhere.
 
-For example, if we wished to spawn chests in the world, you can't do that in the same pass that you spawn ores, since ores spawn before tileimportant tiles are spawned. Ores spawning would corrupt chests placed too early. If you are making a biome, code digging out holes and code placing terrain can co-exist in the same pass.
+For example, if we wished to spawn chests in the world, you can't do that in the same pass that you spawn ores, since ores spawn before FrameImportant tiles are spawned. Ores spawning would corrupt chests placed too early. If you are making a biome, code digging out holes and code placing terrain can co-exist in the same pass.
 
-If we wanted to spawn an additional ore, we could simply add another for loop to the `WorldGenTutorialOres` example above, and tweak the numbers to suit the new ore. This would be refered to as adding a step to the pass.
+If we wanted to spawn an additional ore, we could simply add another for loop to the `WorldGenTutorialOresPass.ApplyPass` method shown above, and tweak the numbers to suit the new ore. This would be referred to as adding a step to the pass.
 
 If we wanted to place chests, we would add code similar to the following to `ModifyWorldGenTasks`:
 ```cs
 int BuriedChestsIndex = tasks.FindIndex(genpass => genpass.Name.Equals("Buried Chests"));
 if (BuriedChestsIndex != -1) {
-	tasks.Insert(BuriedChestsIndex + 1, new PassLegacy("World Gen Tutorial Chests", WorldGenTutorialChests));
+	tasks.Insert(BuriedChestsIndex + 1, new WorldGenTutorialChestsPass("World Gen Tutorial Chests", 100f));
 }
 ```
-And then add the `WorldGenTutorialChests` method as well. Make sure you don't mess up the c# syntax:
-```
-private void WorldGenTutorialChests(GenerationProgress progress) {
-    // Chest placement code here
+And then add the `WorldGenTutorialChestsPass` class as well. Make sure you don't mess up the c# syntax:
+```cs
+public class WorldGenTutorialChestsPass : GenPass
+{
+	public WorldGenTutorialChestsPass(string name, double loadWeight) : base(name, loadWeight) {
+	}
+
+	protected override void ApplyPass(GenerationProgress progress, GameConfiguration configuration) {
+		// Chest placement code here
+	}
 }
 ```
 
 ## Debugging considerations
-If you are using the debugging setup described above, we'll need to further break down our code to facilitate testing. Here we can see that PlaceOresAtLocation can be called from both our hotkey code in `PostUpdate` and our world gen step called `WorldGenTutorialOres`, allowing the code to be independently tested.
+If you are using the debugging setup described above, we'll need to further break down our code to facilitate testing and experimentation. Here we can see that `PlaceOresAtLocation` can be called from both our hotkey code in `PostUpdate` and our world gen step called `WorldGenTutorialOres`, allowing the code to be independently tested.
 ```cs
-public override void PostUpdate() {
-    if (JustPressed(Microsoft.Xna.Framework.Input.Keys.D1))
-        PlaceOresAtLocation((int)Main.MouseWorld.X / 16, (int)Main.MouseWorld.Y / 16);
+// In the WorldGenTutorialSystem class
+public override void PostUpdateWorld() {
+	if (JustPressed(Keys.D1))
+		WorldGenTutorialOresPass.PlaceOresAtLocation((int)Main.MouseWorld.X / 16, (int)Main.MouseWorld.Y / 16);
 }
 
-private void WorldGenTutorialOres(GenerationProgress progress) {
-    progress.Message = "World Gen Tutorial Ores";
+// In the WorldGenTutorialOresPass class
+protected override void ApplyPass(GenerationProgress progress, GameConfiguration configuration) {  
+	progress.Message = WorldGenTutorialSystem.WorldGenTutorialOresPassMessage.Value;
 
-    for (int k = 0; k < (int)((Main.maxTilesX * Main.maxTilesY) * 6E-05); k++) {
-        int x = WorldGen.genRand.Next(0, Main.maxTilesX);
-        int y = WorldGen.genRand.Next((int)WorldGen.worldSurfaceLow, Main.maxTilesY);
+	for (int k = 0; k < (int)((Main.maxTilesX * Main.maxTilesY) * 6E-05); k++) {
+		int x = WorldGen.genRand.Next(0, Main.maxTilesX);
+		int y = WorldGen.genRand.Next((int)GenVars.worldSurfaceLow, Main.maxTilesY);
 
-        PlaceOresAtLocation(x, y);
-    }
+		PlaceOresAtLocation(x, y);
+	}
 }
 
-// PlaceOresAtLocation is shared between our debug hotkey code and the WorldGenTutorialOres method. This allows us to test this portion of code quickly in-game, but also use the code in the world generation step.
-private void PlaceOresAtLocation(int x, int y) {
-    WorldGen.TileRunner(x, y, WorldGen.genRand.Next(3, 6), WorldGen.genRand.Next(2, 6), TileID.CobaltBrick);
+// Also in the WorldGenTutorialOresPass class
+// PlaceOresAtLocation is shared between our debug hotkey code in WorldGenTutorialSystem.PostUpdateWorld and the WorldGenTutorialOresPass.ApplyPass method. 
+// We've made this method static so that it can be accessed directly. This allows us to test this portion of code quickly in-game, 
+// but also use the code in the world generation step.
+internal static void PlaceOresAtLocation(int x, int y) {
+	WorldGen.TileRunner(x, y, WorldGen.genRand.Next(3, 6), WorldGen.genRand.Next(2, 6), TileID.CobaltBrick);
 }
 ```
 
