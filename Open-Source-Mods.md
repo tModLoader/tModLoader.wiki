@@ -23,7 +23,7 @@ These mods are mods that add common things such as items, enemies, furniture, pe
 * [Miscellania](https://github.com/goldenapple3/Miscellania) -- Small content mod with a bit of everything.
 * [Orchid Mod](https://github.com/pitchrat/Orchid-Mod) -- A big content mod which adds multiple new damage classes and one full damage class.
 * [The Celestial Overtaking](https://github.com/DaRubyMiner360/MoTools) -- Adds a lot of almost everything.
-* [Qwerty's Bosses and Items](https://github.com/qwerty3-14/QwertysRandomContent) -- Adds a lot of interesting things. Has a lot uses of custom npc AIs (including bosses), an invasion, custom minion/sentry AIs, player layers and more.
+* [Qwerty's Bosses and Items](https://github.com/qwerty3-14/QwertyMod) -- Adds a lot of interesting things. Has a lot uses of custom npc AIs (including bosses), an invasion, custom minion/sentry AIs, player layers and more.
 * [Spirit Mod](https://github.com/PhoenixBladez/SpiritMod) -- Large content mod with alot of worldgen, and custom visuals utilizing primitive drawing.
 * [Starflower](https://github.com/AlurienFlame/Starflower) -- Adds a herb that spawns on sky islands, a planter box to go with it, and three potions crafted from it.
 * [Summoners Association](https://github.com/JavidPack/SummonersAssociation) -- Projectile and Minion related code. Uses TerrariaHooks' detours (On.) to simulate a minion target.
