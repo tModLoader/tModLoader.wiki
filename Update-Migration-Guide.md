@@ -5,6 +5,9 @@ This page contains guides for migrating your code to new methods and functionali
 
 - [v2023.08](#v202308)
   - [Extra Jump API](#extra-jump-api)
+  - [Rework `NPCID.Sets.DebuffImmunitySets`](#rework-npcidsetsdebuffimmunitysets)
+  - [Smaller Changes](#smaller-changes-v202308)
+  - [Other v2023.08 Changes](#other-v202308-changes)
 - [v2023.X (1.4.4)](#v2023x-144)
   - [Localization Changes](#localization-changes)
   - [New Vanilla Features](#new-vanilla-features)
@@ -20,7 +23,6 @@ This page contains guides for migrating your code to new methods and functionali
 
 # v2023.08
 > Currently in Preview, coming to Stable on October 1st
-
 
 ### Extra Jump API
 [PR 3552](https://github.com/tModLoader/tModLoader/pull/3552) added a proper API for implementing and modifying extra mid-air jumps.
@@ -48,6 +50,18 @@ The PR's original comment contains snippets for enabling/disabling an extra jump
 * `Player.accFlipper` and `Player.sandStorm` are now properties, so any code that was using them will have to be rebuilt
   * For `Player.accFlipper` in particular, reading `accFlipper` is prohibited; use `Player.GetJumpState(ExtraJump.Flipper).Available` instead
 
+### Rework `NPCID.Sets.DebuffImmunitySets`
+[PR 3453](https://github.com/tModLoader/tModLoader/pull/3453) reworks NPC buff immunities
+
+**Short Summary:**      
+- Replace `NPCID.Sets.DebuffImmunitySets` with `NPCID.Sets.SpecificDebuffImmunity`, `NPCID.Sets.ImmuneToAllBuffs`, and `NPCID.Sets.ImmuneToRegularBuffs` to simplify modder code.
+- Added buff immunity inheritance through the `BuffID.Sets.GrantImmunityWith` set and corresponding methods.
+
+**Porting Notes:** 
+- If your mod has any NPCs or does anything with buff immunity, you'll need to update their buff immunity code. Read the Porting Notes section of [PR 3453](https://github.com/tModLoader/tModLoader/pull/3453).
+- Mods should consider using the new buff immunity inheritance system for buff inheritance compatibility.
+
+<a name="smaller-changes-v202308"></a>
 ### [PR 3770](https://github.com/tModLoader/tModLoader/pull/3770): Rename `(Mod|Global)Projectile.Kill` hook to `OnKill`
 **Short Summary:** `(Mod|Global)Projectile.Kill` renamed to `OnKill` to better match the behavior and other similar hooks.     
 **Porting Notes:** Run tModPorter or rename usages of `(Mod|Global)Projectile.Kill` to `OnKill`
@@ -80,15 +94,6 @@ See [PR 3746](https://github.com/tModLoader/tModLoader/pull/3746) for more detai
 **Porting Notes:** 
 -  tModLoader no longer adds it's own text when a changelog.txt is provided. We recommend adding to your own changelog.txt files based on [ExampleMod's changelog.txt](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/changelog.txt)
 - All 4 fields in the example, such as `{ModVersion}`, are replaced with the info from tModLoader during publishing for convenience.
-
-### [PR 3453](https://github.com/tModLoader/tModLoader/pull/3453): Rework `NPCID.Sets.DebuffImmunitySets`
-**Short Summary:**      
-- Replace `NPCID.Sets.DebuffImmunitySets` with `NPCID.Sets.SpecificDebuffImmunity`, `NPCID.Sets.ImmuneToAllBuffs`, and `NPCID.Sets.ImmuneToRegularBuffs` to simplify modder code.
-- Added buff immunity inheritance through the `BuffID.Sets.GrantImmunityWith` set and corresponding methods.
-
-**Porting Notes:** 
-- If your mod has any NPCs or does anything with buff immunity, you'll need to update their buff immunity code. Read the Porting Notes section of [PR 3453](https://github.com/tModLoader/tModLoader/pull/3453).
-- Mods should consider using the new buff immunity inheritance system for buff inheritance compatibility.
 
 ### [PR 3568](https://github.com/tModLoader/tModLoader/pull/3568): Rubblemaker support
 **Short Summary:** Modders can now add tiles to the [Rubblemaker](https://terraria.wiki.gg/wiki/Rubblemaker)   
