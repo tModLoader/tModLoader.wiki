@@ -291,8 +291,8 @@ https://github.com/tModLoader/tModLoader/assets/4522492/44a205f8-5e32-4330-ab1b-
 
 As a reminder, [this is how it used to act](https://github.com/tModLoader/tModLoader/assets/4522492/6ca23d26-ce33-4089-8f92-fd09b1d4487f).
 
-# Example - Lava Snail Statue Spawn
-See [ExampleCritter.cs (Outdated)](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/NPCs/ExampleCritter.cs) for another IL editing patch example. This example is much trickier as the method we want to patch is very large. The example is well commented and shows a more complex example of instruction targeting. Keep in mind this is for 1.3, and IL editing conventions have changed since then.
+# Example - Lava Frog Statue Spawn
+See [ExampleCritter.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/NPCs/ExampleCritter.cs) for another IL editing patch example. This example is much trickier as the method we want to patch is very large. The example is well commented and shows a more complex example of instruction targeting.
 
 ## Going further
 [Making IL Edits for other mods (Expert)](Patching-Other-Mods-Using-MonoMod)
