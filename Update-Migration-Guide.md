@@ -48,7 +48,6 @@ The PR's original comment contains snippets for enabling/disabling an extra jump
     * Set `Player.blockExtraJumps = true;` for temporary disabling
     * Call `Player.ConsumeAllExtraJumps()` (optionally followed by `Player.StopExtraJumpInProgress()`) for permanent disabling until the player lands
 * `Player.accFlipper` and `Player.sandStorm` are now properties, so any code that was using them will have to be rebuilt
-  * For `Player.accFlipper` in particular, reading `accFlipper` is prohibited; use `Player.GetJumpState(ExtraJump.Flipper).Available` instead
 
 ### Rework `NPCID.Sets.DebuffImmunitySets`
 [PR 3453](https://github.com/tModLoader/tModLoader/pull/3453) reworks NPC buff immunities
