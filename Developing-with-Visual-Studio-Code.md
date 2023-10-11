@@ -6,7 +6,8 @@
 # Prerequisites
 
 ## .NET Coding Pack
-You can install the ".NET Coding Pack" to install "Visual Studio Code", the "C# for Visual Studio Code" extension, and the ".NET 6 SDK" all at once. You can use this even if you installed some of these previously and only need some of the others. To do this, follow the instructions [here](https://code.visualstudio.com/docs/languages/dotnet#_net-coding-pack).
+You can install the ".NET Coding Pack" to install "Visual Studio Code", the "C# Dev Kit" extension, and the ".NET 6 SDK" all at once. You can use this even if you installed some of these previously and only need some of the others. To do this, follow the instructions [here](https://code.visualstudio.com/docs/languages/dotnet#_net-coding-pack).
+
 ## Install Manually
 1. Download [Visual Studio Code](https://code.visualstudio.com/). 
 1. Install Visual Studio Code by running the downloaded installer. Allow the program to run and accept license agreements as you would normally do. The default options should be suitable.
@@ -15,7 +16,7 @@ You can install the ".NET Coding Pack" to install "Visual Studio Code", the "C# 
 1. Install the C# Extension
     1. You should see something similar to the following: [Welcome Page](https://i.imgur.com/YwNh3x6.png)
     1. Click the Extensions button: [Button Location](https://i.imgur.com/fqMhVKd.png)
-    1. Type `c#` into the search bar, click the "C# for Visual Studio Code (powered by OmniSharp)" extension, then click the install button: [Install C# Extension Steps](https://i.imgur.com/tysRolo.png)
+    1. Type `c#` into the search bar, click the "C# Dev Kit" extension, then click the install button: [Install C# Extension Steps](https://i.imgur.com/KYNArmF.png)
     1. Wait for the installation to complete. The output window will show several files being downloaded and installed. These 3 files are about 140 MB total, so this step might take a while depending on your internet speed. After all 3 files are downloaded and installed, it will say "Finished": [Successful Install Output](https://i.imgur.com/qcDMLVe.png) 
 
 # Creating a Mod
