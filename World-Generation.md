@@ -260,10 +260,11 @@ internal static void PlaceOresAtLocation(int x, int y) {
 ```
 
 # Determining a suitable index
-Consult [Vanilla World Generation Passes](https://github.com/tModLoader/tModLoader/wiki/Vanilla-World-Generation-Steps) to find a suitable place to insert your world generation pass. Doing similar code immediately after similar world gen passes is usually a good rule to follow. Some early passes have no regard for multitiles, so avoid placing chests or other multitiles too early. The same concept applies to various terrain shaping methods, as doing such methods too late runs the risk of corrupting already placed multitiles, causing them to break or appear incomplete. 
-Note: Don't group your `FindIndex` calls above your `task.Insert` code. If you do, the indexes could be wrong.
-Here is an example of a potential issue that could be caused by running code at the wrong step. Here we see TileRunner code that has corrupted multitiles, such as doors, chests, and other decorative tiles: 
-![](https://i.imgur.com/TBJgsag.png)    
+Consult [Vanilla World Generation Passes](https://github.com/tModLoader/tModLoader/wiki/Vanilla-World-Generation-Steps) to find a suitable place to insert your world generation pass. Doing similar code immediately after similar world gen passes is usually a good rule to follow. Some early passes have no regard for multitiles, so avoid placing chests or other multitiles too early. The same concept applies to various terrain shaping methods, as doing such methods too late runs the risk of corrupting already placed multitiles, causing them to break or appear incomplete.     
+
+**Note:** Don't group your `FindIndex` calls above your `task.Insert` code. If you do, the indexes could be wrong.
+Here is an example of a potential issue that could be caused by running code at the wrong step. Here we see TileRunner code that has corrupted multitiles, such as doors, chests, and other decorative tiles:     
+![](https://i.imgur.com/TBJgsag.png)      
 
 ## Vanilla World Generation Timeline
 This section lists various important events that happen during world generation that will help you identify a suitable index for general world generation passes:
@@ -282,7 +283,7 @@ We use the `WorldGen.genRand.Next` method to choose a random number. It is impor
 TODO: Center of map, safe zone around spawn, ocean position
 
 ## Depth
-From to to bottom, here are the depths available during worldgen: 0, Worldgen.worldSurfaceLow, Worldgen.worldSurfaceHigh, Worldgen.rockLayerLow, Worldgen.rockLayerHigh, Main.maxTilesY. By adjusting the min and max provided to the `WorldGen.genRand.Next` method, we can tell the game the range of depths that we want our ore to spawn. The following is the copper ore spawning code from the game, it uses 3 separate for loops with differing parameters and loop multipliers to make ore deposits larger and more frequent the deeper you are:
+From to to bottom, here are the depths available during worldgen: `0, Worldgen.worldSurfaceLow, Worldgen.worldSurfaceHigh, Worldgen.rockLayerLow, Worldgen.rockLayerHigh, Main.maxTilesY`. By adjusting the min and max provided to the `WorldGen.genRand.Next` method, we can tell the game the range of depths that we want our ore to spawn. The following is the copper ore spawning code from the game, it uses 3 separate for loops with differing parameters and loop multipliers to make ore deposits larger and more frequent the deeper you are:
 
 ```cs
 for (int i = 0; i < (int)((double)(Main.maxTilesX * Main.maxTilesY) * 6E-05); i++) {
@@ -299,7 +300,7 @@ for (int i = 0; i < (int)((double)(Main.maxTilesX * Main.maxTilesY) * 0.0002); i
 ```
 Note that the distance between `WorldGen.rockLayerLow` and `Main.maxTilesY` is a lot larger than the other 2 ranges, so the distribution of ores isn't as dense as the `* 0.0002` would suggest.
 
-Also note that not all of these values persist into in-game. For example, Worldgen.worldSurfaceLow and Worldgen.worldSurfaceHigh are forgotten, and only Main.worldSurface remains. Main.worldSurface is equal to Worldgen.worldSurfaceHigh + 25.0. Make sure that if you are doing in-game world generation code that you are referenceing variables that are actually loaded, you can check `Terraria.IO.WorldFile.LoadHeader` to double check.
+Also note that not all of these values persist into in-game. For example, `Worldgen.worldSurfaceLow` and `Worldgen.worldSurfaceHigh` are forgotten, and only `Main.worldSurface` remains. `Main.worldSurface` is equal to `Worldgen.worldSurfaceHigh + 25.0`. Make sure that if you are doing in-game world generation code that you are referencing variables that are actually loaded, you can check `Terraria.IO.WorldFile.LoadHeader` to double check.
 
 The underworld is located on the bottom 200 tiles of the map. `Main.maxTilesY - 200` and below will result in underworld coordinates.
 
@@ -307,7 +308,7 @@ The underworld is located on the bottom 200 tiles of the map. `Main.maxTilesY - 
 We can check the existing Tile at random coordinates to determine the biome at the choosen location. For example, if we wanted to place ores only near Snow, we could check for snow tiles:
 ```cs
 Tile tile = Main.tile[x, y];
-if (tile.active() && tile.type == TileID.SnowBlock) {
+if (tile.HasTile && tile.TileType == TileID.SnowBlock) {
     // TileRunner code here
 }
 ```
@@ -317,18 +318,18 @@ When checking conditions like this, it is important to think about whether you w
 `Main.spawnTileX` and `Main.spawnTileY` indicate the default spawn location. Typically `Main.spawnTileX` is somewhere within 5 tiles of `Main.maxTilesX / 2`, but mods can change this. The spawn location is assigned in the "Spawn Point" pass.
 
 ### Dungeon
-`Main.dungeonX` and `Main.dungeonY` point to a tile on the entrance to the dungeon. TODO: `dungeonSide` instructions, info on when dungeonXY are set
-![](https://i.imgur.com/BPxa6A0.png)
+`Main.dungeonX` and `Main.dungeonY` point to a tile on the entrance to the dungeon. TODO: `dungeonSide` instructions, info on when dungeonXY are set.    
+![](https://i.imgur.com/BPxa6A0.png)    
 
 ### Temple
-The Temple location is not stored in the world file, but if you search all tiles for TileID.LihzahrdAltar or the locked door, you might be able to find it, but it is not guaranteed. 
+The Temple location is not stored in the world file, but if you search all tiles for `TileID.LihzahrdAltar` or the locked door, you might be able to find it, but it is not guaranteed. 
 
 TODO: On.makeTemple example
 
 ### Pyramid
 Pyramid coordinates are also not remembered.
 
-TODO: Use reflection to retrieve FieldInfo of local variables captured via closure example. Retrieve PyrX and PyrY. (double check if editing closured vars can modify original captured variable values)
+TODO: Use reflection to retrieve FieldInfo of local variables captured via closure example. Retrieve `PyrX` and `PyrY`. (double check if editing closured vars can modify original captured variable values)
 
 ## Find Surface Location
 To find a surface coordinate, you first choose a random X coordinate, then you start from the top of the world and check all tiles until you find the first solid tile. Here is an example:
@@ -344,7 +345,7 @@ while (y < Main.worldSurface) {
 	y++;
 }
 ```
-In this example, we check against Main.worldSurface to make sure we don't go too deep. This is to ensure that you don't attempt to spawn a surface biome in the middle of a deep pit, for example. 
+In this example, we check against `Main.worldSurface` to make sure we don't go too deep. This is to ensure that you don't attempt to spawn a surface biome in the middle of a deep pit, for example. 
 
 # Common Patterns
 ## Try Until Success
@@ -381,14 +382,14 @@ Sometimes you want to do something to all tiles. For example, changing all Iron 
 for (int i = 0; i < Main.maxTilesX; i++) {
 	for (int j = 0; j < Main.maxTilesY; j++) {
 		Tile tile = Main.tile[i, j];
-		if (tile.type == TileID.Iron)
-			tile.type = (ushort)ModContent.TileType<MyCoolOre>();
+		if (tile.TileType == TileID.Iron)
+			tile.TileType = (ushort)ModContent.TileType<MyCoolOre>();
 	}
 }
 ```
 
 ## Placing Tile Entities
-TODO: Have to manually place since they arne't placed the normal way
+TODO: Have to manually place since they aren't placed the normal way
 
 ## Placing Items in Chests
 After using `PlaceChest` to add a chest to a world, you can add items by accessing the `item` array of the `Chest` object at the location. If using `AddBuriedChest`, the `Chest` or chest index is not returned to the caller, so you can't modify the contents without searching the world for the Chest.
@@ -396,6 +397,8 @@ After using `PlaceChest` to add a chest to a world, you can add items by accessi
 ### Placing Items in New Chest
 The following example shows many approaches to adding items. The important thing to remember is to properly track the current index of the Item slot you are editing. This example adds all the items at the end to simplify this. 
 ```cs
+// Assume x and y tile coordinates already assigned or passed into this method.
+
 // Place the Chest tile, using style 10, which is the Icy Chest style
 int chestIndex = WorldGen.PlaceChest(x, y, style: 10);
 // If the chest successfully places...
@@ -450,12 +453,13 @@ if(chestIndex != -1) {
 ChestItemWorldGen.cs shows an example of placing a single item in a chest placed by other code. [Place some items in Frozen Chests](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Common/Systems/ChestItemWorldGen.cs#L16). You can also use techniques shown above if you want to place multiple items, you just need to make sure to follow the logic to find an empty item slot in Chest so you don't overwrite the existing items.
 
 ## Liquids
-Liquids are stored in the Tile object coexisting with the actual tile, if it exists.
+Liquids are stored in the Tile struct coexisting with the actual tile, if it exists.
 
 Many of the large-scale terrain methods have parameters that optionally place water in the resulting terrain. For example, `Worlgen.digTunnel` has a `wet` parameter that will fill the hole with some water after digging it. Look for similar parameters in other methods. To manually place a single tile of water, you can set the liquid type and liquid amount at that Tile by writing:
 ```cs
-Main.tile[i,j].liquid = 255;
-Main.tile[i,j].liquidType(Tile.Liquid_Water);
+Tile tile = Main.tile[x, y];
+tile.LiquidAmount = 255;
+tile.LiquidType = LiquidID.Water;
 ```
 
 # In-Game/Multiplayer considerations
@@ -585,7 +589,7 @@ Dust.QuickBox(new Vector2(x, y) * 16, new Vector2(x + 20, y + 10) * 16, 20, Colo
 
 ### Custom
 The `Actions.Custom` `GenAction` allows arbitrary code to execute. Most of the typical things you'd like to do with GenActions are already covered by existing classes, but one example of using this is spawning dust:
-```
+```cs
 new Actions.Custom((i, j, args) => { Dust.QuickDust(new Point(i, j), Color.Red); return true; }),
 ```
 
@@ -607,9 +611,9 @@ public class ActionRope : GenAction
 	public override bool Apply(Point origin, int x, int y, params object[] args) {
 		int num = GenBase._random.Next(_minLength, _maxLength + 1);
 		int i;
-		for (i = 0; i < num && !GenBase._tiles[x, y + i].active(); i++) {
-			GenBase._tiles[x, y + i].type = (ushort)_vineId;
-			GenBase._tiles[x, y + i].active(active: true);
+		for (i = 0; i < num && !GenBase._tiles[x, y + i].HasTile; i++) {
+			GenBase._tiles[x, y + i].TileType = (ushort)_vineId;
+			GenBase._tiles[x, y + i].HasTile = true;
 		}
 
 		if (i > 0)
@@ -812,13 +816,13 @@ TODO: Explain how to place a TileEntity in code, since PlaceTile won't automatic
 
 
 ## StructureMap
-During world generation, the game uses StructureMap, accessed through `Worldgen.structures`, to track important world generation features to prevent overlap. The StructureMap is basically a collection of Rectangles indicating areas in the world that are occupied by world generation features that should not be interfered with. If you are spawning something important, you might want to add to StructureMap via the `Worldgen.structures.AddProtectedStructure` method to tell other world generation passes to avoid the area. StructureMap is cooperative, if you are placing structures, it would be a good idea to check with the `Worldgen.structures.CanPlace` structure prior to placing a structure at a coordinate. Some structures vanilla places in StructureMap include Hives, Enchanted Sword Altars, and Cabins. StructureMap doesn't have to be used for all structures, as biomes interacting with each other is interesting. Use StructureMap for structures that shouldn't interact and check StructureMap before doing destructive operations in late passes.
+During world generation, the game uses `StructureMap`, accessed through `GenVars.structures`, to track important world generation features to prevent overlap. The `StructureMap` is basically a collection of Rectangles indicating areas in the world that are occupied by world generation features that should not be interfered with. If you are spawning something important, you might want to add to StructureMap via the `GenVars.structures.AddProtectedStructure` method to tell other world generation passes to avoid the area. StructureMap is cooperative, if you are placing structures, it would be a good idea to check with the `GenVars.structures.CanPlace` structure prior to placing a structure at a coordinate. Some structures vanilla places in StructureMap include Hives, Enchanted Sword Altars, and Cabins. StructureMap doesn't have to be used for all structures, as biomes interacting with each other is interesting. Use StructureMap for structures that shouldn't interact and check StructureMap before doing destructive operations in late passes.
 
 This image shows entries in StructureMap highlighted in green.
 ![](https://i.imgur.com/1vZGkcs.png)
 
 ## TileID.Sets.GeneralPlacementTiles
-When code is checking `Worldgen.structures.CanPlace`, CanPlace will additionally search the area for tiles that are false in `GeneralPlacementTiles`. Setting a TileID to false in GeneralPlacementTiles will prevent structures that obey the StructureMap from attempting to place over it. 
+When code is checking `GenVars.structures.CanPlace`, CanPlace will additionally search the area for tiles that are false in `GeneralPlacementTiles`. Setting a TileID to false in GeneralPlacementTiles will prevent structures that obey the StructureMap from attempting to place over it. 
 
 ## TileID.Sets.CanBeClearedDuringGeneration
 This code affect terrain methods like Cavinator and TileRunner. Tiles marked false in this array will survive those operations. 
