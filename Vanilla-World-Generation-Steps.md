@@ -69,7 +69,6 @@ Here is an image album of the same steps that highlight what each step does: htt
 |  Waterfalls     |
 |  Ice     |
 |  Wall Variety     |
-|  Traps     |
 |  Life Crystals     |
 |  Statues     |
 |  Buried Chests     |
