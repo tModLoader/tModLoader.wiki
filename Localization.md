@@ -245,7 +245,20 @@ Note that modded translation keys do not follow the same key pattern as Terraria
 
 ### Scope Simplification
 
-If substitution keys share a scope with the value for a localization key they are being used in, the substitution key can be simplified. For example, in [ExampleMod's localization files](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson), the value of the `Mods.ExampleMod.ExamplePetItem.DisplayName` key is set to `"{$Common.PaperAirplane}"`. In this case, the game knows to check for keys within the current scope resulting in the value of the key `Mods.ExampleMod.Common.PaperAirplane` being found and substituted in. Using this technique, for example, `Mods.ModName` can be omitted from substitution keys.
+If substitution keys share a scope with the value for a localization key they are being used in, the substitution key can be simplified. For example, in [ExampleMod's localization files](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson), the value of the `Mods.ExampleMod.Items.ExamplePetItem.DisplayName` key is set to `"{$Common.PaperAirplane}"`. In this case, the game knows to check for keys within the current scope resulting in the value of the key `Mods.ExampleMod.Common.PaperAirplane` being found and substituted in. Using this technique, for example, `Mods.ModName` can be omitted from substitution keys. More text of the substitution key can be omitted the more it matches the key of the value that it is being used in.
+
+<details><summary>Expand for detailed logic</summary><blockquote>
+
+The substitution key is appended to the current key, then the current key without the last postfix, and so on until an existing key is found.    
+
+Key: `Mods.ExampleMod.Items.ExamplePetItem.DisplayName`    
+Value: `Common.PaperAirplane`    
+`Mods.ExampleMod.Items.ExamplePetItem.DisplayName.Common.PaperAirplane` key checked, it does not exist.    
+`Mods.ExampleMod.Items.ExamplePetItem.Common.PaperAirplane` key checked, it does not exist.    
+`Mods.ExampleMod.Items.Common.PaperAirplane` key checked, it does not exist.    
+`Mods.ExampleMod.Common.PaperAirplane` key checked, it does exist, so it is used in the substitution.    
+
+</blockquote></details>
 
 ### Overriding Content Localization Keys
 If many items in your mod share a common translation, you can have them all point to the same translation key. To do this, override the property and return the result of `Language.GetOrRegister` using the translation key you wish to use:
