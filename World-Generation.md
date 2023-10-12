@@ -7,6 +7,7 @@ World generation is a fairly complex topic, and a good understanding of many top
 * [Terminology](#terminology)
 * [Prerequisite Knowledge](#prerequisite-knowledge)
 * [Debugging World Generation](#debugging-world-generation)
+* [Testing Complete Passes](#testing-complete-passes)
 * [Code Setup](#code-setup)
 * [Determining a suitable index](#determining-a-suitable-index)
 * [Determining a starting location](#determining-a-starting-location)
