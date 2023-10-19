@@ -63,6 +63,9 @@ else {
 
 _**Why: Balance between good visual separation and keeping code on-screen when Terraria is full of small control flow statements.**_
 
+### File Scoped Namespaces
+[File Scoped Namespaces](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/proposals/csharp-10.0/file-scoped-namespaces) is a relatively new C# language feature. As such, we will hold off on using it in learning resources until it's usage becomes more widespread. We use it in tModLoader, but do **not** use it in ExampleMod. 
+
 ## Comments
 Short comments about a single line should go on the same line.
 ```cs
