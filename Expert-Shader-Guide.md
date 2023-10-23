@@ -19,29 +19,29 @@ An important thing to understand about shaders is that they're not executed just
 
 Because Terraria doesn't contain any 3D models (sort of), it doesn't use any vertex shaders. It does use pixel shaders, which can be broadly divided into three groups:
 
-1. Armour shaders*: primarily consists of player dyes, but also contains some miscellaneous effects such as (part of) the Pillar force field and the water shader.
+1. Armor shaders*: primarily consists of player dyes, but also contains some miscellaneous effects such as (part of) the Pillar force field and the water shader.
 2. Screen shaders: consists of screen filters, such as the Celestial Invasion and Blood Moon tints.
 3. Tile shaders: consists of tile paints.
 
-_* Internally, these are known as Pixel Shaders, but to avoid confusion with the containing set I refer to these as Armour Shaders instead._
+_* Internally, these are known as Pixel Shaders, but to avoid confusion with the containing set I refer to these as Armor Shaders instead._
 
-Implementing your own tile shaders is rather complex, and in my personal opinion shouldn't be done to begin with unless you know Terraria's engine (and more importantly, its limitations) inside out, so you'll be limited to making armour shaders and screen shaders. There is a fundamental difference between how these two shaders work, as well as their parameters, but their basic structure remains the same.
+Implementing your own tile shaders is rather complex, and in my personal opinion shouldn't be done to begin with unless you know Terraria's engine (and more importantly, its limitations) inside out, so you'll be limited to making armor shaders and screen shaders. There is a fundamental difference between how these two shaders work, as well as their parameters, but their basic structure remains the same.
 
 ## Shader structure
 
-Terraria shaders consists of three parts: parameters, passes and techniques. Passes and techniques aren't really used to their full capability, so all you really need to know that for the purposes of writing shaders for Terraria, a pass is a single function that modifies the pixel output, and all passes are contained within a technique. If we take the vanilla dyes as an example, every dye uses a pass to change the appearance of an armour piece, accessory or mount, and all of these passes are contained within a single technique.
+Terraria shaders consists of three parts: parameters, passes and techniques. Passes and techniques aren't really used to their full capability, so all you really need to know that for the purposes of writing shaders for Terraria, a pass is a single function that modifies the pixel output, and all passes are contained within a technique. If we take the vanilla dyes as an example, every dye uses a pass to change the appearance of an armor piece, accessory or mount, and all of these passes are contained within a single technique.
 
-A parameter is information passed from outside (i.e. Terraria) into the shader, such as the color the shader should use. It allows you to make multiple effects from a single pass (all basic color dyes use the same pass, just with a different color parameter). When you create your own shader and want to use Terraria's pre-existing shader system (which you should), your shader needs to contain all the parameters the default shaders does: if not, Terraria will attempt to set parameters that don't exist, causing a crash. Armour shaders and screen shaders do not use the same set of parameters, so they will be discussed individually in their respective chapters.
+A parameter is information passed from outside (i.e. Terraria) into the shader, such as the color the shader should use. It allows you to make multiple effects from a single pass (all basic color dyes use the same pass, just with a different color parameter). When you create your own shader and want to use Terraria's pre-existing shader system (which you should), your shader needs to contain all the parameters the default shaders does: if not, Terraria will attempt to set parameters that don't exist, causing a crash. Armor shaders and screen shaders do not use the same set of parameters, so they will be discussed individually in their respective chapters.
 
-You can find blank examples of both armour and screen shaders attached to the bottom of this post.
+You can find blank examples of both armor and screen shaders attached to the bottom of this post.
 
-## Armour shaders
+## Armor shaders
 
 ![Rising Dye](https://i.imgur.com/bCz7fFb.gif)
 
-Terraria's armour shaders modify how a specific texture is drawn. The most obvious example of this are the various dyes that can be applied to armour pieces, accessories and mounts, however they can also be used to apply entirely shaded visuals to blank textures (think of the Pillar's force field: that is entirely a shader).
+Terraria's armor shaders modify how a specific texture is drawn. The most obvious example of this are the various dyes that can be applied to armor pieces, accessories and mounts, however they can also be used to apply entirely shaded visuals to blank textures (think of the Pillar's force field: that is entirely a shader).
 
-The parameters of the armour shader are as follows:
+The parameters of the armor shader are as follows:
 
 ```hlsl
 sampler uImage0 : register(s0); // The texture that you are currently drawing.
@@ -66,7 +66,7 @@ float2 uImageSize1;
 
 Terraria's screen shaders modify the contents of the entire screen rather than a specific texture. The most common application of screen shaders is to give the screen a certain tint, but they can be used for other effects as well, such as distortion effects, overlays or simply turning the screen upside down, if for whatever reason you'd want to do that. Screen shaders should not be confused with custom skies, such as the meteors that fall in the background at a Solar Pillar: those have nothing to do with shaders, and are not covered in this guide.
 
-Screen shaders are significantly more complex than pixel shaders, so unless you're trying to do something very simple like tinting the screen, I advise you to start with armour shaders first. This guide doesn't contain any examples of screen shaders because most of the information about armour shaders carries over.
+Screen shaders are significantly more complex than pixel shaders, so unless you're trying to do something very simple like tinting the screen, I advise you to start with armor shaders first. This guide doesn't contain any examples of screen shaders because most of the information about armor shaders carries over.
 
 The parameters of the screen shader are as follows:
 
@@ -102,7 +102,7 @@ Now this is all fine and dandy, but how do you actually go about writing a shade
 
 To start of with, a shader file in XNA (the framework Terraria uses) has the extension `.fx`. Apart from that, it works like any other text file, so you don't need any special software to start writing shaders.
 
-Let's start with some armour shaders. To start off, let's write the absolute smallest working shader possible.
+Let's start with some armor shaders. To start off, let's write the absolute smallest working shader possible.
 
 ```hlsl
 sampler uImage0 : register(s0);
@@ -281,7 +281,7 @@ float4 ArmorVerticalGradient(float4 sampleColor : COLOR0, float2 coords : TEXCOO
 
 Hm, that doesn't look right. If you look very closely, you might be able to see that the bottom of the robe is getting slightly brighter, but surely it should be fully bright at that point? What's going on?
 
-The problem here is that coordinates are relative to the texture you are drawing, not the frame you are drawing. As you might know, every armour set in Terraria is twenty frames long, so the y-coordinate at the end of our first frame is only 0.05, rather than 1. This is especially evident once you look at a walk cycle:
+The problem here is that coordinates are relative to the texture you are drawing, not the frame you are drawing. As you might know, every armor set in Terraria is twenty frames long, so the y-coordinate at the end of our first frame is only 0.05, rather than 1. This is especially evident once you look at a walk cycle:
 
 ![Gradient vertical bad anim](https://i.imgur.com/pZuvvF8.gif)
 
@@ -446,7 +446,7 @@ public class MyMod : Mod
             // First, you load in your shader file.
             // You'll have to do this regardless of what kind of shader it is,
             // and you'll have to do it for every shader file.
-            // This example assumes you have both armour and screen shaders.
+            // This example assumes you have both armor and screen shaders.
 
             Ref<Effect> dyeRef = new Ref<Effect>(this.GetEffect("Effects/MyDyes"));
             Ref<Effect> specialRef = new Ref<Effect>(this.GetEffect("Effects/MySpecials"));
@@ -511,7 +511,7 @@ That's all I have to say. If you have any questions about anything in this threa
 
 ***
 
-_Armour shader template_
+_Armor shader template_
 ```cs
 sampler uImage0 : register(s0);
 sampler uImage1 : register(s1);
