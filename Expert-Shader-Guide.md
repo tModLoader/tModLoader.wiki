@@ -58,6 +58,9 @@ float uDirection;
 float3 uLightSource; // Used for reflective dyes.
 float2 uImageSize0;
 float2 uImageSize1;
+float2 uTargetPosition;
+float4 uLegacyArmorSourceRect;
+float2 uLegacyArmorSheetSize;
 ```
 
 ## Screen shaders
@@ -119,6 +122,9 @@ float uDirection;
 float3 uLightSource;
 float2 uImageSize0;
 float2 uImageSize1;
+float2 uTargetPosition;
+float4 uLegacyArmorSourceRect;
+float2 uLegacyArmorSheetSize;
     
 float4 ArmorBasic(float4 sampleColor : COLOR0) : COLOR0
 {
@@ -424,59 +430,61 @@ A additional option is to use the Modders Toolkit Shader Tool. The Shader tool a
 
 # Using your shader
 
-How to use your shader largely depends on what kind of shader it is, but first and foremost you'll have to load them first. You do this in the Load function of your Mod:
+How to use your shader largely depends on what kind of shader it is, but first and foremost you'll have to load them first. You do this in the `Load` function of your `Mod`:
 ```cs
 using Microsoft.Xna.Framework.Graphics;
 using Terraria.Graphics.Effects;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
+using ReLogic.Content;
+using Terraria;
 
 public class MyMod : Mod
 {
-    // stuff...
+	// stuff...
 
-    public override void Load()
-    {
-    
-        // All of this loading needs to be client-side.
-   
-        if (Main.netMode != NetmodeID.Server)
-        {
-            // First, you load in your shader file.
-            // You'll have to do this regardless of what kind of shader it is,
-            // and you'll have to do it for every shader file.
-            // This example assumes you have both armor and screen shaders.
+	public override void Load() {
 
-            Ref<Effect> dyeRef = new Ref<Effect>(this.GetEffect("Effects/MyDyes"));
-            Ref<Effect> specialRef = new Ref<Effect>(this.GetEffect("Effects/MySpecials"));
-            Ref<Effect> filterRef = new Ref<Effect>(this.GetEffect("Effects/MyFilters"));
+		// All of this loading needs to be client-side.
 
-            // To add a dye, simply add this for every dye you want to add.
-            // "PassName" should correspond to the name of your pass within the *technique*,
-            // so if you get an error here, make sure you've spelled it right across your effect file.
+		if (Main.netMode != NetmodeID.Server) {
+			// First, you load in your shader file.
+			// You'll have to do this regardless of what kind of shader it is,
+			// and you'll have to do it for every shader file.
+			// This example assumes you have both armor and screen shaders.
 
-            GameShaders.Armor.BindShader(ModContent.ItemType<MyDyeItem>(), new ArmorShaderData(dyeRef, "PassName"));
+			Ref<Effect> dyeRef = new Ref<Effect>(this.Assets.Request<Effect>("Effects/MyDyes", AssetRequestMode.ImmediateLoad).Value);
+			Ref<Effect> specialRef = new Ref<Effect>(this.Assets.Request<Effect>("Effects/MySpecials", AssetRequestMode.ImmediateLoad).Value)));
+			Ref<Effect> filterRef = new Ref<Effect>(this.Assets.Request<Effect>("Effects/MyFilters", AssetRequestMode.ImmediateLoad).Value)));
 
-            // If your dye takes specific parameters such as color, you can append them after binding the shader.
-            // IntelliSense should be able to help you out here.   
+			// To add a dye, simply add this for every dye you want to add.
+			// "PassName" should correspond to the name of your pass within the *technique*,
+			// so if you get an error here, make sure you've spelled it right across your effect file.
 
-            GameShaders.Armor.BindShader(ModContent.ItemType<MyColorDyeItem>(), new ArmorShaderData(dyeRef, "ColorPass")).UseColor(1.5f, 0.15f, 0f);
-            GameShaders.Armor.BindShader(ModContent.ItemType<MyNoiseDyeItem>(), new ArmorShaderData(dyeRef, "NoisePass")).UseImage("Images/Misc/noise"); // Uses the default Terraria noise map.
+			GameShaders.Armor.BindShader(ModContent.ItemType<MyDyeItem>(), new ArmorShaderData(dyeRef, "PassName"));
 
-            // To bind a miscellaneous, non-filter effect, use this.
-            // If you're actually using this, you probably already know what you're doing anyway.
-    
-            GameShaders.Misc["EffectName"] = new MiscShaderData(specialref, "PassName");
-    
-            // To bind a screen shader, use this.
-            // EffectPriority should be set to whatever you think is reasonable.   
-    
-            Filters.Scene["FilterName"] = new Filter(new ScreenShaderData(filterRef, "PassName"), EffectPriority.Medium);
-        }
-    }
+			// If your dye takes specific parameters such as color, you can append them after binding the shader.
+			// IntelliSense should be able to help you out here.   
+
+			GameShaders.Armor.BindShader(ModContent.ItemType<MyColorDyeItem>(), new ArmorShaderData(dyeRef, "ColorPass")).UseColor(1.5f, 0.15f, 0f);
+			GameShaders.Armor.BindShader(ModContent.ItemType<MyNoiseDyeItem>(), new ArmorShaderData(dyeRef, "NoisePass")).UseImage("Images/Misc/noise"); // Uses the default Terraria noise map.
+
+			// To bind a miscellaneous, non-filter effect, use this.
+			// If you're actually using this, you probably already know what you're doing anyway.
+
+			GameShaders.Misc["EffectName"] = new MiscShaderData(specialRef, "PassName");
+
+			// To bind a screen shader, use this.
+			// EffectPriority should be set to whatever you think is reasonable.   
+
+			Filters.Scene["FilterName"] = new Filter(new ScreenShaderData(filterRef, "PassName"), EffectPriority.Medium);
+		}
+	}
 }
 ```
+You can also load your shader in the loading methods of your content or `ModSystem` classes. For example, [ExampleDye.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/ExampleDye.cs) shows loading the dye shader and binding it to the dye item all within the dye's `ModItem` class. It is much preferred to keep the shader loading code in the class that will use it. Also note the slight difference in syntax, `Mod.Assets.Request` is used instead of `this.Assets.Request`.
+
 For dyes, this is entirely sufficient: equipping your dye item will show the dye. Simple, right? For filters, you'll have to activate them when appropriate. Activating (and deactivating) a filter is very simple:
 ```cs
 if (Main.netMode != NetmodeID.Server) // This all needs to happen client-side!
@@ -527,6 +535,9 @@ float uDirection;
 float3 uLightSource;
 float2 uImageSize0;
 float2 uImageSize1;
+float2 uTargetPosition;
+float4 uLegacyArmorSourceRect;
+float2 uLegacyArmorSheetSize;
 
 float4 ArmorMyShader(float4 sampleColor : COLOR0, float2 coords : TEXCOORD0) : COLOR0
 {
