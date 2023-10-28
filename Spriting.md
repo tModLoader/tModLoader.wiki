@@ -96,5 +96,5 @@ Here we will make a sprite for a sword. First, I'll look at a similar vanilla sw
 
 # Making Good Pixel Art
 
-This guide has focused on the technical details of how sprites are structured and how to integrate them into your mod. If you find making sprites difficult, it may be worth finding an artist friend to collaborate with. If, however, you want to further develop your artistic skills, there are many learning resources on the internet to guide you. Joining the [tModLoader Discord server](https://tmodloader.net/discord) and visiting the `#spriting` channel is a great way to get advice and feedback from other spriters. Here are some links to other learning resources:
+This guide has focused on the technical details of how sprites are structured and how to integrate them into your mod. If you find making sprites difficult, it may be worth finding an artist friend to collaborate with. If, however, you want to further develop your artistic skills, there are many learning resources on the internet to guide you. Joining the [tModLoader Discord server](https://discord.gg/tmodloader) and visiting the `#spriting` channel is a great way to get advice and feedback from other spriters. Here are some links to other learning resources:
 * [The Ultimate Pixel Art Tutorial (Video)](https://www.youtube.com/watch?v=lfR7Qj04-UA)

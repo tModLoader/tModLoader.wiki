@@ -119,4 +119,4 @@ ___
 4. Run `git stash pop`
 
 ## Further online assistance
-If you would like to contact us or tModLoader users, it's best to join our [Discord server](https://tmodloader.net/discord). Discord is a chat and voice application.
+If you would like to contact us or tModLoader users, it's best to join our [Discord server](https://discord.gg/tmodloader). Discord is a chat and voice application.
