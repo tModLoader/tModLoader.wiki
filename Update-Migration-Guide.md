@@ -3,6 +3,7 @@ This page contains guides for migrating your code to new methods and functionali
 <!-- Generated with https://luciopaiva.com/markdown-toc/ -->
 # Table of contents
 
+- [v2023.09](#v202309)
 - [v2023.08](#v202308)
   - [Extra Jump API](#extra-jump-api)
   - [Rework `NPCID.Sets.DebuffImmunitySets`](#rework-npcidsetsdebuffimmunitysets)
@@ -21,8 +22,23 @@ This page contains guides for migrating your code to new methods and functionali
     - [Max Health and Mana Manipulation API](#max-health-and-mana-manipulation-api)
   - [Smaller Changes](#smaller-changes)
 
+# v2023.09
+
+### [Fix 3825](https://github.com/tModLoader/tModLoader/commit/89d407f518804819abd363bb939ba990c56f9758): TileDrawing.IsVisible(tile) now public
+**Short Summary:** 
+* Terraria 1.4.4 added echo tiles and coating, but ExampleMod and other mods have not adapted their code.
+* Many mods using `ModTile.PostDraw` will erroneously draw torch flames and spawn dust when the tile is invisible.
+* Made `TileDrawing.IsVisible(tile)` method public, updated ExampleMod to use.
+
+### [PR 3750](https://github.com/tModLoader/tModLoader/pull/3750): ModConfig.AcceptClientChanges parameters changed. 
+**Short Summary:** `string` parameter replaced with `NetworkText` parameter for better localization support.
+
+### [PR 3684](https://github.com/tModLoader/tModLoader/pull/3684): `TileID.Sets.CanPlaceNextToNonSolidTile` added
+**Short Summary:** 
+* New `TileID.Sets.CanPlaceNextToNonSolidTile[]` which allows players to place tiles next to non-solid tiles.
+* Allows for the same placement behavior of Cobwebs, Coin Piles, Living Fire Blocks, Smoke Blocks, and Bubble Blocks.
+
 # v2023.08
-> Currently in Preview, coming to Stable on October 1st
 
 ### Extra Jump API
 [PR 3552](https://github.com/tModLoader/tModLoader/pull/3552) added a proper API for implementing and modifying extra mid-air jumps.
