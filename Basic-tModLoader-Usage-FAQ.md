@@ -511,7 +511,11 @@ There are many things you should try:
     * Disable animated avatars in Friends List settings
     * Disable the steam overlay in In-Game settings
     * Launch Steam in "compact mode" [(Tutorial here)](https://techverse.net/how-to-enable-small-mode-on-steam/)
-6. Come to [tModLoader Discord Support](#discord-support).
+6. Try Host&Play instead of singleplayer. 
+7. Try Lighting overhaul mods to see if one better uses your computer resources.
+8. Try Optimizerarria resouce pack from Terraria Workshop
+9. Try reducing Graphics: Disable waves, Disable Backgrounds, quality Low
+10. Come to [tModLoader Discord Support](#discord-support).
 
 ### Ghost Mouse 
 If your mouse is invisible and still highlights buttons, you might be running into an issue with "Monect Virtual Controller". If your `client.log` has "Monect Virtual Controller" in it, follow [these steps](https://community.monect.com/d/39-fuk-monect-hid-device) to uninstall that. Plugging in a separate controller has also been reported to fix this problem if you don't have "Monect Virtual Controller".
