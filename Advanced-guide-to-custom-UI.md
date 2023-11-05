@@ -305,18 +305,20 @@ private void OnButtonClick(UIMouseEvent evt, UIElement listeningElement) {
 ```
 
 ### Events
-There are many events like OnClick, here is a list of them:
+There are many events like OnLeftClick, here is a list of them:
 ```cs
-public event UIElement.MouseEvent OnMouseDown;
-public event UIElement.MouseEvent OnMouseUp;
-public event UIElement.MouseEvent OnClick;
-public event UIElement.MouseEvent OnMouseOver;
-public event UIElement.MouseEvent OnMouseOut;
-public event UIElement.MouseEvent OnDoubleClick;
+public event UIElement.MouseEvent OnLeftMouseDown;
+public event UIElement.MouseEvent OnLeftMouseUp;
+public event UIElement.MouseEvent OnLeftClick;
+public event UIElement.MouseEvent OnLeftDoubleClick;
 public event UIElement.MouseEvent OnRightMouseDown;
 public event UIElement.MouseEvent OnRightMouseUp;
 public event UIElement.MouseEvent OnRightClick;
 public event UIElement.MouseEvent OnRightDoubleClick;
+public event UIElement.MouseEvent OnMouseOver;
+public event UIElement.MouseEvent OnMouseOut;
+public event UIElement.ElementEvent OnUpdate;
+public event UIElement.ScrollWheelEvent OnScrollWheel;
 public event UIElement.MouseEvent OnMiddleMouseDown;
 public event UIElement.MouseEvent OnMiddleMouseUp;
 public event UIElement.MouseEvent OnMiddleClick;
@@ -329,8 +331,40 @@ public event UIElement.MouseEvent OnXButton2MouseDown;
 public event UIElement.MouseEvent OnXButton2MouseUp;
 public event UIElement.MouseEvent OnXButton2Click;
 public event UIElement.MouseEvent OnXButton2DoubleClick;
-public event UIElement.ScrollWheelEvent OnScrollWheel;
-public event UIElement.ElementEvent OnUpdate;
+```
+
+### Preventing mouse clicks from using selected item
+By default, UI won't prevent mouse clicks from causing the player to use their currently selected item. To implement this behavior, the `Player.mouseInterface` bool must be set to true. This should be done in a `DrawSelf` method. The logic should be applied to the lowest parent that makes sense. Do not apply this to the UIState itself since UIState covers the whole screen, but rather apply it to the panels or containers added to the UIState.
+
+```cs
+protected override void DrawSelf(SpriteBatch spriteBatch) {
+    base.DrawSelf(spriteBatch);
+    // If this code is in the panel or container element, check it directly
+    if (ContainsPoint(Main.MouseScreen)) {
+        Main.LocalPlayer.mouseInterface = true;
+    }
+    // Otherwise, we can check a child element instead
+    if (panel.ContainsPoint(Main.MouseScreen)) {
+        Main.LocalPlayer.mouseInterface = true;
+    }
+}
+```
+
+### Preventing scroll wheel from shifting selected Hotbar item
+By default, UI won't prevent the scroll wheel from shifting the selected Hotbar item. To implement this behavior, the `Terraria.GameInput.PlayerInput.LockVanillaMouseScroll` method should be called. This should be done in a `DrawSelf` method. The logic should be applied to the lowest parent that makes sense. Do not apply this to the UIState itself since UIState covers the whole screen, but rather apply it to the scrollable lists or panels added to the UIState or other containers.
+
+```cs
+protected override void DrawSelf(SpriteBatch spriteBatch) {
+    base.DrawSelf(spriteBatch);
+    // If this code is in the scrollable element, check it directly
+    if (IsMouseHovering) {
+        PlayerInput.LockVanillaMouseScroll("MyMod/ScrollListA"); // The passed in string can be anything.
+    }
+    // Otherwise, we can check a child element instead
+    if (list.IsMouseHovering) {
+        PlayerInput.LockVanillaMouseScroll("MyMod/ScrollListB"); // The passed in string can be anything.
+    }
+}
 ```
 
 # Tooltip on hover
