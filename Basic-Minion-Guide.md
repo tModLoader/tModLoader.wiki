@@ -184,7 +184,7 @@ NOTE: In 1.4, you can simply use Minion_FindTargetInRange in most cases
 ```
 int startAttackRange = 700f;
 int attackTarget = -1;
-Minion_FindTargetInRange(startAttackRange, ref attackTarget, false);
+Projectile.Minion_FindTargetInRange(startAttackRange, ref attackTarget, false);
 ```
 
 Your minion wants to attack things, so it needs to know what to attack and most importantly, what not to attack.
