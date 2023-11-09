@@ -111,7 +111,8 @@ On 1.4, if the folder contains a 'Build' folder, you will need to remove this in
             * Mac: `tModLoader.app/Contents/MacOS/osx/libsteam_api.dylib` and `tModLoader.app/Contents/MacOS/osx/CSteamworks`
 5.  [1.4 ONLY] GoG users will need to install Steam if they haven't already. Our Mod Browser uses some of the steam install files to facilitate accessing the Steam Workshop. You should NOT need an account/be logged in for this to work.
    1. Special Note for Linux: If your steam installation is not recognized (Error "unable to access steam workshop"), try uninstalling it and reinstalling Steam from the APT repositories via the terminal
-6. Done. You can now make a desktop shortcut for tModLoader and launch tModLoader from that. (The file `start-tModLoader.bat` launches the game, that is what you could make a shortcut to.)
+6. [Linux/Mac only] Make `start-tModLoader.sh`, `start-tModLoaderServer.sh`, and `start-tModLoader-FamilyShare.sh` executable. You can do this in the file properties or by running the `chmod +x start-tModLoader.sh` command in a terminal while in the destination install directory (do the same for the other 2 filenames).
+7. Done. You can now make a desktop shortcut for tModLoader and launch tModLoader from that. (The file `start-tModLoader.bat` launches the game, that is what you could make a shortcut to.)
 
 Tip: Here is an easy way to find where your Terraria files are located: ([video example](https://github.com/tModLoader/tModLoader/assets/4522492/c49b8252-b48a-4cdd-b4cb-b032a22fa812))
 
@@ -124,6 +125,8 @@ Windows 1.3 only: If the game doesn't launch at all, you might not have .NET 4.5
 1. [Microsoft .NET Framework 4.5](https://www.microsoft.com/en-us/download/details.aspx?id=30653)
 2. [Microsoft XNA Framework Redistributable 4.0](https://www.microsoft.com/en-us/download/details.aspx?id=20914)
 
+Linux/Mac: When launching from Steam, Steam shows the game launching and then the button goes right back to "Play": This is most likely caused by not making the `.sh` files executable. Revisit step 6 of the [manual install instructions](https://github.com/tModLoader/tModLoader/wiki/tModLoader-guide-for-players#manual-installation) above.
+
 ### How to uninstall?
 
 1. Open Steam, go to your game library section and locate Terraria.
@@ -133,7 +136,11 @@ Windows 1.3 only: If the game doesn't launch at all, you might not have .NET 4.5
 If you use GOG, simply delete the tModLoader folder you made before. Your worlds and players will be saved.
 
 ## Downgrade tModLoader
-1.4 tModLoader updates every month. Sometimes a mod you are using fails to update in a timely manner and will cease to work with the latest tModLoader 1.4 release. Other times a rare bug affecting your setup might manifest that was not caught. You can manually downgrade if this is the case. To manually downgrade, find the latest release for the version you used to use on **[releases](https://github.com/tModLoader/tModLoader/releases)** page and download it. It is a `tModLoader.zip` file. To easily find the latest release from the previous update, type "stable" into the search bar and press enter. This will filter out all the "preview" releases. Scroll down to find the release you need. For example, if you launch tModLoader and it recently updated to `v2022.06+` and it stopped working with an important mod, you can find the latest `v2022.05+` stable release and download it. After downloading, open up the tModLoader install directory and delete all the files. Make sure you are in the install folder and not the saves folder. To find the install directory, right click on tModLoader, click `Manage`, then `Browse Local Files`. This [video](https://github.com/tModLoader/tModLoader/assets/4522492/c49b8252-b48a-4cdd-b4cb-b032a22fa812) shows that process. After deleting the original files, you can take the files from the .zip you downloaded and put them in the install folder. This [video](https://github.com/tModLoader/tModLoader/assets/4522492/fd4fca84-725f-4b97-862d-8f659fc3abdb) shows this process. Once you know the outdated mod updated, you can delete all files in the install directory and use steam to verify game integrity to upgrade back to the current tModLoader release.  
+1.4 tModLoader updates every month. Sometimes a mod you are using fails to update in a timely manner and will cease to work with the latest tModLoader 1.4 release. Other times a rare bug affecting your setup might manifest that was not caught. You can manually downgrade if this is the case. To manually downgrade, find the latest release for the version you used to use on **[releases](https://github.com/tModLoader/tModLoader/releases)** page and download it. It is a `tModLoader.zip` file. To easily find the latest release from the previous update, type "stable" into the search bar and press enter. This will filter out all the "preview" releases. Scroll down to find the release you need. For example, if you launch tModLoader and it recently updated to `v2022.06+` and it stopped working with an important mod, you can find the latest `v2022.05+` stable release and download it. 
+
+After downloading, open up the tModLoader install directory and delete all the files. Make sure you are in the install folder and not the saves folder. To find the install directory, right click on tModLoader, click `Manage`, then `Browse Local Files`. This [video](https://github.com/tModLoader/tModLoader/assets/4522492/c49b8252-b48a-4cdd-b4cb-b032a22fa812) shows that process. After deleting the original files, you can take the files from the .zip you downloaded and put them in the install folder. This [video](https://github.com/tModLoader/tModLoader/assets/4522492/fd4fca84-725f-4b97-862d-8f659fc3abdb) shows this process. Linux and Mac users will additionally need to make the files executable, see step 6 of the [manual install instructions](https://github.com/tModLoader/tModLoader/wiki/tModLoader-guide-for-players#manual-installation) above. 
+
+Once you know the outdated mod updated, you can delete all files in the install directory and use steam to verify game integrity to upgrade back to the current tModLoader release.  
 
 To use 1.3, simply select `1.3-legacy` in the tModLoader betas menu: [video](https://github.com/tModLoader/tModLoader/assets/4522492/3b398cd6-8652-48eb-bd6f-99e8f89672fd)
 
