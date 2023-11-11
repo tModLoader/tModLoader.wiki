@@ -505,7 +505,7 @@ There are many things you should try:
 2. Second, Check that the game is running on your Dedicated Graphics Card. For some reason, Windows like to try to run tModLoader on the integrated GPU.
 3. Next, confirm that the issue happens even with 0 mods enabled.
 4. Try changing "Frame Skip" settings
-5. You can try a different graphics options. To do this, close the game and then in Steam, right click on `tModLoader`, select `Properties`, and then find the `Launch Options` box. Type `/gldevice:OpenGL` or `/gldevice:Vulkan` into the box and close the window. Launch the game and check your frame rate. Do these same steps to try the other option. If these have no effect, remove them in the same manner.      
+5. You can try a different graphics options. To do this, close the game and then in Steam, right click on `tModLoader`, select `Properties`, and then find the `Launch Options` box. Type `/gldevice:OpenGL` or `/gldevice:Vulkan` into the box and close the window. Launch the game and check your frame rate. Do these same steps to try the other option. If these have no effect, remove them in the same manner. Having issues where OpenGL worked previously? Try removing it and seeing if the default runs better now.     
 ![image](https://user-images.githubusercontent.com/4522492/194379953-0392ca08-8ac3-4610-8486-595620e3d1d7.png)    
     1. If you are using the GOG version of the game, you can edit `start-tModLoader.bat` and change the 3rd line to `LaunchUtils/busybox-sh.bat ./LaunchUtils/ScriptCaller.sh /gldevice:Vulkan %*`, save, then test by launching the file.
 6. If using Steam, you can try the following:
