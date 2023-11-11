@@ -502,20 +502,21 @@ Networking issues (`SocketExceptionFactory`, `WebException`, `HttpRequestExcepti
 ### Low FPS
 There are many things you should try:
 1. First, make sure none of your mods are throwing errors in the log. See [Reading client.log](#reading-clientlog) to see how to check logs for error messages from mods.
-2. Next, confirm that the issue happens even with 0 mods enabled.
-3. Try changing "Frame Skip" settings
-4. You can try a different graphics options. To do this, close the game and then in Steam, right click on `tModLoader`, select `Properties`, and then find the `Launch Options` box. Type `/gldevice:OpenGL` or `/gldevice:Vulkan` into the box and close the window. Launch the game and check your frame rate. Do these same steps to try the other option. If these have no effect, remove them in the same manner.      
+2. Second, Check that the game is running on your Dedicated Graphics Card. For some reason, Windows like to try to run tModLoader on the integrated GPU.
+3. Next, confirm that the issue happens even with 0 mods enabled.
+4. Try changing "Frame Skip" settings
+5. You can try a different graphics options. To do this, close the game and then in Steam, right click on `tModLoader`, select `Properties`, and then find the `Launch Options` box. Type `/gldevice:OpenGL` or `/gldevice:Vulkan` into the box and close the window. Launch the game and check your frame rate. Do these same steps to try the other option. If these have no effect, remove them in the same manner.      
 ![image](https://user-images.githubusercontent.com/4522492/194379953-0392ca08-8ac3-4610-8486-595620e3d1d7.png)    
     1. If you are using the GOG version of the game, you can edit `start-tModLoader.bat` and change the 3rd line to `LaunchUtils/busybox-sh.bat ./LaunchUtils/ScriptCaller.sh /gldevice:Vulkan %*`, save, then test by launching the file.
-5. If using Steam, you can try the following:
+6. If using Steam, you can try the following:
     * Disable animated avatars in Friends List settings
     * Disable the steam overlay in In-Game settings
     * Launch Steam in "compact mode" [(Tutorial here)](https://techverse.net/how-to-enable-small-mode-on-steam/)
-6. Try Host&Play instead of singleplayer. 
-7. Try Lighting overhaul mods to see if one better uses your computer resources.
-8. Try Optimizerarria resouce pack from Terraria Workshop
-9. Try reducing Graphics: Disable waves, Disable Backgrounds, quality Low
-10. Come to [tModLoader Discord Support](#discord-support).
+7. Try Host&Play instead of singleplayer. 
+8. Try Lighting overhaul mods to see if one better uses your computer resources.
+9. Try Optimizerarria resouce pack from Terraria Workshop
+10. Try reducing Graphics: Disable waves, Disable Backgrounds, quality Low
+11. Come to [tModLoader Discord Support](#discord-support).
 
 ### Ghost Mouse 
 If your mouse is invisible and still highlights buttons, you might be running into an issue with "Monect Virtual Controller". If your `client.log` has "Monect Virtual Controller" in it, follow [these steps](https://community.monect.com/d/39-fuk-monect-hid-device) to uninstall that. Plugging in a separate controller has also been reported to fix this problem if you don't have "Monect Virtual Controller".
