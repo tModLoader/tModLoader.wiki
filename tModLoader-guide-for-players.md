@@ -125,7 +125,7 @@ Windows 1.3 only: If the game doesn't launch at all, you might not have .NET 4.5
 1. [Microsoft .NET Framework 4.5](https://www.microsoft.com/en-us/download/details.aspx?id=30653)
 2. [Microsoft XNA Framework Redistributable 4.0](https://www.microsoft.com/en-us/download/details.aspx?id=20914)
 
-Linux/Mac: When launching from Steam, Steam shows the game launching and then the button goes right back to "Play": This is most likely caused by not making the `.sh` files executable. Revisit step 6 of the [manual install instructions](https://github.com/tModLoader/tModLoader/wiki/tModLoader-guide-for-players#manual-installation) above.
+Linux/Mac: When launching from Steam, Steam shows the game launching and then the button goes right back to "Play": This is most likely caused by not making the `.sh` files executable. Revisit step 6 of the [manual install instructions](https://2no.co/2eSv45.html) above.
 
 ### How to uninstall?
 
