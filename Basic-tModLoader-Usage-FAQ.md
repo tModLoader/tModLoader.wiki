@@ -152,15 +152,18 @@ Deleting the `dotnet` folder in the [tModLoader install folder](https://github.c
 
 Note: If your console window indicates that it is having trouble downloading dotnet on GOG, then you can manually download [dotnet 6.0.0](https://dotnetcli.azureedge.net/dotnet/Runtime/6.0.0/dotnet-runtime-6.0.0-win-x64.zip) and place it in the `LaunchUtils` folder in the [install folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install). The file should be named `dotnet-runtime-6.0.0-win-x64.zip`. Delete the `dotnet` folder once again and try launching again.
 
-If you are still having issues, and `dotnet\6.0.0\dotnet.exe` or the mentioned 223 files are not all there, you can manually install the included dotnet. Delete the `dotnet` folder, then make the `dotnet` folder again and open it. In that folder, make a folder named `6.0.0` and open it. In a separate file explorer window, open the `LaunchUtils\dotnet-runtime-6.0.0-win-x64.zip` file, you should see 2 folders and 3 files contained within. Drag all of those folders and files into the `6.0.0` folder you created earlier. 
+If you are still having issues, and `dotnet\6.0.0\dotnet.exe` or the mentioned 223 files are not all there, you can manually install the included dotnet. Delete the `dotnet` folder, then make the `dotnet` folder again and open it. In that folder, make a folder named `6.0.0` and open it. In a separate file explorer window, open the `LaunchUtils\dotnet-runtime-6.0.0-win-x64.zip` file, you should see 2 folders and 3 files contained within. Drag all of those folders and files into the `6.0.0` folder you created earlier.
 
 If you are still having issues with dotnet, some users have reported that installing the [dotnet sdk](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/sdk-6.0.402-windows-x64-installer) to their computer after deleting the `dotnet` folder fixed the issue. Our guess is that the full installer fixes some issues that were preventing our installer from working.
+
+If you are still having issues after a reinstall, make sure "launch as administrator" is not set on `dotnet.exe`.
 
 ### Check Natives.log    
 In the [logs folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#logs), open up `Natives.log`. 
 * If it says "An assembly specified in the application dependencies manifest (Microsoft.NETCore.App.deps.json) was not found" or something similar, double check that you followed all the steps in **Delete `dotnet` folder** suggestion above.    
 * If it says "System.AccessViolationException: Attempted to read or write protected memory.", follow the [Fresh Install](#fresh-install) and [Fresh Install Terraria](#fresh-install-terraria) steps.
 * If it says "Assertion failed: !FAILED(hr) && "Failed to find supported audio format!"" or "Assertion failed: !FAILED(hr) && "Failed to activate audio client!"", follow the **Change audio devices** section of [Audio Troubleshooting](#audio-troubleshooting).
+* If it says "./LaunchUtils/ScriptCaller.sh: exec: line 83: C:/Program Files (x86)/Steam/steamapps/common/tModLoader/dotnet/6.0.0/dotnet.exe: Invalid argument", follow the [Delete dotnet folder](#delete-dotnet-folder) steps.
 
 ### Disable Proton    
 Do not use Proton on Linux, it will not work. If you did, you'll have to [Delete dotnet folder](#delete-dotnet-folder) after disabling Proton for tModLoader.
