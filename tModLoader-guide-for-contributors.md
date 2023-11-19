@@ -21,9 +21,9 @@ Further, if command line inherently scares you, additional tools such as [GitHub
 # Code patcher
 ___
 ## Current steps for developer setup:**
-* Pull the 1.4 branch. You HAVE to use git for this, downloading source code as a zip file won't work;
+* Pull the 1.4.4 branch. You HAVE to use git for this, downloading source code as a zip file won't work;
 
-* [Install .NET 6.0 SDK;](https://dotnet.microsoft.com/download/dotnet/6.0) 
+* [Install .NET 6.0 SDK;](https://dotnet.microsoft.com/en-us/download/dotnet/6.0) 
 
 * Run the setup.bat that is in the local copy of the repository;
 
@@ -48,6 +48,7 @@ ___
 5. When decompilation is complete, verify that you have these folders:
     * src/decompiled/
     * src/Terraria/
+    * src/TerrariaNetCore/
     * src/tModLoader/ (You will be primarily modifying files within this folder, through the patcher and tModLoader.sln file) 
 6. To open up the tModLoader workspace, navigate to solutions/ and open "tModLoader.sln"
 
@@ -64,7 +65,7 @@ ___
 2. Click on 'Diff x' where x is your workspace
     * **Your workspace is tModLoader 99% of the time.** If it isn't, we imply you know what you're doing.
 3. Create a new commit to commit the patches/ folder
-    * Before you push your commit, please check our [contribution article](https://github.com/tModLoader/tModLoader/blob/stable/.github/CONTRIBUTING.md). Thanks.
+    * Before you push your commit, please check our [contribution article](https://github.com/tModLoader/tModLoader/blob/1.4.4/.github/CONTRIBUTING.md). Thanks.
 
 ## Getting Example Mod into the ModSources folder
 ___
