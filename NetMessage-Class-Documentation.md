@@ -129,7 +129,30 @@ The client then sends a [MessageID.RequestWorldInfo](#messageidrequestworldinfo-
 | none | 0 | NetMessage.SendData, message type [MessageID.RequestWorldInfo](#messageidrequestworldinfo-6) |
 
 ## MessageID.SyncPlayer (4)
-// TODO
+Sends information abount a player.
+The `number` parameter is the player to sync information from.
+
+| Type(s) | Size | Description |
+|------|------|-------------|
+|`byte`|1|`number`, the `player.whoAmI` to sync information from, cast to `byte`|
+|`byte`|1|`player.skinVariant`, cast to `byte`|
+|`byte`|1|`player.hair`, cast to `byte`|
+|`string`|?|`player.name`|
+|`int`|4|`player.hairDye`, only if vanilla clients **are** allowed|
+|`byte`|4|`player.hairDye`, only if vanilla clients **are not** allowed, cast to `byte`|
+|`ushort`|2|`player.hideVisibleAccessory`, normally a `bool[]` but sent as a `ushort` using bitshift wizardry|
+|`BitsByte`|1|`player.hideMisc`|
+|`byte`|1|`player.hideMisc`|
+|`Color`|3|`player.hairColor`, written as 3 `byte`s of the color's `.R`, `.G` and `.B` values|
+|`Color`|3|`player.skinColor`, written as 3 `byte`s of the color's `.R`, `.G` and `.B` values|
+|`Color`|3|`player.eyeColor`, written as 3 `byte`s of the color's `.R`, `.G` and `.B` values|
+|`Color`|3|`player.shirtColor`, written as 3 `byte`s of the color's `.R`, `.G` and `.B` values|
+|`Color`|3|`player.underShirtColor`, written as 3 `byte`s of the color's `.R`, `.G` and `.B` values|
+|`Color`|3|`player.pantsColor`, written as 3 `byte`s of the color's `.R`, `.G` and `.B` values|
+|`Color`|3|`player.shoeColor`, written as 3 `byte`s of the color's `.R`, `.G` and `.B` values|
+|`BitsByte`|1|`player.difficulty` and `player.extraAccessory` sent as a `BitsByte` |
+|`BitsByte`|1|`player.UsingBiomeTorches`, `player.happyFunTorchTime`, `player.unlockedBiomeTorches`, `player.unlockedSuperCart` and `player.enabledSuperCart` sent as a `BitsByte`. |
+|`BitsByte`|1|`player.usedAegisCrystal`, `player.usedAegisFruit`, `player.usedArcaneCrystal`, `player.usedGalaxyPearl`, `player.usedGummyWorm`, `player.usedAmbrosia` and `player.ateArtisanBread` sent as a `BitsByte`. |
 
 ## MessageID.SyncEquipment (5)
 Sends information about a slot in one of the player's inventory arrays.  
