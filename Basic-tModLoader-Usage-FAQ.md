@@ -168,6 +168,8 @@ In the [logs folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoa
 ### Disable Proton    
 Do not use Proton on Linux, it will not work. If you did, you'll have to [Delete dotnet folder](#delete-dotnet-folder) after disabling Proton for tModLoader.
 
+If you made players and worlds while launched with Proton, you'll need to move them to the correct save directory to use them once again. To do this, find the Proton save location by opening up `/home/[username]/.local/share/Steam/steamapps/compatdata/1281930/pfx/drive_c/users/steamuser/Documents/My Games/Terraria/tModLoader`. You can take all of the files, or just the files you want, and copy them over to [the correct saves folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#saves).
+
 ### Check launch.log    
 Open up `launch.log` found in the [logs folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#logs). If the word "FAudio" shows up in your log, you might want to try the [IAudioClient-workaround.zip](https://github.com/tModLoader/tModLoader/issues/2863#issuecomment-1221975856)
 
