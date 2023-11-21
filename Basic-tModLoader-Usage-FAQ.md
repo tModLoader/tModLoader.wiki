@@ -481,9 +481,41 @@ STEAM DECK: If you don't see the None option, you can install 'Steam Play None' 
 If the section of deleting 'dotnet' folder in this FAQ does not fix the issue, it has been reported that the following might, via #3612:
 Install `dotnet-sdk` from nixpkgs and create a symlink from the store binary to your TML installation. Ex: `ln -s /run/current-system/sw/bin/dotnet /home/<user>/.local/share/Steam/steamapps/common/tModLoader/dotnet/6.0.0/dotnet`
 
-### Flatpak, SteamDeck Steam, and related sandboxed applications
-IF you want to develop mods, these will conflict with doing so.
+### Flatpak, Steam Deck Steam, and related sandboxed applications
+If you want to develop mods, these will conflict with doing so.
 You will need to launch the game outside of Steam, using either 'Non-Steam Game' library option or launching it from the terminal.
+
+<details><summary>Building Mods on Steam Deck</summary><blockquote>
+
+Due to how the Steam Deck is setup, the setup to build mods requires a bit of additional effort. You'll need to follow the following instructions to install the dotnet 6 SDK to your system. These instructions differ from typical Linux dotnet SDK install instructions. These instructions have been lightly tested and are subject to updates and revisions as we learn more about how to properly use the Steam Deck. Steam OS updates could potentially revert this install, requiring the user to revisit these instructions after an OS update if mod building no longer works. 
+
+**Install dotnet SDK via dotnet-install script:**
+
+Note: This approach will install the `dotnet 6.0 SDK` in the user's home directory. This method should persist through Steam Deck OS updates, but it should persist.
+
+1. Make sure you have launched tModLoader at least once on this Steam Deck recently.
+2. On the Steam Deck, switch to Desktop Mode (Steam->Power->Switch to Desktop). You should now be in the desktop environment. Plugging in a USB keyboard now will help in the coming steps.
+3. Open up Steam and right click on tModLoader, then select "Manage", then "Browse Local Files". This will open up the tModLoader install folder in the file manager.    
+![Screenshot_20231116_130439](https://github.com/tModLoader/tModLoader/assets/4522492/ac152bb9-0660-4324-9410-ebfa043cba06)    
+4. Navigate into the `LaunchUtils` folder. Right click anywhere in the file manager and click "Open Terminal Here". This will open up `Konsole`, the default terminal program.     
+![Screenshot_20231116_130644](https://github.com/tModLoader/tModLoader/assets/4522492/8d8ee052-f5df-4675-94a4-52c1f2877d47)    
+5. Next, we will install `dotnet` to the system. Do this by running the `./dotnet-install.sh -channel 6.0` command in the terminal we just opened. This should run for a bit and then display "Installation finished successfully".    
+![Screenshot_20231116_130858](https://github.com/tModLoader/tModLoader/assets/4522492/911672a0-7130-4aa8-b20f-08ad5ff19eca)    
+6. Having installed `dotnet`, it is not yet accessible by tModLoader. To do this, we need to make sure it is added to our `PATH`. We do this by editing our bash configuration files. Open up `/home/deck/.bashrc` in a text editor (by default this is a program called `Kate`) and add the following 2 lines to the middle of the file and then save the file:    
+> export DOTNET_ROOT=$HOME/.dotnet    
+> export PATH=$PATH:$DOTNET_ROOT:$DOTNET_ROOT/tools    
+![Screenshot_20231120_181643](https://github.com/tModLoader/tModLoader/assets/4522492/24505bf3-e50b-45de-b01a-cc2a596a233c)    
+7. Next visit the Steam properties for tModLoader. To do this, right click on tModLoader in Steam, select "Properties", and then find the "Launch Options" box in the "General" tab. Type in the following for the launch options and close the window: `DOTNET_ROOT=/home/deck/.dotnet %command%`    
+![20231120143425_1](https://github.com/tModLoader/tModLoader/assets/4522492/ee0fe72e-dc38-4593-9bcc-95c10b0998d2)    
+8. Launch the game and visit the `Develop Mods` menu, you should now see a listing of your mods, if any, rather than the note mentioning installing the `dotnet SDK`. 
+
+This approach should allow you to mod when launched in Game Mode, Desktop Mode, or even when manually launched through `start-tModLoader.sh`.
+
+**Install dotnet SDK via pacman:**
+
+For the sake of completeness, it should also be mentioned that the dotnet sdk can technically be installed at a system level via `pacman`. This approach requires disabling the read-only nature of the operating system. This is a bit dangerous. Additionally, the `pacman` install results in an outdated SDK version that is incompatible with building mods. The steps to do this are not listed here because they do not result in a working solution at this time. 
+
+</blockquote></details>
 
 ### Arm64 Linux Workaround
 (This workaround is 1.4.3 only, it will not work on 1.4.4) At this time, the Steamworks.NET library used by tModLoader doesn't support ARM in it's managed code.
