@@ -3,6 +3,7 @@ This page contains guides for migrating your code to new methods and functionali
 <!-- Generated with https://luciopaiva.com/markdown-toc/ -->
 # Table of contents
 
+- [tModPorter](#tmodporter)
 - [v2023.09](#v202309)
 - [v2023.08](#v202308)
   - [Extra Jump API](#extra-jump-api)
@@ -21,6 +22,16 @@ This page contains guides for migrating your code to new methods and functionali
     - [Improve Player.clientClone performance](#improve-playerclientclone-performance)
     - [Max Health and Mana Manipulation API](#max-health-and-mana-manipulation-api)
   - [Smaller Changes](#smaller-changes)
+
+# tModPorter
+tModPorter is a tool that automatically applies code fixes to mod source code for changes made to tModLoader. As a modder, the first step in updating a mod after a major tModLoader release is usually to run tModPorter. tModPorter will modify your source code files to fix or provide suggestions on how to fix your code for the new update. Please also read the relevant corresponding porting notes below to be fully aware of changes made in case you need to adapt your code further. 
+
+To run tModPorter, visit the `Workshop->Develop Mods` menu in game and click on the "Run tModPorter" button. You should see a window pop up with the status of the process. Once it is complete, you should see "Complete!" and a message noting how many files were affected. tModPorter might not fix your mod completely, you may need to still fix some things manually, see the instructions in the next section.   
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/fcd2ba5e-9d46-4e8c-8e20-c67b849b160e)    
+![NVIDIA_Share_2023-11-27_14-47-50](https://github.com/tModLoader/tModLoader/assets/4522492/9c008200-e4d6-49e9-a87a-39797a1df14f)    
+
+### tModPorter Notes
+Some tModPorter fixes will add comments to your mods source code for changes that might require additional work from the modder. Open Visual Studio and begin working on updating parts of the code that tModPorter either couldn't port or left a comment with instructions. To find all comments, first go to `Tools -> Options -> Environment -> Task List` and add `tModPorter` as a custom token. Then close it and open `View -> Task List`, which will list all comments. You can also use the search bar to filter specific comments. 
 
 # v2023.09
 
