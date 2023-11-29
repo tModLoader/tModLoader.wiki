@@ -151,6 +151,15 @@ public static void SplitName(string name, out string domain, out string subName)
 }
 ```
 
+## Method Length
+Keep methods short. When a method has multiple 'parts' consider splitting them into multiple smaller methods (and make them `static`/pure if possible). 
+> _**Why: Good method names can take the place of comments which can rot over time. Method arguments and return values clearly show the flow of data between parts of a larger method. Smaller methods reduce the mental load for a reader, and reduce the programming errors by limiting the number of variables in scope. **_
+
+## Control Flow Nesting
+Try to avoid more than 3 levels of control flow nesting within a method. Avoid having `else` statements at the end of a long `if` block. Handle errors early, fail fast, and `return` rather than creating long `else if` chains. 
+
+> _**Why: Improved readability. Highly nested control flow is easy to get lost in. Guard statements make the method easier to read by eliminating errors and cases from the implementation further down. See https://en.wikipedia.org/wiki/Guard_(computer_science)**_
+
 ## Visual Newlines
 Use blank lines to break up long methods into logical blocks. Always put a blank line after any indented statement if the method continues. Do not put a space between every field or every line.
 ```cs
