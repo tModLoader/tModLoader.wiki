@@ -23,9 +23,9 @@ Use `_camelCase` for 'backing fields' on properties. Private fields may also opt
 
 > _**Why: `_` indicates the field is an implementation detail of specific members, and not key to the overall function of the class.**_
 
-Classes (and structures that contain logic) should not contain non-private fields, and should instead use properties everywhere. Structures that do not contain logic and are only used as data are better off using fields instead.
+Use properties instead of fields for classes (and structures that contain logic). Structures that do not contain logic and are only used as data should use fields.
 
-> _**Why: APIs' implementation details are always likely to change in the long future. Using properties and auto-properties allows us to reduce compatibility breaks from such changes. Using fields in the context of data structures allows for using reference variables. Terraria itself rarely uses properties. Microsoft guidelines recommend avoiding public fields entirely.**_
+> _**Why: API implementation details may change in the far future. Using properties and auto-properties allows getters and setters to be altered or added without forcing a recompile of dependencies. The JIT is very efficient at inlining auto-properties so there is little performance concern in Release mode. Because properties cannot be used with `ref` variables, simple data `struct`s should use fields instead. Terraria itself rarely uses properties. Microsoft guidelines recommend avoiding public fields entirely.**_
 
 ## Braces
 Use [K&R Style](https://en.wikipedia.org/wiki/Indentation_style#K&R_style). Braces on the same line for statements, method and property declarations. New line for all other declarations. This is mostly enforced by .editorconfig
