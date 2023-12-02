@@ -67,7 +67,24 @@ When making a sprite, it is important to know proper dimensions. For the most pa
 Now that we've gone through some preliminary info, lets focus on `SetStaticDefaults` and what to put in it. This section will explain most of the common items in `SetStaticDefaults`. The point of `SetStaticDefaults` is to define how the tile acts, such as is it solid, can things stand on it, and does lava kill it. Consulting similar tiles that you wish to emulate in ExampleMod is probably better than trying to do this from scratch. Many of the lines below set something to true, this means the default value is false. Don't bother including lines setting the value to the default, it just clutters your code.
 
 For this guide, many gifs will refer to this tile sprite:    
-![](https://i.imgur.com/b009P8f.png)    
+![](https://i.imgur.com/b009P8f.png)
+
+## MinPick
+`MinPick` controls the minimum pickaxe power that a pickaxe needs to break a tile. For example, setting `MinPick` to 50 for a tile will mean a pickaxe needs a pickaxe power higher than 50% to break it. `MinPick` defaults to 0, so any pickaxe can break the tile. Very few vanilla tiles use `MinPick` as it is often set for progression reasons, for example, Lihzahrd Brick has a `MinPick` of 210 to stop people breaking into the Jungle Temple early. For vanilla pickaxe powers, see the vanilla wiki: [Pickaxe Power](https://terraria.wiki.gg/wiki/Pickaxe_power), [Pickaxes](https://terraria.wiki.gg/wiki/Pickaxes), [Drills](https://terraria.wiki.gg/wiki/Drills).
+
+## MineResist
+`MineResist` controls how hard the tile is to mine by making it have more hitpoints, which normally would be 100 hitpoints. `MineResist` is a multiplier, so a `MineResist` of 2f will double the hitpoints of a tile to 200, and a `MineResist` of 0.5f will half it to 50. `MineResist` defaults to 1f, so the hitpoints of your tile stay at 100. `MineResist` is often set on tiles that also set a `MinPick` value. For vanilla `MineResist` values, see the table below or the [Vanilla Wiki](https://terraria.wiki.gg/wiki/Pickaxe_power).
+| Tile | MineResist |
+|-|-|
+| Default | 1f |
+| Spikes & Wooden Spikes | 0.5f |
+| Ebonstone, Crimstone, Pearlstone, & Dungeon Bricks | 2f |
+| Cobalt & Palladium | 2f |
+| Mythril & Orichalcum | 3f |
+| Tombstones | 3f normally, 4f on a For The Worthy world |
+| Adamantite & Titanium | 4f |
+| Lihzahrd Brick | 4f |
+| Chlorophyte | 5f |
 
 ## Main.tileSolid[Type] = true;
 Setting this to true means the tile will be solid. Projectiles will collide with it and NPC and Players can stand on it.    
