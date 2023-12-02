@@ -415,7 +415,7 @@ if you get the **Item is/was already installed** message and/or a red `!` next t
 By default, Microsoft has forced OneDrive on to the 'My Documents' folder, which can mess with some games when improperly configured.
 
 Error Message: The Cloud File Provider is Not Running    
-![image](https://github.com/tModLoader/tModLoader/assets/59670736/2e17cd93-a44a-43f6-a169-c045d2c7f094)    
+![252088854-2e17cd93-a44a-43f6-a169-c045d2c7f094](https://github.com/tModLoader/tModLoader/assets/4522492/add71bff-51ac-41d1-b2dd-bee57f9b68db)    
 
 <details>
 <Summary>Solution 1: Uninstall OneDrive.</Summary>
