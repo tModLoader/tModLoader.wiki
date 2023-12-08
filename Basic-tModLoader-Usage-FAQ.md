@@ -249,6 +249,12 @@ tModLoader should now be able to create the save files it needs. Launch the game
 
 If you followed the directions and still can't solve the issue, a last resort is to tell tModLoader to save to the [install directory](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install) instead. You can do this by creating a `savehere.txt` file in the [install directory](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install).
 
+<details><summary>savehere.txt video instructions</summary><blockquote>
+
+https://github.com/tModLoader/tModLoader/assets/4522492/3c925905-0a4a-4a55-a664-6ddd8dddd995    
+
+</blockquote></details>
+
 ## System.UnauthorizedAccessException: Access to the path is denied.  
 ![](https://i.imgur.com/ZjhIvNo.png)
 
