@@ -37,7 +37,7 @@ In Steam right click on `tModLoader` in the library, then hover over `Manage` an
 
 <details><summary>Video instructions</summary><blockquote>
 
-https://github.com/tModLoader/tModLoader/assets/4522492/ca074436-df34-4e51-93e8-7a91da898c14
+https://github.com/tModLoader/tModLoader/assets/4522492/0dac7f15-520e-434e-b180-5c584583ddf3
 
 </blockquote></details>
 
