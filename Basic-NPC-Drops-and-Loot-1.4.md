@@ -231,12 +231,26 @@ Using a rule called `LeadingConditionRule`, a set of rules can be nested under a
 LeadingConditionRule leadingConditionRule = new LeadingConditionRule(new Conditions.NotExpert());
 leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.HiveWand, 4));
 leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.HiveWand, 7));
-npcLoot.Add(leadingConditionRule);`
+npcLoot.Add(leadingConditionRule);
 
 vs
 // This approach repeats the Condition code. Use whatever approach fits your logic
 npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ItemID.HiveWand, 4));
 npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ItemID.HiveWand, 7));
+```
+
+Other common patterns are dropping a full armor set at once, or a weapon with its special ammo. The approach is similar.
+```cs
+//Drops the full copper armor set with 20% chance. This works by dropping the helmet with 20% chance, and then the other pieces with 100% chance if succeeded.
+IItemDropRule copperArmorRule = ItemDropRule.Common(ItemID.CopperHelmet, 5);
+copperArmorRule.OnSuccess(ItemDropRule.Common(ItemID.CopperChainmail, 1));
+copperArmorRule.OnSuccess(ItemDropRule.Common(ItemID.CopperGreaves, 1));
+npcLoot.Add(copperArmorRule);
+
+//Drops the snowball cannon with 50% chance, and with it 75-150 snowballs. hideLootReport is used to prevent the snowballs from appearing in the bestiary. This makes sense here as snowballs are tied to the snowball cannon
+var snowballCannonRule = ItemDropRule.Common(ItemID.SnowballCannon, 2);
+snowballCannonRule.OnSuccess(ItemDropRule.Common(ItemID.Snowball, 1, 75, 150), hideLootReport: true);
+npcLoot.Add(snowballCannonRule);
 ```
 
 # Full Boss Example
