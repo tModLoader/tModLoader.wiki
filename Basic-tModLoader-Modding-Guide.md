@@ -4,7 +4,7 @@ This Guide has been updated to 1.4. If you need to view the old 1.3 version of t
 
 The first thing you have to do is decide on the program that you wish to code in. There are essentially two choices, a **text editor** or an **IDE**. If you are completely new to the concept of binary logic and design, you might want to start with a text editor to get the hang of the basics and be able to work with simple code without feeling overwhelmed by the interface and tools of an IDE. For most other cases, an **Integrated Development Environment** is what you want to use. An IDE is software that sets up a convenient interface for a particular programming language, in our case it's C#. An IDE can do anything text editors can do because a text editor is just a component of the IDE.
 
-You will also need to install the ".NET 6.0 SDK" by following [these instrucitons](https://github.com/tModLoader/tModLoader/wiki/tModLoader-guide-for-developers#net-6-sdk).
+You will also need to install the ".NET 6.0 SDK" by following [these instructions](https://github.com/tModLoader/tModLoader/wiki/tModLoader-guide-for-developers#net-6-sdk).
 
 This guide will get you familiar with tModLoader modding and will help you make your first mod. Please read and follow [Basic Prerequisites](https://github.com/tModLoader/tModLoader/wiki/Basic-Prerequisites) 
 
