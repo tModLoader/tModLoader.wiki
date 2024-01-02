@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2023.11](#v202311)
 - [v2023.09](#v202309)
 - [v2023.08](#v202308)
   - [Extra Jump API](#extra-jump-api)
@@ -32,6 +33,20 @@ To run tModPorter, visit the `Workshop->Develop Mods` menu in game and click on 
 
 ### tModPorter Notes
 Some tModPorter fixes will add comments to your mods source code for changes that might require additional work from the modder. Open Visual Studio and begin working on updating parts of the code that tModPorter either couldn't port or left a comment with instructions. To find all comments, first go to `Tools -> Options -> Environment -> Task List` and add `tModPorter` as a custom token. Then close it and open `View -> Task List`, which will list all comments. You can also use the search bar to filter specific comments. 
+
+# v2023.11
+
+### [PR 3922](https://github.com/tModLoader/tModLoader/pull/3922): Bad Tile Object Data leading to Render Mismatch
+**Short Summary:** 
+* There was a visual bug with tModLoader that could lead to 'floating' tiles
+* Annoyingly, these issues are sometimes caused by incorrect code in the ModTile loading immediately before the 1st affected ModTile, leading to bugs that are hard to track down.
+* This PR fixes the issue by resetting the affected fields in CopyFrom. This PR also throws errors in CopyFrom to instruct the modder that their code is not doing what they think it is, and will give you an error while developing your mod if applicable
+
+### [Bug Fix Commit](https://github.com/tModLoader/tModLoader/commit/a44fd59a54df7823dc5b4ee5be3e09081fab3087): `NPC.aiStyle` now defaults to -1 for modded NPCs
+**Short Summary:** 
+* ai = -1 is for custom AI applications. The tModLoader code expected to handle -1 as the default, but had been written as zero due to a typo.
+* If you had been using aiStyle 0 implicitly by leaving it as default, then you will need to explicitly assign it going forward 
+
 
 # v2023.09
 
