@@ -37,6 +37,10 @@ If true, it is currently a blood moon going on.
 
 The X and Y coordinates of the world spawn tile.
 
+* npcShop; int
+
+If greater than 0, the player currently has an NPC shop opened.
+
 # NPC Fields
 
 See [NPC Class Documentation](https://github.com/tModLoader/tModLoader/wiki/NPC-Class-Documentation#fields-and-properties)
