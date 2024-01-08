@@ -19,7 +19,7 @@ The following covers a list of useful resources, adapted from the [help thread o
 * [ArmorHelper](https://forums.terraria.org/index.php?threads/armorhelper-sprite-armor-sets-30x-times-faster.68744/) - Quickly create armor animation sprites with this tool (body/chestplate/shirt is broken since Tmod1.4 changed how the sprite sheet of it works)
 * [Terraria Tile Generator](https://forums.terraria.org/index.php?threads/terraria-tile-generator.70088/) - Quickly makes tile textures for ores.
 * [tModLoaderHelper](https://forums.terraria.org/index.php?threads/tmodloaderhelper.73330/) - Allows for quick evaluation and debugging for armor, items, etc. against character models and other stuff.
-* [Terraria c# crash course](https://docs.google.com/document/d/1xRz3kFNbewb8DI29AKXuyi6O327IcxlgihZ7sdK_IuE/edit?usp=sharing)
+* [Terraria C# crash course](https://docs.google.com/document/d/1xRz3kFNbewb8DI29AKXuyi6O327IcxlgihZ7sdK_IuE/edit?usp=sharing) - Unfortunately, much of this guide is broken due to broken links.
 * [Quick C# structure guide](http://i.imgur.com/oDfE6d6.png)
 * [NBTExplorer](https://github.com/jaquadro/NBTExplorer/releases/tag/v2.7.6.-win) - This can be used to visualize and verify `ModPlayer`/`ModSystem` saves
 * ["I have a problem with tModLoader" solution graph](https://cdn.discordapp.com/attachments/466247288331829249/481464717043564554/Untitled_Diagram1.png)
