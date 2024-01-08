@@ -41,12 +41,19 @@ https://github.com/tModLoader/tModLoader/assets/4522492/0dac7f15-520e-434e-b180-
 
 </blockquote></details>
 
-If you use GOG, the game is installed wherever you installed it, most likely `"C:\GOG Games\tModLoader"`. 
+If you use GOG, the game is installed wherever you installed it. The install instructions instruct the user to install tModLoader to a folder next to the Terraria install folder. The default locations are listed in the next sub-section. If you have a desktop or start menu shortcut, you can right click on it and select `Open file location` to open the install directory location directly.
 
 ### Default Install Locations
+**Steam:**    
 Windows Install: `C:\Program Files (x86)\Steam\steamapps\common\tModLoader`    
 Linux Install: `~/.local/share/Steam/steamapps/common/tModLoader` or `~/.steam/steam/steamapps/common/tModLoader`    
-Mac Install: `Library/Application Support/Steam/steamapps/common/tModLoader/tModLoader.app/Contents/MacOS`    
+Mac Install: `Library/Application Support/Steam/steamapps/common/tModLoader` 
+
+**GOG:**    
+**Note:** These locations are only suitable if the Terraria folder exists in the same location because tModLoader must be installed next to Terraria.    
+Windows Install: `C:\Program Files (x86)\GOG Galaxy\Games\tModLoader` or `C:\GOG Games\tModLoader`    
+Linux Install: `$HOME/GOG Games/tModloader`    
+Mac Install: `/Applications/tModLoader`    
 
 ## Saves
 Every major version of tModLoader uses it's own save folder. Replace `SAVEFOLDERNAMEHERE` in the next section with the one that matches the version you are currently on.
