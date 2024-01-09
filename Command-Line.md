@@ -1,5 +1,6 @@
-In addition to all the Command Line and Server Config settings available in [vanilla Terraria](https://terraria.wiki.gg/wiki/Server), tModLoader adds a few which are listed below.
+In addition to all the Command Line and Server Config settings available in [vanilla Terraria](https://terraria.wiki.gg/wiki/Server), tModLoader adds a few listed below.
 
+----
 ### TOBEADDEDLIST
 1) -loadlib
 2) -publish, -ciprep, -publishedmodfiles, -uploadfolder
@@ -8,6 +9,7 @@ In addition to all the Command Line and Server Config settings available in [van
 5) -steamworkshopfolder
 6) -audiodriver -> Overrides SDL_AUDIODRIVER
 7) -videodriver -> Overrides SDL_VIDEODRIVER
+----
 
 ### savedirectory [pathToSaveDirectoryFolder]
 Server and Client Command Line Argument    
@@ -39,6 +41,8 @@ Builds the mod specified by the folder from source, useful for modders.
 Server Client Command Line Argument (Windows Only)  
 Enables Edit and Continue, useful for modders.
 
+-----------
+
 # Usage
 For dedicated server configs, follow the example shown in the serverconfig.txt file in the Terraria install directory. (for example, "modpath=/mymods/". Basically, [settingname]=[settingvalue]) 
 
@@ -50,6 +54,9 @@ Make a shortcut to the tModLoader exe file by either copy and then paste shortcu
 ### Launch Windows Client with a specific Mod Pack
 See picture:
 ![](https://i.imgur.com/N8FM1ba.png)
+
+-------
+
 ## Dedicated Host
 A Dedicated Host is a company that provides server hosting for a fee.
 
@@ -66,6 +73,8 @@ GameServers - Add `-savedirectory ./` to server command line
 
 [AleForge](https://aleforge.net/games/terraria.html)
 
+-----
+
 ## Dedicated Server (Self-Hosted)
 If you have an extra computer around, you can use it to host a server 24/7 without paying for a Dedicated Host. Setting up a dedicated server involves installing the tModLoader files and configuring the computer to run the server forever (execute the tModLoaderServer script (Linux/Mac) or tModLoader.exe (Windows)).
 
@@ -81,14 +90,18 @@ tar xvzf tModLoader.Linux*.tar.gz
 chmod a+x tModLoader tModLoader-* tModLoaderServer *.bin*
 rm *.zip *.tar.gz *.jar tMLlatest.json
 ```
-Linux Server Flags from start-tModLauncherServer.sh
+Linux Server Flags for start-tModLauncherServer.sh:
 
- Flag          | Explanation 
----------------|------------------ 
- -steam        | Use steam server.
- -nosteam      | Don't use steam. 
- -config       | Server will attempt to read config options from a file named "serverconfig.txt".
- -lobby        | Used in combination with the -steam to specify whether the lobby is open to "friends", "friends -friendsoffriends", or its "private".
+ Flag           | Explanation 
+:---------------|:------------------ 
+ -steam         | Use steam server.
+ -nosteam       | Don't use steam. 
+ -config        | Server will attempt to read config options from a file named "serverconfig.txt".
+ -lobby         | Used in combination with the -steam to specify whether the lobby is open to "friends", "friends -friendsoffriends", or its "private".
+
+The sample "serverconfig.txt" file contains a list of the [main command-line arguments](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/release_extras/serverconfig.txt).
+
+------
 
 ## Visual Studio
 ### Build/Edit/Test mods
