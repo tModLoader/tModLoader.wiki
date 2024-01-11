@@ -1,6 +1,8 @@
 # Introductory
 
-Rider is a lightweight IDE, developed by JetBrains. It is similar to Visual Studio but has a different layout more similar to those found in Intellij and PyCharm. If you have previously used other JetBrains IDEs you may have a significantly easier time using Rider than you would Visual Studios. Rider is easier to run than Visual Studio, while still having intellisense and code debugging.
+Rider is a lightweight IDE, developed by JetBrains. It is similar to [Visual Studio](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Visual-Studio) but has a different layout more similar to those found in Intellij and PyCharm. If you have previously used other JetBrains IDEs you may have a significantly easier time using Rider than you would Visual Studio. Rider is easier to run than Visual Studio, while still having IntelliSense and code debugging.
+
+Importantly, it runs on Windows, Mac, and Linux while [Visual Studio](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Visual-Studio) is Windows only. It does, however, cost money. Students can get a [free educational licence](https://www.jetbrains.com/community/education/#students). Modders on Linux or Mac without access to a free license should use [Visual Studio Code](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Visual-Studio-Code).
 
 ## Table of Contents
 - [Introductory](#introductory)
