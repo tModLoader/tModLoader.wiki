@@ -1,4 +1,5 @@
 - **This guide supports VS 2019 and VS 2022 edition**
+- **Visual Studio only runs on Windows. Mac and Linux users should consider [Visual Studio Code](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Visual-Studio-Code) or [Rider](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Rider) instead.**
 - **It does not cover [Visual Studio Code](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Visual-Studio-Code).**
 - **This guide is not meant to learn C# fundamentals**
 
