@@ -1,3 +1,6 @@
+* **Warning: This guide was written long ago and is no longer relevant to current tModLoader. Please do NOT follow this guide.**
+* **We recommend [Visual Studio](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Visual-Studio), [Rider](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Rider) or [Visual Studio Code](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Visual-Studio-Code) instead.**
+
 # Introductory
 
 Notepad++ is a lightweight rich text editor. It features syntax highlighting, amongst other features such as being able to open really large files if you have the 64 bit edition. You can download notepad++ on [their website](https://notepad-plus-plus.org/download/)
