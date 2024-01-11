@@ -2,15 +2,21 @@
 This Guide is for 1.4.4, the current version of tModLoader. If you need to view the 1.4 version of this wiki page, click [here](https://github.com/tModLoader/tModLoader/wiki/Contributing-Localization/5c2723d318427b2ed8ac35ef0ce4d8f9cc3f450f)
 ***
 
-- **Learn how to contribute localization (translations) to your favorite mod or even to tModLoader itself**
+- **Learn how to contribute localization (translations) to your favorite mod or even to [tModLoader itself](#localizing-tmodloader)**
 - **This guide also covers a brief introduction for the [Git version control](https://en.wikipedia.org/wiki/Git) system, but if you want a full guide you should read the [Git & mod management](Intermediate-Git-&-mod-management)**
 
 # Localization Workflow
-1. [Choose an approch](#Localization-Approaches)
+1. [Choose an approach](#Localization-Approaches)
 2. [Get a template](#Localization-Template-Files)
 3. [Translate](#Editing-Localization-Files)
+   * [Placeholders and Substitutions](#placeholders-and-substitutions)
+   * [Pluralization](#pluralization)
 4. [Publish translation](#Publishing-Localization-Files)
 5. [Maintain translation](#Maintaining-Localization-Files)
+
+For information on using GitHub to contribute localizations, see the [GitHub for Localizers](#github-for-localizers) section.
+
+If you wish to localize tModLoader, see the [Localizing tModLoader](#localizing-tmodloader) section.
 
 # Localization Approaches
 There are a few approaches to localize a mod. Some mod developers welcome translators to contribute translations directly to their project, either through GitHub or in some other manner. Other mod developers would prefer that translations are done as separate mods dependent on the original mod. Whatever the approach, this guide will cover how to localize a mod and how to get your localizations available to other users.
@@ -68,6 +74,12 @@ You will also see lines with comments in the form `# Comment here`. These lines 
 
 After translating, make sure to save the file.
 
+## Placeholders and Substitutions
+You may come across special text like `{0}` or `{$KeyHere}` in localization files. These are advanced usages of the localization system meant to streamline translations and reduce text repetition. See [here](https://github.com/tModLoader/tModLoader/wiki/Localization#substitutions) for information about `{$KeyHere}` and [here](https://github.com/tModLoader/tModLoader/wiki/Localization#placeholders) for information about `{0}` or other numbers. 
+
+## Pluralization
+In many languages, plural nouns take different forms depending on the count. See [the pluralization section](https://github.com/tModLoader/tModLoader/wiki/Localization#pluralization) for information on this feature.
+
 # Testing Localization Files
 If there are any localization keys that are complicated or seem ambiguous, you may want to test your edits.
 
@@ -110,112 +122,76 @@ If you extracted the localization files instead, follow the same steps as before
 ### New Translation Mod
 Reloading the mods should update the localization files. Find new untranslated entries, translate them, and publish.
 
+# GitHub for Localizers
+This section is a simplified guide to GitHub and Git containing only information necessary for contributing localizations to mods.
 
-***
-**Old Instructions Below**
-***
+## Terminology 
+### Git and GitHub
+Most mods will publish their source using the git version control system. GitHub, the site you're on, provides a nice global place for everyone to contribute to projects using git.
 
+### Repository
+A repository is a specific GitHub project. This typically corresponds to the source code of a single mod.
 
-# Contributing Localization
-Most mods should have their code on github, this guide will give a primer on how to provide translations if they do. _If the mod you are interested has their source code private (or doesn't have a Github), you will have to contact the mod developers and ask them how to go about contributing localization._
-
-Currently, tML supports the following locales:
-
-| Language             | Abbreviation | Filename
-|---------------------:|:-------------|---------------|
-|                      |              |               |
-| English              | en-US        | en-US.hjson   |
-| German               | de-DE        | de-DE.hjson   |
-| Italian              | it-IT        | it-IT.hjson   |
-| French               | fr-FR        | fr-FR.hjson   |
-| Simplified Chinese   | zh-Hans      | zh-Hans.hjson |
-| Spanish              | es-ES        | es-ES.hjson   |
-| Russian              | ru-RU        | ru-RU.hjson   |
-| Brazilian Portuguese | pt-BR        | pt-BR.hjson   |
-| Polish               | pl-PL        | pl-PL.hjson   |
-
-# Git version control primer
-Most mods will publish their source using the git version control system. Github, the site you're on, provides a nice global place for everyone to contribute to projects using git.
-
-In order to contribute, you must know what a commit is, a project fork, and a merge request.
-
-## Commit
+### Commit
 A commit in git is a push of changes to the project. Every commit made has changed certain files in the project. When you have created translations for a mod, those will be pushed to the project via a commit.
 
-## Fork
+### Fork
 Since you are likely not an official contributor to the project, you cannot push commits to the official project. That is why you must fork the project. A fork is a copy of the project under your own account. This lets you modify files and show them to the world, but not under the official project.
 
-## Merge request
-When you've created your translations and committed them to your fork, they are not yet in the official project. In order to do this, you must create a merge request to the official project. On the page of your fork github should provide you with a button to submit a merge request.
+### Pull request
+When you've created your translations and committed them to your fork, they are not yet in the official project. In order to do this, you must create a pull request to the official project. On the page of your fork GitHub should provide you with a button to submit a pull request.
 
-# Contributing Localization
-
-## Steps to fulfill
-1. Login to your Github account
-    1. If you do not have an account, you can register yourself for free on Github [here](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&uact=8&ved=2ahUKEwje9sLuxr7hAhXGUlAKHZBtCXEQFjAAegQIAhAB&url=https%3A%2F%2Fgithub.com%2Fjoin&usg=AOvVaw0H9TK-nu7JfXaoNeNMgJEk).
-1. Go to the official project, fork the project to your account
-    1. [Example](https://camo.githubusercontent.com/5351d225f62166697dca7309f35590e74d23f9cf/68747470733a2f2f692e696d6775722e636f6d2f656f34464d41732e706e67), [Second example](https://camo.githubusercontent.com/af90abbcfeeb516b0c852abfa54310be4ed267a8/68747470733a2f2f692e696d6775722e636f6d2f344a7471434c672e706e67)
+## Basic Step Overview
+1. Login to your GitHub account
+    1. If you do not have an account, you can register yourself for free on GitHub [here](https://github.com/join).
+1. Go to the official project, fork the project to your account:    
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/22ef73fa-3146-4fe2-a94f-c8f12644d066)    
 1. Create the translations and commit them to your fork
-1. Submit a merge request
+1. Submit a pull request
 
-## Translation file format
-Before you can begin translating, you must understand the localization file format that tML uses.
-A localization file will be named by the language's abbreviation (see the list above) with the `.lang` extension. For example: `en-US.lang`. _These files should be located in a folder called `Localization`_. Make sure the file encodings are UTF-8, not UTF-8-BOM, and the file uses consistent line separators (usually `CL RF` aka `\r\n`). Due to a bug (?), the first line of a `.lang` file will not be parsed as a translation, so make a newline there or a comment (`# this is a comment`).
+## Contributing Localization Step-by-Step Example
+In this example we will be localizing the [Recipe Browser](https://github.com/JavidPack/RecipeBrowser) mod.
 
-Lang files follow the simple key=value format:
-`key=value`
-**Keys must not contain whitespaces**. The key is what you are translating, the value is the actual translation.
-tML will only register lines that are in this format, so lines that do not contain the = sign are ignored and can be used as comments.
+First, log into GitHub. Next, open up the GitHub homepage for the mod you wish to localize. Find the `Fork` button near the top of the page to create your own copy of the GitHub repository:    
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/5072a123-1480-4ef7-af02-e021762be9a8)    
 
-### Placeholders
-You may see things like `Missing mod: {0} required by {1}` in translation entries. The `{0}` and `{1}` are placeholders for text that the game will fill in depending on the logic of the code. This is similar to how `string.Format` is used in normal C# programming. You may have to see the text in game to make sense of the usage in order to make accurate localization.
+On the next page, simply click `Create fork`. Wait for the page to refresh. 
 
-### Plurals
-As an extension to placeholders, tModLoader also supports language rule defined cardinal pluralization. In English, nouns have two forms, one for a single count of that noun, and one for multiple of that noun. For example, "1 dog" and "3 dogs". Other languages have different rules. To support this, special syntax is used to provide translations the ability to pluralize properly. In this example, `{0} {^0:mod;mods} filtered by enabled filter.`, the `{0}` is the placeholder where a number will be populated, and the `{^0:mod;mods}` tells the game to check the 0-th placeholder and use its value to choose between `mod` and `mods`. 
+Next, we need to find the localization files. Navigate to the "Localization" folder by clicking on it in the file view section:    
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/1ac87917-a774-478f-9ac5-025dd1ff9f6b)    
 
-English, German, Italian, Spanish, and Portuguese all use the first form for values of 1, and the 2nd form for other values. French uses the first form for values of 0 or 1, and the 2nd form for other values. Chinese only has 1 form regardless of count. Polish and Russian form rules are a bit more complicated and can be found on [the unicode Language Plural Rules webpage](https://www.unicode.org/cldr/charts/43/supplemental/language_plural_rules.html). The order of cardinal forms in these charts correspond to the order tModLoader will use.
+You should be able to find a listing of `.hjson` files. Note that file organization might be different for different mods, so you may need to look around. Find a `.hjson` file corresponding to the language you with to contribute to and click it. (If there is no file, you'll have to clone the mod's repository to your computer and work locally instead.)
 
-## How to add translations
-For this example we will use [The Luggage Mod](https://github.com/JavidPack/TheLuggage)
-The key you need to use must directly correlate to the class you wish to translate for. Open a new tab in your browser and navigate back to your fork or the original repository. We must now find Item names and other translation "keys" to translate. As a simple example, lets start with an Item. We must find classnames of items in the mod so our translations will be properly linked up to the item in-game. Navigating to `TheLuggage/Items/`, we see `OddKey.cs`. We can't assume `OddKey` is the classname, so we need to click on the file and find the name of the class. Basically look for `public class ThisIsClassName : ModItem`. We find `public class OddKey : ModItem` in OddKey.cs, so lets add a Spanish Translation to the translation file we have open in the other tab in our browser. (Translation files have translation "keys" and translation "values". The "keys" are unchanging identifiers that tModLoader uses to match up the "values" to things the Mod adds. To avoid overlap, such as an Item and Projectile that share the same name, each "Key" starts with a prefix. The key prefixes are as follows: `ItemName, ItemTooltip, BuffName, BuffDescription, ProjectileName, NPCName, MapObject, and Prefix`) 
+Once you've opened the file, first check to see if there are any missing translations. If there are, then there is work to be done. Click the `Edit this file` button:    
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/47c9f95e-e1a3-4996-a38a-9f88af24ab5e)    
 
-Add the following line to the translation file we have open: `ItemName.OddKey=Clave extraña`. `ItemName` is necessary for tModLoader to correctly link translations, `OddKey` is the classname, `=` is used to separate the key from the value, and `Clave extraña` is the Spanish translation for `Odd Key`, which we see in OddKey.cs: `DisplayName.SetDefault("Odd Key");`. Since we are here, lets add the tooltip as well. Looking at the previous paragraph, we see that `ItemTooltip` is the prefix we need. We see that the English is `Tooltip.SetDefault("Summons the Luggage");`, so lets add `ItemTooltip.OddKey=Convoca el equipaje` to our file. 
+You can now edit the file. Remember to remove `// ` from untranslated entries that you translate. Once you are done, click `Commit changes...`:    
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/f3b842c3-0be7-49ea-8585-c5b706a2bca9)    
 
-Now that you know how to add translations, continue to add them as needed. You can add them for the entire mod if you have time. Remember to change the translation key prefix according to the type of file you are localizing, also remember that the name of the file should correspond to the abbreviation of the language the localization is for.
+A window will pop up, click `Commit changes` after optionally editing the commit message and description.
 
-## Tips
-**The following part of this guide explains the process of contributing translations in greater depth, and can be especially useful if you do not understand the process as it also shows example images.**
+Next, navigate to the `Code` tab:    
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/4ef0c202-1928-4ceb-89dc-e78b0166d747)    
 
-### Finding localization files
-Look for .lang files in the repository. They might be anywhere or non-existent. If you see a folder called Localization, they are probably in it. (If you search for `filename:.lang` you can quickly search the mod for files with `.lang` in the filename. Unfortunately, you need to do this search on the original repository since GitHub doesn't support searching on Forks currently.)
+Click `Contribute` and then `Open pull request`:      
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/bc081b14-1d2d-4683-98c3-0c015adb8e63)    
 
-If you find .lang files, great, just click on it to open it in your browser, then click the edit button on the top right. ([Example](https://i.imgur.com/FoPruy5.png))
+You should now see a list of changes you have made. Double check that they look correct. Click `Create pull request` if everything looks correct:    
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/8d944a88-24c9-452d-bccf-28827376a134)    
 
-### Creating new localization files
-If you do not find a .lang file for the language you are localizing to, we will need to create a new file. The file name needs to be exact, see the table at the beginning of this guide to find the filename you should use.
-1. [Example 1](https://i.imgur.com/59DLyZy.png)     
-1. [Example 2](https://i.imgur.com/OAliVHo.png)   
-1. [Example 3](https://i.imgur.com/P8oT1yA.png)    
+This next page allows you to edit the title and description of the pull request. Click `Create pull request`. 
 
-### Save and Merge Request. 
-Your new file page should now look like this: [Example](https://i.imgur.com/XIgFH2B.png)    
-Scroll down and optionally add a message, and then click `Commit New File` (or Commit Changes if you are editing an existing file.): [Example](https://i.imgur.com/JEHKfFt.png)  
-  
-Your file is now saved and "commited" to your "fork". We are not done yet. Now we must make a "merge request". This is basically notifying the mod owner that you have made some changes and you wish for them to accept them. Click the `Pull request` button: [Example](https://i.imgur.com/0jw3dBh.png)  
-  
-On the next page, you'll see a summary of your changes. Simply click `Create Pull Request`, give the Pull Request a name like "Spanish Localization", and then `Create Pull Request` again to finalize your pull request. [Example](https://i.imgur.com/jiSQ3le.png)     
+After clicking, your pull request is created. The mod owner will be notified and will review and merge your pull request when they have time.
 
-Congratulations! You have now contributed the localization, and if the mod owners accept your merge requests the translations will be in the next release of the mod.     
+Congratulations! You have now contributed translations to a mod. If the mod owners accept your pull request the translations will be in the next release of the mod.
 
-## Local Testing
-You can test your localizations by building the mod source from your personal fork. If you have not setup a modding environment then you should probably leave this to the owner of the mod you are helping out.
+# Localizing tModLoader
+If you wish to contribute translations to tModLoader itself, there are a few differences from contributing to a mod.
 
-## tModLoader Translations
-tModLoader itself doesn't use .lang files, but .json files. The process is roughly the same, except for the structure of the files. Navigate to the [tModLoader source folder](https://github.com/tModLoader/tModLoader/tree/1.4.4/patches/tModLoader/Terraria/Localization/Content) and find the .json file you want to edit. Open the file and look for lines with Key Values that have `//` before them. These files are missing translations. Follow the same procedure as with translating mods. Fork, edit, and pull request. Remember to only change the right side and remove the `//` from the lines you localize.
+tModLoader doesn't use `.hjson` files seen in mods, but `.json` files, so the syntax is slightly different. The process is roughly the same, except for the structure of the files. Navigate to the [tModLoader source folder](https://github.com/tModLoader/tModLoader/tree/1.4.4/patches/tModLoader/Terraria/Localization/Content) and find the `.json` file you want to edit. Open the file and look for entries that have `//` before them. These are missing translations. Follow the same procedure as translating a mod with a GitHub. Fork, edit, and create a pull request. You should be able to do all of these steps directly on GitHub.com if you are logged in. Remember to only change the right side and remove the `//` from the lines you localize. Unlike with `.hjson` files, the quotes (`"`) are needed, so don't delete them.
 
 In addition to the in-game text, we also localize the tModLoader store page itself. These files are found in the [SteamPageLocalization](https://github.com/tModLoader/tModLoader/tree/1.4.4/solutions/SteamWorkshopLocalization/SteamPageLocalization) folder and missing languages can be supplied through creating the files in a pull request.
 
-## Miscellaneous 
-* Newlines can be added with `\n` interspersed in the Value.   
-* Don't put spaces in Keys. See [ExampleMod .hjson files](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson) for more info on spaces in Keys.
-* Reuse vanilla and modded keys via substitution syntax: `{$Full.Key.Name}`. See [ExampleMod](https://github.com/tModLoader/tModLoader/blob/master/ExampleMod/Localization/en-US.lang) for use in .lang files. This syntax also works in code, such as `Tooltip.SetDefault("{$Full.Key.Name}"))`;.
+If you wish to test your changes in-game, you would need to follow [this guide](https://github.com/tModLoader/tModLoader/wiki/tModLoader-guide-for-contributors) to build tModLoader. For many non-technical users, this is an involved process, so it is not necessary.
+
+If you need guidance on any of these instructions we are always willing to help on the [tModloader Discord Server](http://discord.gg/tmodloader). 
