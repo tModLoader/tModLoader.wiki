@@ -47,18 +47,16 @@ These pages tend to describe certain files or folders.
 - [Debugging Multiplayer Usage Issues](Debugging-Multiplayer-Usage-Issues)
 
 ## Development
-These pages aim to aid you to learn how to develop mods properly, how to setup your developing environment etc.
-- [Developing with Visual Studio](Developing-with-Visual-Studio) -- Recommended
-- [Developing with Visual Studio Code](Developing-with-Visual-Studio-Code) -- Takes less space, ~200 MB.
-- [Developing with Rider](Developing-with-Rider)
-- [Developing with Notepad++](Developing-with-Notepad-Plus-Plus)
-- [Developing on Mac or Linux](Developing-on-Mac-or-Linux)
-- [Why Use an IDE](Why-Use-an-IDE)
-- [Learn How To Debug](Learn-How-To-Debug)
-- [Update Migration Guide](Update-Migration-Guide) -- Contains info on code updates required for updating (aka porting) mods to new tModLoader releases.
+These pages aim to aid you to learn how to develop mods properly, how to setup your developing environment, etc.
+- [Developing with Visual Studio](Developing-with-Visual-Studio) -- Recommended, but Windows only.
+- [Developing with Visual Studio Code](Developing-with-Visual-Studio-Code) -- Lightweight, cross-platform, lacks a few features.
+- [Developing with Rider](Developing-with-Rider) -- Cross-platform, costs money unless student or open source license requested.
+- [Why Use an IDE](Why-Use-an-IDE) -- Learn how Visual Studio and other IDEs help modders make mods more easily.
+- [Learn How To Debug](Learn-How-To-Debug) -- Debugging is how we find and fix errors and bugs.
+- [Update Migration Guide](Update-Migration-Guide) -- Contains info on code updates required for updating (aka porting) mods to each new tModLoader release.
 
 ## Easy guides
-These guides are easy and should be used if you are new to the API. Their goal is to get you familiar with tML and help you learn certain classes.
+These guides are easy and should be used if you are new to the tModLoader API. Their goal is to get you familiar with tModLoader and help you learn how to make various types of content.
 - [Basic Guide Prerequisites](Basic-Prerequisites)
 - [Spriting](Spriting)
 - [Basic Ammo Guide](Basic-Ammo)
@@ -79,8 +77,7 @@ These guides are easy and should be used if you are new to the API. Their goal i
 - [Basic ModTile Guide](Basic-Tile)
 - [Basic ModTileEntity Guide](Basic-Tile-Entity)
 - [Basic Netcode Guide](Basic-Netcode)
-- [Basic NPC Drops and Loot Guide 1.3](Basic-NPC-Drops-and-Loot)
-- [Basic NPC Drops and Loot Guide 1.4](Basic-NPC-Drops-and-Loot-1.4)
+- [Basic NPC Drops and Loot Guide](Basic-NPC-Drops-and-Loot-1.4)
 - [Basic NPC Spawning Guide](Basic-NPC-Spawning)
 - [Basic Sound Guide](Basic-Sounds)
 - [Basic Time and Timers Guide](Time-and-Timers)
