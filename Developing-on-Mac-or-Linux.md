@@ -1,3 +1,7 @@
+* **Warning: This guide was written long ago and is no longer relevant to current tModLoader. Please do NOT follow this guide.**
+* **We recommend [Visual Studio Code](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Visual-Studio-Code) or [Rider](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Rider) for developing mods on Mac and Linux.**
+* **Mac and Linux no longer require any OS-specific instructions.**
+
 # These instructions do not apply yet
 
 For now, the only instructions are here: [Xamarin/MonoDevelop instructions](https://forums.terraria.org/index.php?threads/1-3-tmodloader-a-modding-api.23726/post-1001200)
