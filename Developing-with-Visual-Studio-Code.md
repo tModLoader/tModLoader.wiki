@@ -1,5 +1,6 @@
 - **This guide does not cover [Visual Studio](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Visual-Studio), but Visual Studio Code.**
 - **Visual Studio Code takes less space to store than Visual Studio, but is missing features.**
+- **Visual Studio Code runs on Windows, Mac, and Linux.**
 - **If you have space on your computer and are on Windows, it is highly recommended to get Visual Studio instead.**
 - **This guide is not meant to learn C# fundamentals**
 
