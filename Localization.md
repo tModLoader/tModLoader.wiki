@@ -16,6 +16,23 @@ These localization files are easy to work with, allowing users without technical
 
 This wiki page will cover localization topics intended for a mod developer. If you are interested in localizing an existing mod, or providing localization to tModLoader itself, please read the [Contributing Localization wiki page](https://github.com/tModLoader/tModLoader/wiki/Contributing-Localization).
 
+# Supported Languages
+
+Currently, tModLoader supports the following locales. Listed here are the corresponding default filenames. Note that the filenames can be different if using [a prefix](#translation-file-names):
+
+| Language             | Abbreviation | Filename
+|---------------------:|:-------------|---------------|
+|                      |              |               |
+| English              | en-US        | en-US.hjson   |
+| German               | de-DE        | de-DE.hjson   |
+| Italian              | it-IT        | it-IT.hjson   |
+| French               | fr-FR        | fr-FR.hjson   |
+| Simplified Chinese   | zh-Hans      | zh-Hans.hjson |
+| Spanish              | es-ES        | es-ES.hjson   |
+| Russian              | ru-RU        | ru-RU.hjson   |
+| Brazilian Portuguese | pt-BR        | pt-BR.hjson   |
+| Polish               | pl-PL        | pl-PL.hjson   |
+
 # Migrating from 1.4.3 to 1.4.4
 Beginning in tModLoader v2023.01, all localization is now done completely in the `.hjson` files. Declaring translations in code is no longer supported. This change will greatly streamline localization management and make mod translations easier to create. See the [Major Localization Changes feature proposal](https://github.com/tModLoader/tModLoader/issues/3074) if you are interested in more of the rationale for these changes. 
 
@@ -90,7 +107,7 @@ Here we see the feature in action. The modder edits the `en-US.hjson` file and t
 https://user-images.githubusercontent.com/4522492/229942438-26604fd7-9073-436c-b2ab-d99b4f2efeb7.mp4
 
 # How Localization Works
-Every piece of text in the game, from the names of items to the words on the main menu, use localization. Each piece of text in the game is actually a pair of data: a localization key and a localization value. For example, when the player is creating a small world, the game uses the localization key of `UI.WorldSizeSmall` to look up the correct translation value for the currently loaded language, and displays the word "Small" to the user if English is selected. If another language is selected, the game still looks up `UI.WorldSizeSmall` but the localization value will be different. As the creators of Terraria write code in English, most localization keys are very similar to their English translation value.
+Every piece of text in the game, from the names of items to the words on the main menu, uses localization. Each piece of text in the game is actually a pair of data: a localization key and a localization value. For example, when the player is creating a small world, the game uses the localization key of `UI.WorldSizeSmall` to look up the correct translation value for the currently loaded language, and displays the word "Small" to the user if English is selected. If another language is selected, the game still looks up `UI.WorldSizeSmall` but the localization value will be different. As the creators of Terraria write code in English, most localization keys are very similar to their English translation value.
 
 In tModLoader, mods use `.hjson` files to cleanly contain localization keys and localization values. Each language has their own `.hjson` file. If you are familiar with JSON, these `.hjson` files will be familiar. 
 
@@ -127,6 +144,8 @@ string hivePackDialogue = hivePackDialogueLocalizedText.Value;
 tModLoader will automatically assign translation keys to most content. The key pattern is `Mods.{ModName}.{Category}.{ContentName}.{DataName}`, where `ModName` is the internal name of the mod, `Category` is supplied by the type of content, `ContentName` is the internal name of the content (commonly the classname), and `DataName` specifies the key within the class. 
 
 For example, `ModItem` has the `Category` set as `Items`. It also has 2 separate pieces of data, the `DisplayName` and the `Tooltip`. If a mod named `ExampleMod` adds a `ModItem` class named `ExampleItem`, then 2 keys will be generated and added to the `.hjson` files: `Mods.ExampleMod.Items.ExampleItem.DisplayName` and `Mods.ExampleMod.Items.ExampleItem.Tooltip`.
+
+**Note:** Avoid spaces and other special characters in localization keys.
 
 ## Substitutions
 If there is text that repeats often in your localization files, or if you wish to use existing text in the game, you can use substitutions to keep your localization files clean and organized. Substitutions take the form of `{$KeyHere}` in localization values. When the game loads, these sections will be replaced by the localized text corresponding to the key provided.
@@ -270,7 +289,10 @@ If you are using inheritance, you only need to do this in the base class and can
 Modders can use `public override LocalizedText Tooltip => LocalizedText.Empty;` to indicate that no translation key should be generated. Using this can keep the localization files cleaner.
 
 ## String Formatting
-Modders can use [string formatting](https://learn.microsoft.com/en-us/dotnet/api/system.string.format?view=net-7.0#insert-a-string) to leave places in translations for text to be filled in when used. This is a normal feature of c#. Modders can use the `string.Format` method or `Language.GetTextValue` overloads to use string formatting. The [Placeholders section](https://github.com/tModLoader/tModLoader/wiki/Contributing-Localization#placeholders) has more info on this. 
+Modders can use [string formatting](https://learn.microsoft.com/en-us/dotnet/api/system.string.format?view=net-7.0#insert-a-string) to leave places in translations for text to be filled in when used. This is a normal feature of c#. Modders can use the `string.Format` method or `Language.GetTextValue` overloads to use string formatting. The Placeholders section below has more info on this. 
+
+### Placeholders
+You may see things like `Missing mod: {0} required by {1}` in translation entries. The `{0}` and `{1}` are placeholders for text that the game will fill in depending on the logic of the code. This is similar to how `string.Format` is used in normal C# programming. You may have to see the text in game to make sense of the usage in order to make accurate localization.
 
 ### Binding Values to Localizations
 Many translation entries have placeholders like `{0}` or `{1}` in them, indicating places where the modder can supply a value. For example, the translation key `CommonItemTooltips.IncreasesMaxMinionsBy` has a value of `Increases your max number of minions by {0}`. In order to use this in an accessory item, we need to be able to provide a number to be used in place of the `{0}` placeholder.
@@ -369,10 +391,14 @@ public class InfiniteAmmoItem : ModItem
 ```
 
 ### ModConfig Usage
-The `Label` and `Tooltip` attributes used on `ModConfig` elements can be supplied text substitutions in a similar manner. Through the `LabelArgs` and `TooltipArgs` attributes, values can be provided to the corresponding translation. Note that strings starting with "$" are interpreted as translation keys. The `InterpolatedTextA`, `InterpolatedTextB`, and `InterpolatedTextC` examples in [ModConfigShowcaseLabels.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Common/Configs/ModConfigShowcases/ModConfigShowcaseLabels.cs) show off this capability.
+The `Label` and `Tooltip` of `ModConfig` elements can utilize text substitutions. Through the `LabelArgs` and `TooltipArgs` attributes, values can be provided to the corresponding translation. Note that strings starting with "$" are interpreted as translation keys. The `InterpolatedTextA`, `InterpolatedTextB`, and `InterpolatedTextC` examples in [ModConfigShowcaseLabels.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Common/Configs/ModConfigShowcases/ModConfigShowcaseLabels.cs) show off this capability.
 
 ## Pluralization
-When using placeholders for numbers, such as in `{0} minutes ago`, you'll run into issues in English when the number is exactly 1. When the number is 1, the text should say "1 minute ago" instead of "1 minutes ago". This issue can be solved with pluralization. The [Plurals section](https://github.com/tModLoader/tModLoader/wiki/Contributing-Localization#plurals) has more info on this feature. 
+When using placeholders for numbers, such as in `{0} minutes ago`, you'll run into issues in English when the number is exactly 1. When the number is 1, the text should say "1 minute ago" instead of "1 minutes ago". This issue can be solved with pluralization. 
+
+As an extension to placeholders, tModLoader also supports language rule defined cardinal pluralization. In English, nouns have two forms, one for a single count of that noun, and one for multiple of that noun. For example, "1 dog" and "3 dogs". Other languages have different rules. To support this, special syntax is used to provide translations the ability to pluralize properly. In this example, `{0} {^0:mod;mods} filtered by enabled filter.`, the `{0}` is the placeholder where a number will be populated, and the `{^0:mod;mods}` tells the game to check the 0-th placeholder and use its value to choose between `mod` and `mods`. 
+
+English, German, Italian, Spanish, and Portuguese all use the first form for values of 1, and the 2nd form for other values. French uses the first form for values of 0 or 1, and the 2nd form for other values. Chinese only has 1 form regardless of count. Polish and Russian form rules are a bit more complicated and can be found on [the unicode Language Plural Rules webpage](https://www.unicode.org/cldr/charts/43/supplemental/language_plural_rules.html). The order of cardinal forms in these charts correspond to the order tModLoader will use.
 
 ## Chat Tags
 Color and item icons can be added to localization values using [Chat Tags](https://terraria.wiki.gg/wiki/Chat#Tags). Find `ExampleTooltipsItem` in [ExampleMod's localization files](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson) for an example of this.
@@ -508,6 +534,8 @@ If you split up localization files, you only need to edit the English files and 
 
 # Adding new Translation Keys
 Entries for new content will automatically populate the `.hjson` files, but custom translation keys can also be added to the files.
+
+**Note:** Avoid spaces and other special characters in custom localization keys.
 
 ## Manually Adding Keys
 Manually adding keys is not the recommended approach for most custom keys, it is easy to make a mistake and will not fully utilize the power of the localization system. See [Adding Localizable Properties](https://github.com/tModLoader/tModLoader/wiki/Localization#adding-localizable-properties) for the typical way of adding new keys to your mod. Manually added keys can be useful in some situations, however.
