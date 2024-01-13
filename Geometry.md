@@ -59,13 +59,13 @@ The solution to this problem is to "normalize" the Vector. Normalizing vectors s
 ```cs
 // This code would likely be located in a ModNPC.AI method
 // First, calculate the vector from the npc to the player by subtracting the two vectors in the correct order (Vector from A to B is B - A)
-Vector2 vectorFromNpcToPlayer = player.Center - npc.Center;
+Vector2 vectorFromNpcToPlayer = player.Center - NPC.Center;
 // Next, call SafeNormalize to scale the vector down to a length of 1 (aka, a unit vector), this results in a vector that only represents a direction
 Vector2 directionFromNpcToPlayer = vectorFromNpcToPlayer.SafeNormalize(Vector2.UnitX);
 // Next, we need our npc to have some intended shoot velocity. You'll want to experiment to find a good speed.
 float shootVelocity = 10;
 // Finally, we spawn the projectile in the intended direction with the intended initial velocity by multiplying the vector by our shootVelocity
-Projectile.NewProjectile(npc.Center, directionFromNpcToPlayer * shootVelocity, ProjectileID.BombSkeletronPrime, 5, 0, Main.myPlayer);
+Projectile.NewProjectile(source, NPC.Center, directionFromNpcToPlayer * shootVelocity, ProjectileID.BombSkeletronPrime, 5, 0, Main.myPlayer);
 ```
 
 ## Vector2.ToRotation
