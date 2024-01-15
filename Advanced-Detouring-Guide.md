@@ -17,11 +17,13 @@ examples:
 Terraria.On_Player.GetItemGrabRange
 Terraria.GameContent.ItemDropRules.On_CommonDrop
 Terraria.On_Projectile.NewProjectile_IEntitySource_Vector2_Vector2_int_int_float_int_float_float_float
+Terraria.On_NPC.HitModifiers.SetInstantKill
 ```
 
 A few things to note here:
 - `On_` only prefixes the class, never the namespace or method
 - Methods with overloads are affixed with the method signature to tell them apart, only when the method actually has overloads
+- Nested types, like `NPC.HitModifiers`, have their detour events on the parent
 
 All of these `On` events are how we detour vanilla methods.
 
