@@ -565,3 +565,6 @@ There are many things you should try:
 If your mouse is invisible and still highlights buttons, you might be running into an issue with "Monect Virtual Controller". If your `client.log` has "Monect Virtual Controller" in it, follow [these steps](https://community.monect.com/d/39-fuk-monect-hid-device) to uninstall that. Plugging in a separate controller has also been reported to fix this problem if you don't have "Monect Virtual Controller".
 
 Another solution is to close the game, then edit `config.json`, found in [the saves folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#saves), in a text editor and change the "InvisibleCursorForGamepad" and "SettingBlockGamepadsEntirely" settings to `false` and then save the file.
+
+### No mini-map
+The game will disable the mini-map when it detects a mini-map related error. This may be caused by a mod throwing errors. To revert this, go to `Settings->General` and toggle the map option to `Map Enabled`. If the issue happens frequently, it may be worthwhile to investigate your `client.log` and try to identify which mod is causing the errors.
