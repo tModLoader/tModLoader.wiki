@@ -118,7 +118,9 @@ Weak References are hard, but a neat to do. Many things, however, are much bette
 Weak References also require the `.dll` file to work properly in Visual Studio. Read the [Visual Studio Steps](#visual-studio-steps) instructions in the Strong References section above.
 
 ## Testing
-You may mistakenly think that your weak reference is working because you disabled the weakly referenced mod and your mod still loads. This is a false positive. To properly test weak references, you must disable the referenced mod and then close and re-open tModLoader. 
+You may mistakenly think that your weak reference is working because you disabled the weakly referenced mod and your mod still loads. This is a false positive. To properly test weak references, you must disable the referenced mod and then close and re-open tModLoader.
+
+If you're having issues with using reflection to iterate types in your assembly elsewhere, make sure you're using tModLoader's AssemblyManager.GetLoadableTypes instead of directly using someAssembly.GetTypes. This stops your code from trying to load potentially unloaded types.
 
 ## Recommendations
 The best practice is to put all code that directly uses a weakReference (potentially optional one), in a separate class. This can make sure the JIT (Just-In-Time) compiler never has to resolve such references when they aren't available, preventing a crash.
