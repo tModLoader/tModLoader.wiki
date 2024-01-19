@@ -49,6 +49,12 @@ public class ExampleModCalls
     {
         ModContent.GetInstance<ExampleModConfig>().ExampleWingsToggle = true;
     }
+
+    [JITWhenModsEnabled("ExampleMod")]
+    public static Action lambda()
+    {
+        return [JITWhenModsEnabled("ExampleMod")] () => ModContent.GetInstance<ExampleModConfig>().ExampleWingsToggle = true;
+    }
 }
 
 [JITWhenModsEnabled("ExampleMod")]
@@ -57,6 +63,8 @@ public class SeparateClass
     public ExampleItem item = ModContent.GetInstance<ExampleItem>();
 
     public static ExampleModConfig method() => ModContent.GetInstance<ExampleModConfig>();
+
+    public static Func<ExampleModConfig> lambda() => () => ModContent.GetInstance<ExampleModConfig>();
 }
 ```
 
