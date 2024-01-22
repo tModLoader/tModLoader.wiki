@@ -144,6 +144,9 @@ Using this hotkey is useful when navigating vanilla code with large blocks of co
 
 https://github.com/tModLoader/tModLoader/assets/4522492/86ea2d85-b84a-4e11-b4f3-427b222b4dad
 
+# Launch Profiles
+Launch profiles can be setup to streamline mod development and testing. For example, a profile can be setup to launch the game directly into the world, skipping the player and world select menus. Launching the debugger directly into the game saves time and clicks. Other uses of launch profiles include testing specific mod packs and maintaining a mod-specific save directory for organizational purposes. See [Using Command Line Arguments for Debugging](https://github.com/tModLoader/tModLoader/wiki/Command-Line#using-command-line-arguments-for-debugging) to learn how to use this feature.
+
 # C# Interactive
 Did you know that `3/2` in c# is `1` not `1.5`? Sometimes you might want to experiment with some c# syntax, but don't want to make a mod just to test the code. The c# interactive window is very useful for this. You can do whatever you want in the c# interactive, each command will execute it after you press enter. `Alt-UpArrow` can be used to bring up previous statements.       
 ![](https://i.imgur.com/F6YABM2.png)    
