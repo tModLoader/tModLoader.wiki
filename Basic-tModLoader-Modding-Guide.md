@@ -15,7 +15,7 @@ To start, we will make a very simple mod to get you familiar with how mods are c
 To begin, we will use tModLoader to generate a basic mod skeleton. Open up tModLoader, then open the "Workshop" menu, then open the "Develop Mods" menu, and click the "Create Mod" button. Now, fill out the input boxes. I suggest `TutorialMod`, `Tutorial Mod`, `NewbieModder`, and `TutorialSword` respectively. Finally, click "Create". If a message comes up, fix the issue, otherwise you'll be taken back to the Mod Sources menu.
 
 > [!NOTE]
-> If you are making a mod you intend to publish on the workshop, it needs to have a unique `ModName` instead of `TutorialMod`. It needs to be a name not taken by any other mod on the workshop, otherwise you will not be able to publish it.
+> If you are making a mod you intend to publish on the workshop, it needs to have a unique `ModName` instead of `TutorialMod`. It needs to be a name not taken by any other mod on the workshop, otherwise you will not be able to publish it. See [Renaming a mod](https://github.com/tModLoader/tModLoader/wiki/Workshop#renaming-a-mod) if you need to rename an existing mod.
 
 ![](https://i.imgur.com/X5x90vD.png)    
 
