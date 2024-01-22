@@ -153,5 +153,8 @@ Did you know that `3/2` in c# is `1` not `1.5`? Sometimes you might want to expe
 
 https://github.com/tModLoader/tModLoader/assets/4522492/9e1f8d4f-c000-47d5-bb8c-61e0b5b90276
 
+# Git integration
+Git integration allows you to interact with your GitHub repository directly within your IDE. You can view diffs and make commits directly within your IDE. We recommend finding guides on Google to learn more.
+
 # Visual Studio Live Share
 This feature lets you invite someone into your project and collaboratively work on the code. Useful for mentoring other developers on your mod team or getting help on a tricky problem. Pair with Discord chat for voice chat.
