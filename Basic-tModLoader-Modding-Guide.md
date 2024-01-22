@@ -14,6 +14,9 @@ To start, we will make a very simple mod to get you familiar with how mods are c
 ## Generate a Mod Skeleton
 To begin, we will use tModLoader to generate a basic mod skeleton. Open up tModLoader, then open the "Workshop" menu, then open the "Develop Mods" menu, and click the "Create Mod" button. Now, fill out the input boxes. I suggest `TutorialMod`, `Tutorial Mod`, `NewbieModder`, and `TutorialSword` respectively. Finally, click "Create". If a message comes up, fix the issue, otherwise you'll be taken back to the Mod Sources menu.
 
+> [!NOTE]
+> If you are making a mod you intend to publish on the workshop, it needs to have a unique `ModName` instead of `TutorialMod`. It needs to be a name not taken by any other mod on the workshop, otherwise you will not be able to publish it.
+
 ![](https://i.imgur.com/X5x90vD.png)    
 
 ## Mod Skeleton Contents
@@ -21,7 +24,7 @@ Click the "Open Sources" button on the "Develop Mods" menu to open the `ModSourc
 1. **[ModName].cs** - This is the `Mod` class. It is the central file to any mod. One and only one `Mod` class can exist in every mod. For simple mods this file will be very sparse, but in this class various global things can happen.     
 2. **description.txt** - Contains text for the description of the mod. Click the `More Info` button in the Mod menu to view in game. You can create a separate `description_workshop.txt` file with additional [BBCode formatting](https://steamcommunity.com/comment/ForumTopic/formattinghelp) that will show on the Steam workshop website if you like.    
 3. **build.txt** - Contains the version, author, and display name of your mod. Can contain other [values](https://github.com/tModLoader/tModLoader/wiki/build.txt). Necessary.  
-4. icon.png - The 80x80 icon that will show in-game. You can create a more detailed or higher resolution `icon_workshop.png` version of your icon for the Steam workshop website. That file can be up to 512x512.
+4. **icon.png** - The 80x80 icon that will show in-game. You can create a more detailed or higher resolution `icon_workshop.png` version of your icon for the Steam workshop website. That file can be up to 512x512.
 4. **[ModName].csproj** - A project file for Visual Studio set up for debugging your Mod. Debugging is extremely useful but takes a bit of learning, don't delete it.
 5. **Properties/launchSettings.json** - Related to `[ModName].csproj`, contains the path to the tModLoader files for debugging. Don't remove, you'll want it later as you gain experience.  
 6. **Items/[ItemName].cs** - A simple Sword item. Use this as an example as you learn to make additional `ModItem` classes.  
