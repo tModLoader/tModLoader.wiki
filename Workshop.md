@@ -113,9 +113,24 @@ Modders can use Github Actions to build their mod with each commit. This can be 
 Modders can also use GitHub actions to publish a mod update whenever build.txt is updated, but that is not something we have a working example of and is left up to the user. Modders using this approach will need to be EXTREMELY careful with their Steam credentials.
 
 ## Renaming a Mod
-The `displayName` in [build.txt](https://github.com/tModLoader/tModLoader/wiki/build.txt) dictates the name user will see when interacting with mods. The internal name, is another name pertaining to a mod. The internal name must be unique on the workshop, so you might find that the internal name you have chosen for your mod is already taken when publishing. Or, you might want to rename the internal name for other reasons. Due to various factors, it is not recommend to change an internal name of a mod, but it can be done:
+The `displayName` in [build.txt](https://github.com/tModLoader/tModLoader/wiki/build.txt) dictates the name users will see when interacting with mods. This name can change and updated as the mod changes. Feel free to edit this as you like, your changes will take effect next time you publish. Read on if you need to change the internal name of a mod.
 
-TODO: Steps here.
+Aside from the `displayName`, there is an `internal name`. The internal name is another name pertaining to a mod, this name has no spaces or special characters and will not change as the mod is updated. For example, the [Begone, Evil! (Disable Evil Biome Spread)](https://steamcommunity.com/sharedfiles/filedetails/?id=2669670918) mod's internal name is "DisableCorruptionSpread". tModLoader and other mods can interact with this mod within code using "DisableCorruptionSpread" and the connection won't be broken if the `displayName` changes. 
+
+The internal name must be unique on the workshop, so you might find that the internal name you have chosen for your mod is already taken when publishing. Or, you might want to rename the internal name for other reasons. Due to various factors, it is not recommend to change an internal name of a mod that has already been published, but it can be done. If your mod is small, it might be easier to make a new mod and copy over the changes rather than following the steps below to rename an existing mod.
+
+### Renaming a Mod Steps
+Use the [workshop search](https://steamcommunity.com/app/1281930/workshop/) to find a new unique internal name. The search doesn't search by internal names, but it should give you an idea of what might be taken. If you are on the [tModLoader Discord](https://discord.gg/tmodloader), you can type the `.mod ModNameHere` command in the `#botworld` channel. Our bot will then reply with information about that mod if it exists or "Mod with that name doesn't exist" if a mod with that internal name has not been published. Repeat until you find a name that is unused.
+
+After deciding on a new internal name, first rename your mod's source folder. Open up the `ModSources` folder and rename the folder for your mod. 
+
+Next open up your mod's source folder and rename `ModName.cs`, `ModName.csproj`, and `ModName.csproj.user` if it exists. Open up `ModName.cs` and rename the `Mod` class. Open `ModName.csproj` in a text editor and rename the `AssemblyName` entry.
+
+Next we'll need to update all the `namespace` entries on every `.cs` file in your mod. Open up each and rename each `namespace ModName` entry.
+
+Make sure you saved all your changes and try to build in game. If the mod doesn't load or doesn't build, you likely missed something. 
+
+Using the "Find in files" feature can streamline this process. In notepad++, for example, the "Find in files" tool can be used to search all files in a specific directory. From there each result can be fixed easily. 
 
 ## Limitations
 ### Terraria Community Forum Rules
