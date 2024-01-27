@@ -27,4 +27,15 @@ Basically, just make sure the .cs file and .png file exist in the same directory
 A visual explanation:  
 ![](https://i.imgur.com/9z50wHh.png)
 
-Be aware that for mounts and minecarts you will need to put _Back and _Front after the images name, both respectively the textures that render behind and infront of the player sprite
+### Extra Textures
+
+In addition to the normal texture that a piece of content might require, there are other textures that will be autoloaded for specific types of content. Listed here are the most common examples of this.
+
+Accessory items with textures that draw on the player have `[AutoloadEquip(EquipType.Something)]` annotating the class. These items require a separate texture post-fixed with the equip type, such as `_Back` or `_Shield`, for example.
+
+Town NPC and Boss NPC classes annotated with `[AutoloadHead]` and `[AutoloadBossHead]` will autoload textures post-fixed with `_Head` and `_Head_Boss` textures respectively. These are the textures drawn to the minimap. 
+
+Tiles with `TileID.Sets.HasOutlines` set will autoload textures post-fixed with `_Highlight` containing the smart interact outline texture.
+
+Mounts and minecarts will need a texture. Extra textures post-fixed with `_Back` (drawn behind the player), `_Front` (drawn in front the player), or [other options](https://github.com/tModLoader/tModLoader/blob/stable/patches/tModLoader/Terraria/ModLoader/MountTextureType.cs) will be autoloaded. At least one will be necessary for a functioning mount.
+
