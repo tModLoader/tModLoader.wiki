@@ -26,3 +26,5 @@ Basically, just make sure the .cs file and .png file exist in the same directory
 
 A visual explanation:  
 ![](https://i.imgur.com/9z50wHh.png)
+
+Be aware that for mounts and minecarts you will need to put _Back and _Front after the images name, both respectively the textures that render behind and infront of the player sprite
