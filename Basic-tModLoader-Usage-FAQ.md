@@ -164,6 +164,8 @@ In the [logs folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoa
 * If it says "System.AccessViolationException: Attempted to read or write protected memory.", follow the [Fresh Install](#fresh-install) and [Fresh Install Terraria](#fresh-install-terraria) steps.
 * If it says "Assertion failed: !FAILED(hr) && "Failed to find supported audio format!"" or "Assertion failed: !FAILED(hr) && "Failed to activate audio client!"", follow the **Change audio devices** section of [Audio Troubleshooting](#audio-troubleshooting).
 * If it says "./LaunchUtils/ScriptCaller.sh: exec: line 83: C:/Program Files (x86)/Steam/steamapps/common/tModLoader/dotnet/6.0.0/dotnet.exe: Invalid argument", follow the [Delete dotnet folder](#delete-dotnet-folder) steps.
+* If it says "Fatal error. System.AccessViolationException: Attempted to read or write protected memory. This is often an indication that other memory is corrupt.
+   at System.Globalization.CompareInfo.IcuCompareString(System.ReadOnlySpan'1<Char>, System.ReadOnlySpan'1<Char>, System.Globalization.CompareOptions)", then open up `tModLoader.runtimeconfig.json` in the install folder and add `"System.Globalization.UseNls": true,` before the `DEFAULT_STACK_SIZE` line and save.
 
 ### Disable Proton    
 Do not use Proton on Linux, it will not work. If you did, you'll have to [Delete dotnet folder](#delete-dotnet-folder) after disabling Proton for tModLoader.
