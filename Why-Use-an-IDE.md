@@ -95,9 +95,18 @@ Find all references makes it easy to locate all usages of a variable in your who
 https://github.com/tModLoader/tModLoader/assets/4522492/e37f0e9a-2bf7-4704-8e90-a5bf0a26d1ce
 
 # Go To Definition (F12, Ctrl-Left Mouse Click)
-By clicking on a variable or classname, you can press F12 (or Ctrl-Left Mouse Click) and Visual Studio will bring you right to where that class or variable is declared. If you do this on a class not in your code, such as the Terraria class `Dust` or the XNA class `Rectangle`, you will be led to a page with just the variables and methods, not the actual code.     
+By clicking on a variable or classname, you can press F12 (or Ctrl-Left Mouse Click) and Visual Studio will bring you right to where that class or variable is declared. If you do this on a class not in your code, such as the Terraria class `Dust` or the XNA class `Rectangle`, you will be led to a page with just the variables and methods, not the actual code. It is very useful to be able to read the Terraria code directly. Follow the "Go To Decompiled Code" section below to enable navigating directly into decompiled code, allowing you to view that code as well.    
 
 https://github.com/tModLoader/tModLoader/assets/4522492/a19265ee-8f0c-4e33-a1c0-554c3b6bab75
+
+## Go To Decompiled Code
+In Visual Studio, use the search (Ctrl-Q) to search for "decompile source". Click on "Enable navigation to decompiled sources" and then check the checkbox and click "OK":    
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/45b1ccc1-bcdd-444f-b507-18d4d5c227e6)    
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/1b1fd419-38cd-4fb8-a85b-670486bf947a)    
+
+From now on, you should be able to use the `Go To Definition` command to view decompiled Terraria code. Try it now by typing `Main.npc[0].CanBeChasedBy();` and use the `Go To Definition` command on `CanBeChasedBy`. After a delay as Visual Studio decompiles tModLoader, you should see the code of the `NPC.CanBeChasedBy` method:    
+
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/9a94f9f2-7192-45d6-bd0c-027309536919)
 
 # Rename (F2)
 Imagine you name a variable or class something stupid and want to change it. Without an IDE, you would have to manually check each file the variable is used in and edit the text. Even something like "Find and Replace" would be error prone if you use similar names for other variables. Using the Rename function, you can easily rename classes and variables. Be aware that if you are using methods like `mod.ItemType("Name")` rather than `ModContent.ItemType<Name>()`, this won't work. This is also a great reason to use the <> type methods for ItemType and NPCType, it is much easier to maintain. In the video, we rename a variable called `examplePet` to something better, `airplanePet`.         
