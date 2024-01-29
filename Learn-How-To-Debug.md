@@ -172,3 +172,9 @@ The [Examine the call stack](https://learn.microsoft.com/en-us/visualstudio/debu
 Discovering the exact cause of `Object reference not set to an instance of an object` errors: In this [video](https://github.com/tModLoader/tModLoader/assets/4522492/0d6401fe-3c57-46c7-9612-3097d207b7e5), we can easily diagnose where the error is happening. When the error happens in the game, Visual Studio is brought to the front and the line where the error occurs is highlighted. We can then hover over things and inspect their values. Here we notice that `instance` is null.
 
 Now we can fix the error, we can use `Find all references` to confirm that yes, we forgot to set `instance` to a value. You might notice the green underline under `instance` warning us that `instance` is never assigned. We should have paid attention! Now we can easily fix the error: [video](https://github.com/tModLoader/tModLoader/assets/4522492/7cc8f838-6096-4a5c-8c4d-83c9647ca262)
+
+## View Decompiled tModLoader Code
+While debugging, we can use F10 to step over lines. Sometimes we need to look into a method to figure out an issue. F11 allows us to step into a method. By stepping into a method, we can see how and why an object might be changed. If that method is from tModLoader, we won't be able to step into it by default. We can enable a feature to allow stepping into decompiled code. To do this in Visual Studio, use the search (Ctrl-Q) to search for "decompile source". Click on "Automatically decompile to source when needed (Managed only)", Scroll down to check the checkbox, and finally click "OK":    
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/45b1ccc1-bcdd-444f-b507-18d4d5c227e6)     
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/034de91f-4636-4fd5-9ecd-36d6549809b3)    
+From now on, you'll be able to step into tModLoader methods as you are debugging. It may take a bit of time for the decompilation to finish.
