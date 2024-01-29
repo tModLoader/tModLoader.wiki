@@ -100,7 +100,7 @@ By clicking on a variable or classname, you can press F12 (or Ctrl-Left Mouse Cl
 https://github.com/tModLoader/tModLoader/assets/4522492/a19265ee-8f0c-4e33-a1c0-554c3b6bab75
 
 ## Go To Decompiled Code
-In Visual Studio, use the search (Ctrl-Q) to search for "decompile source". Click on "Enable navigation to decompiled sources" and then check the checkbox and click "OK":    
+By default, the `Go To Definition` command will not allow you to see the tModLoader/Terraria source code. We can enable this feature to make modding much more productive. In Visual Studio, use the search (Ctrl-Q) to search for "decompile source". Click on "Enable navigation to decompiled sources" and then check the checkbox and click "OK":    
 ![image](https://github.com/tModLoader/tModLoader/assets/4522492/45b1ccc1-bcdd-444f-b507-18d4d5c227e6)    
 ![image](https://github.com/tModLoader/tModLoader/assets/4522492/1b1fd419-38cd-4fb8-a85b-670486bf947a)    
 
