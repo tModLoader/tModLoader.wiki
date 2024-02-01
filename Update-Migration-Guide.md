@@ -61,8 +61,8 @@ Some tModPorter fixes will add comments to your mods source code for changes tha
 * If your mod contains custom user interfaces **that get shown in main menu** - please ensure that they didn't get borked on preview, and if they did - insert manual `Recalculate()` calls when first activating the interface, or when it should be refreshed. As you usually would when writing GUIs.
  
 **Example fixes:**
-*[TModLoader's Delete Mod dialog fix](<https://github.com/tModLoader/tModLoader/commit/77019e9>).
-*[TerrariaOverhaul's custom config screen fixes](<https://github.com/Mirsario/TerrariaOverhaul/pull/165/commits/83f5978>).
+* [TModLoader's Delete Mod dialog fix](<https://github.com/tModLoader/tModLoader/commit/77019e9>).
+* [TerrariaOverhaul's custom config screen fixes](<https://github.com/Mirsario/TerrariaOverhaul/pull/165/commits/83f5978>).
 
 # v2023.11
 
