@@ -813,6 +813,10 @@ PlaceTile doesn't expose everything. For example, attempting to place a tile wit
 
 TODO: Explain how to place a TileEntity in code, since PlaceTile won't automatically do it.
 
+## [Terraria.WorldGen] public static bool PlaceSmallPile(int i, int j, int X, int Y, ushort type = 185)
+PlaceTile is a special way to place ambient tiles. `i` and `j` are the coordinates. `X` and `Y` are the count and row indexes of the specific tile in the [texture file](https://i.imgur.com/TjuJhP8.png).
+Indexes count from left to right and start at 0. So for example the Sapphire Stash would have Y=1 (second row) and X=21 (22nd 2x1 tile).
+
 ## MicroBiome
 
 
