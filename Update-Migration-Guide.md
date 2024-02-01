@@ -56,7 +56,8 @@ Some tModPorter fixes will add comments to your mods source code for changes tha
 
 **Short Summary**
 * A commit has been pushed to `Preview` to fix an accidental long-present misbehavior of main menu interfaces being recalculated every frame, with the fix improving performance among other things.
-* This misbehavior has resulted in some of our recent main menu GUIs being written without proper manual `Recalculate()` calls, making them dependent on this bug, as due to it everything looked fine to us in testing.
+* This misbehavior has resulted in some of our recent main menu GUIs being written without proper manual `Recalculate()` calls, making them dependent on this bug, as due to it everything looked fine to us in testing.    
+
 **Porting Notes**
 * If your mod contains custom user interfaces **that get shown in main menu** - please ensure that they didn't get borked on preview, and if they did - insert manual `Recalculate()` calls when first activating the interface, or when it should be refreshed. As you usually would when writing GUIs.
  
