@@ -52,7 +52,7 @@ Some tModPorter fixes will add comments to your mods source code for changes tha
 * This makes it easier to use lambdas which reference types from weakly referenced mods
 
 ### `Main menu ActiveInterface & Recalculate() spam fixes`
-**Commits:** [#0](<https://github.com/tModLoader/tModLoader/commit/e842f3b>) (already in stable), [#1](<https://github.com/tModLoader/tModLoader/commit/17b4266>) (now in preview).
+**Commits:** [#0](<https://github.com/tModLoader/tModLoader/commit/e842f3b>), [#1](<https://github.com/tModLoader/tModLoader/commit/17b4266>).
 
 **Short Summary**
 * A commit has been pushed to `Preview` to fix an accidental long-present misbehavior of main menu interfaces being recalculated every frame, with the fix improving performance among other things.
