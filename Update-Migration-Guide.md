@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2023.12](#v202312)
 - [v2023.11](#v202311)
 - [v2023.09](#v202309)
 - [v2023.08](#v202308)
@@ -33,6 +34,35 @@ To run tModPorter, visit the `Workshop->Develop Mods` menu in game and click on 
 
 ### tModPorter Notes
 Some tModPorter fixes will add comments to your mods source code for changes that might require additional work from the modder. Open Visual Studio and begin working on updating parts of the code that tModPorter either couldn't port or left a comment with instructions. To find all comments, first go to `Tools -> Options -> Environment -> Task List` and add `tModPorter` as a custom token. Then close it and open `View -> Task List`, which will list all comments. You can also use the search bar to filter specific comments. 
+
+# v2023.12
+
+### `Make type 0 entities inactive in SetDefaults and TurnToAir`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4032>
+
+**Short Summary**
+* `SetDefaults(0)` and `TurnToAir()` will now set `active` to `false` for `NPC`, `Projectile` and `Item`
+* Should reduce issues with dummy and despawned entities being assumed `active` by accident, and subsequent `GetGlobal` calls failing.
+
+### `Check outer types for PreJITFilter attributes and improve error messages`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4033>
+
+**Short Summary**
+* Outer types will be checked for jit filter attributes such as `[ExtendsFromMod("ModName)"]`
+* This makes it easier to use lambdas which reference types from weakly referenced mods
+
+### `Main menu ActiveInterface & Recalculate() spam fixes`
+**Commits:** [#0](<https://github.com/tModLoader/tModLoader/commit/e842f3b>) (already in stable), [#1](<https://github.com/tModLoader/tModLoader/commit/17b4266>) (now in preview).
+
+**Short Summary**
+* A commit has been pushed to `Preview` to fix an accidental long-present misbehavior of main menu interfaces being recalculated every frame, with the fix improving performance among other things.
+* This misbehavior has resulted in some of our recent main menu GUIs being written without proper manual `Recalculate()` calls, making them dependent on this bug, as due to it everything looked fine to us in testing.
+**Porting Notes**
+* If your mod contains custom user interfaces **that get shown in main menu** - please ensure that they didn't get borked on preview, and if they did - insert manual `Recalculate()` calls when first activating the interface, or when it should be refreshed. As you usually would when writing GUIs.
+ 
+**Example fixes:**
+*[TModLoader's Delete Mod dialog fix](<https://github.com/tModLoader/tModLoader/commit/77019e9>).
+*[TerrariaOverhaul's custom config screen fixes](<https://github.com/Mirsario/TerrariaOverhaul/pull/165/commits/83f5978>).
 
 # v2023.11
 
