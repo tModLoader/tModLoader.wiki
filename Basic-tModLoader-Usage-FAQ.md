@@ -324,7 +324,7 @@ Follow the [Reset config.json](#reset-configjson) instructions.
 **Try the IAudioClient workaround**    
 Windows: Try the [IAudioClient workaround](#iaudioclient-workaround).
 
-**Mac No Audio Hardware - Try replacing Natives with vanilla Terraria files: 
+**Mac No Audio Hardware - Try replacing Natives with vanilla Terraria files** 
 Replace all files found in `Native/OSX` with their vanilla copies (libFAudio, libSDL2, libSDL2-2.0.0 at minimum)
 From `~/Library/Application Support/Steam/steamapps/common/Terraria/Terraria.app/Contents/MacOS/osx`
 To `~/Library/Application Support/Steam/steamapps/common/tModLoader/Libraries/Native/OSX`
