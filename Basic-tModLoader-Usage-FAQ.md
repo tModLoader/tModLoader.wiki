@@ -322,7 +322,12 @@ Some controllers have speakers in them that might be causing issues with our aud
 Follow the [Reset config.json](#reset-configjson) instructions. 
 
 **Try the IAudioClient workaround**    
-Try the [IAudioClient workaround](#iaudioclient-workaround).
+Windows: Try the [IAudioClient workaround](#iaudioclient-workaround).
+
+**Mac No Audio Hardware - Try replacing Natives with vanilla Terraria files: 
+Replace all files found in `Native/OSX` with their vanilla copies (libFAudio, libSDL2, libSDL2-2.0.0 at minimum)
+From `~/Library/Application Support/Steam/steamapps/common/Terraria/Terraria.app/Contents/MacOS/osx`
+To `~/Library/Application Support/Steam/steamapps/common/tModLoader/Libraries/Native/OSX`
 
 **Set Volume to 0**    
 If audio issues prevent the game from launching, open up [the saves folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#saves) and find `config.json`, open the file in a text editor. Find "VolumeMusic", "VolumeAmbient", and "VolumeSound". For each of these, change the number to `0`. Save the file. If this works, the issue is audio related, other steps in this guide might be able to restore audio so you can turn the volumes back up.
