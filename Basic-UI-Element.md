@@ -61,9 +61,18 @@ Notice the following:
 # Drawing the UIState/Canvas to the Screen
 Now comes the fun part. We currently have a button that is placed on a menuBar UIState/canvas. Now we'll make a copy of that to give to the user interface class, and then tell the game to draw it. Think of the menuBar UIState/canvas as the original and the user interface as the copy, or the menuBar as a stamp and user interface as the ink.
 
-The following code is required to go in your class file that inherited from ModSystem.
+The following code is required to go in your class file that inherited from `ModSystem`.
 
-First, we'll declare a variable of UIState we made above which holds our single button.
+First, we need to annotate the `ModSystem` class with `[Autoload(Side = ModSide.Client)]` to allow the mod to load on servers without erroring. We do this to make sure that UI code is not executing on servers. UI code on servers will cause errors because textures, fonts, and other graphical assets can't be loaded in that context.
+```cs
+namespace YourMod.UI
+{
+	[Autoload(Side = ModSide.Client)]
+	public class MenuBarSystem : ModSystem
+	{
+```
+
+Next, we'll declare a variable of UIState we made above which holds our single button.
 ```cs
 internal MenuBar MenuBar;
 ```
@@ -117,7 +126,7 @@ Ok, so it might not be the most exciting thing in the world, but you should now 
 To quickly understand what you can do with the UIElements, create a new class, inherit from it but do not add anything yet. Right click within the class brackets, click quick actions and then auto generate overrides. That will allow you to figure out what actions you can take. Notice that Draw() showed up! Since it looks like Draw() is drawing a sprite batch, you should right click on SpriteBatch and peek its definitions to get more ideas. If you look closely, you'll see that we could have called Draw() in our UIElement code many different ways.
 
 # Medium Level Example
-Finally, if you'd like more hand holding then check out Example Mod's `ExampleCoinUI` and study how they implemented some UI elements [here](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod/Common/UI/ExampleCoinsUI). Keep in mind the three classes we discussed above and you should be able to figure it out. You'll notice they use other classes in place of `UIElement` that aid in the implementation of certain UI pieces (`UIPanel` and `UIImageButton`)
+Finally, if you'd like more hand-holding then check out Example Mod's `ExampleCoinUI` and study how they implemented some UI elements [here](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod/Common/UI/ExampleCoinsUI). Keep in mind the three classes we discussed above and you should be able to figure it out. You'll notice they use other classes in place of `UIElement` that aid in the implementation of certain UI pieces (`UIPanel` and `UIImageButton`)
 
 # 
 Thanks to Scalie and absoluteAquarian for helping me figure this out.
