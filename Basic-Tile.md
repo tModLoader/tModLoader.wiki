@@ -77,6 +77,7 @@ For this guide, many gifs will refer to this tile sprite:
 | Tile | MineResist |
 |-|-|
 | Default | 1f |
+| Dirt, Sand, Clay, Mud, Silt, Ash, Snow, Slush, Hardened Sand Block | 0.5f |
 | Spikes & Wooden Spikes | 0.5f |
 | Ebonstone, Crimstone, Pearlstone, & Dungeon Bricks | 2f |
 | Cobalt & Palladium | 2f |
