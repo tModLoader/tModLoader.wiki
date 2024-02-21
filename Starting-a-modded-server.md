@@ -27,12 +27,12 @@ The `manage-tModLoaderServer.sh` script can be used to install tModLoader either
 ### Installing tModLoader
 #### Via SteamCMD (recommended)
 * Ensure SteamCMD is installed and on your PATH. You can install SteamCMD from your package manager or [Valve's Wiki](https://developer.valvesoftware.com/wiki/SteamCMD).
-* Run `./manage-tModLoaderServer.sh --install --username your_steam_username`.
+* Run `./manage-tModLoaderServer.sh install --username your_steam_username`.
 * You will be prompted for your password (and your 2fa code if applicable).
 * By default, tModLoader will be installed to `~/Steam/steamapps/common/tModLoader`. To specify an installation directory, use `--folder /full/path/from/root`
 
 #### From GitHub
-* Run `./manage-tModLoaderServer.sh --install --github`.
+* Run `./manage-tModLoaderServer.sh install --github`.
 * By default, tModLoader will be installed to `~/tModLoader`. To specify an installation directory, use `--folder /path/to/install`.
 * This will install the latest GitHub release, which is the same version as released on Steam.
 
