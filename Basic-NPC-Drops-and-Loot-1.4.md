@@ -225,18 +225,18 @@ First, the HiveWand is dropped with 33% chance but only if the world is not expe
 
 Other options for chaining include `OnSuccess` and `OnFailedConditions`. `OnSuccess` runs if the original rule succeeds and `OnFailedConditions` runs if the conditions failed.
 
-Using a rule called `LeadingConditionRule`, a set of rules can be nested under a single rule rather than repeating the same conditions for each rule.
+Using a rule called `LeadingConditionRule`, a set of rules can be nested under a single rule rather than repeating the same conditions for each rule. This code defines a rule where `HiveWand` is dropped with a 25% chance and 10 to 30 `Beenade` are dropped with a 50% chance, but only if not in expert mode. 
 ```cs
 // This code uses LeadingConditionRule to logically nest several rules under it.
 LeadingConditionRule leadingConditionRule = new LeadingConditionRule(new Conditions.NotExpert());
 leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.HiveWand, 4));
-leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.HiveWand, 7));
+leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.Beenade, 2, 10, 30));
 npcLoot.Add(leadingConditionRule);
 
 vs
 // This approach repeats the Condition code. Use whatever approach fits your logic
 npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ItemID.HiveWand, 4));
-npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ItemID.HiveWand, 7));
+npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ItemID.Beenade, 2, 10, 30));
 ```
 
 Other common patterns are dropping a full armor set at once, or a weapon with its special ammo. The approach is similar.
@@ -252,6 +252,18 @@ var snowballCannonRule = ItemDropRule.Common(ItemID.SnowballCannon, 2);
 snowballCannonRule.OnSuccess(ItemDropRule.Common(ItemID.Snowball, 1, 75, 150), hideLootReport: true);
 npcLoot.Add(snowballCannonRule);
 ```
+
+### Common Mistakes
+One common mistake is accidentally adding chained rules as normal rules. This results in the conditions seemingly not working. This is an easy mistake to make. Lets take the `HiveWand`/`Beenade` example from earlier. If the modder writes the following, the `NotExpert` condition is seemingly ignored:
+
+```cs
+LeadingConditionRule leadingConditionRule = new LeadingConditionRule(new Conditions.NotExpert());
+npcLoot.Add(leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.HiveWand, 4)));
+npcLoot.Add(leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.Beenade, 2, 10, 30)));
+```
+
+The issue here is that the `leadingConditionRule` is actually not added as a drop rule. The `OnSuccess` method returns the rule being chained, resulting in the 2 `ItemDropRule.Common` rules being added directly by accident, and therefore ignoring the `NotExpert` condition. When using `OnSuccess`, `OnFailedConditions`, or `OnFailedRoll`, make sure to use them as statements separate from `npcLoot.Add` and only add the `LeadingConditionRule` once after all the chained rules have been chained to it.
+
 
 # Full Boss Example
 In Terraria, bosses drop different items depending on the game mode. In expert mode, a boss bag is dropped for each player. In normal mode, the items that would come out of a boss bag except expert only items are dropped instead. This example shows this pattern.
