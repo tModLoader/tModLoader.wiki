@@ -99,12 +99,12 @@ This hook is used by the `ModTile` which places the tile entity.  This hook is m
 ```cs
 public override int Hook_AfterPlacement(int i, int j, int type, int style, int direction, int alternate)
 {
-    if (Main.netMode == NetModeID.MultiplayerClient)
+    if (Main.netMode == NetmodeID.MultiplayerClient)
     {
         // Sync the entire multitile's area.  Modify "width" and "height" to the size of your multitile in tiles
         int width = 2;
         int height = 2;
-        NetMessage.SendTileRange(Main.myPlayer, i, j, width, height);
+        NetMessage.SendTileSquare(Main.myPlayer, i, j, width, height);
 
         // Sync the placement of the tile entity with other clients
         // The "type" parameter refers to the tile type which placed the tile entity, so "Type" (the type of the tile entity) needs to be used here instead
