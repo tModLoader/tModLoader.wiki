@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2024.01](#v202401)
 - [v2023.12](#v202312)
 - [v2023.11](#v202311)
 - [v2023.09](#v202309)
@@ -34,6 +35,24 @@ To run tModPorter, visit the `Workshop->Develop Mods` menu in game and click on 
 
 ### tModPorter Notes
 Some tModPorter fixes will add comments to your mods source code for changes that might require additional work from the modder. Open Visual Studio and begin working on updating parts of the code that tModPorter either couldn't port or left a comment with instructions. To find all comments, first go to `Tools -> Options -> Environment -> Task List` and add `tModPorter` as a custom token. Then close it and open `View -> Task List`, which will list all comments. You can also use the search bar to filter specific comments. 
+
+# v2024.01
+
+### `Fix Knockback.Flat affecting NPC with knockBackResist values of 0`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/commit/03a47b82c764e73243aa809f0d033f4dfbaaa793>
+
+**Short Summary**
+* `NPC` with `knockBackResist` values of 0 are supposed to be immune to knockback, but the old implementation would apply knockback to NPC if `NPC.HitModifiers.Knockback.Flat` were assigned a value. 
+* This was deemed incorrect, so a `DisableKnockback` method was added to disable knockback altogether. It is automatically applied to NPC with `knockBackResist` values of 0
+
+**Porting Notes**
+* If, for some reason, your mod depended on this behavior, you'll have to devise a workaround. This behavior has been deemed incorrect so an easy workaround has not been implemented.
+
+### `Fix Multilure and Sonar buff cause item-pickup-texts to be increased by 1`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/commit/247c77b853aa299c39328d3484ab9e072d4cc1d1>
+
+**Short Summary:** Fixes multiple bobbers causing sonar buff related issues.    
+**Porting Notes:** If you are using `Projectile.localAI[2]` in bobber projectiles, use your own GlobalProjectile field instead. The fix uses it.
 
 # v2023.12
 
