@@ -200,6 +200,14 @@ If it doesn't, the file association for `.bat` files has been changed. This shou
 ![image](https://user-images.githubusercontent.com/4522492/194373688-06a6aedc-ca27-4fe5-9587-7971a6e6c09e.png)    
 This is usually caused by your Terraria install being out of date. First, launch Terraria and confirm that it is updated to the [latest version](https://terraria.fandom.com/wiki/PC_version_history) by looking in the bottom right corner. Next, follow the [Verify Game Integrity Terraria](#verify-game-integrity-terraria) instructions. If this doesn't solve the issue, it might be a mod causing this issue.
 
+## Texture2D creation failed! Error Code: Not enough memory resources are available to complete this operation. (0x8007000E)
+This means your computer has run out of video memory, or VRAM for short. This is not the same as free disk space or normal PC memory (RAM), with the exception of non-dedicated graphics accelerators in laptops being able to use the latter to compensate for small or non-existent amounts of VRAM.
+
+Here's some tips that may help:
+* Task Manager's `Performance -> GPU 0` tab can show you VRAM usage and other graphics information.
+* Close programs like browsers, perhaps even Discord as an extreme measure, and try again.
+* Skip loading mods by holding left shift while the game is opening.
+
 ## NoSuitableGraphicsDeviceException: Could not find d3dcompiler_47.dll
 If you are on Windows 7, you'll need to install the [directX package from Microsoft](https://support.microsoft.com/en-us/topic/update-for-the-d3dcompiler-47-dll-component-on-windows-server-2012-windows-7-and-windows-server-2008-r2-769c6690-ed30-4dee-8bf8-dfa30e2f8088). Restart your computer after running and finishing the installer.
 
