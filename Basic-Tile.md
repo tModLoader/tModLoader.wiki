@@ -33,7 +33,6 @@ namespace ModNamespaceHere
 			Main.tileBlockLight[Type] = true;
 			Main.tileLighted[Type] = true;
 			DustType = ModContent.DustType<Sparkle>();
-			ItemDrop = ModContent.ItemType<ExampleBlock>();
 			AddMapEntry(new Color(200, 200, 200));
 			// Set other values here
 		}
