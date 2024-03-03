@@ -74,7 +74,7 @@ For each client, if the tile at `Main.tile[x, y]` is in one of the client's load
 ## MessageID.NeverCalled (0)
 Unused.  Plain and simple.
 
-## MessageID.ClientHello (1)
+## MessageID.Hello (1)
 The first step of client connection to a server.  
 *Client state: 0 ->1*  
 Vanilla sends the version string `$"Terraria{Main.curRelease}"`.  tModLoader sends the version string `$"{ModLoader.versionedName}"` instead.  
@@ -99,7 +99,7 @@ Kicks the client player whose `player.whoAmI` equals `remoteClient` with the giv
 | byte | 1 | MessageID.Kick|
 | byte, string | ? | Information about the `BinaryWriter` used for preparing data to send as well as the `text` reason provided for the kick |
 
-## MessageID.LoadPlayer (3)
+## MessageID.PlayerInfo (3)
 The next two steps of client connection to a server.  
 *Client state: 1 ->2*  
 The client sends [MessageID.SyncPlayer](#messageidsyncplayer-4), [MessageID.ClientUUID](#messageidclientuuid-68), [MessageID.PlayerHealth](#messageidplayerhealth-16), [MessageID.PlayerMana](#messageidplayermana-42), [MessageID.PlayerBuffs](#messageidplayerbuffs-50) and various [MessageID.SyncEquipment](#messageidsyncequipment-5) messages.  
@@ -200,7 +200,7 @@ NetMessage.SendData(MessageID.SyncEquipment, number: player.whoAmI, number2: Syn
 **NOTE:** There is no bounds check for providing a slot beyond 260 (`SyncVoidVault` + 40 capacity), so this message will throw an exception if the slot is too large.  
 Furthermore, this message does not support syncing modded accessory slots.
 
-## MessageID.RequestWorldInfo (6)
+## MessageID.RequestWorldData (6)
 // TODO
 
 ## MessageID.WorldData (7)
@@ -253,19 +253,19 @@ Use this `MessageID` whenever anything about the world has changed, including, b
 Sending this net message has the following side effect:
 - `Main.maxRaining` is set to `0f` before it is written to the `BinaryWriter` if `Main.raining` is `false`.
 
-## MessageID.RequestTileData (8)
+## MessageID.SpawnTileData (8)
 // TODO
 
-## MessageID.StatusText (9)
+## MessageID.StatusTextSize (9)
 // TODO
 
 ## MessageID.TileSection (10)
 // TODO
 
-## MessageID.FrameSection (11)
-// TODO
+## MessageID.TileFrameSection (11)
+Deprecated. Framing happens as needed after TileSection is sent.
 
-## MessageID.SpawnPlayer (12)
+## MessageID.PlayerSpawn (12)
 // TODO
 
 ## MessageID.PlayerControls (13)
@@ -277,17 +277,17 @@ Sending this net message has the following side effect:
 ## MessageID.Unused15 (15)
 Unused.  Plain and simple.
 
-## MessageID.PlayerHealth (16)
+## MessageID.PlayerLifeMana (16)
 // TODO
 
-## MessageID.TileChange (17)
+## MessageID.TileManipulation (17)
 // TODO
 
-## MessageID.MenuSunMoon (18)
+## MessageID.SetTime (18)
 Unused.  Plain and simple.  
 Not sure why main menu information would need to be sent through a server anyway.
 
-## MessageID.ChangeDoor (19)
+## MessageID.ToggleDoorState (19)
 // TODO
 
 ## MessageID.TileSquare (20)
@@ -323,16 +323,16 @@ Obsolete.  Either use the [chat message methods](#public-static-void-sendchatmes
 ## MessageID.HurtPlayer (26)
 Obsolete.  Use [MessageID.PlayerHurtV2](#messageidplayerhurtv2-117) instead.
 
-## MessageID.SpawnProjectile (27)
+## MessageID.SyncProjectile (27)
 // TODO
 
-## MessageID.StrikeNPC (28)
+## MessageID.DamageNPC (28)
 // TODO
 
 ## MessageID.KillProjectile (29)
 // TODO
 
-## MessageID.PlayerPvP (30)
+## MessageID.TogglePVP (30)
 // TODO
 
 ## MessageID.RequestChestOpen (31)
@@ -364,10 +364,10 @@ if(chest > -1){
 ## MessageID.ChestUpdates (34)
 // TODO
 
-## MessageID.HealEffect (35)
+## MessageID.PlayerHeal (35)
 // TODO
 
-## MessageID.PlayerZone (36)
+## MessageID.SyncPlayerZone (36)
 // TODO
 
 ## MessageID.RequestPassword (37)
@@ -376,13 +376,13 @@ if(chest > -1){
 ## MessageID.SendPassword (38)
 // TODO
 
-## MessageID.ResetItemOwner (39)
+## MessageID.ReleaseItemOwnership (39)
 // TODO
 
-## MessageID.PlayerTalkingNPC (40)
+## MessageID.SyncTalkNPC (40)
 // TODO
 
-## MessageID.ItemAnimation (41)
+## MessageID.ShotAnimationAndSound (41)
 // TODO
 
 ## MessageID.PlayerMana (42)
@@ -406,35 +406,35 @@ Obsolete.  Use [MessageID.PlayerDeathV2](#messageidplayerdeathv2-118) instead.
 ## MessageID.LiquidUpdate (48)
 Obsolete.  Use [MessageID.NetModules](#messageidnetmodules-82) instead.
 
-## MessageID.StartPlaying (49)
+## MessageID.InitialSpawn (49)
 // TODO
 
 ## MessageID.PlayerBuffs (50)
 // TODO
 
-## MessageID.Assorted1 (51)
+## MessageID.MiscDataSync (51)
 // TODO
 
-## MessageID.Unlock (52)
+## MessageID.LockAndUnlock (52)
 // TODO
 
 ## MessageID.AddNPCBuff (53)
 // TODO
 
-## MessageID.SendNPCBuffs (54)
+## MessageID.NPCBuffs (54)
 // TODO
 
 ## MessageID.AddPlayerBuff (55)
 // TODO
 
-## MessageID.SyncNPCName (56)
+## MessageID.UniqueTownNPCInfoSyncRequest (56)
 // TODO
 
 ## MessageID.TileCounts (57)
 // TODO
 
-## MessageID.PlayNote (58)
-// TODO
+## MessageID.InstrumentSound (58)
+Plays harp or bell sound based on held item at player position. `Main.harpNote = pitch` for the pitch.
 
 ## MessageID.HitSwitch (59)
 // TODO
@@ -442,7 +442,7 @@ Obsolete.  Use [MessageID.NetModules](#messageidnetmodules-82) instead.
 ## MessageID.NPCHome (60)
 // TODO
 
-## MessageID.SpawnBoss (61)
+## MessageID.SpawnBossUseLicenseStartEvent (61)
 // TODO
 
 ## MessageID.Dodge (62)
@@ -454,7 +454,7 @@ Obsolete.  Use [MessageID.NetModules](#messageidnetmodules-82) instead.
 ## MessageID.PaintWall (64)
 // TODO
 
-## MessageID.Teleport (65)
+## MessageID.TeleportEntity (65)
 // TODO
 
 ## MessageID.SpiritHeal (66)
@@ -485,7 +485,7 @@ if (plr == Main.myPlayer && !player.moonLeech) {
 
 **NOTE:** This message ID is not restricted to projectiles.  You can use it to simply sync a player health increase in general as well.
 
-## MessageID.Unused67 (67)
+## MessageID.Unknown67 (67)
 Unused.  Plain and simple.
 
 ## MessageID.ClientUUID (68)
@@ -503,7 +503,7 @@ Unused.  Plain and simple.
 ## MessageID.TravelMerchantItems (72)
 // TODO
 
-## MessageID.TelportationPotion (73)
+## MessageID.RequestTeleportationByServer (73)
 // TODO
 
 ## MessageID.AnglerQuest (74)
@@ -512,10 +512,10 @@ Unused.  Plain and simple.
 ## MessageID.AnglerQuestFinished (75)
 // TODO
 
-## MessageID.AnglerQuestCountSync (76)
+## MessageID.QuestsCountSync (76)
 // TODO
 
-## MessageID.TemporaryAnimatino (77)
+## MessageID.TemporaryAnimation (77)
 // TODO
 
 ## MessageID.InvasionProgressReport (78)
@@ -609,10 +609,10 @@ else
 ## MessageID.SocialHandshake (93)
 // TODO
 
-## MessageID.Unused94 (94)
+## MessageID.Deprecated1 (94)
 Unused.  Plain and simple.
 
-## MessageID.MurderSomeoneElsesProjectile (95)
+## MessageID.MurderSomeoneElsesPortal (95)
 // TODO
 
 ## MessageID.TeleportPlayerThroughPortal (96)
@@ -636,7 +636,7 @@ Unused.  Plain and simple.
 ## MessageID.NebulaLevelupRequest (102)
 // TODO
 
-## MessageID.MoonlordCountdown (103)
+## MessageID.MoonlordHorror (103)
 // TODO
 
 ## MessageID.ShopOverride (104)
@@ -688,6 +688,81 @@ No, that's not a typo.  The constant is actually called `CrystalInvasionWipeAllT
 ## MessageID.CombatTextString (119)
 // TODO
 
+## MessageID.Emoji (120)
+// TODO
+
+## MessageID.TEDisplayDollItemSync (121)
+// TODO
+
+## MessageID.RequestTileEntityInteraction (122)
+// TODO
+
+## MessageID.WeaponsRackTryPlacing (123)
+// TODO
+
+## MessageID.TEHatRackItemSync (124)
+// TODO
+
+## MessageID.SyncTilePicking (125)
+// TODO
+
+## MessageID.SyncRevengeMarker (126)
+// TODO
+
+## MessageID.RemoveRevengeMarker (127)
+// TODO
+
+## MessageID.LandGolfBallInCup (128)
+// TODO
+
+## MessageID.FinishedConnectingToServer (129)
+// TODO
+
+## MessageID.FishOutNPC (130)
+// TODO
+
+## MessageID.TamperWithNPC (131)
+// TODO
+
+## MessageID.PlayLegacySound (132)
+// TODO
+
+## MessageID.FoodPlatterTryPlacing (133)
+// TODO
+
+## MessageID.UpdatePlayerLuckFactors (134)
+// TODO
+
+## MessageID.DeadPlayer (135)
+// TODO
+
+## MessageID.SyncCavernMonsterType (136)
+// TODO
+
+## MessageID.RequestNPCBuffRemoval (137)
+// TODO
+
+## MessageID.ClientSyncedInventory (138)
+// TODO
+
+## MessageID.SetCountsAsHostForGameplay (139)
+// TODO
+
+## MessageID.SetMiscEventValues (140)
+// TODO
+
+## MessageID.RequestLucyPopup (141)
+// TODO
+
+## MessageID.SyncProjectileTrackers (142)
+// TODO
+
+## MessageID.CrystalInvasionRequestedToSkipWaitTime (143)
+// TODO
+
+## MessageID.RequestQuestEffect (144)
+// TODO
+
 ## MessageID.SyncItemsWithShimmer (145)
 Identical to MessageID.SyncItem (21), except also syncs Item.shimmered and Item.shimmerTime
 
@@ -698,7 +773,14 @@ Checks (number) with 3 results
 1. `Main.LocalPlayer.AddCoinLuck(new Vector2(number2, number3), number4);`
 2. `Main.npc[number2].SetNetShimmerEffect();`
 
+## MessageID.SyncLoadout (147)
+// TODO
+
+## MessageID.SyncItemCannotBeTakenByEnemies (148)
+// TODO
+
 ## MessageID.Count (149)
+The total number of MessageIDs in vanilla.
 
 ## MessageID.InGameChangeConfig (249)
 // TODO
