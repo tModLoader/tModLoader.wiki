@@ -527,6 +527,9 @@ en-US/Mods.ExampleMod.hjson
 Localization/CoolBoss/en-US_Mods.ExampleMod.hjson
 ```
 
+### Non-Localization .hjson files
+`.hjson` files without a culture in their filename will not be interpreted as localization files. Modders can use these files as they would any other "data" file, whatever that purpose might be. `.hjson` files with a culture in their filename that do not match the English template filenames will be renamed to `{filename}.legacy` and their localization entries will not be loaded. Modders encountering this rename should ensure that the English template files are updated or migrate those localization entries into other existing localization files. This is by design to keep all localization file layouts and filenames consistent. 
+
 ## Multiple Files
 Modders can use multiple `.hjson` files to organize their translations. For example, if a mod contained `en-US_Mods.ExampleMod.Items.hjson` and `en-US_Mods.ExampleMod.hjson`, the `en-US_Mods.ExampleMod.Items.hjson` file could contain all item localization while the other file contains the rest of the localization entries. New content will automatically end up in an existing `.hjson` file that has existing entries most similar to the translation key.
 
