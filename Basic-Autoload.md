@@ -39,3 +39,8 @@ Tiles with `TileID.Sets.HasOutlines` set will autoload textures post-fixed with 
 
 Mounts and minecarts will need a texture. Extra textures post-fixed with `_Back` (drawn behind the player), `_Front` (drawn in front the player), or [other options](https://github.com/tModLoader/tModLoader/blob/stable/patches/tModLoader/Terraria/ModLoader/MountTextureType.cs) will be autoloaded. At least one will be necessary for a functioning mount.
 
+# Music
+Music files need to be in a folder or subfolder of a folder named "Music" to be autoloaded as music. Modders can use `MusicLoader.AddMusic` for any music file that does not meet that condition.
+
+# Background
+Background texture files need to be in a folder or subfolder of a folder named "Backgrounds" to be autoloaded as background textures. Modders can use `BackgroundTextureLoader.AddBackgroundTexture` for any texture file that does not meet that condition.
