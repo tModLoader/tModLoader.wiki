@@ -44,3 +44,11 @@ public class AmmoModificationsGlobalItem : GlobalItem
 ```
 
 Note that using vanilla items to make new items runs the risk of conflict with other mods, so use it sparingly to maintain compatibility and to prevent your players from getting confused.
+
+# Weapons using Multiple Ammo Types or Ignoring Specific Ammo Items
+The [ModItem.CanChooseAmmo](https://docs.tmodloader.net/docs/stable/class_mod_item.html#a20ec23ea02f6acf3a68fa63aabb14917) hook allows weapons to supplant the normal ammo choosing logic. A common usage is to allow a weapon to use multiple ammo types. See [ExampleSpecificAmmoGun.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Weapons/ExampleSpecificAmmoGun.cs#L68) for an example of this as well as additional notes.
+
+# Manually Consuming Ammo
+Ammo is typically consumed by weapons via the game logic, but there are situations where the modder might need to manually choose and consume ammo. The most typical example of this is held projectile weapons. These include Vortex Beater, Phantasm, Celebration Mk2, and Phantom Phoenix.
+
+**TODO**
