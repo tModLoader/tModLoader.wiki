@@ -468,12 +468,17 @@ For Steam Cloud related files, unfortunately, there isn't a quick fix.
 Please download your files manually per https://www.howtogeek.com/428491/how-to-download-your-save-games-from-steam-cloud/
 
 ### Config.json Corrupted
-### JsonReader Exception '0x00', Config.json
-Error Message: You basically have a corrupted config.json.    
-![image](https://github.com/tModLoader/tModLoader/assets/59670736/5ffb39ae-8677-4630-88c4-8e06e7aa0839)    
+### Attempt to Port from X to Y aborted, the Z file is corrupted.
+![dotnet_2024-03-11_13-36-22](https://github.com/tModLoader/tModLoader/assets/4522492/8dab3fe7-fb53-4d43-96a8-0af4c0747156)
 
-Replace Config.Json in the My Games/Terraria/tModLoader folder with the one provided here:    
-[config.zip](https://github.com/tModLoader/tModLoader/files/11992590/config.zip)     
+You basically have a corrupted `config.json` file, which is preventing tModLoader from knowing which version of tModLoader was last launched.    
+
+If you are new to tModLoader or have played tModLoader 1.4.4 (anytime since August 2023), simply delete the `config.json` file in the [saves folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#saves).
+
+Otherwise, if you know the last tModLoader you played was the 1.4.3 version, replace `config.json` in the [saves folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#saves) with the one provided here:    
+[config.zip](https://github.com/tModLoader/tModLoader/files/11992590/config.zip).
+
+After doing one or the other, relaunch the game. If you get the same error, you deleted or replaced the wrong file. Double check the folder paths to make sure you are modifying the correct `config.json` file mentioned in your error, not the one found in the Terraria folder.  
 
 Example of File Location    
 ![image](https://github.com/tModLoader/tModLoader/assets/59670736/dbe1c30b-09eb-4776-a5a1-943984735d4f)    
