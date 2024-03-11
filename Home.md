@@ -94,7 +94,7 @@ The following guides are more advanced than the easy ones, but not advanced or e
 - [Intermediate Netcode Guide](Intermediate-netcode)
 - [Intermediate Recipe Guide](Intermediate-Recipes): RecipeGroups, RecipeFinder/RecipeEditor
 - [Intermediate Saving and loading Guide](Saving-and-loading-using-TagCompound)
-- [Assets] -- Accessing and Loading textures and shaders
+- [Assets](Assets) -- Accessing and Loading textures and shaders
 
 ## Advanced guides
 The following guides are considered advanced, and should only be attempted if the intermediate level is mastered.
