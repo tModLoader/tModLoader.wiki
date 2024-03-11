@@ -418,8 +418,15 @@ tModLoader shares the cloud storage space with Terraria (the total quota is abou
 
 Steam workshop sometimes goes offline for maintenance, try in a few hours or the next day.
 
+### Can't download mod, Mod download progress bar stuck at 0.0 bytes
+The reasons for such an error are varied, but there are a few things you can try. First, open up the `workshop_log.txt` file. This file will typically be located at: `C:/Program Files (x86)/Steam/logs/workshop_log.txt` (Windows), `~/Library/Application Support/Steam/logs/workshop_log.txt` (Mac), `/home/user/.local/share/Steam/logs/workshop_log.txt` (Linux). Once the file is open, scroll down to the bottom to see the most recent steam log messages. You'll likely see errors related to the mods that couldn't download. Try to make sense of the errors if possible and act on them if you know what they mean. For example, it might mention that you are out of hard drive space, in that case clean up some files or move the tModLoader install location. 
+
+Another thing to try is repairing the Steam Library folder. To do this, navigate to `Steam->Settings->Storage` and then select the library location tModLoader is installed to in the drop down. Next, click the `...` icon and select `Repair Library`. This process will attempt to fix any permissions or other issues in the steam library folder and should take a minute or so. 
+
+Some users have reported issues when tModLoader is installed on a portable hard-drive or even hard-drives other than the default drive. If you are in this situation, try moving tModLoader to the main hard-drive. To do this, right click on tModLoader in the Steam library and select `Properties`. Click on `Installed Files` and then `Move install folder` and select a different location.
+
 ### Can't redownload mod
-If you find that you can't redownload a mod in-game, you'll need to close the game, then visit the [tModLoader workshop](https://steamcommunity.com/app/1281930/workshop/). There, find the mod you are interested and subscribe. If you are already subscribed, unsubscribe and then subscribe again. Finally, restart steam by fully closing it (Steam->Exit), then launching it again. You may also need to follow the [Verify Game Integrity](#verify-game-integrity) steps to force steam to redownload mods you subscribed to.
+If you find that you can't redownload a mod in-game, you'll need to close the game, then visit the [tModLoader workshop](https://steamcommunity.com/app/1281930/workshop/). There, find the mod you are interested in and subscribe. If you are already subscribed, unsubscribe and then subscribe again. Finally, restart steam by fully closing it (Steam->Exit), then launching it again. You may also need to follow the [Verify Game Integrity](#verify-game-integrity) steps to force steam to redownload mods you subscribed to.
 
 If the previous steps don't resolve it, the following may:
 if you get the **Item is/was already installed** message and/or a red `!` next to the mod name, do the following if the instructions provided by TML don't work:
