@@ -1,14 +1,12 @@
 # Asset Class
-In tModLoader, we use the `Asset` class to work with assets such as textures (`Texture2D` class), shaders (`Effect` class), fonts (`DynamicSpriteFont` class), and sounds (`SoundEffect` class). The `Asset` class and corresponding systems facilitate many features of the game such as texture packs and on-demand (asynchronous) loading.
+In tModLoader, we use the `Asset` class to work with assets such as textures (`Texture2D`), shaders (`Effect`), fonts (`DynamicSpriteFont`), and sounds (`SoundEffect`). The `Asset` and `AssetRepository` classes provide on-demand (asynchronous) loading and resource pack support.
 
-Modders should strive to used the `Asset` class wherever possible rather than using the contained data class directly. For example, modders should store references to `Asset<Texture2D>` rather than `Texture2D`. The rest of this guide shows how to work with the asset system for optimal performance.
+This guide shows how to work with the asset system for optimal performance and compatibility.
 
 ### Asset.Value
-To use the data contained within the `Asset` class, such as in a call to `Main.spriteBatch.Draw`, access the data via the `.Value` property:
+Modders should strive to use (store) the `Asset` class wherever possible, and only access the contained data at the last possible moment. 
 
-```cs
-Main.spriteBatch.Draw(chainTextureToDraw.Value, ...);
-``` 
+For example, instead of storing a `Texture2D sprite` and calling `spriteBatch.Draw(sprite)`, store an `Asset<Texture2D> sprite` and call `spriteBatch.Draw(sprite.Value)`
 
 For `Asset<Texture2D>`, it is a good idea to use the `.Size()` method to safely access the dimensions of the texture.
 
@@ -36,7 +34,9 @@ public class ExampleHookProjectile : ModProjectile {
 ```
 
 ## Assets from Terraria or other mods
-Loading assets from other mods or Terraria is the same process as loading from your own mod, it just requires retrieving the Mod instance or adding the mod name to `ModContent.Request` calls. It is usually simplest to just type out the full path for `ModContent.Request` rather than deal with accessing the `Mod` classes of other mods. For Terraria assets, `Terraraia/` will be added to the path. Note that Terraria assets follow their path from the Contents folder in the install directory. Also note that most Terraria textures are already loaded into the `Terraria.GameContent.TextureAssets` class and can be used directly rather than loading a separate `Asset`. Many of these require calling special methods such as `Main.LoadItem` or `Main.LoadNPC` to fully load, however, as they might not yet be loaded.
+Loading assets from other mods or Terraria is the same process as loading from your own mod, it just requires retrieving the Mod instance or adding the mod name to `ModContent.Request` calls. It is usually simplest to just type out the full path for `ModContent.Request` rather than deal with accessing the `Mod` classes of other mods. For Terraria assets, `Terraria/` will be added to the path. Note that Terraria assets follow their path from the Contents folder in the install directory. 
+
+Also note that most Terraria textures are already loaded into the `Terraria.GameContent.TextureAssets` class and can be used directly rather than loading a separate `Asset`. Many of these require calling special methods such as `Main.LoadItem` or `Main.LoadNPC` to fully load, however, as they might not yet be loaded.
 
 ```cs
 public class AssetTest : ILoadable
