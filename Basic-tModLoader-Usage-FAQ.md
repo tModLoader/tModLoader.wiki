@@ -132,7 +132,7 @@ Follow the instructions in the [Black windows appears and closes but nothing els
 
 ## Windows Version N and KN are missing some features / unable to load mfplat.dll
 You will need to download the Windows Media Pack, as it wasn't shipped with your Windows installation.
-Follow this [guide](https://answers.microsoft.com/en-us/windows/forum/all/mfplatdll-is-missing-cant-install-media-feature/15964b8d-9e43-4ea9-b073-bd20794b6f4d)
+Follow this [guide](https://answers.microsoft.com/en-us/windows/forum/all/mfplatdll-is-missing-cant-install-media-feature/15964b8d-9e43-4ea9-b073-bd20794b6f4d). You'll need to expand the "Replies" section to see the 1st answer. Users have reported that if installing the feature doesn't solve the issue, following the "method 2" steps mentioned in the same post, the "Enabling Media Playback from an elevated Command Prompt" instructions, worked.
 
 ## Black windows appears and closes but nothing else
 There are a variety of issues that can cause this issue. If none of these suggestions work, please come to the [tModLoader Discord Support](#discord-support)
