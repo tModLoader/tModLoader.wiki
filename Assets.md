@@ -1,14 +1,16 @@
-# Asset Class
+# Overview
 In tModLoader, we use the `Asset` class to work with assets such as textures (`Texture2D`), shaders (`Effect`), fonts (`DynamicSpriteFont`), and sounds (`SoundEffect`). The `Asset` and `AssetRepository` classes provide on-demand (asynchronous) loading and resource pack support.
 
 This guide shows how to work with the asset system for optimal performance and compatibility.
 
-### Asset.Value
-Modders should strive to use (store) the `Asset` class wherever possible, and only access the contained data at the last possible moment. 
+# General Guidelines
+This section is a quick overview of various best practices. See the later sections for more details on each of these topics.    
 
-For example, instead of storing a `Texture2D sprite` and calling `spriteBatch.Draw(sprite)`, store an `Asset<Texture2D> sprite` and call `spriteBatch.Draw(sprite.Value)`
+**Store the Asset reference, not the contained data class:** You should always be working with the `Asset` class directly up until the contained data needs to be used. 
 
-For `Asset<Texture2D>`, it is a good idea to use the `.Size()` method to safely access the dimensions of the texture.
+**Avoid requesting assets every frame:** You should strive to only request an asset once and store the reference in a field. This can be done on-demand via a null check or during mod loading.
+
+**Avoid using `AssetRequestMode.ImmediateLoad`:** Loading assets with `AssetRequestMode.ImmediateLoad` is inefficient and unnecessary in most situations. Read the sections below to learn when it might be needed. 
 
 # Retrieving Assets
 The `ModContent.Request` method can be used to request any asset from any mod or Terraria, but there are other options that might slightly reduce code repetition. When using the `Request` method, the `Type` of the asset is passed in as a generic argument. For example, `ModContent.Request<Texture2D>(pathHere)` requests a texture (`Texture2D`) with the path specified. `ModContent.Request<Effect>(pathHere)` would do the same but for a shader (`Effect`) asset.
@@ -67,5 +69,16 @@ UIImageButton button = new UIImageButton(buttonTexture);
 ```
 
 Do note that immediately loading a texture is usually not required in other situations, especially not for assets requested during mod loading that only need to be used in-game. Modders with special considerations may wish to do additional profiling to determine a suitable approach.
+
+# Using Assets
+After requesting an `Asset`, it can be used. 
+
+### Asset.Value
+Modders should strive to use (store) the `Asset` class wherever possible, and only access the contained data at the last possible moment. 
+
+For example, instead of storing a `Texture2D sprite` and calling `spriteBatch.Draw(sprite)`, store an `Asset<Texture2D> sprite` and call `spriteBatch.Draw(sprite.Value)`.
+
+For `Asset<Texture2D>`, it is a good idea to use the `.Size()` method to safely access the dimensions of the texture.
+
 
 # WIP
