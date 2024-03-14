@@ -25,16 +25,16 @@ We can also use vectors to represent the difference between two points. A common
 ![](https://i.imgur.com/TT90bk0.png)    
 
 ### Position vs Center
-In the above diagrams, you might have noticed that the arrows originate and point to the top left corners of the entities. In reality, `player.position` does refer to the top left corner, as that is just how the game is designed. What this means is we rarely actually use `player.position` in code. Instead, we use `player.Center` as that value points to the center of the entity. (All entities can be thought of having a rectangle as their hitbox). The same can be said for `npc.Center` and `projectile.Center`. From now on, the guide will use `.Center` as this position makes more sense to use.
+In the above diagrams, you might have noticed that the arrows originate and point to the top left corners of the entities. In reality, `Player.position` does refer to the top left corner, as that is just how the game is designed. What this means is we rarely actually use `Player.position` in code. Instead, we use `Player.Center` as that value points to the center of the entity. (All entities can be thought of having a rectangle as their hitbox). The same can be said for `NPC.Center` and `Projectile.Center`. From now on, the guide will use `.Center` as this position makes more sense to use.
 
 ## Acceleration
 When the game updates the position of something like a projectile, it takes the current velocity and adds it to the current position. This happens 60 times a second and operates in world coordinates. For projectiles like a bullet, this is all that needs to happen, but we can implement "acceleration" to influence the velocity over time to give our projectile interesting movement. This acceleration happens in various `AI` methods and also in various collision methods. Acceleration can be used to simulate gravity, wind resistance, and homing capabilities.
 
 ### Gravity
-Gravity is simulated by adding a positive Y velocity to the entity every update. The game implements gravity to players by default. NPCs are affected by gravity by if `npc.noGravity` is false. Dust also have a `noGravity` field. Projectiles are not affected by gravity, so the modder must add a gravity force to the projectile in `ModProjectile.AI` if they wish. The [Basic Projectile](https://github.com/tModLoader/tModLoader/wiki/Basic-Projectile#gravity) guide goes into various details for implementing gravity. 
+Gravity is simulated by adding a positive Y velocity to the entity every update. The game implements gravity to players by default. NPCs are affected by gravity by if `NPC.noGravity` is false. Dust also have a `noGravity` field. Projectiles are not affected by gravity, so the modder must add a gravity force to the projectile in `ModProjectile.AI` if they wish. The [Basic Projectile](https://github.com/tModLoader/tModLoader/wiki/Basic-Projectile#gravity) guide goes into various details for implementing gravity. 
 
 ```cs
-projectile.velocity.Y = projectile.velocity.Y + 0.1f;
+Projectile.velocity.Y = Projectile.velocity.Y + 0.1f;
 ```
 
 ### Drag or Wind Resistance
@@ -55,9 +55,10 @@ https://github.com/tModLoader/tModLoader/assets/4522492/c6ee3ea3-1485-419b-b113-
 ## Vector2.Normalize
 When working with vectors, much of the time the size of the vector isn't relevant, only the direction that the vector represents. Imagine a player 100 units away from an enemy and another player 1000 units away from the enemy in the same direction. If we calculate the vectors from the enemy to each of these players, those vectors will point in the same direction but one will be 10 times longer. If we used these vectors as-is in our `AI` method for spawning a projectile to shoot at the players, the second projectile will travel 10 times faster! We don't want this, we want enemy projectiles to have a consistent speed no matter how far away the player is. (Right now we are imagining a bullet style projectile, if your enemy is lobbing something like a grenade, you would want to take distance into account up to the max intended throw speed of your enemy, but that kind of advanced AI behaviors is not what we are talking about here.) 
 
-The solution to this problem is to "normalize" the Vector. Normalizing vectors simply means we scale the vector to have a length of 1, resulting in what is called a Unit Vector. You could do this by using the Pythagorean theorem you learned in school, but luckily the `Vector2` class has this functionality already in it. We don't want to use the normal Normalize method, however, because there is a possibility of dividing by zero and crashing the game. Instead, we use a method called SafeNormalize:
+The solution to this problem is to "normalize" the Vector. Normalizing vectors simply means we scale the vector to have a length of 1, resulting in what is called a Unit Vector. You could do this by using the Pythagorean theorem you learned in school, but luckily the `Vector2` class has this functionality already in it. We don't want to use the normal Normalize method, however, because there is a possibility of dividing by zero and crashing the game. Instead, we use a method called `SafeNormalize`:
 ```cs
 // This code would likely be located in a ModNPC.AI method
+// Note that player would be defined earlier in this code somehow, likely by using NPC.TargetClosest(); and Player player = Main.player[NPC.target];
 // First, calculate the vector from the npc to the player by subtracting the two vectors in the correct order (Vector from A to B is B - A)
 Vector2 vectorFromNpcToPlayer = player.Center - NPC.Center;
 // Next, call SafeNormalize to scale the vector down to a length of 1 (aka, a unit vector), this results in a vector that only represents a direction
@@ -69,20 +70,20 @@ Projectile.NewProjectile(source, NPC.Center, directionFromNpcToPlayer * shootVel
 ```
 
 ## Vector2.ToRotation
-Given a Vector2, normalized or unnormalized, we can calculate a rotation value by calling the `ToRotation` method on that vector. Many flying enemies rotate to face their target, such as Demon Eyes. You can use a vector representing the vector from the enemy to the player to set the enemy rotation, or you can use the current enemy velocity to set npc.rotation. For more advanced situation, you may want an enemy npc to slowly rotate towards a target rather than immediately turn to face the player. 
+Given a Vector2, normalized or unnormalized, we can calculate a rotation value by calling the `ToRotation` method on that vector. Many flying enemies rotate to face their target, such as Demon Eyes. You can use a vector representing the vector from the enemy to the player to set the enemy rotation, or you can use the current enemy velocity to set `NPC.rotation`. For more advanced situation, you may want an enemy NPC to slowly rotate towards a target rather than immediately turn to face the player. 
 ```cs
 // First, calculate a Vector pointing towards what you want to look at
-Vector2 vectorFromNpcToPlayer = player.Center - npc.Center;
+Vector2 vectorFromNpcToPlayer = player.Center - NPC.Center;
 // Second, use the ToRotation method to turn that Vector2 into a float representing a rotation in radians.
 float desiredRotation = vectorFromNpcToPlayer.ToRotation();
 // Now we can do 1 of 2 things. The simplest approach is to use the rotation value directly
-npc.rotation = desiredRotation;
+NPC.rotation = desiredRotation;
 // A second approach is to use that rotation to turn the npc while obeying a max rotational speed. Experiment until you get a good value.
-npc.rotation = npc.rotation.AngleTowards(desiredRotation, 0.02f); 
+NPC.rotation = NPC.rotation.AngleTowards(desiredRotation, 0.02f); 
 ```
 
 ## Multiplying Vectors
-We can scale vectors by simply multiplying them by a float. We typically scale normalized vectors, such as in the `Vector2.Normalize` example above. In that example, we had a unit vector representing a direction to the player that we intended to shoot at. By multiplying that vector by our intended shoot velocity, we made a vector that was in the same direction as before but much longer. Since we are using that Vector2 in the `velocity` parameter of the `Projectile.NewProjectile` method, the result is the projectile will spawn with the desired speed in the desired direction.
+We can scale vectors by simply multiplying them by a float. We typically scale normalized vectors, such as in the `Vector2.Normalize` example above. In that example, we had a unit vector representing a direction to the player that we intended to shoot at. By multiplying that vector by our intended shoot velocity, we made a vector that was in the same direction as before but much longer. Since we are using that `Vector2` in the `velocity` parameter of the `Projectile.NewProjectile` method, the result is the projectile will spawn with the desired speed in the desired direction.
 
 You can also multiply vectors for other reasons. For example, in [ExampleAdvancedFlailProjectile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ExampleAdvancedFlailProjectile.cs#L328) we multiply a projectile velocity vector by `0.2f` or `0.4f` (the `bounceFactor` variable), effectively cutting the velocity of the projectile to a fraction of it's original velocity. This gives the flail a weighty feel as it bounces off tiles.
 
@@ -90,10 +91,10 @@ You can also multiply vectors for other reasons. For example, in [ExampleAdvance
 We can determine the length of a Vector easily without resorting to the Pythagorean theorem. Calculating the length of a vector can be very useful in many situations. An example is an enemy that won't shoot until the player gets within a specific range. By checking the length of the vector from the enemy to the player, we can have the enemy decide whether or not to spawn the projectile.
 ```cs
 // We can use the Length method of Vector2 to determine the length of an existing Vector2
-Vector2 vectorFromNpcToPlayer = player.Center - npc.Center;
+Vector2 vectorFromNpcToPlayer = player.Center - NPC.Center;
 float distanceBetweenPlayerAndNpc = vectorFromNpcToPlayer.Length();
 // Or, we can use the Vector2.Distance method to calculate the length between 2 existing Vector2
-float distanceBetweenPlayerAndNpc = Vector2.Distance(player.Center, npc.Center);
+float distanceBetweenPlayerAndNpc = Vector2.Distance(player.Center, NPC.Center);
 // Then, use that value in your logic
 if(distanceBetweenPlayerAndNpc < 300) {
     // Player is within range, spawn projectile here
@@ -104,7 +105,7 @@ if(distanceBetweenPlayerAndNpc < 300) {
 If you are doing something computer intensive like iterating over many entities to find the closest one, you should be aware that using the length squared methods are more efficient. Using `Vector2.DistanceSquared` or `Vector2.LengthSquared` in this situation is more efficient if you desire.
 
 ## Vector2 rotation
-Rotating a vector can be useful for many purposes. A common example is giving a weapon inaccuracy. By taking an original Vector2 and calling the `RotatedByRandom` method on it, we can calculate a new `Vector2` that has been rotated at most the provided radians. See [ExampleShotgun.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Weapons/ExampleShotgun.cs#L38) to see this in action. Note that the resulting distribution is not evenly distributed, which works well for this effect.
+Rotating a vector can be useful for many purposes. A common example is giving a weapon inaccuracy. By taking an original `Vector2` and calling the `RotatedByRandom` method on it, we can calculate a new `Vector2` that has been rotated at most the provided radians. See [ExampleShotgun.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Weapons/ExampleShotgun.cs#L38) to see this in action. Note that the resulting distribution is not evenly distributed, which works well for this effect.
 
 We can also rotate a vector by a non-random amount. The `RotatedBy` method does this. For example, we could rotate a vector by `MathHelper.Pi / 2` or `MathHelper.ToRadians(90)` to calculate a vector that is perpendicular to the original vector. We could use that vector to create a splitting projectile. By repeatedly rotating a vector, we can calculate several vectors representing an arc. See [ExampleGun.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Weapons/ExampleGun.cs#L79) to see this in action in the Vampire Knives example. 
 
@@ -159,7 +160,7 @@ https://github.com/tModLoader/tModLoader/assets/4522492/5bd85be8-15a8-4a1f-bea3-
 Not very useful.
 
 # Examples
-Now that we have a basic knowledge of geometry and have seen various Vector2 methods that facilitate that knowledge, we can finally use geometry to program interesting behaviors into our mod.
+Now that we have a basic knowledge of geometry and have seen various `Vector2` methods that facilitate that knowledge, we can finally use geometry to program interesting behaviors into our mod.
 
 In these examples, you may see Dust or Projectiles being used to illustrate the technique, but they are interchangeable. Just remember to consult the method signature of the method you are using to know the purpose of each parameter.
 
@@ -181,6 +182,15 @@ The speed has been reduced to more easily visualize the effect.
 https://github.com/tModLoader/tModLoader/assets/4522492/9b9913f2-afaa-487d-ab7c-df3b81739fcb
 ## Shoot at a Target
 In [ExampleWormHead](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/NPCs/ExampleWorm.cs#L73), the basic pattern of an enemy shooting a projectile at the player is shown.
+
+Basically, to shot at a target, we calculate the vector from the source to the target, normalize it, then scale that normalized vector by some shoot speed. Make sure to only call this code if the attack cooldown, distance, and line of sight checks pass, as shown in the linked example.
+
+```cs
+// The geometry of shooting towards a target:
+Vector2 direction = (target.Center - NPC.Center).SafeNormalize(Vector2.UnitX); // normalized vector pointing towards the target
+Vector2 velocity = direction * 7f; // shoot velocity
+Projectile.NewProjectile(..., velocity, ...); // Use that velocity in NewProjectile where appropriate
+```
 
 ## Face toward a Target
 You can face a target by using [Vector2.ToRotation](https://github.com/tModLoader/tModLoader/wiki/Geometry#vector2torotation). If your entity texture is not oriented to face to the right, you may have to add `MathHelper.Pi / 2` to rotate the entity an additional 90 degrees. Also be aware that sometimes projectile or npc flip the sprite when facing left. This is done via the `spriteDirection` bool. If this bool is true, you may need to add an additional 180 degrees of rotation to compensate by adding `MathHelper.Pi`:
