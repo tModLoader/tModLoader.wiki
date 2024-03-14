@@ -193,11 +193,11 @@ Projectile.NewProjectile(..., velocity, ...); // Use that velocity in NewProject
 ```
 
 ## Face toward a Target
-You can face a target by using [Vector2.ToRotation](https://github.com/tModLoader/tModLoader/wiki/Geometry#vector2torotation). If your entity texture is not oriented to face to the right, you may have to add `MathHelper.Pi / 2` to rotate the entity an additional 90 degrees. Also be aware that sometimes projectile or npc flip the sprite when facing left. This is done via the `spriteDirection` bool. If this bool is true, you may need to add an additional 180 degrees of rotation to compensate by adding `MathHelper.Pi`:
+You can face a target by using [Vector2.ToRotation](https://github.com/tModLoader/tModLoader/wiki/Geometry#vector2torotation). If your entity texture is not oriented to face to the right, you may have to add `MathHelper.Pi / 2` to rotate the entity an additional 90 degrees. Also be aware that sometimes projectile or NPC flip the sprite when facing left. This is done via the `spriteDirection` bool. If this bool is true, you may need to add an additional 180 degrees of rotation to compensate by adding `MathHelper.Pi`:
 ```cs
 // At the end of ModProjectile.AI
-if (projectile.spriteDirection == -1) { 
-	projectile.rotation += MathHelper.Pi;
+if (Projectile.spriteDirection == -1) { 
+	Projectile.rotation += MathHelper.Pi;
 }
 ```
 
