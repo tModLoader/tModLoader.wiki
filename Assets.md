@@ -18,7 +18,7 @@ This section is a quick overview of various best practices. See the later sectio
 The `ModContent.Request` method can be used to request any asset from any mod or Terraria, but there are other options that might slightly reduce code repetition. When using the `Request` method, the `Type` of the asset is passed in as a generic argument. For example, `ModContent.Request<Texture2D>(pathHere)` requests a texture (`Texture2D`) with the path specified. `ModContent.Request<Effect>(pathHere)` would do the same but for a shader (`Effect`) asset.
 
 ## Assets contained in the Mod
-To load an asset contained in the current mod, simply call the `Assets.Request` method on the `Mod` class. Any `ModType` class will have access to the `Mod` instance via the `Mod` property, so `Mod.Assets.Request` would be written. Other classes not inheriting from `ModType` can use `ModContent.GetInstance<ModClass>()` to access the `Mod` instance. Alternately, the `ModContent.Request` method can be used if the modder provides the `ModName` as part of the asset path. 
+To load an asset contained in the current mod, simply call the `Assets.Request` method on the `Mod` class. Any `ModType` class will have access to the `Mod` instance via the `Mod` property, so `Mod.Assets.Request` would be written. Other classes not inheriting from `ModType` can use `ModContent.GetInstance<ModClass>()` to access the `Mod` instance. Alternatively, the `ModContent.Request` method can be used if the modder provides the `ModName` as part of the asset path. 
 
 Requesting an asset during mod loading, such as in a `ModType.Load` method, is a good idea as it will cause errors to be thrown right away rather than during gameplay. This allows the mod maker to fix typos and other asset related errors more quickly.
 
@@ -104,7 +104,7 @@ public class ExamplePlayerDrawLayer : PlayerDrawLayer
 }
 ```
 
-As an alternate to the `if (texture == null)` check, modders can use `exampleItemTexture ??= Mod.Assets.Request<Texture2D>("Content/Items/ExampleItem");` if they are familiar with the [null-coalescing assignment operator](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/null-coalescing-operator) syntax.
+As an alternative to the `if (texture == null)` check, modders can use `exampleItemTexture ??= Mod.Assets.Request<Texture2D>("Content/Items/ExampleItem");` if they are familiar with the [null-coalescing assignment operator](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/null-coalescing-operator) syntax.
 
 ## Server Considerations
 Modders should remember that the server does not load any assets. Most hooks that would deal with assets are not called on the server. Requesting assets on the server is fine, the operation will simply succeed as if the asset loaded, resulting in a dummy `Asset`. There is no need to gate code attempting to load assets with checks for `!Main.dedServ`.
@@ -146,7 +146,7 @@ The `Asset.Wait()` method can be used to force a texture previously requested to
 Do not use `AssetRequestMode.DoNotLoad`, it is not suitable for modded usage. Terraria uses this to populate the `Terraria.GameContent.TextureAssets` fields with `Asset<Texture2D>` entries that will be loaded only when needed. This usage requires Terraria code to utilize helper methods such as `Main.LoadItem/LoadNPC/LoadProjectile` to work properly.
 
 ## Vanilla Code Adaption Considerations
-If you copy code from Terraria that uses an `Asset`, you might run into issues with the assets behaving differently. This discrepancy is due to behavioral differences between `ModContent.Request` when called from modded code vs Terraria code. To fix these issue, be sure to load the asset fully before using it or add additional checks for if the asset is not loaded yet.
+If you copy code from Terraria that uses an `Asset`, you might run into issues with the assets behaving differently. This discrepancy is due to behavioral differences between `ModContent.Request` when called from modded code vs Terraria code. To fix these issues, be sure to load the asset fully before using it or add additional checks for if the asset is not loaded yet.
 
 ## Creating Asset from bytes (AssetRepository.CreateUntracked)
 Some mods need to generate assets dynamically, such as creating a `Texture2D` by drawing to a `RenderTarget2D`. This process will result in a `Texture2D`, but an `Asset<Texture2D` might be expected by other code elsewhere in the mod. Modders can use the `AssetRepository.CreateUntracked` method to create an `Asset` from the asset bytes directly. The resulting `Asset` is "untracked" in the sense that it can not be retrieved by name via `ModContent.Request`, so storing the result is required.
