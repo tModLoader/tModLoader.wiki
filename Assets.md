@@ -104,7 +104,7 @@ public class ExamplePlayerDrawLayer : PlayerDrawLayer
 }
 ```
 
-As an alternate to the if null check, modders can use `exampleItemTexture ??= Mod.Assets.Request<Texture2D>("Content/Items/ExampleItem");` if they are familiar with the [null-coalescing assignment operator](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/null-coalescing-operator) syntax.
+As an alternate to the `if (texture == null)` check, modders can use `exampleItemTexture ??= Mod.Assets.Request<Texture2D>("Content/Items/ExampleItem");` if they are familiar with the [null-coalescing assignment operator](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/null-coalescing-operator) syntax.
 
 ## Server Considerations
 Modders should remember that the server does not load any assets. Most hooks that would deal with assets are not called on the server. Requesting assets on the server is fine, the operation will simply succeed as if the asset loaded, resulting in a dummy `Asset`. There is no need to gate code attempting to load assets with checks for `!Main.dedServ`.
