@@ -8,7 +8,7 @@ This section is a quick overview of various best practices. See the later sectio
 
 **Store the Asset reference, not the contained data class:** You should always be working with the `Asset` class directly up until the contained data needs to be used. 
 
-**Avoid requesting assets every frame:** You should strive to only request an asset once and store the reference in a field. This can be done on demand via a null check or during mod loading.
+**Avoid requesting assets every frame:** You should strive to only request an asset once and store the reference in a field. This can be done on demand via a null check or during mod loading. For singleton classes, storing the asset in a instance field is sufficient. For classes with multiple instances such as `ModItem`, `ModProjectile`, and `ModNPC`, the asset will need to be stored in a static field and requested during `Load` and set to null in `Unload`.
 
 **Avoid using `AssetRequestMode.ImmediateLoad`:** Loading assets with `AssetRequestMode.ImmediateLoad` is inefficient and unnecessary in most situations. Read the sections below to learn when it might be needed. 
 
@@ -66,7 +66,7 @@ Assets loaded during mod loading will be fully loaded during the mod loading pro
 Assets loaded on demand in-game have the benefit of not being in RAM unless needed. They will never unload during a game session, but for some content it might be useful to only load assets when needed. Assets loaded on demand might require a little more effort by the modder to account for asset load state.
 
 ### Preloading Assets
-The most common approach would be to have a `Asset<T>` field in a `ModType` and to request the asset in `ModType.Load`. Most tModLoader classes modders inherit from inherit from `ModType`, so modders would override the `Load` method in their classes. Note that with this approach, the field storing the `Asset` would need to be `static` for content that would load multiple instances of the same class, such as with `ModItem`, `ModProjectile, and `ModNPC`. In this case, the `Asset` field should be set to `null` in the `Unload` method.
+The most common approach would be to have a `Asset<T>` field in a `ModType` and to request the asset in `ModType.Load`. Most tModLoader classes modders inherit from inherit from `ModType`, so modders would override the `Load` method in their classes. Note that with this approach, the field storing the `Asset` would need to be `static` for content that would load multiple instances of the same class, such as with `ModItem`, `ModProjectile, and `ModNPC`. In this case, the `Asset` field should be set to `null` in the `Unload` method. For singleton content the `Unload` method is unnecessary.
 
 ```cs
 public class ExampleHookProjectile : ModProjectile
@@ -84,7 +84,7 @@ public class ExampleHookProjectile : ModProjectile
 ```
 
 ### On-Demand Asset Loading
-When loading an asset on demand, modders should try to call `Request` once and store the resulting `Asset` in a field. 
+When loading an asset on demand, modders should try to call `Request` once and store the resulting `Asset` in a field. This can be done with a null check.
 
 ```cs
 public class ExamplePlayerDrawLayer : PlayerDrawLayer
@@ -92,9 +92,13 @@ public class ExamplePlayerDrawLayer : PlayerDrawLayer
 	private Asset<Texture2D> exampleItemTexture;
 
 	protected override void Draw(ref PlayerDrawSet drawInfo) {
+		// Option A: Regular null check approach
 		if (exampleItemTexture == null) {
 			exampleItemTexture = Mod.Assets.Request<Texture2D>("Content/Items/ExampleItem");
 		}
+		// Option B: null-coalescing assignment operator approach
+		exampleItemTexture ??= Mod.Assets.Request<Texture2D>("Content/Items/ExampleItem");
+		
 		// other code
 		drawInfo.DrawDataCache.Add(new DrawData(
 			exampleItemTexture.Value,
@@ -110,7 +114,7 @@ As an alternative to the `if (texture == null)` check, modders can use `exampleI
 Modders should remember that the server does not load any assets. Most hooks that would deal with assets are not called on the server. Requesting assets on the server is fine, the operation will simply succeed as if the asset loaded, resulting in a dummy `Asset`. There is no need to gate code attempting to load assets with checks for `!Main.dedServ`.
 
 # AssetRequestMode
-By default, assets are loaded asynchronously. Any asset requested during mod loading will be loaded completely by the time mod loading has completed. Asynchronous loading allows the computers to work on multiple things at once, allowing mods to load more quickly. Any asset requested during gameplay will be unloaded for at least a frame. For the majority of mods, this is the desired and intended behavior. 
+By default, assets are loaded asynchronously. Any asset requested during mod loading will be loaded completely by the time mod loading has completed. Asynchronous loading allows the computers to work on multiple things at once, allowing mods to load more quickly. Any asset requested during gameplay will be unloaded for at least a frame. Depending on the size of the asset, it could be unloaded for a few frames, but users would likely not be able to notice. For the majority of mods, this is the desired and intended behavior. 
 
 There are situations where an asset might need to be loaded immediately. The most common usage of this is in user interface code, specifically user interface code using `UIElement`/`UIState` classes not manually drawn user interface code. In user interface code, the dimensions of some `UIElement` classes might be initialized to the dimensions of a corresponding `Asset<Texture2D>` instance. In this situation, the texture will be seen as a 1x1 image and the resulting user interface will be incorrectly laid out. One way this issue can be avoided is by requesting textures during mod loading and only initializing the `UIState` during gameplay, but many find it easier to fully initialize the `UIState` during mod loading.
 
