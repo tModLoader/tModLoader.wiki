@@ -368,15 +368,17 @@ protected override void DrawSelf(SpriteBatch spriteBatch) {
 ```
 
 # Tooltip on hover
-Another useful interaction modders commonly want is showing a tooltip when hovering an element. This can be done either by subscribing to the OnUpdate event or overriding the Update method and checking if the mouse hovers the element (Note that if you override Update you also need to call base.Update in it), and then change Main.hoverItemName. Let's show this tooltip if we hover the button: (you'll need to make button a field on class level just like we did with the text)
+Another useful interaction modders commonly want is showing a tooltip when hovering an element. 
+This can be done by overriding the DrawSelf method and checking if the mouse hovers the element (Note that if you override DrawSelf you also need to call base.DrawSelf in it), and then change Main.hoverItemName. Let's show this tooltip if we hover the button: (you'll need to make button a field on class level just like we did with the text)
 ```cs
-public override void Update(GameTime gameTime) {
-    base.Update(gameTime); // This ensures the Update call is propagated to the children.
+ protected override void DrawSelf(SpriteBatch spriteBatch) {
+    base.DrawSelf(spriteBatch); // This ensures the Draw call is propagated to the children(s)
     if (text.IsMouseHovering || button.isMouseHovering) {
         Main.hoverItemName = "Click to see what happens";
     }
 }
 ```
+Do note that this way of modifying mouse text only works if ``Main.hoverItemName`` is set before the ``"Vanilla: Mouse Text"`` GameInterfaceLayer is actually rendered. This will be the case if you did not modify the ``ModifyInterfaceLayers`` implementation proposed at the start of this wiki page. If you are displaying UI above this layer, ``Main.hoverItemName =  [...]`` should be moved somewhere that gets called earlier, but if possible past all update method calls as vanilla ones may delete your text content.
 
 # Interactions when the UI shows or hides
 Override the methods .OnActivate() and .OnDeactivate() to do things when your UI activates or deactivates respectively. For example activate can be used to retrieve most recent data to fill the UI, deactivate can reset variables that store this data. Use deactivate to make your UI fresh for its next activation and so it holds less items in memory while it is not used. (Ideally set things to null to unallocate memory)
