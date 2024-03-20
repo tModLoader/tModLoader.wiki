@@ -323,6 +323,9 @@ Follow the [Disable All Resource Packs](#disable-all-resource-packs) instruction
 **Change audio devices**    
 For example if you are using headphones, switch to your speakers. If you don't have speakers, try plugging some in. Try launching tModLoader.
 
+**Voicemeeter**
+If you have Voicemeeter installed and see "Failed to initialize audio client" or "WASAPI" errors, try changing your A1-A5 to different devices. Even if you change the Stereo Input to a different device, it will still cause device issues if the Default A1 is having issues.
+
 **Unplug Controllers**    
 Some controllers have speakers in them that might be causing issues with our audio playback code, try unplugging them and then launching tModLoader.
 
