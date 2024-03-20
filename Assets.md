@@ -6,13 +6,26 @@ This guide shows how to work with the asset system for optimal performance and c
 # General Guidelines
 This section is a quick overview of various best practices. See the later sections for more details on each of these topics.    
 
-**Store the Asset reference, not the contained data class:** You should always be working with the `Asset` class directly up until the contained data needs to be used. 
+### Store the Asset reference, not the contained data class
+You should always be working with the `Asset` class directly up until the contained data needs to be used. 
 
-**Avoid requesting assets every frame:** You should strive to only request an asset once and store the reference in a field. This can be done on demand via a null check or during mod loading. For singleton classes, storing the asset in a instance field is sufficient. For classes with multiple instances such as `ModItem`, `ModProjectile`, and `ModNPC`, the asset will need to be stored in a static field and requested during `Load` and set to null in `Unload`.
+### Preload Textures
+tModLoader will request and load textures for most modded content during mod loading. This preloading reduces the need to request textures on demand at the cost of loading time and RAM utilization. 
+* These assets are usually accessible in arrays found in the `Terraria.GameContent` static classes, such as `TextureAssets`, if needed.
+* If you have extra textures, such as special effects for an NPC or Projectile, you can request them in `SetStaticDefaults` or one of the other Load hooks.
+* Vanilla doesn't preload all textures. For Item, NPC, Projectile, Background, and some other types of content unloaded Assets are populated into the fields of the `TextureAssets` class. Using these textures require first calling the respective `Main.instance.LoadX` method to ensure that they are loaded. Vanilla textures without a corresponding `Main.instance.LoadX` are most likely preloaded.
 
-**Avoid using `AssetRequestMode.ImmediateLoad`:** Loading assets with `AssetRequestMode.ImmediateLoad` is inefficient and unnecessary in most situations. Read the sections below to learn when it might be needed. 
+After `PostSetupContent`, tModLoader will make sure all requested assets for the mod are fully loaded, so there is no need to `.Wait()` for them during gameplay.
+* This also means there is no need to use `AssetRequestMode.ImmediateLoad` when requesting textures during loading. Doing so will only slow down the load process dramatically.
 
-**There is no need to request autoloaded assets:** Assets autoloaded by tModLoader, such as the textures of `ModItem` and other content, will all be loaded as mods load. These assets are usually accessible in arrays found in the `Terraria.GameContent` static classes, such as `TextureAssets`, if needed. Note that Terraria content might not be loaded in the same manner.
+If you don't want to preload extra assets, either because it's inconvenient or because you'd like to save RAM or load time, you can `Request` them on demand at any time during the game.
+* It is still recommended to use `AssetRequestMode.AsyncLoad` when requesting assets in-game to avoid reducing frame-rate. Loading a Texture immediately in-game, for example, might drop 2 or 3 frames.
+
+### Avoid requesting assets every frame
+You should strive to only request an asset once and then store the reference in a field for usage. It is more efficient to access the field than it is to call the `Request` method. This can be done on demand during mod loading or via a null check. For singleton classes, storing the asset in a instance field is sufficient. For classes with multiple instances such as `ModItem`, `ModProjectile`, and `ModNPC`, the asset will need to be stored in a static field and requested during `Load`. There is no need to set the reference to `null` in `Unload` or manually `Dispose` of the `Asset`.
+
+### Avoid using `AssetRequestMode.ImmediateLoad`
+Loading assets with `AssetRequestMode.ImmediateLoad` is inefficient and unnecessary in most situations. Read the sections below to learn when it might be needed. 
 
 # Retrieving/Requesting Assets
 The `ModContent.Request` method can be used to request any asset from any mod or Terraria, but there are other options that might slightly reduce code repetition. When using the `Request` method, the `Type` of the asset is passed in as a generic argument. For example, `ModContent.Request<Texture2D>(pathHere)` requests a texture (`Texture2D`) with the path specified. `ModContent.Request<Effect>(pathHere)` would do the same but for a shader (`Effect`) asset.
@@ -20,7 +33,7 @@ The `ModContent.Request` method can be used to request any asset from any mod or
 ## Assets contained in the Mod
 To load an asset contained in the current mod, simply call the `Assets.Request` method on the `Mod` class. Any `ModType` class will have access to the `Mod` instance via the `Mod` property, so `Mod.Assets.Request` would be written. Other classes not inheriting from `ModType` can use `ModContent.GetInstance<ModClass>()` to access the `Mod` instance. Alternatively, the `ModContent.Request` method can be used if the modder provides the `ModName` as part of the asset path. 
 
-Requesting an asset during mod loading, such as in a `ModType.Load` method, is a good idea as it will cause errors to be thrown right away rather than during gameplay. This allows the mod maker to fix typos and other asset related errors more quickly.
+Requesting an asset during mod loading, such as in a `ModType.Load` or `SetStaticDefaults` method, is a good idea as it will cause errors to be thrown right away rather than during gameplay. This allows the mod maker to fix typos and other asset related errors more quickly.
 
 ```cs
 public class ExampleHookProjectile : ModProjectile {
@@ -59,14 +72,14 @@ public class AssetTest : ILoadable
 ```
 
 ## Asset Loading Timing
-Mods can load additional assets in 2 ways, during mod loading or on demand.
+Mods can load additional assets in 2 ways, during mod loading or on demand. It is recommended to load additional assets during mod loading.
 
-Assets loaded during mod loading will be fully loaded during the mod loading process, ensuring that they are available to use immediately when needed in-game. The asset loading process will also cause the mod to fail to load if any asset fails to load. This will allow modders to quickly notice typos or formatting issues that would otherwise only appear as error messages in the in-game chat. 
+Assets loaded during mod loading will be fully loaded by the end of the mod loading process, ensuring that they are available to use immediately when needed in-game. The asset loading process will also cause the mod to fail to load if any asset fails to load. This will allow modders to quickly notice typos or formatting issues that would otherwise only appear as error messages in the in-game chat. 
 
-Assets loaded on demand in-game have the benefit of not being in RAM unless needed. They will never unload during a game session, but for some content it might be useful to only load assets when needed. Assets loaded on demand might require a little more effort by the modder to account for asset load state.
+Assets loaded on demand in-game have the benefit of not being in RAM unless needed. They will never unload during a game session, but for some content it might be useful to only load assets when needed. Assets loaded on demand might require a little more effort by the modder to account for the asset load state.
 
 ### Preloading Assets
-The most common approach would be to have a `Asset<T>` field in a `ModType` and to request the asset in `ModType.Load`. Most tModLoader classes modders inherit from inherit from `ModType`, so modders would override the `Load` method in their classes. Note that with this approach, the field storing the `Asset` would need to be `static` for content that would load multiple instances of the same class, such as with `ModItem`, `ModProjectile, and `ModNPC`. In this case, the `Asset` field should be set to `null` in the `Unload` method. For singleton content the `Unload` method is unnecessary.
+The most common approach would be to have a `Asset<T>` field in a `ModType` and to request the asset in `ModType.Load`. If a `SetStaticDefaults` method is available that is also just as suitable. Most tModLoader classes modders use inherit from `ModType`, so modders would override the `Load` method in their classes. Note that with this approach, the field storing the `Asset` would need to be `static` for content that would load multiple instances of the same class, such as with `ModItem`, `ModProjectile, and `ModNPC`. In either case there is no need to set the Asset reference to `null` in `Unload` or manually `Dispose` of the Asset.
 
 ```cs
 public class ExampleHookProjectile : ModProjectile
@@ -75,10 +88,6 @@ public class ExampleHookProjectile : ModProjectile
 
 	public override void Load() {
 		chainTexture = Mod.Assets.Request<Texture2D>("Content/Items/Tools/ExampleHookChain");
-	}
-
-	public override void Unload() {
-		chainTexture = null;
 	}
 }
 ```
@@ -125,7 +134,7 @@ Asset<Texture2D> buttonTexture = ModContent.Request<Texture2D>("ExampleMod/UI/Bu
 UIImageButton button = new UIImageButton(buttonTexture);
 ```
 
-Do note that immediately loading a texture is usually not required in other situations, especially not for assets requested during mod loading that only need to be used in-game. Modders with special considerations may wish to do additional profiling to determine a suitable approach.
+Do note that immediately loading a texture is usually not required in other situations, especially not for assets requested during mod loading that only need to be used in-game. Modders with special considerations may wish to do additional profiling to determine the most suitable approach.
 
 # Using Assets
 After requesting an `Asset`, it can be used. Note that the asset data might not technically be loaded yet for assets requested in-game, but the design of the asset system allows safely working with assets that have not loaded if used correctly.
