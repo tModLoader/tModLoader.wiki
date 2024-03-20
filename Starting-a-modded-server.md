@@ -47,7 +47,8 @@ Because the steam workshop does not use mod names to identify mods, you must cre
 * Click `Open Mod Pack Folder`.
 * Enter the folder with the name of your modpack
 
-You can copy `enabled.json` and `install.txt` to your script directory and they will be used next time the script is run (run `./manage-tModLoaderServer.sh --mods-only` to install mods immediately).
+You can copy `Mods/enabled.json` and `Mods/install.txt` to your script directory and they will be used next time the script is run (run `./manage-tModLoaderServer.sh --mods-only` to install mods immediately).
+**You will need a Mods/enabled.json to contain all Mods that you want enabled.**
 
 ### Launching
 To run tModLoader, you just need to navigate to your install directory (`~/tModLoader` for GitHub, `~/Steam/steamapps/common/tModLoader` for SteamCMD, by default), and run `./start-tModLoaderServer.sh`. There is also a `--start` argument that will launch the game.
