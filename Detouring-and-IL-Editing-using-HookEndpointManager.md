@@ -3,9 +3,7 @@ ___
 
 [This guide involves IL editing other mods, click here to learn more](https://github.com/tModLoader/tModLoader/wiki/Patching-Other-Mods-Using-MonoMod)
 
-- In 1.4.4 `HookEndpointManager` is obsolete, use:
-  - `MonoModHooks.Add` for detours or `MonoModHooks.Modify` for IL patches, these are automatically unloaded.
-  - `new Hook()` for detours or `new ILHook()` for IL patches, these require to be applied, unloaded and stored manually. 
+- In 1.4.4 `HookEndpointManager` is obsolete, use `new Hook()` for detours or `new ILHook()` for IL patches, these require to be applied, unloaded and stored manually. 
 ___
 
 There is also another way to modify other mod methods. If you looked into dlls generated with MonoMod's HookGen, you would see that it uses `HookEndpointManager`:
