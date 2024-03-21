@@ -19,13 +19,13 @@ After `PostSetupContent`, tModLoader will make sure all requested assets for the
 * This also means there is no need to use `AssetRequestMode.ImmediateLoad` when requesting textures during loading. Doing so will only slow down the load process dramatically.
 
 If you don't want to preload extra assets, either because it's inconvenient or because you'd like to save RAM or load time, you can `Request` them on demand at any time during the game.
-* It is still recommended to use `AssetRequestMode.AsyncLoad` when requesting assets in-game to avoid reducing frame-rate. Loading a Texture immediately in-game, for example, might drop 2 or 3 frames.
+* It is still recommended to use `AssetRequestMode.AsyncLoad` when requesting assets in-game to avoid reducing frame-rate. 
 
 ### Avoid requesting assets every frame
-You should strive to only request an asset once and then store the reference in a field for usage. It is more efficient to access the field than it is to call the `Request` method. This can be done on demand during mod loading or via a null check. For singleton classes, storing the asset in a instance field is sufficient. For classes with multiple instances such as `ModItem`, `ModProjectile`, and `ModNPC`, the asset will need to be stored in a static field and requested during `Load`. There is no need to set the reference to `null` in `Unload` or manually `Dispose` of the `Asset`.
+You should strive to only request an asset once and then store the reference in a field for usage. It is more efficient to access the field than it is to call the `Request` method. This can be done during mod loading or on demand via a null check. For singleton classes, storing the asset in a instance field is sufficient. For classes with multiple instances such as `ModItem`, `ModProjectile`, and `ModNPC`, the asset will need to be stored in a static field and requested during `Load`. There is no need to set the reference to `null` in `Unload` or manually `Dispose` of the `Asset`.
 
 ### Avoid using `AssetRequestMode.ImmediateLoad`
-Loading assets with `AssetRequestMode.ImmediateLoad` is inefficient and unnecessary in most situations. Read the sections below to learn when it might be needed. 
+Loading assets with `AssetRequestMode.ImmediateLoad` (or calling `.Wait()`) is inefficient and unnecessary in most situations. Read the sections below to learn when it might be needed. 
 
 # Retrieving/Requesting Assets
 The `ModContent.Request` method can be used to request any asset from any mod or Terraria, but there are other options that might slightly reduce code repetition. When using the `Request` method, the `Type` of the asset is passed in as a generic argument. For example, `ModContent.Request<Texture2D>(pathHere)` requests a texture (`Texture2D`) with the path specified. `ModContent.Request<Effect>(pathHere)` would do the same but for a shader (`Effect`) asset.
