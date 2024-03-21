@@ -120,14 +120,16 @@ public class ExamplePlayerDrawLayer : PlayerDrawLayer
 As an alternative to the `if (texture == null)` check, modders can use `exampleItemTexture ??= Mod.Assets.Request<Texture2D>("Content/Items/ExampleItem");` if they are familiar with the [null-coalescing assignment operator](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/null-coalescing-operator) syntax.
 
 ## Server Considerations
-Modders should remember that the server does not load any assets. Most hooks that would deal with assets are not called on the server. Requesting assets on the server is will return a dummy `Asset` with a `null` `Value`. There is no need to gate code attempting to load assets with checks for `!Main.dedServ`.
+Modders should remember that the server does not load any assets. Most hooks that would deal with assets are not called on the server. Requesting assets on the server will return a dummy `Asset` with a `null` `Value`. There is no need to gate code attempting to load assets with checks for `!Main.dedServ`.
 
 # AssetRequestMode
 The default request mode is `AsyncLoad`. Any assets requested during mod loading will be loaded completely by the time mod loading has completed. Asynchronous loading allows multiple assets to be loaded in parallel in the background, while the game continues to load mods or update/draw frames. 
 
 Assets requested asynchronously during gameplay will take at least one frame to load, but potentially multiple frames if the asset is large or many assets are requested simultaneously. `Asset<Texture2D>` contains a `DefaultValue` with a transparent 1x1 texture that will be returned from `Asset.Value` while the asset is still loading. This allows mods to use the `Value` in rendering without needing to check whether the asset has finished loading yet.
 
-<insert demonstration of async vs immediate loading in cheatsheet>
+As a demonstration, here is a mod loading hundreds of item textures. When using `AsyncLoad`, the scrolling is smooth and item textures appear as they are loading. When using `ImmediateLoad` the scrolling is interrupted and the frame rate of the game suffers as the game spends time waiting for textures to load. This is an extreme example as it is loading hundreds of item textures at once, for normal modded content the textures loading in will be much less noticeable. 
+
+https://github.com/tModLoader/tModLoader/assets/4522492/ca66b2d0-37cc-4c0f-a565-1b2c5d384991
 
 There are situations where an asset might need to be loaded immediately. The most common situation is when the dimensions of the texture are required for UI layout (such as in the `UIElement`/`UIState` classes). If the element is initialized with an asset which hasn't finished loading, the dimensions of the temporary transparent 1x1 texture will be used and the resulting user interface will be incorrectly laid out. It is recommended to load the texture asynchronously during mod loading, and initialize the `UIState` later, but `AssetRequestMode.ImmediateLoad` can be passed to `Request` or `Asset.Wait()` can be called to ensure the asset is loaded.
 
@@ -149,7 +151,7 @@ This helper method is a bit shorter than calling `Asset.Value.Size()` and will r
 The `Asset.Wait()` method can be used to force a texture previously requested to load immediately. 
 
 ### Creating Asset from bytes (AssetRepository.CreateUntracked)
-Some mods need to generate assets from other sources, like loading icons from a web-service. Modders can use the `AssetRepository.CreateUntracked` method to create an `Asset` from a `Stream` containing a `png/xnb/fxc/ogg/wav` etc directly. The resulting `Asset` is "untracked" in the sense that it can not be retrieved by name via `Request`
+Some mods need to generate assets from other sources, like loading icons from a web-service. Modders can use the `AssetRepository.CreateUntracked` method to create an `Asset` from a `Stream` containing a `png/xnb/fxc/ogg/wav` etc directly. The resulting `Asset` is "untracked" in the sense that it can not be retrieved by name via `Request`.
 
 ### Vanilla Code Adaption Considerations
 If you copy code from Terraria that uses `AssetRepository.Request`, you might notice that the vanilla code behaves as if the asset is loaded immediately, even though the default request mode is `AsyncLoad`. This is because there is a special `internal` overload of `AssetRepository.Request` which uses `ImmediateLoad` by default that keeps the vanilla code working, while we changed the default for modders and `ModContent.Request`.
