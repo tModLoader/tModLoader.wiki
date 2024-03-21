@@ -7,7 +7,7 @@ This guide shows how to work with the asset system for optimal performance and c
 This section is a quick overview of various best practices. See the later sections for more details on each of these topics.    
 
 ### Store the Asset reference, not the contained data class
-You should always be working with the `Asset` class directly up until the contained data needs to be used. 
+You should always be working with the `Asset` class directly up until the contained data needs to be used. For example, instead of storing a `Texture2D sprite` and calling `spriteBatch.Draw(sprite)`, store an `Asset<Texture2D> sprite` and call `spriteBatch.Draw(sprite.Value)`.
 
 ### Preload Textures
 tModLoader will request and load textures for most modded content during mod loading. This preloading reduces the need to request textures on demand at the cost of loading time and RAM utilization. 
@@ -71,15 +71,15 @@ public class AssetTest : ILoadable
 }
 ```
 
-## Asset Loading Timing
+# Asset Load Timing
 Mods can load additional assets in 2 ways, during mod loading or on demand. It is recommended to load additional assets during mod loading.
 
 Assets loaded during mod loading will be fully loaded by the end of the mod loading process, ensuring that they are available to use immediately when needed in-game. The asset loading process will also cause the mod to fail to load if any asset fails to load. This will allow modders to quickly notice typos or formatting issues that would otherwise only appear as error messages in the in-game chat. 
 
 Assets loaded on demand in-game have the benefit of not being in RAM unless needed. They will never unload during a game session, but for some content it might be useful to only load assets when needed. Assets loaded on demand might require a little more effort by the modder to account for the asset load state.
 
-### Preloading Assets
-The most common approach would be to have a `Asset<T>` field in a `ModType` and to request the asset in `ModType.Load`. If a `SetStaticDefaults` method is available that is also just as suitable. Most tModLoader classes modders use inherit from `ModType`, so modders would override the `Load` method in their classes. Note that with this approach, the field storing the `Asset` would need to be `static` for content that would load multiple instances of the same class, such as with `ModItem`, `ModProjectile, and `ModNPC`. In either case there is no need to set the Asset reference to `null` in `Unload` or manually `Dispose` of the Asset.
+## Preloading Assets
+The most common approach would be to have a `Asset<T>` field in a `ModType` or `ILoadable` and to request the asset in `Load` or `SetStaticDefaults`. The field storing the `Asset` will need to be `static` for content that creates multiple instances of the same class, such as with `ModItem`, `ModProjectile`, and `ModNPC`. In either case there is no need to set the Asset reference to `null` in `Unload` or manually `Dispose` of the Asset.
 
 ```cs
 public class ExampleHookProjectile : ModProjectile
@@ -92,7 +92,7 @@ public class ExampleHookProjectile : ModProjectile
 }
 ```
 
-### On-Demand Asset Loading
+## On-Demand Asset Loading
 When loading an asset on demand, modders should try to call `Request` once and store the resulting `Asset` in a field. This can be done with a null check.
 
 ```cs
@@ -119,49 +119,37 @@ public class ExamplePlayerDrawLayer : PlayerDrawLayer
 
 As an alternative to the `if (texture == null)` check, modders can use `exampleItemTexture ??= Mod.Assets.Request<Texture2D>("Content/Items/ExampleItem");` if they are familiar with the [null-coalescing assignment operator](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/null-coalescing-operator) syntax.
 
-Note that when using this approach, it would be required to set these fields to `null` if they are `static` so that they do not error when the mod is reloaded.
-
 ## Server Considerations
-Modders should remember that the server does not load any assets. Most hooks that would deal with assets are not called on the server. Requesting assets on the server is fine, the operation will simply succeed as if the asset loaded, resulting in a dummy `Asset`. There is no need to gate code attempting to load assets with checks for `!Main.dedServ`.
+Modders should remember that the server does not load any assets. Most hooks that would deal with assets are not called on the server. Requesting assets on the server is will return a dummy `Asset` with a `null` `Value`. There is no need to gate code attempting to load assets with checks for `!Main.dedServ`.
 
 # AssetRequestMode
-By default, assets are loaded asynchronously. Any asset requested during mod loading will be loaded completely by the time mod loading has completed. Asynchronous loading allows the computers to work on multiple things at once, allowing mods to load more quickly. Any asset requested during gameplay will be unloaded for at least a frame. Depending on the size of the asset, it could be unloaded for a few frames, but users would likely not be able to notice. For the majority of mods, this is the desired and intended behavior. 
+The default request mode is `AsyncLoad`. Any assets requested during mod loading will be loaded completely by the time mod loading has completed. Asynchronous loading allows multiple assets to be loaded in parallel in the background, while the game continues to load mods or update/draw frames. 
 
-There are situations where an asset might need to be loaded immediately. The most common usage of this is in user interface code, specifically user interface code using `UIElement`/`UIState` classes not manually drawn user interface code. In user interface code, the dimensions of some `UIElement` classes might be initialized to the dimensions of a corresponding `Asset<Texture2D>` instance. In this situation, the texture will be seen as a 1x1 image and the resulting user interface will be incorrectly laid out. One way this issue can be avoided is by requesting textures during mod loading and only initializing the `UIState` during gameplay, but many find it easier to fully initialize the `UIState` during mod loading.
+Assets requested asynchronously during gameplay will take at least one frame to load, but potentially multiple frames if the asset is large or many assets are requested simultaneously. `Asset<Texture2D>` contains a `DefaultValue` with a transparent 1x1 texture that will be returned from `Asset.Value` while the asset is still loading. This allows mods to use the `Value` in rendering without needing to check whether the asset has finished loading yet.
 
-To avoid the 1x1 texture issue, modders can pass in `AssetRequestMode.ImmediateLoad` into the `Request` method as the 2nd argument:
+<insert demonstration of async vs immediate loading in cheatsheet>
+
+There are situations where an asset might need to be loaded immediately. The most common situation is when the dimensions of the texture are required for UI layout (such as in the `UIElement`/`UIState` classes). If the element is initialized with an asset which hasn't finished loading, the dimensions of the temporary transparent 1x1 texture will be used and the resulting user interface will be incorrectly laid out. It is recommended to load the texture asynchronously during mod loading, and initialize the `UIState` later, but `AssetRequestMode.ImmediateLoad` can be passed to `Request` or `Asset.Wait()` can be called to ensure the asset is loaded.
 
 ```cs
 Asset<Texture2D> buttonTexture = ModContent.Request<Texture2D>("ExampleMod/UI/Button", AssetRequestMode.ImmediateLoad);
 UIImageButton button = new UIImageButton(buttonTexture);
 ```
 
-Do note that immediately loading a texture is usually not required in other situations, especially not for assets requested during mod loading that only need to be used in-game. Modders with special considerations may wish to do additional profiling to determine the most suitable approach.
+Modders should not use `AssetRequestMode.DoNotLoad` and instead follow the on-demand loading advice above. Terraria uses `DoNotLoad` to populate the `Terraria.GameContent.TextureAssets` fields with `Asset<Texture2D>` entries that will be loaded only when needed. This necessitates helper methods which check whether the asset is loaded and re-request it such as `Main.LoadItem/LoadNPC/LoadProjectile`.
 
-# Using Assets
-After requesting an `Asset`, it can be used. Note that the asset data might not technically be loaded yet for assets requested in-game, but the design of the asset system allows safely working with assets that have not loaded if used correctly.
-
-## Asset.Value
-We use `Asset.Value` to access the asset. Modders should strive to use (store) the `Asset` class wherever possible, and only access the contained data at the last possible moment. 
-
-For example, instead of storing a `Texture2D sprite` and calling `spriteBatch.Draw(sprite)`, store an `Asset<Texture2D> sprite` and call `spriteBatch.Draw(sprite.Value)`.
-
-For `Asset<Texture2D>`, it is a good idea to use the `.Size()` method to safely access the dimensions of the texture.
-
-If `Asset.Value` is accessed while the asset is still loading, `null` will be returned. For `Asset<Texture2D>`, however, a transparent 1x1 texture will be returned. This dummy texture allows modders to write code without worrying about a texture being unloaded. For most usages of `Asset<Texture2D>` the dummy texture fallback should work perfectly well, the texture will potentially just not draw for a split second as the texture finishes loading. 
-
-## Asset.IsLoaded
+# Other Asset Methods
+### Asset.IsLoaded
 Use `Asset.IsLoaded` to check if the asset has finished loading.
 
-## Asset.Wait()
+### Asset<Texture2D>.Size()
+This helper method is a bit shorter than calling `Asset.Value.Size()` and will return `Vector2.Zero` for assets which have not yet been fully loaded.
+
+### Asset.Wait()
 The `Asset.Wait()` method can be used to force a texture previously requested to load immediately. 
 
-# Miscellaneous
-## AssetRequestMode.DoNotLoad
-Do not use `AssetRequestMode.DoNotLoad`, it is not suitable for modded usage. Terraria uses this to populate the `Terraria.GameContent.TextureAssets` fields with `Asset<Texture2D>` entries that will be loaded only when needed. This usage requires Terraria code to utilize helper methods such as `Main.LoadItem/LoadNPC/LoadProjectile` to work properly.
+### Creating Asset from bytes (AssetRepository.CreateUntracked)
+Some mods need to generate assets from other sources, like loading icons from a web-service. Modders can use the `AssetRepository.CreateUntracked` method to create an `Asset` from a `Stream` containing a `png/xnb/fxc/ogg/wav` etc directly. The resulting `Asset` is "untracked" in the sense that it can not be retrieved by name via `Request`
 
-## Vanilla Code Adaption Considerations
-If you copy code from Terraria that uses an `Asset`, you might run into issues with the assets behaving differently. This discrepancy is due to behavioral differences between `ModContent.Request` when called from modded code vs Terraria code. To fix these issues, be sure to load the asset fully before using it or add additional checks for if the asset is not loaded yet.
-
-## Creating Asset from bytes (AssetRepository.CreateUntracked)
-Some mods need to generate assets dynamically, such as creating a `Texture2D` by drawing to a `RenderTarget2D`. This process will result in a `Texture2D`, but an `Asset<Texture2D` might be expected by other code elsewhere in the mod. Modders can use the `AssetRepository.CreateUntracked` method to create an `Asset` from the asset bytes directly. The resulting `Asset` is "untracked" in the sense that it can not be retrieved by name via `ModContent.Request`, so storing the result is required.
+### Vanilla Code Adaption Considerations
+If you copy code from Terraria that uses `AssetRepository.Request`, you might notice that the vanilla code behaves as if the asset is loaded immediately, even though the default request mode is `AsyncLoad`. This is because there is a special `internal` overload of `AssetRepository.Request` which uses `ImmediateLoad` by default that keeps the vanilla code working, while we changed the default for modders and `ModContent.Request`.
