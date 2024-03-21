@@ -127,9 +127,10 @@ The default request mode is `AsyncLoad`. Any assets requested during mod loading
 
 Assets requested asynchronously during gameplay will take at least one frame to load, but potentially multiple frames if the asset is large or many assets are requested simultaneously. `Asset<Texture2D>` contains a `DefaultValue` with a transparent 1x1 texture that will be returned from `Asset.Value` while the asset is still loading. This allows mods to use the `Value` in rendering without needing to check whether the asset has finished loading yet.
 
-As a demonstration, here is a mod loading hundreds of item textures. When using `AsyncLoad`, the scrolling is smooth and item textures appear as they are loading. When using `ImmediateLoad` the scrolling is interrupted and the frame rate of the game suffers as the game spends time waiting for textures to load. This is an extreme example as it is loading hundreds of item textures at once, for normal modded content the textures loading in will be much less noticeable. 
-
-https://github.com/tModLoader/tModLoader/assets/4522492/ca66b2d0-37cc-4c0f-a565-1b2c5d384991
+> [!NOTE]
+> As a demonstration, here is a mod loading hundreds of item textures. When using `AsyncLoad`, the scrolling is smooth and item textures appear as they are loading. When using `ImmediateLoad` the scrolling is interrupted and the frame rate of the game suffers as the game spends time waiting for textures to load. This is an extreme example as it is loading hundreds of item textures at once, for normal modded content the textures loading in will be much less noticeable. 
+>
+> https://github.com/tModLoader/tModLoader/assets/4522492/ca66b2d0-37cc-4c0f-a565-1b2c5d384991
 
 There are situations where an asset might need to be loaded immediately. The most common situation is when the dimensions of the texture are required for UI layout (such as in the `UIElement`/`UIState` classes). If the element is initialized with an asset which hasn't finished loading, the dimensions of the temporary transparent 1x1 texture will be used and the resulting user interface will be incorrectly laid out. It is recommended to load the texture asynchronously during mod loading, and initialize the `UIState` later, but `AssetRequestMode.ImmediateLoad` can be passed to `Request` or `Asset.Wait()` can be called to ensure the asset is loaded.
 
