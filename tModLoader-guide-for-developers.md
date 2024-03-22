@@ -18,8 +18,9 @@ Before you begin, you will need two things, the ".NET 6 SDK" and a suitable IDE.
 ### IDE
 Choose your favorite IDE to mod with tModLoader. Refer to the [development section](https://github.com/tModLoader/tModLoader/wiki#development) on the homepage. For the best mod making experience, using Visual Studio is highly recommended.
 
-### .NET 6 SDK
-Install the [.NET 6 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/6.0) by downloading the installer, running it, and following the instructions. Download the installer for the latest SDK release labeled "x64" corresponding to your operating system. Don't download the .NET 7.0 or .NET 8.0 versions, those will not work. ([Visual Guide](https://i.imgur.com/EzRCHdk.png)) 
+### .NET SDK
+Install the [.NET 6 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/6.0) by downloading the installer, running it, and following the instructions. Download the installer for the latest SDK release labeled "x64" corresponding to your operating system. 
+Don't download the .NET 7.0 or .NET 8.0 versions, those will not work. ([Visual Guide](https://i.imgur.com/EzRCHdk.png)) 
 
 To verify that you have the ".NET 6 SDK" properly installed, you can open a command prompt and type `dotnet --list-sdks` and press enter. If you see a result with a version starting with the number 6, it is installed.
 
