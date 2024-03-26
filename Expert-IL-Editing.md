@@ -4,7 +4,7 @@ ___
 **New to IL Editing? Then read this guide first.**
 ___
 
-## Introduction
+# Introduction
 This guide explores IL editing. IL editing is an expert level technique that can be very powerful. With IL editing, mods can essentially edit code anywhere in the Terraria code base without relying on tModLoader hooks. IL editing stands for Intermediate Language editing, essentially we are editing compiled code on demand. This can be useful for very obscure methods that don't warrant a tModLoader method. With IL editing, it is crucial that your code employs defensive programming techniques to properly anticipate the potential of other mods attempting to modify the same area in the code. IL editing is powerful, but always try to utilize the tModLoader hooks if possible as they can facilitate multiple mods better than IL editing. If you aren't scared yet, read on. 
 
 ### Limitations
@@ -17,7 +17,7 @@ Be aware that the Common Language Runtime (CLR) will in-line short methods at ru
 * Visual Studio or similar IDE is required.
 
 ## Code Layout
-You can put patches anywhere you want, but `Mod.Load` or any of the `Autoload` methods are good candidates. 
+You can put patches anywhere you want, but `Mod.Load` or any of the `ModType.Load` methods are good candidates. 
 
 # Example - Hive Pack Upgrade
 ## Goal
@@ -294,5 +294,10 @@ As a reminder, [this is how it used to act](https://github.com/tModLoader/tModLo
 # Example - Lava Frog Statue Spawn
 See [ExampleCritter.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/NPCs/ExampleCritter.cs) for another IL editing patch example. This example is much trickier as the method we want to patch is very large. The example is well commented and shows a more complex example of instruction targeting.
 
-## Going further
+# Accessing Instanced Data
+There is a pitfall that many modders run into when making IL edits or detours. The pitfall is they try to access instanced data within the detour or IL edit code by accessing the current class fields directly. If you find that the code within your IL edit or detour always seems to be seeing the default values of fields in your class, this is likely the issue. This does not work as expected because the IL edit or detour belongs to the template instance of the content, not the actual instance being acted upon. 
+
+To fix this issue, simply make sure your IL edit or detour method are `static`, then fix the code to access the correct instance. For players, this would be via the `player.GetModPlayer<T>()` method. For other content there are other suitable approaches.
+
+# Going further
 [Making IL Edits for other mods (Expert)](Patching-Other-Mods-Using-MonoMod)
