@@ -38,7 +38,83 @@ To run tModPorter, visit the `Workshop->Develop Mods` menu in game and click on 
 Some tModPorter fixes will add comments to your mods source code for changes that might require additional work from the modder. Open Visual Studio and begin working on updating parts of the code that tModPorter either couldn't port or left a comment with instructions. To find all comments, first go to `Tools -> Options -> Environment -> Task List` and add `tModPorter` as a custom token. Then close it and open `View -> Task List`, which will list all comments. You can also use the search bar to filter specific comments. 
 
 # v2024.02
-TODO
+### `New Asset guidelines and new Asset<Effect> constructor to ShaderData`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/compare/3ed8e6eff98af2b7fea55b236a7849e409617ff8...58ed35b2ddedcc7f67a7be50a57223de2cd414b0>
+
+**Short Summary**
+* We've noticed that many mods do not use `Assets<T>` as efficiently as they can. These changes and accompanying guides will help modders improve their mod's load times and performance.
+* A new [Assets wiki page](https://github.com/tModLoader/tModLoader/wiki/Assets) has been made to teach modders various guidelines on how to properly use the `Asset` class.
+* [ExampleMod has been updated](https://github.com/tModLoader/tModLoader/pull/4121) to follow these new guidelines. It serves as a practical example of the guidelines taught in the Asset wiki page.
+* Log messages will warn about mods that spend a long time using `AssetRequestMode.ImmediateLoad` during mod loading.
+* ShaderData now has a constructor that takes a `Asset<Effect>`, allowing for more efficient Shader loading.
+
+**Porting Notes** 
+* Please read the new [Assets wiki page](<https://github.com/tModLoader/tModLoader/wiki/Assets>) and apply the guidelines taught within. 
+* Replace `ShaderData` constructors with the new `Asset<Effect>` approach: 
+> Old:    
+> ```new ArmorShaderData(new Ref<Effect>(Mod.Assets.Request<Effect>("Assets/Effects/ExampleEffect", AssetRequestMode.ImmediateLoad).Value), "ExampleDyePass")```    
+> New:    
+> ```new ArmorShaderData(Mod.Assets.Request<Effect>("Assets/Effects/ExampleEffect"), "ExampleDyePass")```    
+
+### `Fix incorrect fishing line offset with vanilla bobbers on modded rods.`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4060>
+
+**Short Summary:** `ModProjectile.ModifyFishingLine` has been made obsolete and `ModItem.ModifyFishingLine` has been added to replace it. Basically, the pole item now controls the string position and color instead of the bobber projectile, matching the Terraria behavior.    
+
+**Porting Notes:** Move logic from the bobber projectile's `ModProjectile.ModifyFishingLine` to the rod item's `ModItem.ModifyFishingLine`.
+
+### `Separate DisplayName and DisplayNameClean`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4052>
+
+**Short Summary:** `Mod.DisplayNameClean` property added. Use this when outputting the display names of mods to logs or console window. Also use it if your mod has the ability to search or filter by mod display name, such as a search bar.    
+
+**Porting Notes:** Change `Mod.DisplayName` to `Mod.DisplayNameClean` if appropriate.
+
+### `A Complete Builder Toggle API`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/3943>
+
+**Short Summary:** `BuilderToggle` now has more functionality, such as custom drawing, ordering, and left and right click methods.
+
+**Porting Notes:** `BuilderToggle.DisplayColorTexture` is now obsolete. Use `BuilderToggle.Draw/DrawHover` instead and modify `drawParams.Color`.
+
+### `Modded Sand and Sandgun support`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4053>
+
+**Short Summary**
+* Sand tiles and associated falling sand and sandgun projectiles are now natively supported.
+* If your mod implemented sand tiles previously they should still work. You can consult ExampleSand to see how it can be done with much cleaner code. Modded sand examples available previously online have slight inconsistencies with bugfixes added in 1.4.4 Terraria, so it might be worth switching to the native approach for exact behavior consistency.
+
+**Porting Notes**
+* If you used reflection to access `WorldGen.SpawnFallingBlockProjectile`, it is no longer private and can be called normally.
+
+### `Allow .hjson files to be used for non-localization purposes`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4087>
+
+**Short Summary**
+* TML will no longer interfere in cases where mod developers want to utilize `.hjson` files for non-localization needs (such as content and data declarations), as long as the files' names don't begin with language codes (e.g. `en-US`).
+* If you're going to make use of this - it's recommended that you use consistent suffixes in your asset enumeration patterns (e.g. `*.weather.hjson`, `*.data.hjson`, `*.recipe.hjson`), as to not repeat our initial mistake.
+
+**Porting Notes**
+* `LocalizationLoader.(GetCultureAndPrefixFromPath -> TryGetCultureAndPrefixFromPath)`. Unlikely that anyone used it.
+
+### `Two PRs improving the performance and usability of HookList and GlobalHookList`
+**Pull Requests:** <https://github.com/tModLoader/tModLoader/pull/4088> <https://github.com/tModLoader/tModLoader/pull/4089>
+
+**Short Summary**
+* Improves mod loading times by up to 10%
+* Methods for custom hooks are no longer specified via reflection, and instead use the 'lambda expression' syntax
+* The only mods with runtime breakage are those with custom hooks that have `ref` or `out` parameters.
+
+Examples of adding custom hooks (for an imaginary method `OnThrow` in `MyInterface`):
+```cs
+// GlobalItem hook
+GlobalHookList<GlobalItem> HookOnThrow = ItemLoader.AddModHook(GlobalHookList<GlobalItem>.Create(g => ((MyInterface)g).OnThrow));
+
+// ModPlayer hook
+HookList<ModPlayer> HookOnThrow = PlayerLoader.AddModHook(HookList<ModPlayer>.Create(p => ((MyInterface)p).OnThrow));
+```
+
+Ping Chicken Bones or Mirsario on Discord if you need help updating your mod or implementing custom hooks.
 
 # v2024.01
 
