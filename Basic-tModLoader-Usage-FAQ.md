@@ -127,6 +127,8 @@ This message is a boiler-plate message, it is purely informational. If the versi
 If you see this, the mod might be out of date. tModLoader updates every month and sometimes those updates will break mods. If it is the start of a month, the author might just be slow in updating. You will have to disable this mod until it is fixed. If you manually installed a mod, the mod will be purple on the `Mods` menu and you should delete it and use the workshop version.
 
 # Launch Issues
+Some users have reported issues when Terraria or tModLoader are installed on an external drive. If you are having issues not mentioned below, please try installing on your normal hard drive. 
+
 ## hostpolicy.dll error
 Follow the instructions in the [Black windows appears and closes but nothing else](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-FAQ#black-windows-appears-and-closes-but-nothing-else) section.
 
