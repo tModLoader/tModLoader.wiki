@@ -136,6 +136,8 @@ After fixing:
 ## The SDK 'Microsoft.NET.Sdk' specified could not be found.
 This means you skipped installing the `.NET desktop development` workload mentioned at the top of this page. [Prerequisites](#Prerequisites)
 
+If you are sure you did that, then another possibility is that the 32 bit dotnet SDK is taking priority on your computer's `PATH`. Follow the instructions in [this answer](https://stackoverflow.com/questions/67049414/windows-or-visual-studio-2022-cant-find-the-latest-installed-net-sdk-due-to-bi/67049415#67049415) to see if that applies to your situation and how to fix it.
+
 ## The project doesn't know how to run the profile with the name 'Terraria' and the command 'Executable'
 ![unknown (8)](https://user-images.githubusercontent.com/4522492/193676280-b8d1cd7c-5b64-4a98-b7d8-d3ce7e936429.png)    
 This means you skipped installing the `.NET desktop development` workload mentioned at the top of this page. [Prerequisites](#Prerequisites)
