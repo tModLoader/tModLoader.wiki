@@ -3,7 +3,9 @@ This guide serves to explain common things shared among all tile entities.
 This guide assumes that you know how to create files, create classes and know what it means for a class to "inherit from" another class.
 
 # What is a Tile Entity?
-It's important to recognize that there's a distinction between Tiles and Tile Entities.  While tiles are at fixed locations within a world and must be accessed via the `Main.tile` variable, tile entities store their tile position within the world and can be accessed through various means.
+It's important to recognize that there's a distinction between Tiles and Tile Entities. Tiles are at fixed locations within a world and must be accessed via the `Main.tile` variable, they cannot contain additional data and can't run code during the game update. Tile entities are additional data usually attached to a Tile that have an Update method, they usually work in conjunction with a Tile to make a tile behave dynamically. Tile entities can run code every game update, while normal Tiles only have a chance to run code when `RandomUpdate` is called on it by the world update game loop.
+
+Basically, if a Tile needs to have additional data or reliably run code, it needs to have a corresponding Tile Entity bound to it and work with it.
 
 # Prerequisites
 For simplifying later code in this guide, the following class is used.  
@@ -25,20 +27,20 @@ namespace MyMod
 		/// <param name="y">The tile Y-coordinate</param>
 		/// <returns>The tile location of the multitile's top-left corner, or the input location if no tile is present or the tile is not part of a multitile</returns>
 		public static Point16 GetTopLeftTileInMultitile(int x, int y)
-        {
+        	{
 			Tile tile = Main.tile[x, y];
 
 			int frameX = 0;
 			int frameY = 0;
 
 			if (tile.HasTile)
-            {
+            		{
 				int style = 0, alt = 0;
 				TileObjectData.GetTileInfo(tile, ref style, ref alt);
 				TileObjectData data = TileObjectData.GetTileData(tile.TileType, style, alt);
 
 				if (data != null)
-                {
+               			{
 					int size = 16 + data.CoordinatePadding;
 
 					frameX = tile.TileFrameX % (size * data.Width) / size;
@@ -58,13 +60,13 @@ namespace MyMod
 		/// <param name="entity">The found <typeparamref name="T"/> instance, if there was one.</param>
 		/// <returns><see langword="true"/> if there was a <typeparamref name="T"/> instance, or <see langword="false"/> if there was no entity present OR the entity was not a <typeparamref name="T"/> instance.</returns>
 		public static bool TryGetTileEntityAs<T>(int i, int j, out T entity) where T : TileEntity
-        {
+        	{
 			Point16 origin = GetTopLeftTileInMultitile(i, j);
 
 			// TileEntity.ByPosition is a Dictionary<Point16, TileEntity> which contains all placed TileEntity instances in the world
 			// TryGetValue is used to both check if the dictionary has the key, origin, and get the value from that key if it's there
 			if (TileEntity.ByPosition.TryGetValue(origin, out TileEntity existing) && existing is T existingAsT)
-            {
+            		{
 				entity = existingAsT;
 				return true;
 			}
@@ -78,10 +80,10 @@ namespace MyMod
 
 # Making a Tile Entity
 There are three components for making a tile entity.  First and foremost, you will need a `ModItem` that places a `ModTile`.  
-The noteworthy line needed is the line in `SetDefaults` which sets `item.createTile` (`Item.createTile` in 1.4.4).  See [ExampleMod's Placeable Items](https://github.com/tModLoader/tModLoader/tree/1.3/ExampleMod/Items/Placeable) if you're using 1.3 tModLoader or [stable ExampleMod's Placeable Items](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod/Content/Items/Placeable) if you're using 1.4.4 tModLoader.
+The noteworthy line needed is the line in `SetDefaults` which sets `Item.createTile`. See [ExampleMod's Placeable Items](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod/Content/Items/Placeable).
 
 ## Making the Tile Entity
-Setting up a ModTileEntity requires the usage of a few hooks.
+Setting up a `ModTileEntity` requires the usage of a few hooks.
 
 ### ValidTile(int i, int j)
 This hook runs every frame and is used to automatically kill the tile entity if the hook returns `false`.  Below is a standard usage of `ValidTile()`:
@@ -95,7 +97,7 @@ public override bool IsTileValidForEntity(int x, int y)
 ```
 
 ### Hook_AfterPlacement(int i, int j, int type, int style, int direction, int alternate)
-This hook is used by the `ModTile` which places the tile entity.  This hook is mainly used to place the tile entity.  Below is an example usage of `Hook_AfterPlacement()`:
+This hook is used by the `ModTile` which places the tile entity.  This hook is mainly used to place the tile entity. The code is written in a way such that it works correctly both in single player and multiplayer. Below is an example usage of `Hook_AfterPlacement()`:
 ```cs
 public override int Hook_AfterPlacement(int i, int j, int type, int style, int direction, int alternate)
 {
@@ -109,12 +111,11 @@ public override int Hook_AfterPlacement(int i, int j, int type, int style, int d
         // Sync the placement of the tile entity with other clients
         // The "type" parameter refers to the tile type which placed the tile entity, so "Type" (the type of the tile entity) needs to be used here instead
         NetMessage.SendData(MessageID.TileEntityPlacement, number: i, number2: j, number3: Type);
+        return -1;
     }
 
     // ModTileEntity.Place() handles checking if the entity can be placed, then places it for you
-    // Set "tileOrigin" to the same value you set TileObjectData.newTile.Origin to in the ModTile
-    Point16 tileOrigin = new Point16(1, 1);
-    int placedEntity = Place(i - tileOrigin.X, j - tileOrigin.Y);
+    int placedEntity = Place(i, j);
     return placedEntity;
 }
 ```
@@ -140,7 +141,7 @@ After making a normal `frameImportant` multitile (see the [Basic ModTile Guide](
 Before the `TileObjectData.addTile(Type);` line, add the following:
 ```cs
 // MyTileEntity refers to the tile entity mentioned in the previous section
-TileObjectData.newTile.HookPostPlaceMyPlayer = new PlacementHook(ModContent.GetInstance<MyTileEntity>().Hook_AfterPlacement, -1, 0, false);
+TileObjectData.newTile.HookPostPlaceMyPlayer = new PlacementHook(ModContent.GetInstance<MyTileEntity>().Hook_AfterPlacement, -1, 0, true);
 
 // This is required so the hook is actually called.
 TileObjectData.newTile.UsesCustomCanPlace = true;
@@ -158,7 +159,7 @@ ModContent.GetInstance<MyTileEntity>().Kill(i, j);
 Accessing the tile entity, opening a UI, etc. via a right-click of your multitile can be done as follows:
 ```cs
 // This hook goes in your ModTile
-public override bool NewRightClick(int i, int j)
+public override bool RightClick(int i, int j)
 {
     Player player = Main.LocalPlayer;
 
