@@ -24,6 +24,7 @@ This Guide was written for tModLoader v1.4.4, the most recent version of tModLoa
   - [Pluralization](#pluralization)
   - [Chat Tags](#chat-tags)
   - [NetworkText class](#networktext-class)
+  - [Timing Considerations](#timing-considerations)
 - [Automatic Localization Files](#automatic-localization-files)
   - [Adding Content](#adding-content)
   - [HJSON syntax](#hjson-syntax)
@@ -439,6 +440,11 @@ Color and item icons can be added to localization values using [Chat Tags](https
 
 ## NetworkText class
 When dealing with text in multiplayer, it is desirable for text to display to each client in their selected language rather than the language of the server or client sending the message. The `NetworkText` class helps facilitate that. You'll notice that methods dealing with network messages use a `NetworkText` parameter for passing in text. The `NetworkText` class can use localization keys or the `LocalizedText` object itself to send a message in multiplayer correctly. See the `NetworkText` documentation and examples to learn mod.
+
+## Timing Considerations
+The localization values contained in mods are not available during the early stages of mod loading. For example, if `string text = Language.GetTextValue("MyKeyHere");` is used during the early stages of the mod loading process, for example, "MyKeyHere" will be returned rather than the localization value contained in the `.hjson` files. Similarly, the `Language.GetText` method will return a dummy `LocalizedText` for keys yet to be registered. 
+
+As a rule of thumb, modders should make sure to only attempt to access localization values during or after the `SetupContent` phase. This means methods like `SetStaticDefaults` and `PostSetupContent` are suitable places to access localization values and retrieve `LocalizedText` instances. This is particularly relevant for UI code. It is useful to initialize `UIState`s during `PostSetupContent` for this reason.
 
 # Automatic Localization Files
 tModLoader will automatically update `.hjson` files when new content or translation keys are used. The English files will be used as the template for other languages, which will inherit comments and layout automatically. 
