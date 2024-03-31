@@ -34,6 +34,10 @@ Currently, tModLoader supports the following locales. Listed here are the corres
 | Polish               | pl-PL        | pl-PL.hjson   |
 
 # Migrating from 1.4.3 to 1.4.4
+If you are updating a mod last updated during 1.4.3, expand this section and read carefully. 
+
+<details><summary>Migrating from 1.4.3 to 1.4.4 details</summary>
+
 Beginning in tModLoader v2023.01, all localization is now done completely in the `.hjson` files. Declaring translations in code is no longer supported. This change will greatly streamline localization management and make mod translations easier to create. See the [Major Localization Changes feature proposal](https://github.com/tModLoader/tModLoader/issues/3074) if you are interested in more of the rationale for these changes. 
 
 **If you are not using Git or some form of version control, it is recommended that you make a backup of your mod's source code folder before continuing.**
@@ -85,6 +89,8 @@ You can use the following regexes to help find the calls more easily (and replac
 - Multi-line comments: `\s+/\*[\s\w.]+SetDefault\(".+?\*/`
 
 Quick guide for Notepad++ to apply this to an entire mod: Open any file with Notepad++, press ctrl + F, click the "Find in Files" tab, Select "Regular Expression" and ". matches newline" at the bottom, then to "Filters:" add `*.cs`, for "Directory:" click the button on the right to navigate to your mod's root folder. Finally, paste the regex expression into "Find what:" and leave "Replace with": empty, then press "Replace in Files". If you made a mistake, just press ctrl + Z once to revert all changes. It's recommended to use versioning software like git to be able to manually revert if required, and to review the result.
+
+</details>
 
 # Localization Workflow
 Localization files are updated at the end of mod loading. This means that a modder will need to build and load a mod after adding content in order for the localization files to update. After they update, the modder can edit the `.hjson` files to add translations. After this is done, the mod can be built and reloaded once again for the translations to appear in-game.
@@ -412,7 +418,7 @@ tModLoader will automatically update `.hjson` files when new content or translat
 Note that localization files will update only in situations where the game thinks appropriate, for efficiency. For example, the mod must exist in the `ModSources` folder. The mod that is loading must also be a locally built mod. Localization files will only update if the file modified timestamp is older than the mod or any mods referenced by the mod. Be aware that testing an old `.tmod` file directly might overwrite your `.hjson` files with old content, so using Git or making a backup of your mods source code is recommended so you can restore the files. 
 
 ## Adding Content
-When a modder adds new content to their mod, such as a `ModItem`, that piece of content will initially not be localized. The modder should build and reload their mod. Once the mod loads, the `.hsjon` files will automatically update. The English files will now contain default translation entries for the new content. The non-English files will contain those same entries, but commented out. To localize the content, the modder needs to edit the .hjson files with the desired text, save, and build and reload their mod again.
+When a modder adds new content to their mod, such as a `ModItem`, that piece of content will initially not be localized. The modder should build and reload their mod. Once the mod loads, the `.hsjon` files will automatically update. The English files will now contain default translation entries for the new content. The non-English files will contain those same entries, but commented out. To localize the content, the modder needs to edit the .hjson files with the desired text, save, and build and reload their mod again. The `.hjson` files should be saved using the UTF-8 encoding, if your text editor asks. 
 
 ## HJSON syntax
 `.hjson` files contain Hjson data. Hjson is similar to JSON, but is intended to be human readable. See [the Hjson website](https://hjson.github.io/) explains the details of the Hjson syntax, but most modders can just follow examples to get a feel for the syntax. 
