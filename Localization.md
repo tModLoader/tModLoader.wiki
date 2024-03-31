@@ -7,6 +7,34 @@ This Guide was written for tModLoader v1.4.4, the most recent version of tModLoa
 
 ---
 
+<!-- Generated with https://luciopaiva.com/markdown-toc/ -->
+# Table of contents
+
+- [What is Localization?](#what-is-localization)
+- [Supported Languages](#supported-languages)
+- [Migrating from 1.4.3 to 1.4.4](#migrating-from-143-to-144)
+  - [Generate Localization Files on 1.4.3](#generate-localization-files-on-143)
+  - [Switch to 1.4.4 tModLoader and Build Mod](#switch-to-144-tmodloader-and-build-mod)
+- [Localization Workflow](#localization-workflow)
+  - [Live Updating](#live-updating)
+- [How Localization Works](#how-localization-works)
+  - [Localization Keys](#localization-keys)
+  - [Substitutions](#substitutions)
+  - [String Formatting](#string-formatting)
+  - [Pluralization](#pluralization)
+  - [Chat Tags](#chat-tags)
+  - [NetworkText class](#networktext-class)
+- [Automatic Localization Files](#automatic-localization-files)
+  - [Adding Content](#adding-content)
+  - [HJSON syntax](#hjson-syntax)
+  - [Comments](#comments)
+  - [Translation File Names](#translation-file-names)
+  - [Multiple Files](#multiple-files)
+- [Adding new Translation Keys](#adding-new-translation-keys)
+  - [Manually Adding Keys](#manually-adding-keys)
+  - [Adding Localizable Properties](#adding-localizable-properties)
+- [Adding a new Language](#adding-a-new-language)
+
 # What is Localization?
 Localization provides the ability for a mod to be played and enjoyed by users who speak a language different from the language the mod author uses. Every piece of text that a user might see while playing a mod is contained in text files called localization files. For example, ExampleMod has an item called "Paper Airplane" in English, but "Бумажный самолётик" in Russian. Through the use of localization, Russian users can understand and enjoy the content of ExampleMod without learning English.
 
