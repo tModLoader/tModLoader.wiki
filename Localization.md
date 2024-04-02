@@ -340,12 +340,12 @@ ExampleMinionBoostAccessory: {
 }
 ```
 
-Next, we need to "bind" our intended value to this tooltip. This accessory is intended to boost max minions by 3. To do this, we override the `Tooltip` property and call the `WithFormatArgs` method on the original tooltip. This will populate the placeholder with the value provided. We recommend using a `static int` field in your class to store these stats. In the example below, `MaxMinionIncrease` is used in 2 separate places. Using a field allows the modder to change the behavior and tooltip at the same time. This approach prevents typos that could potentially result in the tooltip and behavior being out of sync.
+Next, we need to "bind" our intended value to this tooltip. This accessory is intended to boost max minions by 3. To do this, we override the `Tooltip` property and call the `WithFormatArgs` method on the original tooltip. This will populate the placeholder with the value provided. We recommend using a `static readonly int` field in your class to store these stats. In the example below, `MaxMinionIncrease` is used in 2 separate places. Using a field allows the modder to change the behavior and tooltip at the same time. The field being `readonly` prevents accidentally attempting to modify the value at runtime, which would not work with `WithFormatArgs`. This approach prevents typos that could potentially result in the tooltip and behavior being out of sync. 
 
 ```cs
 public class ExampleMinionBoostAccessory : ModItem
 {
-	public static int MaxMinionIncrease = 3;
+	public static readonly int MaxMinionIncrease = 3;
 
 	public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MaxMinionIncrease);
 
@@ -385,8 +385,8 @@ ExampleBreastplate: {
 ```cs
 public class ExampleBreastplate : ModItem
 {
-	public static int MaxManaIncrease = 20;
-	public static int MaxMinionIncrease = 1;
+	public static readonly int MaxManaIncrease = 20;
+	public static readonly int MaxMinionIncrease = 1;
 
 	public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MaxManaIncrease, MaxMinionIncrease);
 
