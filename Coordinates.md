@@ -18,12 +18,17 @@ Tiles are drawn not necessarily drawn to the screen all the time. If you are usi
 
 ## Converting Coordinates
 ### Tile <--> World
-Each tile is occupies a 16x16 area of world coordinate space. If you multiply a tile coordinate by 16, you end up with a world coordinate pointing to the top left corner of that tile. You can use Vector2.ToWorldCoordinates to simplify your code. Point.ToWorldCoordinates automatically adds 8 to both X and Y, returning world coordinates of the center of the tile.
+Each tile is occupies a 16x16 area of world coordinate space. If you multiply a tile coordinate by 16, you end up with a world coordinate pointing to the top left corner of that tile. You can use `Vector2.ToWorldCoordinates` to simplify your code. `Point.ToWorldCoordinates` automatically adds 8 to both X and Y, returning world coordinates of the center of the tile.
 
 ```cs
 // Finding the tile exactly behind the player.
 Point tileLocation = Main.LocalPlayer.Center.ToTileCoordinates();
 Tile tile = Main.tile[tileLocation.X, tileLocation.Y];
+Tile theSameTile = Main.tile[tileLocation]; // Point and Point16 can be used to index directly into Main.tile
+
+// Spawning dust in World coordinates from the tiles Tile coordinates
+Point16 position = new Point16(i, j);
+Dust.NewDustDirect(position.ToWorldCoordinates(), 4, 4, dustChoice, 0f, 0f, 100, default, 1f);
 ```
 
 ### World <--> Screen
@@ -43,9 +48,9 @@ Lets look at this picture to review. The white lines depict the Tile spaces, the
 
 Some practical examples are:
 ```cs
-//spawn 50 coordinates above the player center
+// spawn 50 coordinates above the player center
 Vector2 spawnPosition = player.Center + new Vector2(0, -50);
 
-//Tile coordinates are used to index tiles in the world, here given an `i` and `j` representing X and Y
+// Tile coordinates are used to index tiles in the world, here given an `i` and `j` representing X and Y
 Tile tileLeft = Main.tile[i - 1, j];
 ```
