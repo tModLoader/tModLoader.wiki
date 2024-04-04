@@ -11,6 +11,9 @@ Please use [NBTExplorer](https://github.com/jaquadro/NBTExplorer/releases/tag/v2
 # Key Ideas
 Below are some things to keep in mind as you use `TagCompound`.
 
+## Where to use `TagCompound`
+We use `TagCompound` in `ModSystem`, `ModItem`, `ModPlayer`, `ModNPC`, `GlobalItem`, `GlobalNPC`, and `ModTileEntity`. We save data in the `SaveData` method and load data in the `LoadData` method (except in `ModSystem` where we save in `SaveWorldData` and load in `LoadWorldData` instead). Do not store `TagCompound` in fields, they are not intended to exist beyond the loading and saving processes.
+
 ## Compatible Data Types
 All primitive data types are supported as well as `byte[]`, `int[]` and `List`s of other supported data types. Usually we use the methods like `GetInt` or `GetBool`, but we can use `Get<Type>` for Types without specific methods defined. See the [TagCompound documentation](http://docs.tmodloader.net/docs/stable/class_tag_compound.html) or rely on your IDEs [autocomplete](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#autocomplete--intellisense) to find the method you want. In addition to the types suggested by the method names, `ushort`, `uint`, `ulong`, `Vector2`, `Vector3`, `Item`, `Color`, `Point16`, `Rectangle`, and `EntityDefinition` are also supported. Additional support can be implemented by implementing the `TagSerializable` interface, creating a class that inherits from `TagSerializer`, or by nesting `TagCompound`s manually.
 
@@ -218,7 +221,7 @@ public override void SaveData(TagCompound tag)
 	tag["complexDictionary"] = list;
 }
 
-public override void Load(TagCompound tag)
+public override void LoadData(TagCompound tag)
 {
 	var list = tag.GetList<TagCompound>("complexDictionary");
 	foreach (var item in list)
@@ -273,7 +276,7 @@ public override void SaveData(TagCompound tag)
 	tag["rectangles"] = rectangles;
 }
 
-public override void Load(TagCompound tag)
+public override void LoadData(TagCompound tag)
 {
 	rectangle = tag.Get<Rectangle>("rectangle");
 	rectangles = (List<Rectangle>)tag.GetList<Rectangle>("rectangles");
@@ -379,15 +382,15 @@ Here is the data that is saved for this example:
 Saving data in `GlobalItem` will quickly explode the filesize of player and world saves. Make sure to only assign values to the `TagCompound` if there is non-default data to save. For example, if you are tracking how many times an item has been reforged, if the reforge count for the item is 0, don't save the value at all.
 
 ## nameof operator
-The `nameof` operator can simplify some things, but be careful. (See [nameof documentation](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/nameof)) The `nameof` operator can help avoid spelling mistakes between `LoadData` and `SaveData`. Be careful, however, of refactor-renaming variables in your mod (the F2 command in Visual Studio). If you rename a `ModPlayer` variable that is saved using `nameof`, for example, your mod will lose data when your users update the mod. See below for an example. Notice how we don't need to write `"CorruptionSpreadDisabled"` to specify the key, risking a spelling error that would be hard to catch. 
+The `nameof` operator can simplify some things, but be careful. (See [nameof documentation](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/nameof)) The `nameof` operator can help avoid spelling mistakes between `LoadData` and `SaveData` (or between `LoadWorldData` and `SaveWorldData` if in a `ModSystem` class). Be careful, however, of refactor-renaming variables in your mod (the F2 command in Visual Studio). If you rename a `ModPlayer` variable that is saved using `nameof`, for example, your mod will lose data when your users update the mod. See below for an example. Notice how we don't need to write `"CorruptionSpreadDisabled"` to specify the key, risking a spelling error that would be hard to catch. 
 
 ```cs
-public override void Load(TagCompound tag)
+public override void LoadWorldData(TagCompound tag)
 {
 	CorruptionSpreadDisabled = tag.GetBool(nameof(CorruptionSpreadDisabled));
 }
 
-public override void Save(TagCompound tag)
+public override void SaveWorldData(TagCompound tag)
 {
 	tag[nameof(CorruptionSpreadDisabled)] = CorruptionSpreadDisabled;
 }
