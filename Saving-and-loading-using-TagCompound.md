@@ -64,7 +64,7 @@ internal class BossDownedModSystem : ModSystem
 ```
 
 ## Initialize
-Make sure to initialize values in appropriate methods, constructors, or field initializers. This is because `LoadData` will not be called if no `TagCompound` has previously been saved for this entity. For example, always make sure to reset `ModSystem` values in `ModSystem.ClearWorld`, if you don't data from other worlds will cross over into other worlds as the player goes in and out of worlds. Here is an example:
+Make sure to initialize values in appropriate methods, constructors, or field initializers. This includes creating data structures and populating them with default values if appropriate. This is because `LoadData` will not be called if no `TagCompound` has previously been saved for this entity. For example, always make sure to reset `ModSystem` values in `ModSystem.ClearWorld`, if you don't data from worlds will cross over into other worlds as the player goes in and out of worlds. Similarly, make sure to do the same in `ModPlayer.Initialize` for `ModPlayer` data. Here is an example:
 
 ```cs
 internal class MyWorldModSystem : ModSystem
@@ -88,7 +88,7 @@ internal class MyWorldModSystem : ModSystem
 }
 ```
 
-In the above example, we make sure to set `MySpecialBool` to false in `ModSystem.ClearWorld`. If we forgot to do this, the following could happen: Player enters World A, `MySpecialBool` is set to true because of some event (such as defeating a boss), player exits World A and enters World B, World B doesn't have `TagCompound` data yet, so `Load` is not called, `MySpecialBool` is still true despite the fact that what `MySpecialBool` represents has never happened in World B. Always remember to set values to default values in the appropriate method, constructor, or field initializer. 
+In the above example, we make sure to set `MySpecialBool` to false in `ModSystem.ClearWorld`. If we forgot to do this, the following could happen: Player enters World A, `MySpecialBool` is set to true because of some event (such as defeating a boss), player exits World A and enters World B, World B doesn't have `TagCompound` data yet, so `LoadWorldData` is not called, `MySpecialBool` is still true despite the fact that what `MySpecialBool` represents has never happened in World B. Always remember to set values to default values in the appropriate method, constructor, or field initializer. 
 
 # Examples
 Here are links to various examples in ExampleMod and other mods, in order of complexity:
@@ -126,7 +126,7 @@ A common mistake that modders make with `TagCompound` is saving lists of data as
 ```cs
 for (int i = 0; i < stats.Count; i++)
 {
-	tag.Add("stats_" + i, stats[i]);
+	tag.Add("stats_" + i, stats[i]); // BAD EXAMPLE, DO NOT USE!
 }
 ```
 
@@ -153,7 +153,7 @@ Saving and loading a dictionary can be done, but take a little effort. One appro
 
 ```cs
 // This code can be found in TEScoreBoard in ExampleMod: https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Old/Tiles/TEScoreBoard.cs
-// NOTE: TEScoreBoard hasn't been updated to 1.4 yet, the linked example is 1.3 code.
+// NOTE: TEScoreBoard hasn't been updated to 1.4.4 yet, the linked example is 1.3 code.
 using System.Linq;
 
 internal Dictionary<string, int> scores = new Dictionary<string, int>();
@@ -171,6 +171,29 @@ public override void LoadData(TagCompound tag)
 	scores = names.Zip(values, (k, v) => new { Key = k, Value = v }).ToDictionary(x => x.Key, x => x.Value);
 }
 ```
+If you are specifically saving a `Dictionary` keyed by `string`, there is another approach. Using a `Dictionary` keyed by `string` is very typical, so this approach is useful to learn. This approach capitalizes on the fact that `TagCompound` acts like a `Dictionary` keyed by `string` internally in the first place, so we can save the keys and values directly to the `TagCompound` rather than reconstruct the `Dictionary` later from two separate lists.
+```cs
+internal Dictionary<string, int> scoresAlternate = new Dictionary<string, int>();
+
+public override void SaveData(TagCompound tag) {
+	TagCompound scoresAlternateTag = new TagCompound();
+	foreach (var scoreAlternate in scoresAlternate) {
+		scoresAlternateTag[scoreAlternate.Key] = scoreAlternate.Value;
+	}
+	tag["scoresAlternate"] = scoresAlternateTag;
+}
+
+public override void LoadData(TagCompound tag) {
+	foreach (var item in tag.GetCompound("scoresAlternate")) {
+		scoresAlternate[item.Key] = (int)item.Value;
+	}
+}
+
+```
+Both options work, but the resulting data is stored differently. It may be useful to use the alternate approach (if indexing by `string`) so that it is easier for a user to modify their save in case anything goes wrong. It is also easier to read and debug issues if stored directly like this. The blue highlighted section in the screenshot below corresponds to the alternate approach while the yellow section corresponds to the approach saving 2 separate lists.     
+
+![NBTExplorer_2024-04-04_11-58-07](https://github.com/tModLoader/tModLoader/assets/4522492/7bc48c73-162a-4972-9720-22cd3e33501b)    
+
 Here is a more complex example of a `Dictionary<ulong, Tuple<string, int>>`. Using `Zip` to do this would be a little hard, so we take an alternate approach here. Rather than store keys and values as lists separately, we construct a list of `TagCompound`, each `TagCompound` in that list representing an entry in the `Dictionary`:
 
 ```cs
