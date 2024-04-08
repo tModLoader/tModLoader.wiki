@@ -11,7 +11,7 @@ Contact translators:
 -->
 
 ***
-此指南是为1.4.4版tModLoader而作。在1.4.3版本的tModLoader中，本地化文件不会自动更新，此指南中的一些方法也不存在。但基本概念是一样的。
+此指南是为 1.4.4 版 tModLoader 而作。在 1.4.3 版本的 tModLoader 中，本地化文件不会自动更新，此指南中的一些方法也不存在。但基本概念是一样的。
 ***
 
 [Original Page (English) | 原页面（英文）](https://github.com/tModLoader/tModLoader/wiki/Localization)<br />
@@ -19,8 +19,60 @@ Contact translators:
 
 ---
 
+<!-- Generated with https://md-toc-generator.as93.net/ since it supprts CJK text -->
+## 目录
+
+- [什么是本地化?](#什么是本地化?)
+- [语言支持](#语言支持)
+- [从1.4.3迁移到1.4.4](#从1.4.3迁移到1.4.4)
+ - [在1.4.3生成本地化文件](#在1.4.3生成本地化文件)
+  - [本地化键改动](#本地化键改动)
+ - [切换至1.4.4并生成模组](#切换至1.4.4并生成模组)
+- [本地化流程](#本地化流程)
+ - [热更新](#热更新)
+- [本地化如何运作](#本地化如何运作)
+ - [本地化键](#本地化键)
+  - [自定义键](#自定义键)
+ - [文本换元](#文本换元)
+  - [已有的物品描述（Tooltip)](#已有的物品描述（tooltip))
+  - [其它已有描述](#其它已有描述)
+  - [简化作用域声明](#简化作用域声明)
+ - [格式化字符串](#格式化字符串)
+  - [占位符](#占位符)
+  - [往本地化中传入值](#往本地化中传入值)
+  - [多个占位替换](#多个占位替换)
+  - [为动态内容组合翻译](#为动态内容组合翻译)
+  - [在ModConfig中的使用](#在modconfig中的使用)
+ - [复数化](#复数化)
+ - [聊天标签（Chat tag)](#聊天标签（chat-tag))
+ - [NetworkText](#networktext)
+ - [获取本地化的时机](#获取本地化的时机)
+- [自动更新本地化](#自动更新本地化)
+ - [加入新内容](#加入新内容)
+ - [HJSON语法](#hjson语法)
+  - [多行文本](#多行文本)
+  - [特殊字符](#特殊字符)
+  - [tModLoader的HJSON特性](#tmodloader的hjson特性)
+   - [颜色](#颜色)
+   - [物品](#物品)
+   - [键位](#键位)
+ - [注释](#注释)
+ - [本地化文件名](#本地化文件名)
+  - [文化（语言）](#文化（语言）)
+  - [前缀](#前缀)
+  - [非本地化 `.hjson` 文件](#非本地化-`.hjson`-文件)
+ - [多个同语言文件](#多个同语言文件)
+- [添加翻译键](#添加翻译键)
+ - [手动添加键](#手动添加键)
+ - [添加可本地化的属性](#添加可本地化的属性)
+  - [从LocalizedText属性中提取文本](#从localizedtext属性中提取文本)
+  - [可继承的本地化属性](#可继承的本地化属性)
+  - [另一个示例](#另一个示例)
+- [`ModType` 与 `ILocalizedModType`](#`modtype`-与-`ilocalizedmodtype`)
+- [添加新语言](#添加新语言)
+
 # 什么是本地化?
-本地化让使用各种语言的玩家都能畅玩模组。每一条游玩过程中可见的文本都被储存在一种叫做“本地化文件”的文本文件里。举个例子，ExampleMod里有个物品叫做“纸飞机”，但在英语中叫“Paper Airplane”。通过本地化，无论是汉语还是英语的使用者都可以看懂，而不需要先去学一门语言。
+本地化让使用各种语言的玩家都能畅玩模组。每一条游玩过程中可见的文本都被储存在一种叫做“本地化文件”的文本文件里。举个例子，ExampleMod 里有个物品叫做“纸飞机”，但在英语中叫“Paper Airplane”。通过本地化，无论是汉语还是英语的使用者都可以看懂，而不需要先去学一门语言。
 
 这些本地化文件很容易制作，使得不懂编程的人也能翻译模组。然后作者便可以将这些翻译加入模组中，允许更多人游玩。（译注：而无需加载翻译补丁）
 
@@ -28,8 +80,28 @@ Contact translators:
 
 此指南将涵盖模组作者需要知道的本地化专题教程。如果你想要翻译一个已有的模组，或者是翻译tModLoader本身，请参阅[贡献本地化](https://github.com/tModLoader/tModLoader/wiki/Contributing-Localization)。
 
+# 语言支持
+
+tModLoader 目前支持下列文字：
+
+| 语言 | 缩写 | 文件名 |
+|---:|:---|---|
+| 英文 | en-US | en-US.hjson |
+| 德文 | de-DE | de-DE.hjson |
+| 意大利文 | it-IT | it-IT.hjson |
+| 法文 | fr-FR | fr-FR.hjson |
+| 简体中文   | zh-Hans | zh-Hans.hjson |
+| 西班牙文 | es-ES | es-ES.hjson |
+| 俄文 | ru-RU | ru-RU.hjson |
+| 巴西葡萄牙文 | pt-BR | pt-BR.hjson |
+| 波兰文 | pl-PL | pl-PL.hjson |
+
 # 从1.4.3迁移到1.4.4
-从tModLoaderv2023.01开始，所有的本地化都在 `.hjson` 文件中完成。不再支持在代码中声明翻译（译注：然而可以硬写文本）. 这项改动将大幅精简改良本地化管理并使翻译模组更简单。如果你对逻辑层面的改动更感兴趣的话，参阅[重大本地化改动建议](https://github.com/tModLoader/tModLoader/issues/3074). 
+如果你是要将模组从 1.4.3 迁移到 1.4.4，展开这一节并仔细阅读。
+
+<details><summary>Migrating from 1.4.3 to 1.4.4 details</summary>
+
+从tModLoader v2023.01开始，所有的本地化都在 `.hjson` 文件中完成。不再支持在代码中声明翻译（译注：然而可以硬写文本）. 这项改动将大幅精简改良本地化管理并使翻译模组更简单。如果你对逻辑层面的改动更感兴趣的话，参阅[重大本地化改动建议](https://github.com/tModLoader/tModLoader/issues/3074). 
 
 **如果你没在使用Git或其它形式的版本控制的话，建议在迁移之前备份好你的模组。**
 
@@ -78,6 +150,8 @@ Mods.{ModName}.Keybind.{ContentName}		-->	Mods.{ModName}.Keybinds.{ContentName}.
 你也可以使用以下正则帮助你查找 `SetDefault()` 调用（然后用空字符串替换它们）。
 - 单行注释：`\s+// [\w.]+SetDefault\(".+;`
 - 多行注释：`\s+/\*[\s\w.]+SetDefault\(".+\*/`，需要用类似Notepad++的工具并开启“.匹配新行”的功能
+
+</details>
 
 # 本地化流程
 本地化文件再模组加载过程的最后更新。这意味着模组作者需要在添加内容后生成并加载模组以更新本地化文件。更新后即可修改 `.hjson` 文件以添加翻译。翻译完以后，需要重新生成并加载模组来使翻译出现在游戏中。
@@ -139,6 +213,8 @@ string hivePackDialogue = hivePackDialogueLocalizedText.Value; // 将其Value赋
 tModLoader会自动为大多数内容分配键。这些键的模板是 `Mods.{模组名}.{类别}.{内容名}.{数据名}`，`模组名` 是是模组的内部名称（类名），`类别` 依内容的类型而定，`内容名` 是内容的内部名（一般是类名），`数据名` 指明了该类中的键。
 
 例如 `ModItem` 有叫 `Items` 的 `类别`。它也有两条数据，分别是 `DisplayName` 和 `Tooltip`。如果一个叫 `ExampleMod` 的模组加入了一个类名为 `ExampleItem` 的 `ModItem`，上述两个键会生成在 `.hjson` 文件里：`Mods.ExampleMod.Items.ExampleItem.DisplayName` 和 `Mods.ExampleMod.Items.ExampleItem.Tooltip`。
+
+**注意**：请不要在本地化键中使用空格或其他特殊字符。
 
 ### 自定义键
 如果你有许多描述相同的物品，你可以令它们的描述指向同一个键。要这么做，重写描述属性并返回你要的 `LocalizedText`：
@@ -252,7 +328,10 @@ public override LocalizedText Tooltip => Language.GetOrRegister("Mods.ExampleMod
 如果用于换元的键与其所在的值有重合的作用域，相同的部分可以被省去。例如，在[示例模组本地化文件](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson)中，`Mods.ExampleMod.ExamplePetItem.DisplayName` 的值是 `"{$Common.PaperAirplane}"`。在这个例子中，tModLoader知道在当前作用域检索，结果是键 `Mods.ExampleMod.ExamplePetItem.DisplayName` 的值被检索到并且被替换进去。在此情况下，`Mods.模组名` 可以被省去。
 
 ## 格式化字符串
-模组作者可以使用[字符串格式化](https://learn.microsoft.com/en-us/dotnet/api/system.string.format?view=net-7.0#insert-a-string)在翻译中给要填的文本留出空位。这是个C#的普通特性。你可以用方法 `string.Format` 或 `Language.GetTextValue` 来格式化字符串。章节[占位符](https://github.com/tModLoader/tModLoader/wiki/Contributing-Localization#placeholders)有关于此特性的更多信息。
+模组作者可以使用[字符串格式化](https://learn.microsoft.com/en-us/dotnet/api/system.string.format?view=net-7.0#insert-a-string)在翻译中给要填的文本留出空位。这是C#的功能。你可以用方法 `string.Format` 或 `Language.GetTextValue` 来格式化字符串。章节[占位符](https://github.com/tModLoader/tModLoader/wiki/Contributing-Localization#placeholders)有关于此特性的更多信息。
+
+### 占位符
+你也许已经见过像 `Missing mod: {0} required by {1}` 这样的条目。其中的 `{0}` 和 `{1}` 就是应该根据代码填入文本的占位符，跟 C# 里常规的 `string.Format` 很像。写完翻译条目后，你可能需要打开游戏看看占位符有没有放在正确的地方。
 
 ### 往本地化中传入值
 许多翻译条目中有类似于 `{0}`，`{1}` 或 `{MyParam}` 的占位符，表示模组作者可以往这些地方传值。比如，键 `CommonItemTooltips.IncreasesMaxMinionsBy` 对应这个值 `Increases your max number of minions by {0}`。为了在饰品中使用它，我们要提供一个填入 `{0}` 的数值。
@@ -265,12 +344,12 @@ ExampleMinionBoostAccessory: {
 }
 ```
 
-接下来，我们需要将要传入的值与这条描述"绑定". 这个饰品提高3仆从上限。为了传入这个数值，我们重写属性 `Tooltip` 并调用方法 `WithFormatArgs`。这会向占位符输入你提供的值。推荐使用一个 `static` 字段来储存此类数据。在下面这个例子中，`MaxMinionIncrease` 被用在了两个不同的地方。用字段储存数据允许模组作者同步更改实际效果与描述。这样可以避免打错或者描述与效果不一致。
+接下来，我们需要将要传入的值与这条描述“绑定”。这个饰品提高3仆从上限。为了传入这个数值，我们重写属性 `Tooltip` 并调用方法 `WithFormatArgs`；这会将占位符替换成你输入的值。推荐使用一个 `static readonly` 的字段来储存此类数据。在下面这个例子中，`MaxMinionIncrease` 被用在了两个不同的地方。用字段储存数据允许模组作者同步更改实际效果与描述，避免打错字或者描述与效果不一致。用 `readonly` 则是为了防止在运行时以外修改其值，进而打乱 `WithFormatArgs`。
 
 ```cs
 public class ExampleMinionBoostAccessory ：ModItem
 {
-	public static int MaxMinionIncrease = 3; // 以一个静态字段储存数值
+	public static readonly int MaxMinionIncrease = 3; // 以一个静态字段储存数值
 	public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MaxMinionIncrease); // 重写Tooltip并传入数值
 	public override void UpdateEquip(Player player) {
 		player.maxMinions += MaxMinionIncrease; // 将玩家的仆从上限提高3
@@ -309,8 +388,8 @@ ExampleBreastplate: {
 ```cs
 public class ExampleBreastplate ：ModItem
 {
-	public static int MaxManaIncrease = 20;
-	public static int MaxMinionIncrease = 1;
+	public static readonly int MaxManaIncrease = 20;
+	public static readonly int MaxMinionIncrease = 1;
 	public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MaxManaIncrease, MaxMinionIncrease);
 	public override void UpdateEquip(Player player) {
 		player.buffImmune[BuffID.OnFire] = true; // 使玩家免疫“着火了!”
@@ -349,13 +428,27 @@ public class InfiniteAmmoItem ：ModItem
 ```
 
 ### 在ModConfig中的使用
-`ModConfig` 的元素的特性 `Label` 和 `Tooltip` 也可以接受文本换元。值可以通过特性 `LabelArgs` 和 `TooltipArgs` 分配给对应的翻译。注意，以“$”开头的文本会被当作本地化键。[ModConfigShowcaseLabels.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Common/Configs/ModConfigShowcases/ModConfigShowcaseLabels.cs)中的 `InterpolatedTextA`、`InterpolatedTextB` 和 `InterpolatedTextC` 展示了这一用法。
+`ModConfig` 的元素的 `Label` 和 `Tooltip` 也可以利用文本换元。它们的值可以通过特性 `LabelArgs` 和 `TooltipArgs` 分配给对应的翻译。注意，以“$”开头的文本会被当作本地化键。[ModConfigShowcaseLabels.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Common/Configs/ModConfigShowcases/ModConfigShowcaseLabels.cs)中的 `InterpolatedTextA`、`InterpolatedTextB` 和 `InterpolatedTextC` 展示了这一用法。
 
 ## 复数化
-现代汉语采用词汇手段（名词前加数词和量词）和语法手段（名词后加“们”）表示名词的复数，故不存在诸如 `{0} minutes ago` 导致的复数化问题。但是由中文翻译成其它语言时可能要注意这一点。参阅章节[复数化](https://github.com/tModLoader/tModLoader/wiki/Contributing-Localization#plurals)
+现代汉语采用词汇手段（名词前加数词和量词）和语法手段（名词后加“们”）表示名词的复数，故不存在复数化问题，删除其格式即可。
+
+由汉语翻译成其它语言时则要注意这一点。比如：汉语的“{0} 分钟前”翻译成英语是“{0} minutes ago”；这样能适配大多数情况，但如果传入的“分钟”值是 `1`（单数），“minutes”就错了，需要改成“minute”。
+
+除了常规占位符换元，tModLoader 还支持基于语言的基础复数化。回到上面的例子，其英语的复数化可以写成 `{0} {^0:minute;minutes} ago`，其中 `{0}` 是分钟数，`{^0:minute;minutes}` 就告诉游戏去检查 0 号占位符接受的值，再根据语言规则从 `minute` 和 `minutes` 中选一个。
+
+对于英语、德语、意大利语、西班牙语和葡萄牙语，值为 `1` 时用第一形态，其他时候用第二形态；对于法语，值为 `0` 或 `1` 时都用第一形态，其他时候用第二形态。波兰语和俄语的规则比较复杂，参见[ Unicode 语言复数化规则](https://www.unicode.org/cldr/charts/43/supplemental/language_plural_rules.html)。tModLoader 根据这个表中“cardinal”规则的顺序选择形态。
 
 ## 聊天标签（Chat tag)
 本地化值中可以加入颜色和物品图标等（译注：可以参考[泰拉瑞亚中文维基](https://terraria.wiki.gg/zh/wiki/%E8%81%8A%E5%A4%A9)）聊天标签。参考[示例模组的本地化文件](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson)中的 `ExampleTooltipsItem`。
+
+## NetworkText
+多人模式下，每个客户端显示的文本应该同客户端选择的语言相同，而不是按照服务端语言来。类 `NetworkText` 就可实现这一目标。处理网络消息的方法需要文本时会接受一个 `NetworkText` 参数，可以用本地化键或 `LocalizedText` 构造。具体使用方法参见其文档和示例模组。
+
+## 获取本地化的时机
+在模组加载的初期是无法获取本地化值的。举个例子，如果很早就 `string text = Language.GetTextValue("某个.本地化.键");`，只会获取到“某个.本地化.键”，而不是它对应的值。此时 `Language.GetText` 也只能返回默认值。
+
+根据经验，`SetupContent` 及以后提取本地化值是比较稳妥的，也就意味着 `SetStaticDefaults` 和 `PostSetupContent` 是获取 `LocalizedText` 实例的好时机。在 UI 代码中尤为重要——这就是为什么模组一般在 `PostSetupContent` 时初始化 `UIState`。
 
 # 自动更新本地化
 tModLoader会在有新内容或本地化键加入时自动更新 `.hjson` 文件。英语的文件 `en-US.hjson` 会被用作其它语言的模板，注释和排版将会自动继承。
@@ -363,7 +456,7 @@ tModLoader会在有新内容或本地化键加入时自动更新 `.hjson` 文件
 注意，为了效率，游戏只会在它认为合适的时候更新本地化文件。例如，模组必须被放在 `ModSources`文件夹里且在本地生成；本地化文件只会在其修改时间早于其模组或其模组引用的模组时更新。当心，如果你加载旧版的 `.tmod` 文件，你的 `.hjson` 文件的内容也可能会被换成旧版的，推荐使用Git或手动备份进行版本控制。
 
 ## 加入新内容
-当模组作者向模组中添加内容时，就拿一个 `ModItem` 来说，一开始并没有被本地化。模组作者应该生成并重载模组。一旦重载完成，`.hjson` 文件将会自动更新。英语的文件 `en-US.hjson` 会包含所有新内容的默认本地化条目。非英语的文件也会包含一样的条目，但都是注释。译者需要修改 `.hjson` 文件，填入翻译，保存（译注：记得以 `UTF-8` 编码保存），重新生成并加载模组。
+当模组作者向模组中添加内容时，就拿一个 `ModItem` 来说，一开始并没有被本地化。模组作者应该生成并重载模组。一旦重载完成，`.hjson` 文件将会自动更新。英语的文件 `en-US.hjson` 会包含所有新内容的默认本地化条目。非英语的文件也会包含一样的条目，但都是注释。译者需要修改 `.hjson` 文件，填入翻译，保存（记得以 `UTF-8` 编码保存），重新生成并加载模组。
 
 ## HJSON语法
 `.hjson` 文件包含HJSON数据。与JSON相似，但是可读性更高。详细语法参见[Hjson官网](https://hjson.github.io/)，你也可以看下面的示例初步了解一下。
@@ -483,6 +576,9 @@ zh-Hans/Mods.ExampleMod.hjson
 Localization/CoolBoss/zh-Hans_Mods.ExampleMod.hjson
 ```
 
+### 非本地化 `.hjson` 文件
+文件名中不含语言代码的 `.hjson` 文件不被视为本地化文件。同时，文件名含有语言代码，但格式不对应英语文件的 `.hjson` 文件也不会作为本地化文件加载，还会被重命名为 `原文件名.legacy`。如果你发现 tModLoader 这样重命名了文件，请检查本地化格式是否符合标准。
+
 ## 多个同语言文件
 模组作者可以用多个 `.hjson` 文件来管理翻译（尤其是当本地化条目非常多时）。假设有一个内含 `en-US_Mods.ExampleMod.Items.hjson` 和 `en-US_Mods.ExampleMod.hjson` 的模组，文件 `en-US_Mods.ExampleMod.Items.hjson` 可以存放所有物品的本地化条目，其它文件放剩下的本地化条目。新增内容的本地化条目会被自动添加进*含有与其最相似条目的* `.hjson` 文件。
 
@@ -490,6 +586,8 @@ Localization/CoolBoss/zh-Hans_Mods.ExampleMod.hjson
 
 # 添加翻译键
 新内容的本地化条目会自动添加进 `.hjson` 文件里，但也可以添加自定义的键。
+
+**注意**：请不要在本地化键中使用空格或其他特殊字符。
 
 ## 手动添加键
 要添加自定义的键，遵循HJSON语法即可直接向（英语的）本地化文件中添加。比如，ExampleMod有一个叫做“Common”的类别，因为没有被tModLoader的类型所使用，其中的条目都是被手动添加的。
@@ -624,24 +722,6 @@ ClassB: {
 
 `GetLocalization` 生成的键的格式是：`Mods.{模组名}.{类别名}.{内容名}.{后缀}`。如果需要一个不符合此格式的键，应当改用 `Language.GetOrRegister("完整的键");`。注意，由于C#的设计，`GetLocalization` 必须以 `this.` 调用，不可省略。通过在被继承的属性中使用完整的键，该属性的翻译可以用单个键保存（而不是为每个子类创建一个键），需要不同翻译的子类仍可以重写该属性，通过 `this.GetLocalization` 使用它们自己的键。
 
-### 注册可本地化的属性
-要使这些键被自动注册并添加进 `.hjson` 文件中，模组作者需要在模组加载时访问 `getter`。比较简单的方法是在方法 `SetDefaults` 或 `SetStaticDefaults` 里访问：
-
-```cs
-public override void SetDefaults() {
-	_ = 随便什么信息;
-
-    ... 其它代码
-}
-```
-
-### 从可本地化的属性中获取文本
-在代码的其它地方，该属性可被用于向用户显示本地化的文本：
-
-```cs
-Main.NewText(Language.GetTextValue(this.GetLocalizationKey("随便什么信息")));
-```
-
 ### 另一个示例
 
 [示例箱子](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/Furniture/ExampleChest.cs)是一个使用自定义键的例子。默认情况下，tModLoader会为每个 `ModTile` 注册一个 `Mods.{模组名}.Tiles.{内容名}.MapEntry` 格式的键。这使得为物块添加地图条目变得简单。（地图条目控制大地图中鼠标停留在物块上时显示的文字。）然而，`ExampleChest` 需要两个地图条目。新的键可以被轻易地添加进本地化文件中：
@@ -671,6 +751,8 @@ public override LocalizedText DefaultContainerName(int frameX, int frameY) {
 
 # `ModType` 与 `ILocalizedModType`
 有实现自定义 `ModType` 的模组可以实现 `ILocalizedModType` 来轻松地推行本地化。仅需在类继承后面加上 `，ILocalizedModType` 并添加 `public string LocalizationCategory =>“自定义类别名称";` 以实现属性 `LocalizationCategory`。对于你自定义的 `ModType` 中的每一个 `LocalizedText`，你可以使用 `public virtual LocalizedText 随便什么名字 => this.GetOrAddLocalization(nameof(随便什么名字), 默认显示的随便什么名字);` 以允许它们像已有 `ModType` 里的 `Localizedtext` 属性一样成为 `.hjson` 文件中分好类的属性。
+
+跟前面一样，在模组加载时访问自定义的 `LocalizedText` 才能使它们自动填入 `.hjson` 文件。如果本来没有实现，在 `ModType.SetupContent` 里 `_ = Sometext;` 即可，其中 `SomeText` 是需要填写的 `LocalizedText`。
 
 **深入解析：**`GetLocalization` 是一个用于简化代码和防止打错字的helper方法。其等同于传入了完整键的方法 `Language.GetOrRegister`。相似的，`GetLocalizedValue` 等同于对应写法的 `Language.GetTextValue`。若要获取生成的键，可以使用 `GetLocalizationKey`。
 
