@@ -472,7 +472,7 @@ public class MyMod : Mod
 
 			// To bind a miscellaneous, non-filter effect, use this.
 			// If you're actually using this, you probably already know what you're doing anyway.
-
+			// This type of shader needs an additional parameter: float4 uShaderSpecificData;
 			GameShaders.Misc["EffectName"] = new MiscShaderData(specialRef, "PassName");
 
 			// To bind a screen shader, use this.
