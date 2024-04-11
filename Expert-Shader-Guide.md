@@ -147,7 +147,7 @@ float4 ArmorBasic(float4 sampleColor : COLOR0) : COLOR0
     return sampleColor;
 }
 ```
-What we have here is a single pass. Now, you might recognise that the `float4` in front of `ArmorMyShader` means that that is the return type. The `: COLOR0` indicates where this return type should be stored, namely in the COLOR0 register of the GPU. Put two and two together, and what this means is that this pass writes a color value consisting of four floats (red, green, blue and alpha) to the GPU.
+What we have here is a single pass. Now, you might recognize that the `float4` in front of `ArmorMyShader` means that that is the return type. The `: COLOR0` indicates where this return type should be stored, namely in the COLOR0 register of the GPU. Put two and two together, and what this means is that this pass writes a color value consisting of four floats (red, green, blue and alpha) to the GPU.
 
 As for `float4 sampleColor : COLOR0`, this means you're declaring a parameter equal to what's in that COLOR0 register. So what this pass does is take the value of COLOR0 and put it in COLOR0. Not very useful, as you might imagine.
 
@@ -454,31 +454,31 @@ public class MyMod : Mod
 			// and you'll have to do it for every shader file.
 			// This example assumes you have both armor and screen shaders.
 
-			Ref<Effect> dyeRef = new Ref<Effect>(this.Assets.Request<Effect>("Effects/MyDyes", AssetRequestMode.ImmediateLoad).Value);
-			Ref<Effect> specialRef = new Ref<Effect>(this.Assets.Request<Effect>("Effects/MySpecials", AssetRequestMode.ImmediateLoad).Value)));
-			Ref<Effect> filterRef = new Ref<Effect>(this.Assets.Request<Effect>("Effects/MyFilters", AssetRequestMode.ImmediateLoad).Value)));
+			Asset<Effect> dyeShader = this.Assets.Request<Effect>("Effects/MyDyes");
+			Asset<Effect> specialShader = this.Assets.Request<Effect>("Effects/MySpecials");
+			Asset<Effect> filterShader = this.Assets.Request<Effect>("Effects/MyFilters");
 
 			// To add a dye, simply add this for every dye you want to add.
 			// "PassName" should correspond to the name of your pass within the *technique*,
 			// so if you get an error here, make sure you've spelled it right across your effect file.
 
-			GameShaders.Armor.BindShader(ModContent.ItemType<MyDyeItem>(), new ArmorShaderData(dyeRef, "PassName"));
+			GameShaders.Armor.BindShader(ModContent.ItemType<MyDyeItem>(), new ArmorShaderData(dyeShader, "PassName"));
 
 			// If your dye takes specific parameters such as color, you can append them after binding the shader.
 			// IntelliSense should be able to help you out here.   
 
-			GameShaders.Armor.BindShader(ModContent.ItemType<MyColorDyeItem>(), new ArmorShaderData(dyeRef, "ColorPass")).UseColor(1.5f, 0.15f, 0f);
-			GameShaders.Armor.BindShader(ModContent.ItemType<MyNoiseDyeItem>(), new ArmorShaderData(dyeRef, "NoisePass")).UseImage("Images/Misc/noise"); // Uses the default Terraria noise map.
+			GameShaders.Armor.BindShader(ModContent.ItemType<MyColorDyeItem>(), new ArmorShaderData(dyeShader, "ColorPass")).UseColor(1.5f, 0.15f, 0f);
+			GameShaders.Armor.BindShader(ModContent.ItemType<MyNoiseDyeItem>(), new ArmorShaderData(dyeShader, "NoisePass")).UseImage("Images/Misc/noise"); // Uses the default Terraria noise map.
 
 			// To bind a miscellaneous, non-filter effect, use this.
 			// If you're actually using this, you probably already know what you're doing anyway.
 			// This type of shader needs an additional parameter: float4 uShaderSpecificData;
-			GameShaders.Misc["EffectName"] = new MiscShaderData(specialRef, "PassName");
+			GameShaders.Misc["EffectName"] = new MiscShaderData(specialShader, "PassName");
 
 			// To bind a screen shader, use this.
 			// EffectPriority should be set to whatever you think is reasonable.   
 
-			Filters.Scene["FilterName"] = new Filter(new ScreenShaderData(filterRef, "PassName"), EffectPriority.Medium);
+			Filters.Scene["FilterName"] = new Filter(new ScreenShaderData(filterShader, "PassName"), EffectPriority.Medium);
 		}
 	}
 }
@@ -513,7 +513,7 @@ Shaders are executed many times per frame. Make sure they're as fast as possible
 3. **Be mindful with flashing effects** -
 Certain people who suffer from epilepsy can get an epileptic insult from flashing effects. Be mindful of this, and if your mod does end up containing content that may trigger such insults, give due warning.
 4. **Experiment!** -
-Many of my dyes are the result of sheer mucking about. Don't be afraid to push the envelope (without blowing up your GPU, that is), you might be pleasantly suprised.
+Many of my dyes are the result of sheer mucking about. Don't be afraid to push the envelope (without blowing up your GPU, that is), you might be pleasantly surprised.
 
 That's all I have to say. If you have any questions about anything in this thread, feel free to ask them here!
 
