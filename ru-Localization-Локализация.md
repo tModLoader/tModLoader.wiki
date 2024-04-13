@@ -3,7 +3,7 @@
 ***
 
 [Original Page (English) | Изначальная страница (на английском)](https://github.com/tModLoader/tModLoader/wiki/Localization)<br />
-[中文版 | Версия на китайском](https://github.com/tModLoader/tModLoader/wiki/zh-Localization-%E6%9C%AC%E5%9C%B0%E5%8C%96)
+[中文版 | Версия на китайском](https://github.com/tModLoader/tModLoader/wiki/zh%3ALocalization-%E6%9C%AC%E5%9C%B0%E5%8C%96)
 
 ---
 
