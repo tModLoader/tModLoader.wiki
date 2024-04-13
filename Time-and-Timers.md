@@ -173,5 +173,5 @@ One appropriate usage of wall time for modders is measuring the performance of a
 ```cs
 var stopWatch = Stopwatch.StartNew();
 // Code to measure
-ModContent.GetInstance<ExampleMod>().Logger.Info("{stopWatch.ElapsedMilliseconds} milliseconds have elapsed.");
+ModContent.GetInstance<ExampleMod>().Logger.Info($"{stopWatch.ElapsedMilliseconds} milliseconds have elapsed.");
 ```
