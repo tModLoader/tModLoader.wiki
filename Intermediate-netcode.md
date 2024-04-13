@@ -122,7 +122,7 @@ public void Send(int toWho, int fromWho)
 {
 	ModPacket packet = mod.GetPacket();
 	if (Main.netMode == NetmodeID.Server) {
-		packet.Write(fromWho)
+		packet.Write(fromWho);
 	}
 	packet.Write(someVal);
 	packet.Write(someInt);
