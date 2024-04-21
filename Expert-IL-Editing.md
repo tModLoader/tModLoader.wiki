@@ -30,7 +30,7 @@ https://github.com/tModLoader/tModLoader/assets/4522492/6ca23d26-ce33-4089-8f92-
 Notice how about half of the bees spawn as GiantBees.
 
 ## Original Method
-Lets first look at the original method to see what changes we'll want to make to the IL code. Start up dnSpy and add the exe by going to File->Open and then browsing to Terraria.exe. Expand the tabs for Terraria, Terraria.exe, Terraria, and finally Player. Scroll down and click on the `beeType()` method. How did I know this was where I need to look? Experience. I followed the logic of the bee weapons in decompiled code and found that `Player.beeType` is the method that makes the decisions I want to modify. If you are reading this, you probably have already identified a method that you wish to change since you are resorting to IL editing. By now you should see this:      
+Lets first look at the original method to see what changes we'll want to make to the IL code. Start up dnSpy and add the dll by going to File->Open and then browsing to tModLoader.dll. Expand the tabs for TModLoader, tModLoader.dll, Terraria, and finally Player. Scroll down and click on the `beeType()` method. How did I know this was where I need to look? Experience. I followed the logic of the bee weapons in decompiled code and found that `Player.beeType` is the method that makes the decisions I want to modify. If you are reading this, you probably have already identified a method that you wish to change since you are resorting to IL editing. By now you should see this:      
 ![](https://i.imgur.com/9fOlM4n.png)    
 ```cs
 public int beeType()
