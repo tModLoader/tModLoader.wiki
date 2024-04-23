@@ -158,7 +158,15 @@ If you are still having issues, and `dotnet\6.0.0\dotnet.exe` or the mentioned 2
 
 If you are still having issues with dotnet, some users have reported that installing the [dotnet sdk](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/sdk-6.0.402-windows-x64-installer) to their computer after deleting the `dotnet` folder fixed the issue. Our guess is that the full installer fixes some issues that were preventing our installer from working.
 
-If you are still having issues after a reinstall, make sure "launch as administrator" is not set on `dotnet.exe`.
+If you are still having issues after a reinstall, make sure "Run this program as an administrator" is not set on `dotnet.exe`.
+
+<details><summary>Check "Run this program as an administrator" setting instructions</summary><blockquote>
+
+Open the `dotnet\6.0.14\` folder and right click on `dotnet.exe` and select `Properties`. Click on the `Compatibility` tab. Look for a `Run this program as an administrator` checkbox and make sure it is unchecked. Click `OK` and try running the game again.
+
+![explorer_2024-04-23_15-51-03](https://github.com/tModLoader/tModLoader/assets/4522492/4b39280e-0e2b-482c-8ee8-57d1a72de26e)
+
+</blockquote></details>
 
 ### Check Natives.log    
 In the [logs folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#logs), open up `Natives.log`. 
