@@ -326,6 +326,9 @@ Follow the [Disable All Resource Packs](#disable-all-resource-packs) instruction
 **Change audio devices**    
 For example if you are using headphones, switch to your speakers. If you don't have speakers, try plugging some in. Try launching tModLoader.
 
+**Check audio output rate**    
+Try changing your audio output rate to be less than or equal to 48000 Hz. The most common output rates are 44100 Hz and 48000 Hz. Rates greater than 48000 Hz may cause crashes while certain mods are enabled.
+
 **Voicemeeter**
 If you have Voicemeeter installed and see "Failed to initialize audio client" or "WASAPI" errors, try changing your A1-A5 to different devices. Even if you change the Stereo Input to a different device, it will still cause device issues if the Default A1 is having issues.
 
