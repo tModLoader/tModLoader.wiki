@@ -40,7 +40,7 @@ https://github.com/tModLoader/tModLoader/assets/4522492/650c43d3-1bac-49e9-aa5e-
 </blockquote></details>
 
 ## Verify Game Integrity Terraria
-tModLoader loads files from the Terraria install folder. Do the same steps above but for Terraria.
+tModLoader loads files from the Terraria install folder. Do the same steps above but for Terraria. If you joined the `v1.0.6.1 - Undeluxe Edition` Terraria beta branch make sure to first switch back to the `None` beta branch.  
 
 ## Fresh Install
 A fresh install solves many issues preventing the game from launching. After doing a fresh install, **do not** place any other files in the install directory. First, open up the [install location](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install).     
@@ -50,7 +50,7 @@ Make sure you opened the install folder, not the saves folder. The saves folder 
 * GOG install: Install as normal, to the same folder as before.
 
 ### Fresh Install Terraria
-tModLoader loads files from the Terraria install folder. Do the same steps above but for Terraria.
+tModLoader loads files from the Terraria install folder. Do the same steps above but for Terraria. If you joined the `v1.0.6.1 - Undeluxe Edition` Terraria beta branch make sure to first switch back to the `None` beta branch.
 
 ## Disable All Mods
 If you are experiencing an issue, it is useful to confirm whether the issue is caused by a Mod or by tModLoader. Usually the cause of issues can be determined by reading the error messages in-game or by [Reading client.log](#reading-clientlog), but if not, disabling all mods and confirming that the issue still happens or doesn't happen is useful. 
@@ -191,6 +191,15 @@ Even if you don't think you have RGB keyboard, this can help. Follow the [RGB Ke
 
 ### Restart Computer    
 Restarting the computer solves many issues tModLoader users face. It may seem trite, but it works, give it a try.
+
+## "Terraria is out of date" or "Terraria is on a legacy version"
+![dotnet_2024-04-24_13-31-39](https://github.com/tModLoader/tModLoader/assets/4522492/f7b8d92a-1c81-4662-a13d-a597efbf8914)    
+
+If you get a message saying "Terraria is out of date, you need to update Terraria in Steam", then follow the [Verify Game Integrity Terraria](#verify-game-integrity-terraria) steps.    
+
+![dotnet_2024-04-24_13-33-41](https://github.com/tModLoader/tModLoader/assets/4522492/29e2e369-fcf5-4f3a-98f1-deb95c4c4ac7)    
+
+If you get a message that "Terraria is on a legacy version, you need to switch back to the normal Terraria version in Steam for tModLoader to load", then follow the [Verify Game Integrity Terraria](#verify-game-integrity-terraria) steps after switching back to the normal Terraria beta branch. To do this, right click on Terraria in Steam and select `Properties...`, click on `Beta`, then select `None` in the `Beta Participation` dropdown menu.     
 
 ## An error occurred while updating tModLoader (missing executable)    
 ![image](https://user-images.githubusercontent.com/4522492/194225008-48810974-7292-4b5b-974a-e03363b4383f.png)    
