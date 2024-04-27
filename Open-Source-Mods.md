@@ -37,6 +37,7 @@ These mods are mods that add common things such as items, enemies, furniture, pe
 
 ## Other Mods
 These mods cover everything except mods that are primarily about new content. Some change mechanics, others make quality of life changes, others do random things. These mods may be a bit harder to contribute to due to their nature.
+* [Terraria Overhaul](https://github.com/Mirsario/TerrariaOverhaul) -- Hundreds of mechanics implemented in readable and scalable code. Also serves as a good reference on advanced concepts such as injections, data-driven content, video playback, lighting buffers, scalable GUI, "event recording", etc.
 * [AutoTrash](https://github.com/JavidPack/AutoTrash) -- UI, a slot that auto trashes items you pick up.
 * [Bangarang - A Boomerang Overhaul](https://github.com/stormytuna/Bangarang) -- Adds boomerang style projectiles using a Boomerang abstract class
 * [Boss Checklist](https://github.com/JavidPack/BossChecklist) -- UI, weak mod references, and using Call for cross-mod communication.
