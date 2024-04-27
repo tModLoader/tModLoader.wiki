@@ -354,7 +354,7 @@ You can see the full code [here](https://github.com/tModLoader/tModLoader/blob/s
 If applicable, see the above answer.
 Additonally, in your `ModItem`, `SetStaticDefaults()`, assign this the number of minion slots that will be summoned with a single use of the weapon:
 ```csharp
-ItemID.Sets.StaffMinionSlotsRequired[item.type] = 2f; // 2f as an example
+ItemID.Sets.StaffMinionSlotsRequired[Item.type] = 2f; // 2f as an example
 ```
 
 And in your `CanUseItem()` hook:
