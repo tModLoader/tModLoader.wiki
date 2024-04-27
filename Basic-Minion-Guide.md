@@ -338,6 +338,8 @@ Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Fi
 }
 ```
 
+Other things are mentioned in the [Basic Projectile Guide](https://github.com/tModLoader/tModLoader/wiki/Basic-Projectile).
+
 You can see the full code [here](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/Minions/ExampleSimpleMinion.cs#L100).
 
 ## FAQ
@@ -350,15 +352,20 @@ You can see the full code [here](https://github.com/tModLoader/tModLoader/blob/s
 **I want to summon a projectile that occupies more than one minion slot, or more than one minion (total summoned minion slots bigger than 1)**
 
 If applicable, see the above answer.
-Additonally, in your `ModItem`, `SetStaticDefaults()`, assign this the number of minion slots (rounded **up** to nearest integer) that will be summoned with a single use of the weapon:
+Additonally, in your `ModItem`, `SetStaticDefaults()`, assign this the number of minion slots that will be summoned with a single use of the weapon:
 ```csharp
-ItemID.Sets.StaffMinionSlotsRequired[item.type] = 2; // 2 as an example
+ItemID.Sets.StaffMinionSlotsRequired[item.type] = 2f; // 2f as an example
+```
+
+And in your `CanUseItem()` hook:
+```csharp
+return player.maxMinions >= ItemID.Sets.StaffMinionSlotsRequired[Item.type];
 ```
 
 **My minion should be running on the ground instead of flying**
 
 Coordinating movement with minion states like staying close to the player, jumping at enemies, flying when too far away from the player etc. is more advanced and isn't covered in this guide.
-Consider the point below.
+Consider the points below.
 
 **My minion isn't going through platforms when an enemy is underneath it**
 
@@ -377,7 +384,7 @@ if (foundTarget) {
 else {
 	fallThrough = false;
 }
-return base.TileCollideStyle(ref width, ref height, ref fallThrough);
+return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
 ```
 
 **I want to do something exactly like vanilla/something not shown in the examples**
