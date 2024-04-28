@@ -36,6 +36,9 @@ if (NPC.HasValidTarget && Main.netMode != NetmodeID.MultiplayerClient)
 You can emit the `NPC.TargetClosest();` code if you already have it in your `AI`. You want to couple this usually with a [timer](https://github.com/tModLoader/tModLoader/wiki/Time-and-Timers), and if you want to spawn it some other way, [ExampleGun](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Weapons/ExampleGun.cs) showcases a few variants you can transfer over (logically, don't copy its code into the NPC, it won't work). Visit the [NewProjectile](https://github.com/tModLoader/tModLoader/wiki/Projectile-Class-Documentation#public-static-int-newprojectileientitysource-spawnsource-float-x-float-y-float-speedx-float-speedy-int-type-int-damage-float-knockback-int-owner--255-float-ai0--0f-float-ai1--0f-) documentation for more info.
 
 # Frequently Asked Questions
+### The NPC never spawns or disappears if spawned in manually
+This can happen if you accidently wrote `NPC.life = value` instead of `NPC.lifeMax = value` in `SetDefaults`.
+
 ### The spawned projectile deals no damage/disappears immediately
 Make sure the `Owner` parameter in `Projectile.NewProjectile` is set to `Main.myPlayer`. A common misconception is setting it to `NPC.whoAmI`, which is not what the game expects. The owner exists to determine for what side/client to execute various logic on, such as dealing damage or handling projectile disappearing.
 
