@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2024.03](#v202403)
 - [v2024.02](#v202402)
 - [v2024.01](#v202401)
 - [v2023.12](#v202312)
@@ -36,6 +37,28 @@ To run tModPorter, visit the `Workshop->Develop Mods` menu in game and click on 
 
 ### tModPorter Notes
 Some tModPorter fixes will add comments to your mods source code for changes that might require additional work from the modder. Open Visual Studio and begin working on updating parts of the code that tModPorter either couldn't port or left a comment with instructions. To find all comments, first go to `Tools -> Options -> Environment -> Task List` and add `tModPorter` as a custom token. Then close it and open `View -> Task List`, which will list all comments. You can also use the search bar to filter specific comments. 
+
+# v2024.03
+### `Refactored mod creation to use a file tree of templates.`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4134>
+
+**Short Summary**
+> - Upgrading mods will no longer completely reset their `.csproj` files, when possible. It's now a safe operation to perform.
+> - All files in the mod template produced by the "Create Mod" dialog have been slightly improved, including the default mod icon.
+> - Properties like `LangVersion`, `TargetFramework`, `PlatformTarget`, and the `CodeAssist` `PackageReference` are removed in favor of coming from the always-imported `tModLoader.targets`. If you have any edge-cases that this change interferes with - let us know. Conditional groups are currently skipped just in case.
+
+### `Port TML from .NET 6 to .NET 8`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4037>
+
+**Short Summary**
+> - Upgrades tModLoader from .NET6 to .NET8.
+> - Players have reported noticeable performance improvements. World generation benchmarks finish 10% faster!
+> - Mod developers will benefit from access to new C# and .NET features, such as [`ref fields`](<https://github.com/dotnet/csharplang/blob/main/proposals/csharp-11.0/low-level-struct-improvements.md>), [`generic math`](<https://github.com/dotnet/csharplang/blob/main/proposals/csharp-11.0/static-abstracts-in-interfaces.md>), [`unsafe accessors`](<https://learn.microsoft.com/en-us/dotnet/api/system.runtime.compilerservices.unsafeaccessorattribute>), and more.
+
+**Porting Notes**
+> - To update your mods' project files - access the`Develop Mods` menu and click the `Upgrade` button near your mod. Due to [`#4134`](<https://github.com/tModLoader/tModLoader/pull/4134>), this is now a safe operation to perform. Future runtime updates will not require this step.
+> - If you're a developer who's using `Windows 8.1` or earlier - you'll need to run a command for a continued smooth experience. Press `Win + R`, paste `setx DOTNET_EnableWriteXorExecute 0` in the "Run" window, and press enter. A PC restart is also recommended for ensured compatibility. Players do not really need to do this.
+> - .NET 8 development in Visual Studio requires VS2022 17.8 or later. If updating from VS2019 - make sure to export your customization/configuration for a re-import post-update.
 
 # v2024.02
 ### `New Asset guidelines and new Asset<Effect> constructor to ShaderData`
