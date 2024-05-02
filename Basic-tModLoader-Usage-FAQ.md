@@ -150,21 +150,21 @@ If the window immediately closes, one reported cause of this is the command prom
 Follow the [Fresh Install](#fresh-install) and [Fresh Install Terraria](#fresh-install-terraria) steps. This may seem like a lot of effort but it solves a large portion of issues.
 
 ### Delete `dotnet` folder    
-Deleting the `dotnet` folder in the [tModLoader install folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install) might help. If the issue persists, check that your antivirus isn't quarantining any of the files. The `dotnet\6.0.0\shared\Microsoft.NETCore.App\6.0.0` folder should have 223 items in it. If it doesn't, ensure that your OS is 64 bit and install the [dependencies](https://learn.microsoft.com/en-us/dotnet/core/install/windows?tabs=net60#additional-deps) listed for your OS before deleting the `dotnet` folder and trying again.
+Deleting the `dotnet` folder in the [tModLoader install folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install) might help. If the issue persists, check that your antivirus isn't quarantining any of the files. The `dotnet\shared\Microsoft.NETCore.App\8.0.0` folder should have `184` items in it. If it doesn't, ensure that your OS is 64 bit and install the [dependencies](https://learn.microsoft.com/en-us/dotnet/core/install/windows?tabs=net80#additional-deps) listed for your OS before deleting the `dotnet` folder and trying again.
 
-Note: If your console window indicates that it is having trouble downloading dotnet on GOG, then you can manually download [dotnet 6.0.0](https://dotnetcli.azureedge.net/dotnet/Runtime/6.0.0/dotnet-runtime-6.0.0-win-x64.zip) and place it in the `LaunchUtils` folder in the [install folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install). The file should be named `dotnet-runtime-6.0.0-win-x64.zip`. Delete the `dotnet` folder once again and try launching again.
+Note: If your console window indicates that it is having trouble downloading dotnet on GOG, then you can manually download [dotnet 8.0.0](https://dotnetcli.azureedge.net/dotnet/Runtime/8.0.0/dotnet-runtime-8.0.0-win-x64.zip) and place it in the `LaunchUtils` folder in the [install folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install). The file should be named `dotnet-runtime-8.0.0-win-x64.zip`. Delete the `dotnet` folder once again and try launching again.
 
-If you are still having issues, and `dotnet\6.0.0\dotnet.exe` or the mentioned 223 files are not all there, you can manually install the included dotnet. Delete the `dotnet` folder, then make the `dotnet` folder again and open it. In that folder, make a folder named `6.0.0` and open it. In a separate file explorer window, open the `LaunchUtils\dotnet-runtime-6.0.0-win-x64.zip` file, you should see 2 folders and 3 files contained within. Drag all of those folders and files into the `6.0.0` folder you created earlier.
+If you are still having issues, and `dotnet\dotnet.exe` or the mentioned `184` files are not all there, you can manually install the included dotnet. Delete the `dotnet` folder, then make the `dotnet` folder again and open it. In a separate file explorer window, open the `LaunchUtils\dotnet-runtime-8.0.0-win-x64.zip` file, you should see 2 folders and 3 files contained within. Drag all of those folders and files into the `dotnet` folder you created earlier.
 
-If you are still having issues with dotnet, some users have reported that installing the [dotnet sdk](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/sdk-6.0.402-windows-x64-installer) to their computer after deleting the `dotnet` folder fixed the issue. Our guess is that the full installer fixes some issues that were preventing our installer from working.
+If you are still having issues with dotnet, some users have reported that installing the [dotnet sdk](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/sdk-8.0.204-windows-x64-installer) to their computer after deleting the `dotnet` folder fixed the issue. Our guess is that the full installer fixes some issues that were preventing our installer from working.
 
 If you are still having issues after a reinstall, make sure "Run this program as an administrator" is not set on `dotnet.exe`.
 
 <details><summary>Check "Run this program as an administrator" setting instructions</summary><blockquote>
 
-Open the `dotnet\6.0.14\` folder and right click on `dotnet.exe` and select `Properties`. Click on the `Compatibility` tab. Look for a `Run this program as an administrator` checkbox and make sure it is unchecked. Click `OK` and try running the game again.
+Open the `dotnet` folder and right click on `dotnet.exe` and select `Properties`. Click on the `Compatibility` tab. Look for a `Run this program as an administrator` checkbox and make sure it is unchecked. Click `OK` and try running the game again.
 
-![explorer_2024-04-23_15-51-03](https://github.com/tModLoader/tModLoader/assets/4522492/4b39280e-0e2b-482c-8ee8-57d1a72de26e)
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/7b557d5c-17ec-4e0b-b67d-1c93acfe436c)
 
 </blockquote></details>
 
@@ -173,10 +173,10 @@ In the [logs folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoa
 * If it says "An assembly specified in the application dependencies manifest (Microsoft.NETCore.App.deps.json) was not found" or something similar, double check that you followed all the steps in **Delete `dotnet` folder** suggestion above.    
 * If it says "System.AccessViolationException: Attempted to read or write protected memory.", follow the [Fresh Install](#fresh-install) and [Fresh Install Terraria](#fresh-install-terraria) steps.
 * If it says "Assertion failed: !FAILED(hr) && "Failed to find supported audio format!"" or "Assertion failed: !FAILED(hr) && "Failed to activate audio client!"", follow the **Change audio devices** section of [Audio Troubleshooting](#audio-troubleshooting).
-* If it says "./LaunchUtils/ScriptCaller.sh: exec: line 83: C:/Program Files (x86)/Steam/steamapps/common/tModLoader/dotnet/6.0.0/dotnet.exe: Invalid argument", follow the [Delete dotnet folder](#delete-dotnet-folder) steps.
+* If it says "./LaunchUtils/ScriptCaller.sh: exec: line 83: C:/Program Files (x86)/Steam/steamapps/common/tModLoader/dotnet/dotnet.exe: Invalid argument", follow the [Delete dotnet folder](#delete-dotnet-folder) steps.
 * If it says "Fatal error. System.AccessViolationException: Attempted to read or write protected memory. This is often an indication that other memory is corrupt.
    at System.Globalization.CompareInfo.IcuCompareString(System.ReadOnlySpan'1<Char>, System.ReadOnlySpan'1<Char>, System.Globalization.CompareOptions)", then open up `tModLoader.runtimeconfig.json` in the install folder and add `"System.Globalization.UseNls": true,` before the `DEFAULT_STACK_SIZE` line and save.
-* If it says "Assertion failed: 0 && "Effect output format not supported", file C:\Games\Terraria\tModLoader\FNA\lib\FAudio\src\FAudio.c" then disable the TerrariaAmbiance mod.
+* If it says "Assertion failed: 0 && "Effect output format not supported", file C:\Games\Terraria\tModLoader\FNA\lib\FAudio\src\FAudio.c" then disable the TerrariaAmbiance mod or adjust your selected output device output rate to be 48000 Hz or 44100 Hz.
 
 ### Disable Proton    
 Do not use Proton on Linux, it will not work. If you did, you'll have to [Delete dotnet folder](#delete-dotnet-folder) after disabling Proton for tModLoader.
@@ -323,7 +323,7 @@ Back in the "Add allowed app" selection, left-click "Browse all apps"
 
 ![image](https://github.com/tModLoader/tModLoader/assets/4522492/e2e5a8b0-738e-456f-af52-2e839979adef)    
 
-Navigate to the [tModLoader install folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install) and then navigate to and select "dotnet/6.0.0/dotnet.exe", then press `Open`. This will add the file to your whitelist. Done!
+Navigate to the [tModLoader install folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install) and then navigate to and select "dotnet/dotnet.exe", then press `Open`. This will add the file to your whitelist. Done!
 
 </details>
 
@@ -542,7 +542,7 @@ STEAM DECK: If you don't see the None option, you can install 'Steam Play None' 
 
 ### Fails to launch the native build - Click Start in Steam but does nothing
 If the section of deleting 'dotnet' folder in this FAQ does not fix the issue, it has been reported that the following might, via #3612:
-Install `dotnet-sdk` from nixpkgs and create a symlink from the store binary to your TML installation. Ex: `ln -s /run/current-system/sw/bin/dotnet /home/<user>/.local/share/Steam/steamapps/common/tModLoader/dotnet/6.0.0/dotnet`
+Install `dotnet-sdk` from nixpkgs and create a symlink from the store binary to your TML installation. Ex: `ln -s /run/current-system/sw/bin/dotnet /home/<user>/.local/share/Steam/steamapps/common/tModLoader/dotnet/dotnet`
 
 ### Flatpak, Steam Deck Steam, and related sandboxed applications
 If you want to develop mods, these will conflict with doing so.
@@ -554,7 +554,7 @@ Due to how the Steam Deck is setup, the setup to build mods requires a bit of ad
 
 **Install dotnet SDK via dotnet-install script:**
 
-Note: This approach will install the `dotnet 6.0 SDK` in the user's home directory. This method should persist through Steam Deck OS updates, but it should persist.
+Note: This approach will install the `dotnet 8.0 SDK` in the user's home directory. This method should persist through Steam Deck OS updates, but it should persist.
 
 1. Make sure you have launched tModLoader at least once on this Steam Deck recently.
 2. On the Steam Deck, switch to Desktop Mode (Steam->Power->Switch to Desktop). You should now be in the desktop environment. Plugging in a USB keyboard now will help in the coming steps.
@@ -562,7 +562,7 @@ Note: This approach will install the `dotnet 6.0 SDK` in the user's home directo
 ![Screenshot_20231116_130439](https://github.com/tModLoader/tModLoader/assets/4522492/ac152bb9-0660-4324-9410-ebfa043cba06)    
 4. Navigate into the `LaunchUtils` folder. Right click anywhere in the file manager and click "Open Terminal Here". This will open up `Konsole`, the default terminal program.     
 ![Screenshot_20231116_130644](https://github.com/tModLoader/tModLoader/assets/4522492/8d8ee052-f5df-4675-94a4-52c1f2877d47)    
-5. Next, we will install `dotnet` to the system. Do this by running the `./dotnet-install.sh -channel 6.0` command in the terminal we just opened. This should run for a bit and then display "Installation finished successfully".    
+5. Next, we will install `dotnet` to the system. Do this by running the `./dotnet-install.sh -channel 8.0` command in the terminal we just opened. This should run for a bit and then display "Installation finished successfully".    
 ![Screenshot_20231116_130858](https://github.com/tModLoader/tModLoader/assets/4522492/911672a0-7130-4aa8-b20f-08ad5ff19eca)    
 6. Having installed `dotnet`, it is not yet accessible by tModLoader. To do this, we need to make sure it is added to our `PATH`. We do this by editing our bash configuration files. Open up `/home/deck/.bashrc` in a text editor (by default this is a program called `Kate`) and add the following 2 lines to the middle of the file and then save the file:    
 > export DOTNET_ROOT=$HOME/.dotnet    
