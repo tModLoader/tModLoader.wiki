@@ -39,10 +39,10 @@ The following links might be useful for you:
 1. [Our website](https://tmodloader.net)
 1. [tModLoader documentation](https://tmodloader.github.io/tModLoader/)
 2. tModLoader wiki (useful information and guides) -- **you are here right now.**
-3. [Join our Discord server](https://discord.gg/tmodloader) (requires a Discord account)
+3. [Join our Discord server](https://discord.gg/tmodloader) (requires a free Discord account)
 4. [Basic tModLoader Modding Guide](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Modding-Guide)
 5. [Example Mod](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod) - A mod showcasing and teaching various tModLoader mod capabilities
 6. [tModLoader's official release thread on TCF](http://forums.terraria.org/index.php?threads/.23726/)
 
 ## I am returning to modding
-If you made tModLoader mods previously and either want to update your outdated mod or make a new mod, there is a high chance that the tModLoader API has changed. Please read the [Update Migration Guide](https://github.com/tModLoader/tModLoader/wiki/Update-Migration-Guide) for the versions you missed after reading the [tModPorter section](https://github.com/tModLoader/tModLoader/wiki/Update-Migration-Guide#tmodporter).
+If you made tModLoader mods previously and either want to update your outdated mod or make a new mod, there is a high chance that the tModLoader API has changed. Please read the [Update Migration Guide](https://github.com/tModLoader/tModLoader/wiki/Update-Migration-Guide) for the versions you missed after reading the [tModPorter section](https://github.com/tModLoader/tModLoader/wiki/Update-Migration-Guide#tmodporter). Feel free to ask questions in Discord if you have any questions.
