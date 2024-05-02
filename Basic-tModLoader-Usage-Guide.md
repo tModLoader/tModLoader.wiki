@@ -10,11 +10,11 @@
 - If you manually download a mod, you can place it in the [Mods](#mods) folder. Note that this mod will not auto-update and will appear as purple in the mods menu to remind you that it is manually installed. Manually installing mods is mostly useful for users helping to test a mod, normal users should always use the workshop approach. 
 
 # Enabling Mods
-Use the `Workshop->Manage Mods` menu to set the mods you wish to use, then click reload.
+Use the `Workshop->Manage Mods` menu to set the mods you wish to use, then click back to reload.
 
 # Playing with non-tModLoader users
 **tModloader will not connect to non-tModLoader Terraria servers.**
-If you want to play together, you must either revert to vanilla, or your friends must install tModLoader.
+If you want to play together, you must either use Terraria, or your friends must install and launch tModLoader. Think of them as 2 completely separate games.
 
 You can learn more about running a modded server [here](Starting-a-modded-server).
 
@@ -60,6 +60,7 @@ Every major version of tModLoader uses it's own save folder. Replace `SAVEFOLDER
 * `1.3` - `ModLoader`
 * `1.4.3` - `tModLoader-1.4.3`
 * `1.4.4` - `tModLoader`
+* `1.4.4 Preview` - `tModLoader-preview`
 
 Windows Saves: `%UserProfile%\Documents\My Games\Terraria\SAVEFOLDERNAMEHERE` (This is typically found in `C:\Documents\`)    
 Linux Saves: `~/.local/share/Terraria/SAVEFOLDERNAMEHERE/` or `$XDG_DATA_HOME/Terraria/SAVEFOLDERNAMEHERE/`    
