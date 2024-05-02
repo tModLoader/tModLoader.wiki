@@ -7,12 +7,12 @@
 # Prerequisites
 
 ## .NET Coding Pack
-You can install the ".NET Coding Pack" to install "Visual Studio Code", the "C# Dev Kit" extension, and the ".NET 6 SDK" all at once. You can use this even if you installed some of these previously and only need some of the others. To do this, follow the instructions [here](https://code.visualstudio.com/docs/languages/dotnet#_net-coding-pack-for-students).
+You can install the ".NET Coding Pack" to install "Visual Studio Code", the "C# Dev Kit" extension, and the ".NET 8 SDK" all at once. You can use this even if you installed some of these previously and only need some of the others. To do this, follow the instructions [here](https://code.visualstudio.com/docs/languages/dotnet#_net-coding-pack-for-students).
 
 ## Install Manually
 1. Download [Visual Studio Code](https://code.visualstudio.com/). 
 1. Install Visual Studio Code by running the downloaded installer. Allow the program to run and accept license agreements as you would normally do. The default options should be suitable.
-1. Install the [.NET 6 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/6.0) by downloading the installer, running it, and following the instructions. Download the installer for the latest SDK release labeled "x64" corresponding to your operating system. Don't download the .NET 7.0 or .NET 8.0 versions, those will not work. ([Visual Guide](https://i.imgur.com/EzRCHdk.png)) 
+1. Install the [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) by downloading the installer, running it, and following the instructions. Download the installer for the latest SDK release labeled "x64" corresponding to your operating system. Don't download the .NET 6.0 or .NET 7.0 versions, those will not work. ([Visual Guide](https://github.com/tModLoader/tModLoader/assets/4522492/75a9299b-0e1a-41cd-acd0-e6d8ffcfe591)) 
 1. Launch Visual Studio Code
 1. Install the C# Extension
     1. You should see something similar to the following: [Welcome Page](https://i.imgur.com/YwNh3x6.png)
@@ -24,11 +24,11 @@ You can install the ".NET Coding Pack" to install "Visual Studio Code", the "C# 
 Follow the instructions in [Basic tModLoader Modding Guide](Basic-tModLoader-Modding-Guide)
 
 # Open your Mod Source
-1. It is very important that you installed the C# Extension and .NET 6 SDK listed in [Prerequisites](#prerequisites)
+1. It is very important that you installed the C# Extension and .NET 8 SDK listed in [Prerequisites](#prerequisites)
 1. Open Visual Studio Code
 1. Click `Open Folder`. If you don't see it, click `File->Open Folder`. Navigate to `%UserProfile%\Documents\My Games\Terraria\ModLoader\Mod Sources\TutorialMod`, if you're on Windows, or Navigate to `~\Library\Application Support\Terraria\ModLoader\Mod Sources\TutorialMod`, if you're on Mac, and click `Select Folder`: [Example](https://i.imgur.com/lCaN4aP.png)
 1. You should now see various files available to edit. Open `TutorialMod.cs` and you should be able to start writing code.
-1. You can create new folders and .cs files by right clicking in empty space in the Explorer pane: [New File](https://i.imgur.com/B6fh4JD.png)
+1. You can create new folders and `.cs` files by right clicking in empty space in the Explorer pane: [New File](https://i.imgur.com/B6fh4JD.png)
 
 # Build your Mod
 Building your mod from Visual Studio Code can be convenient. If you have tModLoader open, you'll need to make sure the mod is disabled and unloaded before building.
