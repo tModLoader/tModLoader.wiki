@@ -15,11 +15,11 @@ If you pirated Terraria, we can't help you. tModLoader won't work. Please don't 
 These steps should be followed if your specific issue is not found in the later sections of this guide.
 
 ## Switch to Stable tModLoader or to Preview tModLoader
-If you are on a `preview` version of tModLoader, there is a greater possibility of tModLoader breaking, so you should switch back to `stable` tModLoader (The `None` beta branch) to see if that solves your problem. Conversely, sometimes bugs are fixed in `preview` versions, so you can switch to the `preview-v2023.X` from `None` to test and see if the upcoming monthly release has a fix for your issue.
+If you are on a `preview` version of tModLoader, there is a greater possibility of tModLoader breaking, so you should switch back to `stable` tModLoader (The `None` beta branch) to see if that solves your problem. Conversely, sometimes bugs are fixed in `preview` versions, so you can switch to the `preview-v2024.X` from `None` to test and see if the upcoming monthly release has a fix for your issue.
 
 <details><summary>Switching tModLoader branches</summary><blockquote>
 
-In Steam, right click on `tModLoader`, select `Properties`, select `Betas`, then select `preview-v2023.X` or `None` in the dropdown. Ignore the access code section. Close the Properties window, you should see tModLoader downloading an update, once it finishes you can launch it.    
+In Steam, right click on `tModLoader`, select `Properties`, select `Betas`, then select `preview-v2024.X` or `None` in the dropdown. Ignore the access code section. Close the Properties window, you should see tModLoader downloading an update, once it finishes you can launch it.    
 ![image](https://i.imgur.com/aoy3HEp.png)     
 
 Video instructions:
@@ -402,7 +402,9 @@ You can skip loading mods by holding shift while tModLoader is loading until it 
 This error is an error usually caused by an unhandled error in a mod. This makes it hard for users to know which mod is broken. Much of the time this error will only happen after reloading mods (improperly unloaded Texture2D references), but it can happen due to other errors (for example, dividing by zero.) As a user of mods, it can be hard to figure out which mod is causing the issue. To determine the broken mod, follow the steps in [Reading client.log](#reading-clientlog). The mod causing the error causing this crash should be in the last or second to last entry. If you find a mod mentioned in one of those errors, that is likely the mod causing the error. If in doubt, ask in #support-forum on the [tModLoader discord](https://discord.gg/tmodloader). As a last resort, use the [flowchart](#flowchart).
 
 ### OutOfMemoryException
-This error means that tModLoader does not have enough RAM to load all the mods that you are trying to load. Large mods that add lots of items are the main culprit. You may have to cut down on the number of large mods you are trying to load at the same time. You can also try loading Small or Medium worlds instead of Large. Another possibility is that you have other large programs running. If you can close them, do so. Press Ctrl+Shift+Escape to bring up the Task Manager. In the Task Manager's Processes tab, look for processes that take up a large amount of memory. Anything taking more than 100,000 K is a good candidate. Also make sure that you are on 64 bit Windows and that you actually have more than 4 GB of RAM.
+This error means that tModLoader does not have enough RAM to load all the mods that you are trying to load. Large mods that add lots of items are the main culprit. You may have to cut down on the number of large mods you are trying to load at the same time. You can also try loading Small or Medium worlds instead of Large. Another possibility is that you have other large programs running. If you can close them, do so. Press `Ctrl+Shift+Escape` to bring up the Task Manager. In the Task Manager's Processes tab, look for processes that take up a large amount of memory. Anything taking more than 100,000 K is a good candidate. 
+
+tModLoader lists 6 GB of RAM as the minimum system requirements, but that minimum will increases depending on the mods enabled.
 
 Viewing Mods that use a lot of Memory:
 If you are curious which mods are using your limited Ram, you can enable the "Show Mod Memory Estimates" option in `Settings->tModLoader Settings`. After enabling the setting, you will have to exit to the main menu and then close and reopen the game for the setting to take effect. Visit the Mods menu, make sure you enable and reload the mods you are curious about, and you should now see colorful graph at the top that shows how much memory each mod is using. Use this information to disable mods that take too much ram compared to how much you enjoy the content.
