@@ -32,7 +32,7 @@ This page contains guides for migrating your code to new methods and functionali
 tModPorter is a tool that automatically applies code fixes to mod source code for changes made to tModLoader. As a modder, the first step in updating a mod after a major tModLoader release is usually to run tModPorter. tModPorter will modify your source code files to fix or provide suggestions on how to fix your code for the new update. Please also read the relevant corresponding porting notes below to be fully aware of changes made in case you need to adapt your code further. 
 
 To run tModPorter, visit the `Workshop->Develop Mods` menu in game and click on the "Run tModPorter" button. You should see a window pop up with the status of the process. Once it is complete, you should see "Complete!" and a message noting how many files were affected. tModPorter might not fix your mod completely, you may need to still fix some things manually, see the instructions in the next section.   
-![image](https://github.com/tModLoader/tModLoader/assets/4522492/fcd2ba5e-9d46-4e8c-8e20-c67b849b160e)    
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/4f9b52da-08b8-49d3-88b4-bcbdfa50acb9)    
 ![NVIDIA_Share_2023-11-27_14-47-50](https://github.com/tModLoader/tModLoader/assets/4522492/9c008200-e4d6-49e9-a87a-39797a1df14f)    
 
 ### tModPorter Notes
