@@ -20,9 +20,17 @@ Choose your favorite IDE to mod with tModLoader. Refer to the [development secti
 
 ### .NET SDK
 Install the [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) by downloading the installer, running it, and following the instructions. Download the installer for the latest SDK release labeled "x64" corresponding to your operating system. 
-Don't download the .NET 7.0 or .NET 6.0 versions, those will not work. ([Visual Guide (Outdated)](https://i.imgur.com/EzRCHdk.png)) 
+Don't download the .NET 7.0 or .NET 6.0 versions, those will not work.
 
-To verify that you have the ".NET 8 SDK" properly installed, you can open a command prompt and type `dotnet --list-sdks` and press enter. If you see a result with a version starting with the number 6, it is installed. The folders shown should show the `Program Files` folder not the `Program Files (x86)` folder. If you see the 86 folder, that means you installed the 32 bit SDK by accident. You can uninstall it and then install the correct version or install the correct version and [adjust the PATH variable](https://stackoverflow.com/questions/67049414/windows-or-visual-studio-2022-cant-find-the-latest-installed-net-sdk-due-to-bi/67049415#67049415) so that the 64 bit SDK shows up instead.
+<details><summary>Click to view visual instructions</summary><blockquote>
+
+![chrome_2024-05-02_11-55-52](https://github.com/tModLoader/tModLoader/assets/4522492/75a9299b-0e1a-41cd-acd0-e6d8ffcfe591)
+
+</blockquote></details>
+
+To verify that you have the ".NET 8 SDK" properly installed, you can open a command prompt and type `dotnet --list-sdks` and press enter. If you see a result with a version starting with the number 8, it is installed.     
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/ab93ade6-edb7-4088-881c-03f3871cd591)    
+The folders shown should show the `Program Files` folder not the `Program Files (x86)` folder. If you see the 86 folder, that means you installed the 32 bit SDK by accident. You can uninstall it and then install the correct version or install the correct version and [adjust the PATH variable](https://stackoverflow.com/questions/67049414/windows-or-visual-studio-2022-cant-find-the-latest-installed-net-sdk-due-to-bi/67049415#67049415) so that the 64 bit SDK shows up instead.
 
 ## I am new to modding
 If you are new to modding, it is recommended to start with [the starter guide](Basic-tModLoader-Modding-Guide). You can then move on to the [easy guides](home#easy-guides).
