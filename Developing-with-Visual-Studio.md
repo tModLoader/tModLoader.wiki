@@ -18,7 +18,7 @@ First we must create a new project for our mod. To do this, follow the instructi
 
 ## Creating or Updating an existing project for an old mod
 If you are updating a mod from before 1.4, you can use the "Upgrade .csproj file" button in the Mod Sources menu. This will create a fully working project for you to open and continue working on.    
-![](https://i.imgur.com/woTP4Sf.png)
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/12231152-f764-4bc3-9a39-472a38f149c8)    
 
 # Opening your Project
 It is very important that you open the `.csproj` file from the file explorer. If you open individual `.cs` files, Visual Studio will be completely useless. To open the `.csproj`, navigate to `Documents\My Games\Terraria\tModLoader\ModSources\[ModName]\` and double-click on `[ModName].csproj`. Make sure you aren't opening the `[ModName].csproj.user` or `[ModName].cs` files. This will likely happen if you do not have file extensions shown. Watch [this](https://github.com/tModLoader/tModLoader/assets/4522492/7ae18fe2-f9cf-4bcf-b3af-67bfce7495f2) to see how to toggle file extensions. Now that Visual Studio is open, make sure you see the following:    
@@ -121,17 +121,13 @@ These issues usually only apply if you have not upgraded to the 0.11 .csproj. Pl
 
 ## Autocomplete isn't doing anything for me.
 (Also: Autocomplete is changing things I don't want it to, like changing `item` to `Items`.)
-1. Check that the tModLoader executable file is in your references. Make sure it's modded not vanilla.    
-[Example](http://i.imgur.com/HvodIHV.png)
-2. Check that your .cs files are actually in the project, and that you are opening the project not just individual .cs files. You can use the show all files toggle and then right click -> include in project to add missing source files to the project.    
+1. Check that your .cs files are actually in the project, and that you are opening the project not just individual .cs files. You can use the show all files toggle and then right click -> include in project to add missing source files to the project.    
 [Example](http://i.imgur.com/dNMyROY.png)
-3. Make sure you aren't opening .cs files from the File Explorer. You should always open the .csproj (or .sln) file and then once Visual Studio is open, open your .cs source files from the Solution Explorer. If you don't, you'll notice that the top left area says Miscellaneous Files, meaning the file doesn't belong to a project. If you see Miscellaneous Files, check step 2 again.    
+2. Make sure you aren't opening .cs files from the File Explorer. You should always open the .csproj (or .sln) file and then once Visual Studio is open, open your .cs source files from the Solution Explorer. If you don't, you'll notice that the top left area says Miscellaneous Files, meaning the file doesn't belong to a project. If you see Miscellaneous Files, check step 2 again.    
 [Example](https://i.imgur.com/bw41Wt4.png)    
 After fixing:    
 [Example](https://i.imgur.com/RY456Nb.png)
-4. Make sure an installed .net framework is installed. Right click on the project and selec properties, then use the Target Framework dropdown to select an installed .net framework. 4.5 or anything 4 or higher should work.    
-[Example](https://i.imgur.com/rH9Ca7q.png)   
-5. Make sure the Solution Explorer is in solution view and not folder view. [Button Location](https://i.imgur.com/NIOP3fn.png)     
+3. Make sure the Solution Explorer is in solution view and not folder view. [Button Location](https://i.imgur.com/NIOP3fn.png)     
 
 ## The SDK 'Microsoft.NET.Sdk' specified could not be found.
 This means you skipped installing the `.NET desktop development` workload mentioned at the top of this page. [Prerequisites](#Prerequisites)
