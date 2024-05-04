@@ -27,20 +27,20 @@ namespace MyMod
 		/// <param name="y">The tile Y-coordinate</param>
 		/// <returns>The tile location of the multitile's top-left corner, or the input location if no tile is present or the tile is not part of a multitile</returns>
 		public static Point16 GetTopLeftTileInMultitile(int x, int y)
-        {
+		{
 			Tile tile = Main.tile[x, y];
 
 			int frameX = 0;
 			int frameY = 0;
 
 			if (tile.HasTile)
-            {
+			{
 				int style = 0, alt = 0;
 				TileObjectData.GetTileInfo(tile, ref style, ref alt);
 				TileObjectData data = TileObjectData.GetTileData(tile.TileType, style, alt);
 
 				if (data != null)
-               	{
+				{
 					int size = 16 + data.CoordinatePadding;
 
 					frameX = tile.TileFrameX % (size * data.Width) / size;
@@ -60,13 +60,13 @@ namespace MyMod
 		/// <param name="entity">The found <typeparamref name="T"/> instance, if there was one.</param>
 		/// <returns><see langword="true"/> if there was a <typeparamref name="T"/> instance, or <see langword="false"/> if there was no entity present OR the entity was not a <typeparamref name="T"/> instance.</returns>
 		public static bool TryGetTileEntityAs<T>(int i, int j, out T entity) where T : TileEntity
-        {
+		{
 			Point16 origin = GetTopLeftTileInMultitile(i, j);
 
 			// TileEntity.ByPosition is a Dictionary<Point16, TileEntity> which contains all placed TileEntity instances in the world
 			// TryGetValue is used to both check if the dictionary has the key, origin, and get the value from that key if it's there
 			if (TileEntity.ByPosition.TryGetValue(origin, out TileEntity existing) && existing is T existingAsT)
-            {
+			{
 				entity = existingAsT;
 				return true;
 			}
@@ -101,22 +101,22 @@ This hook is used by the `ModTile` which places the tile entity.  This hook is m
 ```cs
 public override int Hook_AfterPlacement(int i, int j, int type, int style, int direction, int alternate)
 {
-    if (Main.netMode == NetmodeID.MultiplayerClient)
-    {
-        // Sync the entire multitile's area.  Modify "width" and "height" to the size of your multitile in tiles
-        int width = 2;
-        int height = 2;
-        NetMessage.SendTileSquare(Main.myPlayer, i, j, width, height);
+	if (Main.netMode == NetmodeID.MultiplayerClient)
+	{
+		// Sync the entire multitile's area.  Modify "width" and "height" to the size of your multitile in tiles
+		int width = 2;
+		int height = 2;
+		NetMessage.SendTileSquare(Main.myPlayer, i, j, width, height);
 
-        // Sync the placement of the tile entity with other clients
-        // The "type" parameter refers to the tile type which placed the tile entity, so "Type" (the type of the tile entity) needs to be used here instead
-        NetMessage.SendData(MessageID.TileEntityPlacement, number: i, number2: j, number3: Type);
-        return -1;
-    }
+		// Sync the placement of the tile entity with other clients
+		// The "type" parameter refers to the tile type which placed the tile entity, so "Type" (the type of the tile entity) needs to be used here instead
+		NetMessage.SendData(MessageID.TileEntityPlacement, number: i, number2: j, number3: Type);
+		return -1;
+	}
 
-    // ModTileEntity.Place() handles checking if the entity can be placed, then places it for you
-    int placedEntity = Place(i, j);
-    return placedEntity;
+	// ModTileEntity.Place() handles checking if the entity can be placed, then places it for you
+	int placedEntity = Place(i, j);
+	return placedEntity;
 }
 ```
 
@@ -125,10 +125,10 @@ This hook runs when the tile entity is placed and is usually used to inform othe
 ```cs
 public override void OnNetPlace()
 {
-    if (Main.netMode == NetmodeID.Server)
-    {
-        NetMessage.SendData(MessageID.TileEntitySharing, number: ID, number2: Position.X, number3: Position.Y);
-    }
+	if (Main.netMode == NetmodeID.Server)
+	{
+		NetMessage.SendData(MessageID.TileEntitySharing, number: ID, number2: Position.X, number3: Position.Y);
+	}
 }
 ```
 
@@ -161,40 +161,40 @@ Accessing the tile entity, opening a UI, etc. via a right-click of your multitil
 // This hook goes in your ModTile
 public override bool RightClick(int i, int j)
 {
-    Player player = Main.LocalPlayer;
+	Player player = Main.LocalPlayer;
 
-    // Should your tile entity bring up a UI, this line is useful to prevent item slots from misbehaving
-    Main.mouseRightRelease = false;
+	// Should your tile entity bring up a UI, this line is useful to prevent item slots from misbehaving
+	Main.mouseRightRelease = false;
 
-    // The following four (4) if-blocks are recommended to be used if your multitile opens a UI when right clicked:
-    if (player.sign > -1)
-    {
-        SoundEngine.PlaySound(SoundID.MenuClose);
-        player.sign = -1;
-        Main.editSign = false;
-        Main.npcChatText = string.Empty;
-    }
-    if (Main.editChest)
-    {
-        SoundEngine.PlaySound(SoundID.MenuTick);
-        Main.editChest = false;
-        Main.npcChatText = string.Empty;
-    }
-    if (player.editedChestName)
-    {
-        NetMessage.SendData(MessageID.SyncPlayerChest, -1, -1, NetworkText.FromLiteral(Main.chest[player.chest].name), player.chest, 1f);
-        palyer.editedChestName = false;
-    }
-    if (player.talkNPC > -1)
-    {
-        player.SetTalkNPC(-1);
-        Main.npcChatCornerItem = 0;
-        Main.npcChatText = string.Empty;
-    }
+	// The following four (4) if-blocks are recommended to be used if your multitile opens a UI when right clicked:
+	if (player.sign > -1)
+	{
+		SoundEngine.PlaySound(SoundID.MenuClose);
+		player.sign = -1;
+		Main.editSign = false;
+		Main.npcChatText = string.Empty;
+	}
+	if (Main.editChest)
+	{
+		SoundEngine.PlaySound(SoundID.MenuTick);
+		Main.editChest = false;
+		Main.npcChatText = string.Empty;
+	}
+	if (player.editedChestName)
+	{
+		NetMessage.SendData(MessageID.SyncPlayerChest, -1, -1, NetworkText.FromLiteral(Main.chest[player.chest].name), player.chest, 1f);
+		player.editedChestName = false;
+	}
+ 	if (player.talkNPC > -1)
+	{
+		player.SetTalkNPC(-1);
+		Main.npcChatCornerItem = 0;
+		Main.npcChatText = string.Empty;
+	}
 
-    if (TileUtils.TryGetTileEntityAs(i, j, out MyTileEntity entity))
-    {
-        // Do things to your entity here
-    }
+	if (TileUtils.TryGetTileEntityAs(i, j, out MyTileEntity entity))
+	{
+		// Do things to your entity here
+	}
 }
 ```
