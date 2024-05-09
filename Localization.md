@@ -356,6 +356,33 @@ public class ExampleMinionBoostAccessory : ModItem
 	// other code...
 }
 ```
+
+### LocalizedText.Format method
+In the previous section the `LocalizedText.WithFormatArgs` method was used to bind values to a `LocalizedText` instance. This is useful for one-time assignments. Sometimes, however, we want to format a `LocalizedText` with values that change and need to be updated every time the text is displayed. To do this, we use the `LocalizedText.Format` method in a similar manner, passing in arguments to fill placeholders. This method, however, returns the final `string` directly, it does not bind values to the `LocalizedText`. We use `LocalizedText.Format` in code that will be executed during gameplay, such as `ModItem.ModifyTooltips`.
+
+```cs
+public class ExampleCustomResourceWeapon : ModItem
+{
+	private int exampleResourceCost; // Add our custom resource cost
+
+	public static LocalizedText UsesXExampleResourceText { get; private set; }
+
+	public override void SetStaticDefaults() {
+		UsesXExampleResourceText = this.GetLocalization("UsesXExampleResource");
+	}
+
+	public override void SetDefaults() {
+		exampleResourceCost = 5; // Imagine exampleResourceCost changes dynamically in other logic in this item
+
+		// ... other item defaults code
+	}
+
+	public override void ModifyTooltips(List<TooltipLine> tooltips) {
+		tooltips.Add(new TooltipLine(Mod, "ExampleResourceCost", UsesXExampleResourceText.Format(exampleResourceCost)));
+	}
+}
+```
+
 ### Multiple Formattable Substitutions
 When a localization references multiple substitutions, there might be an issue of repeated placeholders. For example, an accessory that uses `CommonItemTooltip.IncreasesMaxManaBy` and `CommonItemTooltip.IncreasesMaxMinionsBy` will find that they both use the `{0}` placeholder. Attempting to bind values to a tooltip that uses both of these text substitutions will not work without additional work. Modders can use special syntax to offset indexes within a specific substitution key. Adding an `@` followed by a number after a substitution key will increase the placeholders within that key by the number specified. In short, the syntax is `{$KeyHere@OffsetNumberHere}`. [ExampleBreastplate.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Armor/ExampleBreastplate.cs) serves as a good example of this feature:
 
