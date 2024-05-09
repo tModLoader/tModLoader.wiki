@@ -16,7 +16,7 @@ If you still need to install tModLoader refer to the [tModLoader guide for playe
 Before you begin, you will need two things, the ".NET 8 SDK" and a suitable IDE. Once you have these installed, you should start with the [Basic tModLoader Modding Guide](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Modding-Guide).
 
 ### IDE
-Choose your favorite IDE to mod with tModLoader. Refer to the [development section](https://github.com/tModLoader/tModLoader/wiki#development) on the homepage. For the best mod making experience, using Visual Studio is highly recommended.
+Choose your favorite IDE to mod with tModLoader. Refer to the [development section](https://github.com/tModLoader/tModLoader/wiki#development) on the homepage. For the best mod making experience, using Visual Studio is highly recommended. Currently 2022 v17.8 or higher is required.
 
 ### .NET SDK
 Install the [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) by downloading the installer, running it, and following the instructions. Download the installer for the latest SDK release labeled "x64" corresponding to your operating system. 
