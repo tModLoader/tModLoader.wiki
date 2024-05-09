@@ -128,6 +128,7 @@ These issues usually only apply if you have not upgraded to the 0.11 .csproj. Pl
 After fixing:    
 [Example](https://i.imgur.com/RY456Nb.png)
 3. Make sure the Solution Explorer is in solution view and not folder view. [Button Location](https://i.imgur.com/NIOP3fn.png)     
+4. Make sure Visual Studio is at v17.8 or higher. [Update instructions](https://learn.microsoft.com/en-us/visualstudio/install/update-visual-studio?view=vs-2022#use-the-visual-studio-installer-1).
 
 ## The SDK 'Microsoft.NET.Sdk' specified could not be found.
 This means you skipped installing the `.NET desktop development` workload mentioned at the top of this page. [Prerequisites](#Prerequisites)
