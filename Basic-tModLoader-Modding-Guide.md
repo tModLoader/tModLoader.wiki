@@ -27,8 +27,8 @@ Click the "Open Sources" button on the "Develop Mods" menu to open the `ModSourc
 4. **icon.png** - The 80x80 icon that will show in-game. You can create a more detailed or higher resolution `icon_workshop.png` version of your icon for the Steam workshop website. That file can be up to 512x512.
 4. **[ModName].csproj** - A project file for Visual Studio set up for debugging your Mod. Debugging is extremely useful but takes a bit of learning, don't delete it.
 5. **Properties/launchSettings.json** - Related to `[ModName].csproj`, contains the path to the tModLoader files for debugging. Don't remove, you'll want it later as you gain experience.  
-6. **Items/[ItemName].cs** - A simple Sword item. Use this as an example as you learn to make additional `ModItem` classes.  
-7. **Items/[ItemName].png** - The corresponding sprite.  
+6. **Content/Items/[ItemName].cs** - A simple Sword item. Use this as an example as you learn to make additional `ModItem` classes.  
+7. **Content/Items/[ItemName].png** - The corresponding sprite.  
 8. **Localization/en-US_Mods.[ModName].hjson** - Contains the English text for content in your mod. It currently contains the display name and tooltip for the generated sword. This file will automatically update with entries for new content you add to the mod. See [the Localization wiki page](https://github.com/tModLoader/tModLoader/wiki/Localization) to learn more about localization and how to support other languages.
 
 ![](https://i.imgur.com/tTmp0bq.png)    
@@ -42,7 +42,7 @@ Now go in game, make a workbench and mine 10 dirt blocks, and you should see tha
 
 ![](http://i.imgur.com/UQb3tXq.png)
 
-Wow! Amazing. But 50 damage isn't enough. We will now do our first actual programming. Open up the `ModSources\[ModName]\Items\TutorialSword.cs` file in Notepad++. Find the line with `Item.damage = 50;` and change 50 to 100. Now, save the file! Remember not to mess up the syntax that you learned in the Basic Prerequisites lesson. 
+Wow! Amazing. But 50 damage isn't enough. We will now do our first actual programming. Open up the `ModSources\[ModName]\Content\Items\TutorialSword.cs` file in Notepad++. Find the line with `Item.damage = 50;` and change 50 to 100. Now, save the file! Remember not to mess up the syntax that you learned in the Basic Prerequisites lesson. 
 
 Next, open up the `ModSources\[ModName]\Localization\en-US_Mods.[ModName].hjson` file also in Notepad++. Change `Tooltip: ""` to `Tooltip: My first sword` and save that file. 
 
