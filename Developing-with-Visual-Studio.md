@@ -130,6 +130,9 @@ After fixing:
 3. Make sure the Solution Explorer is in solution view and not folder view. [Button Location](https://i.imgur.com/NIOP3fn.png)     
 4. Make sure Visual Studio is at v17.8 or higher. [Update instructions](https://learn.microsoft.com/en-us/visualstudio/install/update-visual-studio?view=vs-2022#use-the-visual-studio-installer-1).
 
+## The current .NET SDK does not support targeting .NET 8.0. Either target .NET 7.0 or lower, or use a version of the .NET SDK that supports .NET 8.0
+This means you need to update Visual Studio to v17.8 or higher. This is required as of May 1st, 2024, the v2024.03 stable release. [Update instructions](https://learn.microsoft.com/en-us/visualstudio/install/update-visual-studio?view=vs-2022#use-the-visual-studio-installer-1).
+
 ## The SDK 'Microsoft.NET.Sdk' specified could not be found.
 This means you skipped installing the `.NET desktop development` workload mentioned at the top of this page. [Prerequisites](#Prerequisites)
 
