@@ -92,14 +92,18 @@ if(spawnInfo.spawnTileY <= Main.maxTilesY - 200 && spawnInfo.spawnTileY > Main.r
 
 We can use simple math to make more precise Height-based spawn conditions. For example `if(spawnInfo.spawnTileY <= Main.maxTilesY - 200 && spawnInfo.spawnTileY > (Main.rockLayer + Main.maxTilesY - 200) / 2)` could be used to specify a spawn condition of the lower half of the ZoneRockLayerHeight as seen above. The predefined height based zones are easy to use, but remember that you can use math for more specific behavior. Also remember that the Y coordinates start at 0 in the sky and increase in value as you go down in the world. Do not be fooled by WorldGen.lavaLine, WorldGen.waterLine, WorldGen.worldSurfaceHigh, and other values not mentioned here, they are not saved in the world file and will not be applicable to NPC spawning.
 
+## Lateral Positions
+Some enemies rarely use X position for spawn chance. For example Goblin Scout and King Slime only spawn on the edges of the world. `Main.maxTilesX` can be used in logic to accomplish this. For example, `SpawnCondition.GoblinScout` internally uses the following logic to only spawn in the far left and right sixths of the map: `Math.Abs(info.SpawnTileX - Main.spawnTileX) > Main.maxTilesX / 3` 
+
 # Other Values
 In addition to NPCSpawnInfo, we can also use other fields in our SpawnChance logic:
 * `Main.dayTime` - true during the day, false at night
 * `NPC.downedGolemBoss` and [others](https://github.com/tModLoader/tModLoader/wiki/NPC-Class-Documentation#downedboss1) - true if the named boss has been defeated in this world
 * `Main.hardMode` - true if in hard mode
 * `Main.expertMode` - true if in expert mode
-* `Main.time` - A value between 0 (4:30 AM) and 54000 (7:30 PM) during the day and between 0 (7:30 PM) and 32400 (4:30 AM) during the night. Use with Main.dayTime. Main.time usually increments by 1 each tick. Each in-game hour is 3600 ticks. 
+* `Main.time` - A value between 0 (4:30 AM) and 54000 (7:30 PM) during the day and between 0 (7:30 PM) and 32400 (4:30 AM) during the night. Use with `Main.dayTime`. `Main.time` usually increments by 1 each tick. Each in-game hour is 3600 ticks. 
   * Example: `Main.dayTime && Main.time < 18000.0` - Morning between 4:30 AM and 9:30 AM (because 18000/3600 == 5) 
+  * The `Utils.GetDayTimeAs24FloatStartingFromMidnight` method can be used to simplify world time based spawn conditions. Example: `Utils.GetDayTimeAs24FloatStartingFromMidnight() < 6.00f` - Before 6:00 AM
 * `Main.raining` - true if currently raining
 * `NPC.AnyNPCs(NPCID.IceGolem)` - true if any Ice Golem is in the world. Use with ! to prevent duplicate spawns of mini-bosses.
   * `NPC.AnyNPCs(mod.NPCType<PartyZombie>())` or `NPC.AnyNPCs(mod.NPCType("PartyZombie"))` - same, but for modded NPC
