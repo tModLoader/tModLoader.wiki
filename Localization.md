@@ -35,6 +35,7 @@ This Guide was written for tModLoader v1.4.4, the most recent version of tModLoa
   - [Manually Adding Keys](#manually-adding-keys)
   - [Adding Localizable Properties](#adding-localizable-properties)
 - [Adding a new Language](#adding-a-new-language)
+- [Overwriting Existing Terraria Keys](#overwriting-existing-terraria-keys)
 
 # What is Localization?
 Localization provides the ability for a mod to be played and enjoyed by users who speak a language different from the language the mod author uses. Every piece of text that a user might see while playing a mod is contained in text files called localization files. For example, ExampleMod has an item called "Paper Airplane" in English, but "Бумажный самолётик" in Russian. Through the use of localization, Russian users can understand and enjoy the content of ExampleMod without learning English.
@@ -785,3 +786,8 @@ By default, tModLoader will only generate and update localization files for lang
 Comments and organization of localization files other than English are all inherited from the English files. If you wish to add credits for translators, add them all to a comment at the top of the English files and they will propagate to the non-English files from there.
 
 Modders can freely organize the English localization files to their liking and the other language files will update to match them. If you split up localization files, you only need to edit the English files and then build and reload the mod. The other languages will automatically adjust themselves to match the same layout. Keys removed from the English files will similarly result in the key being removed from other language files. In short, modders typically only need to touch the English files and the other language files will automatically adjust themselves.
+
+# Overwriting Existing Terraria Keys
+Replacing existing Terraria localization values is also possible. The syntax is exactly the same as modded localization entries, but note that since the localization keys for Terraria keys are not prefixed by `Mods.ModNameHere`, the localizations will have to go into a localization file without a prefix, such as `en-US.hjson`. You'll need to manually type them into the file. Also note that you'll have to look up the keys themselves. The [All Localizations.csv](https://forums.terraria.org/index.php?attachments/all-localizations-csv.391802/) file from the [Official Resource Pack Guide](https://forums.terraria.org/index.php?threads/the-ultimate-guide-to-content-creation-and-use-for-the-terraria-workshop.100652/#languagepack) lists all existing localization keys. [ExampleMod/Localization/en-US.hjson](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson) shows one example of this at the very bottom of the file, editing the value of the `UI.PlayerIsNotCreativeAndWorldIsCreative` key.
+
+When multiple mods edit the same key, the mod last to load will take precedence. 
