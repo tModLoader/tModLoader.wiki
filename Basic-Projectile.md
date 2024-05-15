@@ -253,6 +253,8 @@ if (++Projectile.frameCounter >= 5)
 }
 ```
 
+## Animation/Multiple Frames
+
 ## Examples
 ### AiStyle 1
 Projectile AiStyle 1, also known as `ProjAIStyleID.Arrow`, used for many simple projectiles in the game, is over 3000 lines long. If you have tried to adapt this AI using the [Advanced Vanilla Code Adaption](https://github.com/tModLoader/tModLoader/wiki/Advanced-Vanilla-Code-Adaption) guide, you might have been frustrated. Here is brief outline of that AiStyle without all the ProjectileID-specific code:
@@ -272,6 +274,14 @@ if (Projectile.velocity.Y > 16f)
 	Projectile.velocity.Y = 16f;
 ```
 As you can see, the Projectile AiStyle of 1 without all the ProjectileID specific code is only a few lines of code, and matches up with the fade-in and rotation examples above.
+
+# Limited Projectile Count
+Boomerang weapons are limited to spawning 1 or maybe a few projectiles at a time. This isn't part of the projectile code, but rather a behavior of the item spawning the projectiles. The item usually checks how many projectiles owned by the player are in the game world and prevents the item from being used if it is greater than the desired limit. The following code is an example of this typical effect in a `ModItem` spawning a specific `ModProjectile`:
+```cs
+public override bool CanUseItem(Player player) {
+	return player.ownedProjectileCounts[Item.shoot] < 1;
+}
+```
 
 # Bounce and OnTileCollide
 Many projectiles bounce when colliding with a solid tile. This behavior is technically not part of the `AI` as it happens in a method called `OnTileCollide`. By default, when a projectile collides with a tile, the velocity is quickly reduced so that the projectile will come to a stop and the projectile will be killed. By overriding `ModProjectile.OnTileCollide` and returning `false`, we can avoid that logic and implement our own logic. If we return `true`, we can add additional logic while keeping the vanilla logic. The most common use of this is to allow your projectile to bounce. Some projectiles bounce realistically by losing some velocity, while others bounce unrealistically and maintain their original speed in a new direction. Some projectiles have limited bounces, this is done usually through taking advantage of `Projectile.penetrate` to count down bounces. When overriding `ModProjectile.OnTileCollide`, killing the projectile, spawning tile collision dust, and playing collision sounds are all things that might need to be implemented. 
