@@ -44,9 +44,9 @@ Now go in game, make a workbench and mine 10 dirt blocks, and you should see tha
 
 Wow! Amazing. But 50 damage isn't enough. We will now do our first actual programming. Open up the `ModSources\[ModName]\Content\Items\TutorialSword.cs` file in Notepad++. Find the line with `Item.damage = 50;` and change 50 to 100. Now, save the file! Remember not to mess up the syntax that you learned in the Basic Prerequisites lesson. 
 
-Next, open up the `ModSources\[ModName]\Localization\en-US_Mods.[ModName].hjson` file also in Notepad++. Change `Tooltip: ""` to `Tooltip: My first sword` and save that file. 
+Next, open up the `ModSources\[ModName]\Localization\en-US_Mods.[ModName].hjson` file also in Notepad++. This is where the English text shown to the user such as the item name and tooltip are set. Change `DisplayName: Tutorial Sword` to `DisplayName: My Tutorial Sword`, then change `Tooltip: ""` to `Tooltip: My first sword`, and finally save that file. 
 
-Next, go in game, once again build and reload the mod and acquire the sword again. You should see the new damage and the new tooltip.
+Next, go in game, once again build and reload the mod and acquire the sword again. You should see the new damage, the new item name, and the new tooltip.
 
 Lastly, the mod you built is packaged into a `.tmod` file called `[ModName]`, found in `tModLoader\Mods`. If you want your friends to play your mod but don't want to publish it yet, you can send them this file and have them place it in the same folder. (Or you can publish to the workshop and set it as "Friends Only" to keep it somewhat private. This approach will allow the mod to update automatically for your friends when you publish updates.)
 
