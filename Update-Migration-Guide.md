@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2024.04](#v202404)
 - [v2024.03](#v202403)
 - [v2024.02](#v202402)
 - [v2024.01](#v202401)
@@ -37,6 +38,37 @@ To run tModPorter, visit the `Workshop->Develop Mods` menu in game and click on 
 
 ### tModPorter Notes
 Some tModPorter fixes will add comments to your mods source code for changes that might require additional work from the modder. Open Visual Studio and begin working on updating parts of the code that tModPorter either couldn't port or left a comment with instructions. To find all comments, first go to `Tools -> Options -> Environment -> Task List` and add `tModPorter` as a custom token. Then close it and open `View -> Task List`, which will list all comments. You can also use the search bar to filter specific comments. 
+
+# v2024.04
+### `Allow shaders to omit parameters they don't use.`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/commit/30b2b9b1e3347a1c98ebe6924811ba5e82391dc3>    
+**Short Summary:** Shaders no longer need to declare all the parameters expected by the game
+
+### `GoreID.Sets.LiquidDroplet`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/commit/06996a53d6071cbd33653b8bfda2628ca47c8777>
+
+**Short Summary**
+> - `GoreID.Sets.LiquidDroplet` has been added to completely support modded liquid droplet gore. The old `GoreID.Sets.DrawBehind` approach resulted in some slight visual bugs.
+
+**Porting Notes**
+> - Replace usages of `GoreID.Sets.DrawBehind` with `GoreID.Sets.LiquidDroplet` in modded liquid droplet gore. Compare against ExampleDroplet.cs.
+
+### `ModTile/GlobalTile.CanPlace functionality restored`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/commit/6e66b805a8ba15adf1a3b25710d558cea3a5416d>
+
+**Short Summary**
+> - `ModTile/GlobalTile.CanPlace` has not worked correctly, this has been fixed. 
+
+**Porting Notes**
+> - Verify that your `CanPlace` code is still correct and get rid of any manual workarounds. Note that `CanPlace` is still called during block swap by design.
+
+### `ItemID.Sets.DuplicationMenuToolsFilter added`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4120>    
+**Short Summary:** It was previously impossible to declare that an item was a tool for the creative mode duplication menu. This is now possible with `ItemID.Sets.DuplicationMenuToolsFilter`
+
+### `shopCustomPrice infinite money exploit`
+**Short Summary**
+> - Modders should double check their `Item.shopCustomPrice` usage. We've recently become aware of mods setting `shopCustomPrice` far lower than `Item.value`. We've determined that a custom price `0.44 times` the regular value would allow a user with max happiness and a discount card to sell the item back to a shop for more than the purchase price after leaving and entering the world. This is because the normal `Item.value` is used to determine the sell price. Either raise `shopCustomPrice` or lower `Item.value` to avoid this exploit.
 
 # v2024.03
 This release includes an update from .NET 6 to .NET 8. Modders will need to install the [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) and [update Visual Studio to at least VS2022 17.8](https://learn.microsoft.com/en-us/visualstudio/install/update-visual-studio?view=vs-2022#use-the-visual-studio-installer-1). After that, restart the computer. See below for details.
