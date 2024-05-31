@@ -44,7 +44,7 @@ Now go in game, make a workbench and mine 10 dirt blocks, and you should see tha
 
 Wow! Amazing. But 50 damage isn't enough. We will now do our first actual programming. Open up the `ModSources\[ModName]\Content\Items\TutorialSword.cs` file in Notepad++. Find the line with `Item.damage = 50;` and change 50 to 100. Now, save the file! Remember not to mess up the syntax that you learned in the Basic Prerequisites lesson. 
 
-Next, open up the `ModSources\[ModName]\Localization\en-US_Mods.[ModName].hjson` file also in Notepad++. This is where the English text shown to the user such as the item name and tooltip are set. Change `DisplayName: Tutorial Sword` to `DisplayName: My Tutorial Sword`, then change `Tooltip: ""` to `Tooltip: My first sword`, and finally save that file. 
+Next, open up the `ModSources\[ModName]\Localization\en-US_Mods.[ModName].hjson` file also in Notepad++. This is where the English text shown to the user such as the item name and tooltip are set. Change `DisplayName: Tutorial Sword` to `DisplayName: My Tutorial Sword`, then change the `Tooltip` entry to `Tooltip: My first sword`, and finally save that file. Note that the `Tooltip` entry in the default mod uses a multiline entry (read more about [multiline syntax here](https://github.com/tModLoader/tModLoader/wiki/Localization#multiline)), that is why it looks so much different from the `DisplayName` entry. The whole entry including the `'''` at the start and end will need to be replaced with `My first sword` since we only want 1 line.
 
 Next, go in game, once again build and reload the mod and acquire the sword again. You should see the new damage, the new item name, and the new tooltip.
 
