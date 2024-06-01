@@ -188,7 +188,7 @@ Plantera has a guaranteed drop of the Grenade Launcher and 50-149 Rocket I. Here
 ```cs
 // First, a not expert rule is created
 LeadingConditionRule notExpertRule = new LeadingConditionRule(new Conditions.NotExpert());
-npcLoot.Add(type, notExpertRule);
+npcLoot.Add(notExpertRule);
 
 // When the not expert rule is true, this firstTimeKillingPlanteraRule is attempted
 LeadingConditionRule firstTimeKillingPlanteraRule = new LeadingConditionRule(new Conditions.FirstTimeKillingPlantera());
