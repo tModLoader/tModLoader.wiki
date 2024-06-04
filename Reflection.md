@@ -7,8 +7,12 @@ When using `Reflection`, we must be aware of the implications of accessing inacc
 
 Do note that tModLoader itself will change the access modifiers of various members depending on how useful they would be to modders. It might seem like tModLoader could just change everything in Terraria to `public`, but we do not do that because access modifiers are useful and help modders write correct code. Please feel free to suggest changes if they would benefit modders.
 
+Finally, be aware that by using reflection your mod could stop working when tModLoader updates. tModLoader developers try not to break mods by not changing public methods and fields, but private methods and fields have no such guarantee. 
+
 # Basic Concepts
 There are many well-written tutorials online about "c# reflection". Rather than reiterate the basic concepts and information about reflection, this guide directs the reader to consult those tutorials to establish a basic understanding of the concepts. Google "c# reflection" and follow whatever tutorials you find until you feel somewhat comfortable, then come back to this page to see how reflection can be used in tModLoader.
+
+Note that this guide has not yet been updated to new [UnsafeAccessorAttribute](https://learn.microsoft.com/en-us/dotnet/api/system.runtime.compilerservices.unsafeaccessorattribute?view=net-8.0) approach to reflection added in .NET 8, this guide will be updated at a later date with that info.
 
 ## Accessing a private field
 In `NPC` there is a static field named `defaultSpawnRate` that is `private`. We want to read the value. First, we use reflection to get a `FieldInfo`. `FieldInfo` is a special class that facilitates accessing the field.
