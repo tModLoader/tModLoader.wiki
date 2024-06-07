@@ -23,7 +23,7 @@ ___
 ## Current steps for developer setup:**
 * Pull the 1.4.4 branch. You HAVE to use git for this, downloading source code as a zip file won't work;
 
-* [Install .NET 6.0 SDK;](https://dotnet.microsoft.com/en-us/download/dotnet/6.0) 
+* [Install .NET 8.0 SDK;](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) 
 
 * Run the setup.bat that is in the local copy of the repository;
 
