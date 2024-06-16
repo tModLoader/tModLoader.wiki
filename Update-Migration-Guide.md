@@ -582,9 +582,9 @@ Too many to write here, please read the PR descriptions if you have questions af
 **Short Summary:**   
 `Item.Clone` can become very performance expensive with many mods. Only type, stack and prefix are required to tell if an item has changed in the inventory and needs to be re-synced.
 
-This PR replaces usages of `Item.Clone` in `Player.clientClone` with `Item.CopyNetStateTo`. Additionally, a single Player (and `ModPlayer`) instance is reused for all `clientClone`/`CopyClientStateTo` calls, acting as a 'storage copy' rather than making a new one each frame.
+This PR replaces usages of `Item.Clone` in `Player.clientClone` with `Item.CopyNetStateTo`. Additionally, a single Player (and `ModPlayer`) instance is reused for all `clientClone`/`CopyClientState` calls, acting as a 'storage copy' rather than making a new one each frame.
 
-Please note that tModPorter is not smart enough to identify `Item.Clone` usages in `ModPlayer.CopyClientStateTo` calls automatically. You will need to replace these yourself or an exception will be thrown at runtime.
+Please note that tModPorter is not smart enough to identify `Item.Clone` usages in `ModPlayer.CopyClientState` calls automatically. You will need to replace these yourself or an exception will be thrown at runtime.
 
 **Porting Notes:**    
 * `ModPlayer.clientClone` -> `ModPlayer.CopyClientState`
