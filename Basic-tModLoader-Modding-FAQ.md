@@ -43,6 +43,10 @@ This is because the computer doesn't know what the Player class is. You need to 
 ___
 This is because the computer doesn't know what the ItemID class is. You need to tell the computer where ItemID is found. Do this by adding "using Terraria.ID;" to the top of the file so the computer knows how to find the ItemID class.
 
+### 'LocalizedText' does not contain a definition for 'SetDefault' and no accessible extension method 'SetDefault' accepting a first argument of type 'LocalizedText' could be found (are you missing a using directive or an assembly reference?)
+___
+This error means that you are using outdated code (pre-1.4.4). Remove or comment those lines, then when you compile the mod, edit the generated localization. You can learn more about localization files and the workflow [here](https://github.com/tModLoader/tModLoader/wiki/Localization)-
+
 ### You must add a reference to assembly 'Relogic, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 ___
 If you are using Visual Studio, you might need to add a [reference to Relogic.dll](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Visual-Studio#error-cs0246-the-type-or-namespace-name-relogic-could-not-be-found)
