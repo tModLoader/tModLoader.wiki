@@ -45,7 +45,9 @@ This is because the computer doesn't know what the ItemID class is. You need to 
 
 ### 'LocalizedText' does not contain a definition for 'SetDefault'
 ___
-This error means that you are using outdated code (pre-1.4.4). Remove or comment those lines, then when you compile the mod, edit the generated localization. You can learn more about localization files and the workflow [here](https://github.com/tModLoader/tModLoader/wiki/Localization)-
+*If you are porting an old mod, refer to the [migration guide](https://github.com/tModLoader/tModLoader/wiki/Update-Migration-Guide#localization-changes)* for how to resolve these errors in the entire mod.
+
+This error means that you are using outdated code (pre-1.4.4). Remove or comment those lines, then when you compile the mod, edit the generated localization. You can learn more about localization files and the workflow [here](https://github.com/tModLoader/tModLoader/wiki/Localization).
 
 ### You must add a reference to assembly 'Relogic, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 ___
