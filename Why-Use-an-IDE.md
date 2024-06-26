@@ -67,7 +67,7 @@ https://github.com/tModLoader/tModLoader/assets/4522492/34bba15f-23d0-4484-bee2-
 In the [Basic Projectile: Drawing and Collision](https://github.com/tModLoader/tModLoader/wiki/Basic-Projectile#drawing-and-collision) guide, an example is shown using a breakpoint to test values for `ModProjectile.SetDefaults`: [Video](https://user-images.githubusercontent.com/4522492/265848754-d17b18ad-1d4b-46fb-90ee-dfa43789e484.mp4)
 
 # Documentation
-tModLoader will automatically provide documentation XMLdoc files, you can see documentation for a method when you hover it. For example, when the `override` menu is active, clicking on an entry will show the documentation for that method where the purpose and potential usages of that method can be viewed:    
+tModLoader will automatically provide documentation XMLdoc files, you can see documentation for a method when you hover it. This is the same info contained in the [online documentation](http://tmodloader.github.io/tModLoader/), just more easily accessible. For example, when the `override` menu is active, clicking on an entry will show the documentation for that method where the purpose and potential usages of that method can be viewed:    
 ![image](https://user-images.githubusercontent.com/4522492/184468884-b177fc6f-9050-4ae5-bff1-e9fab0140a7c.png)    
 
 Hovering over an existing overridden method will also show the documentation:    
