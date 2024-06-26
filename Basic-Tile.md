@@ -14,12 +14,12 @@ Confusingly, tiles exist alongside walls and wires in the `Tile` struct. Every t
 An Item will place a specific Tile when `Item.createTile` is set to the `TileType` of the `ModTile`. If a Tile has multiple styles, setting `Item.placeStyle` allows you to specify that style. See [Multiple Styles](#multiple-styles) for more details. The `ModTile` will return the `ModItem` when mined as well. This process is automated, but can be customized for special tiles if needed. Modders can use `ModTile.RegisterItemDrop` to manually register drops for specific styles. `ModTile.GetItemDrops` can be used for full control of the drops. [ExampleTrap.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleTrap.cs) is an example of a tile that uses custom styles, so custom item drop code is used.
 
 # Making a Tile
-To add a tile to Terraria, we must first create a "class" that "inherits" from `ModTile`. To do so, make a .cs file in your mod's source directory (My Games\Terraria\tModLoader\ModSources\MyModName) and then open that file in your text editor. Paste the following into that file, replacing `NameHere` with the internal name of your tile and `ModNamespaceHere` with your mod's foldername/namespace. (A common mistake is to use apostrophes or spaces in internal names, don't do this, the computer won't understand.)
+To add a tile to Terraria, we must first create a "class" that "inherits" from `ModTile`. To do so, make a .cs file in your mod's source directory (`My Games\Terraria\tModLoader\ModSources\MyModName`) and then open that file in your text editor. Paste the following into that file, replacing `NameHere` with the internal name of your tile and `ModNamespaceHere` with your mod's foldername/namespace. (A common mistake is to use apostrophes or spaces in internal names, don't do this, the computer won't understand.)
 
 ```cs
-using ExampleMod.Dusts;
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace ModNamespaceHere
@@ -32,7 +32,7 @@ namespace ModNamespaceHere
 			Main.tileMergeDirt[Type] = true;
 			Main.tileBlockLight[Type] = true;
 			Main.tileLighted[Type] = true;
-			DustType = ModContent.DustType<Sparkle>();
+			DustType = DustID.Stone;
 			AddMapEntry(new Color(200, 200, 200));
 			// Set other values here
 		}
@@ -57,14 +57,14 @@ Not all 1x1 tiles are Framed tiles, here is an example of a 1x1 FrameImportant t
 As you might have noticed, FrameImportant tiles can have multiple unique tile "styles". You might have also noticed some empty space in the spritesheets, this is padding. These concepts will be explored later.
 
 # Coordinates
-Tile coordinates are 1/16th the size of World coordinates. Remember this if you ever need to do anything involving Tiles and anything else such as NPC, Player, or Projectile.
+Tile coordinates are 1/16th the size of World coordinates. Remember this if you ever need to do anything involving Tiles and anything else such as NPC, Player, or Projectile. See the [Coordinates wiki page](https://github.com/tModLoader/tModLoader/wiki/Coordinates) to learn more.
 
 # Padding
 When making a sprite, it is important to know proper dimensions. For the most part, every individual tile will be 16x16 pixels with 2 pixels of padding to the right and below each, for a total of 18x18.
 If you need help padding a sprite, you can use an external tool called [tSpritePadder](https://forums.terraria.org/index.php?threads/tspritepadder-ready-to-use-sprites-for-terraria-tiles.96177/).
 
 # SetStaticDefaults
-Now that we've gone through some preliminary info, lets focus on `SetStaticDefaults` and what to put in it. This section will explain most of the common items in `SetStaticDefaults`. The point of `SetStaticDefaults` is to define how the tile acts, such as is it solid, can things stand on it, and does lava kill it. Consulting similar tiles that you wish to emulate in ExampleMod is probably better than trying to do this from scratch. Many of the lines below set something to true, this means the default value is false. Don't bother including lines setting the value to the default, it just clutters your code.
+Now that we've gone through some preliminary info, lets focus on `SetStaticDefaults` and what to put in it. This section will explain most of the common items in `SetStaticDefaults`. The [documentation](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#documentation) further expands on these settings as well as many other more specialized settings not covered in this guide. The point of `SetStaticDefaults` is to define how the tile acts, such as is it solid, can things stand on it, and does lava kill it. Consulting similar tiles that you wish to emulate in ExampleMod is probably better than trying to do this from scratch. Many of the lines below set something to true, this means the default value is false. Don't bother including lines setting the value to the default, it just clutters your code.
 
 For this guide, many gifs will refer to this tile sprite:    
 ![](https://i.imgur.com/b009P8f.png)
@@ -124,7 +124,7 @@ If set to `true`, light is blocked by this tile and the light will decrease as i
 ![](https://i.imgur.com/BVIl2Fl.png)    
 
 ## Main.tileLighted[Type] = true;
-TODO
+If `true`, then the tile produces light. You can set the light color for tile using the `ModifyLight` hook.
 
 ## Main.tileLavaDeath[Type] = true;
 Set to `true` if you'd like your tile to die if hit by lava.    
@@ -144,7 +144,7 @@ Prevents tiles from attaching to this tile.
 The tile can be destroyed by weapons.
 
 ## Other
-These are more rarely used and won't be explained. See vanilla source code if you need hints with these.
+These are more rarely used and won't be explained in this guide. See the [documentation](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#documentation) or vanilla source code if you need hints with these.
 ### Main.tileBouncy[Type] = true;
 ### Main.tileAlch[Type] = true;
 ### Main.tileStone[Type] = true;
@@ -185,7 +185,7 @@ AddToArray(ref TileID.Sets.RoomNeeds.CountsAsChair);
 ```    
 
 ## AddMapEntry			
-AddMapEntry is for setting the color and optional text associated with the Tile when viewed on the map. Explore ExampleMod and the documentation for more info.
+`AddMapEntry` is for setting the color and optional text associated with the Tile when viewed on the map. Explore [ExampleMod exampels](https://github.com/search?q=repo%3AtModLoader%2FtModLoader+AddMapEntry+path%3AExampleMod&type=Code) and the documentation for more info.
 
 <a name="tileobjectdata"></a>
 # TileObjectData or FrameImportant/MultiTiles
@@ -200,15 +200,50 @@ You can take advantage of tile styles to simplify your code and avoid code repet
 ![](https://i.imgur.com/O923oDq.png)    
 
 ## Basic TileObjectData.newTile structure
-In `SetStaticDefaults` we use `TileObjectData.newTile` to define properties of our tile. We typically start with `TileObjectData.newTile.CopyFrom(TileObjectData.Style???);`, make a few changes such as `TileObjectData.newTile.Something = SomeValue;`, then finish off the `TileObjectData` by calling `TileObjectData.addTile(Type);`. Doing this out of order will lead to errors.
+In `SetStaticDefaults` we use `TileObjectData.newTile` to define properties of our tile. There are a few approaches to doing this. We can copy from a `TileObjectData` template, copy `TileObjectData` from an existing tile, or create a `TileObjectData` from scratch. 
+
+Copying from a template or an existing tile can greatly simplify code and is suitable for inheriting common furniture settings. For example copying from `Style2x2` creates a typical 2x2 tile that can be placed on the ground and is immune to lava. Sometimes, however, we might inherit unexpected behaviors. For example `Style4x2` creates a 4x2 tile, but that tile is setup to have left and right placements. This is useful for beds, but might not be what is expected. 
+
+Using `CopyFrom` can be convenient for common furniture types, but sometimes it is easier to just make the `TileObjectData` directly. This is especially true for tiles with dimensions not represented in the existing templates. Some existing templates might have behaviors that are unexpected, such as lava immunity or left and right placements, so doing it directly ensures that the tile behaves exactly as intended.
+
+These approaches are explored more in the sections below.
+
+The basic structure of setting up a `TileObjectData` is as follows:
+
+```
+Use TileObjectData.newTile.CopyFrom if desired
+Adjust settings on TileObjectData.newTile
+Adjust settings on TileObjectData.newAlternate if needed (explained later)
+Adjust settings on TileObjectData.newSubTile if needed (explained later)
+TileObjectData.addTile(Type);
+```
+
+The most important thing to remember is that `addTile` must be last and `CopyFrom` must be first if used. Doing this out of order will lead to errors.
+
+## TileObjectData from scratch
+
+To create a `TileObjectData` directly, follow the template below. Adjust values according to your desired width and height and then make whatever other adjustments are needed for your desired behavior. 
+
+```cs
+TileObjectData.newTile.UsesCustomCanPlace = true;
+TileObjectData.newTile.StyleHorizontal = true;
+TileObjectData.newTile.Width = 2;
+TileObjectData.newTile.Height = 2;
+TileObjectData.newTile.CoordinateWidth = 16;
+TileObjectData.newTile.CoordinateHeights = [16, 16];
+TileObjectData.newTile.CoordinatePadding = 2;
+TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidWithTop | AnchorType.Table | AnchorType.SolidSide, newTile.Width, 0);
+// Additional edits here, such as lava immunity, alternate placements, and subtiles
+TileObjectData.addTile(Type);
+```
 
 ## CopyFrom
-Use this to utilize an existing template. The names are self explanatory usually.
+Terraria includes several existing `TileObjectData` templates to use as a base. If one of these templates match the desired behavior, you can use `CopyFrom` to easily setup the `TileObjectData` for your tile. The names are self explanatory usually.
 Existing Templates include:   
 ```cs
 StyleSwitch
 StyleTorch
-Style4x2
+Style4x2 // Beds, has left and right placements
 Style2x2
 Style1x2
 Style1x1
@@ -239,7 +274,7 @@ TileObjectData.newTile.CoordinatePaddingFix = new Point16(0, 2); // We added two
 ```TileObjectData.addTile(Type);```
 
 ## CopyFrom TileID
-When copying from one of the `TileObjectData.StyleSomething` templates, there will be no alternate placement information copied. There will also be no style specific information copied. By using `CopyFrom` on a non-template `TileObjectData`, alternate placement information will be copied. This is also useful for copying from tiles that don't have a corresponding template or have done major tweaks to the template. For example, `TileObjectData.newTile.CopyFrom(TileObjectData.GetTileData(TileID.OpenDoor, 0));` will copy all the alternate placement information, but not the style specific information, such as how obsidian doors are lavaproof. The `FullCopyFrom` method would additionally copy the style specific information. 
+We can copy from a specific existing tile rather than copy from one of the templates. Copying from an existing tile means copying even more specific behaviors. For example, copying from `Style1x2` would result in a typical 1x2 tile, but copying from `TileID.Chair` would result in a 1x2 tile that has a left and right placement style. Note that when using `CopyFrom`, tile style specific behaviors such as how some obsidian furniture is lava proof won't be copied. The `FullCopyFrom` method would additionally copy the style specific information. 
 
 ## Width
 Modifies the width of the tiles in tile coordinates:    
@@ -295,11 +330,11 @@ TileObjectData.newTile.DrawYOffset = -8;
 ![](https://i.imgur.com/ku0wQH7.png)    
 
 ## CoordinateWidth 
-Unlike CoordinateHeights, all tiles in a tile share the same width, so this is an int not an int array. If you aren't copying a style, make sure to set it to 16.
+Unlike `CoordinateHeights`, all tiles in a tile share the same width, so this is an `int` not an `int array`. If you aren't copying a style, make sure to set it to 16.    
 `TileObjectData.newTile.CoordinateWidth = 16;`    
 
 ## CoordinatePadding 
-This is the padding between tiles in the tile spritesheet. Adds a padding of 2 pixels to right and bottom of each area in the spritesheet. By convention, stick to 2. Do this or weird artifacts will appear.
+This is the padding between tiles in the tile spritesheet. Adds a padding of 2 pixels to right and bottom of each area in the spritesheet. By convention, stick to 2. Do this or weird artifacts will appear. If you aren't copying an existing TileObjectData, make sure to set it to 2.    
 `TileObjectData.newTile.CoordinatePadding = 2;`
 
 ## AnchorBottom/AnchorLeft/AnchorRight/AnchorTop
@@ -324,6 +359,22 @@ By default, all anchors are empty, but if you used `CopyFrom` to copy from an ex
 TileObjectData.newTile.AnchorBottom = AnchorData.Empty;
 ```
 
+## Direction
+The direction this tile will be eligible to be placed in. By default this is set to `None` meaning the tile can be placed when the player is facing either direction. When used with alternate placements, a tile can be given separate sprites when the player is facing left and placing the tile or facing right and placing the tile. This is how chairs and bed tiles typically work. By convention, the normal placement is usually left and the alternate is right.   
+
+```cs
+TileObjectData.newTile.CopyFrom(TileObjectData.Style1x2);
+TileObjectData.newTile.Direction = TileObjectDirection.PlaceLeft;
+TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
+TileObjectData.newAlternate.Direction = TileObjectDirection.PlaceRight;
+TileObjectData.addAlternate(1); // Facing right will use the second texture style
+TileObjectData.addTile(Type);
+```
+
+![ExampleChair](https://github.com/tModLoader/tModLoader/assets/4522492/66cd9905-d4e9-4f4b-9d2f-ffbab99dbf3e)    
+
+https://github.com/tModLoader/tModLoader/assets/4522492/fb2c9892-6e4f-4426-a1df-40379dd1dbf6
+
 ## StyleHorizontal
 By default, tile styles are oriented vertically on the spritesheet:     
 ![](https://i.imgur.com/nx4asBg.png)     
@@ -333,29 +384,44 @@ It may be more convenient to place them horizontally. To do this:
 ![](https://i.imgur.com/MzfnM3l.png)    
  
 ## StyleWrapLimit
-If you are making a lot of styles, you should be aware that the maximum size for a sprite is 2048x2048. If you have a lot of styles for a big tile, you might run into this limit. StyleWrapLimit makes the image wrap around to the next row/column to continue placing styles. In the Banner tile sprite (Tiles_91.xnb), `TileObjectData.newTile.StyleWrapLimit = 111;` means that styles 0 to 110 are on the first line, styles 111 to 221 are on the next, and so on. 111 different styles each 18 pixels wide is 1998 pixels, keeping this sprite below the 2048 pixel limit.    
+If you are making a lot of styles, you should consider using `StyleWrapLimit` to keep your spritesheet files neatly laid out. This can make it easier to work with rather than a really long or tall image. `StyleWrapLimit` makes the image wrap around to the next row/column (depending on `StyleHorizontal`) to continue placing styles. In the Banner tile sprite (Tiles_91.xnb), `TileObjectData.newTile.StyleWrapLimit = 111;` means that styles 0 to 110 are on the first line, styles 111 to 221 are on the next, and so on.    
 ![](https://i.imgur.com/pdI4S2N.png)    
 
 ## StyleMultiplier
-Used to give room for animation frames, growth stages, or tile states in the spritesheet.
+Used to give room for alternate placements and random styles in the spritesheet. This room is added along the style layout direction, meaning horizontally if `StyleHorizontal` is true. This should be set to the product of the alternate placement styles and `RandomStyleRange` to ensure that each alternate placement and random style placement are all considered the same tile style.    
+
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/85fe2692-6171-4bca-b217-14b99ebb1b96)    
 
 ## StyleLineSkip
-Similar to `StyleMultiplier`, but adds room between lines of styles instead of in-line with styles.
+Similar to `StyleMultiplier`, but adds room between lines of styles instead of in-line with styles. If `StyleHorizontal` is true, this means that additional rows will be added between rows of styles after the `StyleWrapLimit` is reached. This extra space can be used for tile states, such as "on" or "off" states and growth states. It can also be used for tile animation. This should be set even if `StyleWrapLimit` is not used to correctly calculate tile drops.
 
 ## RandomStyleRange
-Coral also randomly places a style:    
-`TileObjectData.newTile.RandomStyleRange = 6;`    
+Allows this tile to place a randomly selected placement style when placing. For example, the Coral  tile uses a `RandomStyleRange` value of 6, allowing 6 different tile placement styles to be selected when placing. Use with `StyleMultiplier` to ensure all placed tiles are interpreted as the same style to allow tile drops to work as expected.      
+`TileObjectData.newTile.RandomStyleRange = 6;`        
 ![](https://i.imgur.com/y23Gc7T.png)    
 
 ## UsesCustomCanPlace
 Should always be `true`. If you copied a template it will already be `true`, but be sure you set it if you aren't copying from a template.
 
-## Wires, Toggles, Changing Frame
-Sometimes we use extra frames in the spritesheet to allow our tile to toggle between off and on. The placement of extra sprites depends on StyleLineSkip, if necessary, and StyleHorizontal. These extra "states" for our tiles should still be the same style if set up correctly. See [ExampleLamp.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleLamp.cs) to see how HitWire changes the TileFrameX to change which sprite is drawn.    
-![](https://i.imgur.com/Xq13Slr.png)     
+## Wires, Toggles, Changing Frame, Changing States
+Sometimes we use extra frames in the spritesheet to allow our tile to toggle between off and on. The placement of extra sprites depends on `StyleLineSkip` and `StyleHorizontal`. These extra "states" for our tiles should still be the same tile style if set up correctly. See [ExampleLamp.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleLamp.cs) to see how `HitWire` changes the `TileFrameX` to change which sprite is drawn.    
+![](https://i.imgur.com/Xq13Slr.png)  
+
+## DrawFlipHorizontal and DrawFlipVertical   
+If true, the tile placement preview will draw this tile flipped horizontally (or vertically) at even X (or Y) tile coordinates. This effect must be replicated in `ModTile.SetSpriteEffects` to work for the placed tile. See [ExampleLamp](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleLamp.cs#L66) for an example.   
+
+```cs
+public override void SetSpriteEffects(int i, int j, ref SpriteEffects spriteEffects) {
+	if (i % 2 == 0) {
+		spriteEffects = SpriteEffects.FlipHorizontally;
+	}
+}
+```
+
+https://github.com/tModLoader/tModLoader/assets/4522492/7d57d23a-68ab-46f6-a53a-5d371b9e626e
 
 ## Other
-There are many more not yet explained in this guide. Decompile Terraria and look in `TileObjectData.Initialize` to figure out how they are used:     
+There are many more not yet explained in this guide. Many of these are explained in the actual [documentation](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#documentation). Decompile Terraria and look in `TileObjectData.Initialize` to figure out how they are used:     
 ```cs
 AnchorWall
 AnchorValidTiles
@@ -370,37 +436,61 @@ HookCheck
 HookPostPlaceEveryone
 HookPostPlaceMyPlayer
 HookPlaceOverride
-Direction
 FlattenAnchors
 CoordinatePaddingFix
-DrawFlipHorizontal
-DrawFlipVertical
 DrawStepDown
-StyleLineSkip
 ```
 
 ## addTile(Type);
-Be sure to call this or your mod won't load properly.     
+Be sure to call this or your mod won't load properly. This should be the last line of code dealing with `TileObjectData` in `SetStaticDefaults`.          
 `TileObjectData.addTile(Type);`    
 
-## newSubTile and newAlternate
+## newAlternate - Alternate placement styles
+Some tiles have alternate placement styles. Beds and Chairs for example have alternate placement styles for facing left or facing right. Torches have alternate placement styles for anchoring to tiles below, to the left, to the right, or anchoring to walls. Additionally, sometimes additional placement options are added to a tile to allow placing the tile using multiple origins, such as how closed doors can be placed by clicking anywhere in the doorframe. These alternate placements are registered using `TileObjectData.newAlternate`. We can modify `TileObjectData.newAlternate` to assign different properties to each alternate placement. 
+
+The basic pattern for `newAlternate` is to `CopyFrom` the current `TileObjectData.newTile`, make style specific changes to `TileObjectData.newAlternate`, then call `TileObjectData.addAlternate(placementStyleHere);` to finish it up. This should be done before any `TileObjectData.newSubTile` changes and before `TileObjectData.addTile(Type);`. This should be done after doing `TileObjectData.newTile` changes. When using alternate placements, be sure to also set [`StyleMultiplier`](https://github.com/tModLoader/tModLoader/wiki/Basic-Tile#stylemultiplier) to ensure alternate placements of a tile style are still interpreted as the same tile style.
+
+See the [Direction section](https://github.com/tModLoader/tModLoader/wiki/Basic-Tile#direction) for an example of left and right placements.     
+See [ExampleTorch.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleTorch.cs) and [ExampleSign.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleSign.cs) for examples of alternate placements using different anchors.     
+See [ExampleDoorClosed.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/Furniture/ExampleDoorClosed.cs) for an example of using `TileObjectData.addAlternate` to register multiple placement origins of the same placement style.     
+
+## newSubTile - Tile styles
+Tiles with multiple tile styles sometimes benefit from custom behavior for specific tile styles. This is done through `TileObjectData.newSubTile`.
+
 ### Conditional Behavior
-You may have noticed that things like `Main.tileWaterDeath` are indexed by the tile type. You may have also remembered that both Cursed Torch and Ichor Torch work underwater and are not destroyed when touched by water. If you look in the code, you'll see that Cursed Torch and Ichor Torch are the same tile type as all the other torches. How is this possible? This is possible through `TileObjectData`. `TileObjectData` is a data structure that allows different properties to be applied to different "styles" or "alternates" of the same tile type. Doing this type of conditional behavior is best learned from studying the source and will not be explained further in this guide. Just be aware that it is possible.
+You may have noticed that things like `Main.tileWaterDeath` are indexed by the tile type. You may have also remembered that both Cursed Torch and Ichor Torch work underwater and are not destroyed when touched by water. If you look in the code, you'll see that Cursed Torch and Ichor Torch are the same tile type as all the other torches. How is this possible? This is possible through `TileObjectData.newSubTile`. We can modify `TileObjectData.newSubTile` to allows different properties to be applied to different "tile styles" of the same tile type. More advanced usages of `newSubTile` can be learned by studying the source.
+
+The basic pattern for `newSubTile` is to `CopyFrom` the current `TileObjectData.newTile`, make style specific changes to `TileObjectData.newSubTile`, then call `TileObjectData.addSubTile(styleNumberHere);` to finish it up. If alternate placements are being used `TileObjectData.newSubTile.LinkedAlternates = true;` needs to also be used. This should be done before `TileObjectData.addTile(Type);` and after doing `TileObjectData.newTile` and `TileObjectData.newAlternate` changes.
+
+This examples shows the basic pattern and shows customizing tile style 1 to be placeable in lava and water. This example can be seen in full in [ExampleTorch](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleTorch.cs).    
+
+```cs
+// previous code TileObjectData.newTile and TileObjectData.newAlternate code above
+
+TileObjectData.newSubTile.CopyFrom(TileObjectData.newTile);
+TileObjectData.newSubTile.LinkedAlternates = true;
+TileObjectData.newSubTile.WaterDeath = false;
+TileObjectData.newSubTile.LavaDeath = false;
+TileObjectData.newSubTile.WaterPlacement = LiquidPlacement.Allowed;
+TileObjectData.newSubTile.LavaPlacement = LiquidPlacement.Allowed;
+TileObjectData.addSubTile(1);
+
+// Other TileObjectData.newSubTile and TileObjectData.addTile(Type); code below
+```
 
 # Animation
-Do not change TileFrameX or TileFrameY of the tile for animation. The tile and its values should stay the same as it is animating. [ExampleAnimatedGlowmaskTile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleAnimatedGlowmaskTile.cs) shows changing state and animating a tile. [ExampleAnimatedTile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleAnimatedTile.cs) shows more animated tile options.
+Do not change `TileFrameX` or `TileFrameY` of the tile for animation. The tile and its values should stay the same as it is animating. [ExampleAnimatedGlowmaskTile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleAnimatedGlowmaskTile.cs) shows changing state and animating a tile. [ExampleAnimatedTile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleAnimatedTile.cs) shows more animated tile options.
 
 # Full Examples
 ## Framed Tile
+* [ExampleBlock.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleBlock.cs) - Typical terrain block
 
 ## FrameImportant Tile
+* [ExampleTable.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/Furniture/ExampleTable.cs) - Typical furniture tile
+* [TileObjectDataShowcase.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/TileObjectDataShowcase.cs) - Showcases many advanced `TileObjectData` options. Serves as an example of how alternate placements, tile styles, animation, tile states, and random styles all fit together.
 
 ## Relevant References
 * [Vanilla TileIDs](https://github.com/tModLoader/tModLoader/wiki/Vanilla-Content-IDs#tile-ids)
 * [ModTile Documentation](https://docs.tmodloader.net/docs/stable/class_mod_tile.html)
 * [ModBlockType Documentation](https://docs.tmodloader.net/docs/stable/class_mod_block_type.html) - Contains other methods and properties that both `ModTile` and `ModWall` inherit.
-
-## Not covered in Basic level
-There are other aspects of ModTiles that will be covered in more advanced guides:
-* SubTile -- Advanced -- Allows a single tile to have different properties for different styles of the same tile. For example, the Obsidian Lantern is lava proof even though all the other Lanterns aren't.
-* Alternate -- Advanced -- Allows a single tile style to have different placement and anchoring options.  For example, Torches have a left and right alternative in addition to the normal.
+* [TileObjectData Documentation](https://docs.tmodloader.net/docs/stable/class_tile_object_data.html) - Contains additional documentation for various `TileObjectData` fields.
