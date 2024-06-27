@@ -137,7 +137,9 @@ public class ExampleItemSubclass : ExampleItem
 {
 }
 ```
-If your `ModX` class depends on another mod being loaded, but not necessarily inheriting from classes in that mod, you can still use `ExtendsFromMod` to prevent it from being loaded.  
+If your `ModX` class depends on another mod being loaded, but not necessarily inheriting from classes in that mod, you can still use `ExtendsFromMod` to prevent it from being loaded.
+
+TODO: mention the difference between ExtendsFromMod and JITWhenModsEnabled - https://discord.com/channels/103110554649894912/711551818194485259/1255822981242818590
 
 # No References, aka reflection (Expert)
 
