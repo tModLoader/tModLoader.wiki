@@ -5,6 +5,9 @@ This Guide has been updated to 1.4. If you need to view the old 1.3 version of t
 # Time and Timers
 When dealing with various aspects of Terraria modding, you'll find yourself wanting to delay actions of make things happen less frequently. In short, you'll want to utilize time and timers to accomplish your modding goals. This guide will go over many time related concepts so that you don't unknowingly make a mistake in your code.
 
+## Cooldowns
+A cooldown is nothing other than a timer, often accompanied by a condition or trigger instead of repeating endlessly. The same concepts from this guide can be applied to implement a cooldown, for example when pressing a custom keybind, dashing, and many other things.
+
 ## Don't use Loops
 When dealing with timers, the most important thing to remember is that the game loop is what is calling all the hooks and methods. Loops within your code will not act as a timer, they will loop the number of times within nanoseconds and then continue executing the code below it. Timers must be programmed taking into account that the game loop will call the methods once a tick. The following show common mistakes modders make.
 
