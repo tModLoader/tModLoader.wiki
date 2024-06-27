@@ -550,7 +550,7 @@ You will need to launch the game outside of Steam, using either 'Non-Steam Game'
 
 <details><summary>Building Mods on Steam Deck</summary><blockquote>
 
-Due to how the Steam Deck is setup, the setup to build mods requires a bit of additional effort. You'll need to follow the following instructions to install the dotnet 6 SDK to your system. These instructions differ from typical Linux dotnet SDK install instructions. These instructions have been lightly tested and are subject to updates and revisions as we learn more about how to properly use the Steam Deck. Steam OS updates could potentially revert this install, requiring the user to revisit these instructions after an OS update if mod building no longer works. 
+Due to how the Steam Deck is setup, the setup to build mods requires a bit of additional effort. You'll need to follow the following instructions to install the dotnet 8 SDK to your system. These instructions differ from typical Linux dotnet SDK install instructions. These instructions have been lightly tested and are subject to updates and revisions as we learn more about how to properly use the Steam Deck. Steam OS updates could potentially revert this install, requiring the user to revisit these instructions after an OS update if mod building no longer works. 
 
 **Install dotnet SDK via dotnet-install script:**
 
