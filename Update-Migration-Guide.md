@@ -41,10 +41,10 @@ To run tModPorter, visit the `Workshop->Develop Mods` menu in game and click on 
 Some tModPorter fixes will add comments to your mods source code for changes that might require additional work from the modder. Open Visual Studio and begin working on updating parts of the code that tModPorter either couldn't port or left a comment with instructions. To find all comments, first go to `Tools -> Options -> Environment -> Task List` and add `tModPorter` as a custom token. Then close it and open `View -> Task List`, which will list all comments. You can also use the search bar to filter specific comments. 
 
 # v2024.05
-### `Fix ModifyActiveShop inconsistency`
-**Pull Request:** <https://github.com/tModLoader/tModLoader/commit/f362845a67285fd8df0e89a7b5ae22e48c20148f>    
-**Short Summary:** `ModifyActiveShop` used to pass in potentially `null` entries in the `items` array. These will now properly be empty item instances, as is the typical approach.
-**Porting Notes:** If your `ModifyActiveShop` logic was looking for `null` entries, change it to look for `IsAir` entries instead.
+### `Fix ModifyActiveShop inconsistency`    
+**Pull Request:** <https://github.com/tModLoader/tModLoader/commit/f362845a67285fd8df0e89a7b5ae22e48c20148f>       
+**Short Summary:** `ModifyActiveShop` used to pass in potentially `null` entries in the `items` array. These will now properly be empty item instances, as is the typical approach.    
+**Porting Notes:** If your `ModifyActiveShop` logic was looking for `null` entries, change it to look for `IsAir` entries instead.    
 
 # v2024.04
 ### `Allow shaders to omit parameters they don't use.`
