@@ -232,7 +232,7 @@ TileObjectData.newTile.Height = 2;
 TileObjectData.newTile.CoordinateWidth = 16;
 TileObjectData.newTile.CoordinateHeights = [16, 16];
 TileObjectData.newTile.CoordinatePadding = 2;
-TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidWithTop | AnchorType.Table | AnchorType.SolidSide, newTile.Width, 0);
+TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidWithTop | AnchorType.Table | AnchorType.SolidSide, TileObjectData.newTile.Width, 0);
 // Additional edits here, such as lava immunity, alternate placements, and subtiles
 TileObjectData.addTile(Type);
 ```
@@ -285,7 +285,7 @@ Modifies the width of the tiles in tile coordinates:
 `TileObjectData.newTile.Width = 1;`    
 ![](http://i.imgur.com/8dudSXH.png)    
 
-Note that if you are modifying `Width`, you'll most likely need to modify `AnchorBottom` as well.
+Note that if you are modifying `Width`, you'll most likely need to modify `AnchorBottom` in a later statement as well.
 
 ## Height
 Modifies the height of the tiles in tile coordinates:    
