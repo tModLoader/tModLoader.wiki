@@ -285,6 +285,8 @@ Modifies the width of the tiles in tile coordinates:
 `TileObjectData.newTile.Width = 1;`    
 ![](http://i.imgur.com/8dudSXH.png)    
 
+Note that if you are modifying `Width`, you'll most likely need to modify `AnchorBottom` as well.
+
 ## Height
 Modifies the height of the tiles in tile coordinates:    
 `TileObjectData.newTile.Height = 3;`    
