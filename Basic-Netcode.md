@@ -14,6 +14,17 @@ The following are main concepts key to understanding how Terraria works in multi
 In essence: network packets are sent across clients to make sure the game is in sync for all players.
 This happens all the time in multiplayer play, even in vanilla. **Clients CANNOT send or receive things DIRECTLY from other clients - the server has to act as a middleman.**
 
+# Testing Netcode/Multiplayer compatibility
+You can test multiplayer by hosting a server and having others join your server. The mod should automatically be synced from your computer to them even if you do not update version in build.txt. You do not need to publish to the workshop each time to test like this since the mod is coming directly from the server.
+
+## Testing multiplayer locally
+
+If you want to test alone, you can do this be launching 2 tModLoader clients on your computer. Usually Steam will only allow you to launch the game once, but nothing prevents manually launching the game a 2nd time. To launch an additional client, open up the tModLoader [install directory](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install) and double click on the `start-tModLoaderServer.bat` file (`.sh` for non-Windows users). This will launch the 2nd client. You'll want to be in windowed mode instead of fullscreen. From there, have the first client "host and play" and use "join via IP" on the 2nd client. Use `localhost` as the IP address on the 2nd client.
+
+If you need to debug code running on the server, you'll want to [launch the debugger](https://github.com/tModLoader/tModLoader/wiki/Learn-How-To-Debug#launching-the-debugger) but select the "Terraria Server" launch target instead of "Terraria". If you do this, you'll need to manually launch 2 clients to connect to that server via "localhost".
+
+Do note that with 2 clients, the game might not update as frequently when the program is not in focus, so you might need to ignore certain apparent issues.
+
 # Automatic Syncing (non-ModPacket)
 Terraria handles many network syncing things for us, we just have to use them right.
 
