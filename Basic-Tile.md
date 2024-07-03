@@ -506,7 +506,7 @@ TileObjectData.addSubTile(1);
 ```
 
 # Retrieving tile style from `Tile`
-We can retrieve the tile style of a placed `Tile` using the `TileObjectData.GetTileStyle(Tile)` method. This is mostly used to facilitate tile style specific behaviors in various `ModTile` methods. For example, in `ExampleTorch.cs` the `TileObjectData.GetTileStyle` method is used in `ModifyLight` to customize the light emitted by the `ExampleTorch` and `ExampleWaterTorch` styles:
+We can retrieve the tile style of a placed `Tile` using the `TileObjectData.GetTileStyle(Tile)` method. This is mostly used to facilitate tile style specific behaviors in various `ModTile` methods. For example, in [`ExampleTorch.cs`](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleTorch.cs) the `TileObjectData.GetTileStyle` method is used in `ModifyLight` to customize the light emitted by the `ExampleTorch` and `ExampleWaterTorch` styles:
 
 ```cs
 // In ModifyLight
