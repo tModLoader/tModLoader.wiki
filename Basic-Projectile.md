@@ -208,17 +208,18 @@ if (OptionallySomeCondition && Projectile.owner == Main.myPlayer)
 ```
 
 ## Homing
-// TODO
-In short:
-You can loop Main.npc, and select a valid target. Then for the target your projectile has, you adjust the velocity of the projectile so it moves towards the target.
+Homing projectiles work by finding a target and then adjusting velocity to point towards the target. To find a target, usually `Main.ActiveNPCs` is iterated over to find the closest enemy `NPC`. Once the target is determined, `Projectile.velocity` is adjusted to point towards the `NPC.Center` of the target. This adjustment can be gradual or immediate, depending on the desired projectile flight characteristics. More logic can be added to the homing logic to influence how accurate and abrupt the homing behaves. [ExampleHomingProjectile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ExampleHomingProjectile.cs) showcases a basic homing projectile. 
 
 ## Follow Mouse
-// TODO
-If you want the projectile to be exactly on the cursor, just set `Projectile.position` to `Main.MouseWorld` in the AI:
-`Projectile.position = Main.MouseWorld` 
+To follow the mouse, we write code in `AI` to check `Main.MouseWorld` and adjust `Projectile.velocity` to move towards the mouse. This code must only run for the owner of the projectile using a check for `if(Main.myPlayer == projectile.owner)`. Failure to do this will lead to desync as the projectile is influenced by each users mouse locally. Other clients do not know the projectile owner's mouse position, so the resulting velocity and position changes are synced using `Projectile.netUpdate`. [MagicMissile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Old/Projectiles/MagicMissile.cs), despite not currently being updated to work on current tModLoader, shows the required code to properly implement a projectile that follows the mouse. 
 
 ## Held Projectile
-// TODO
+Held projectiles are projectiles that appear to be held in the players hand similar to how a weapon item is held. As a projectile, it is easier to customize the behavior that it is if it were an item. The most prevalent example of held projectiles are drills, but many other weapons such as spears, shortswords, whips, and flails are commonly implemented as held projectiles. 
+
+To implement a held projectile, you'll need an item that "shoots" the projectile. That item needs to set `Item.channel = true;`. In the projectile, code will check `player.channel` to see if the item is still being used. If it is, the projectile will be set to match the players position and item rotation. [ExampleDrillProjectile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ExampleDrillProjectile.cs) serves as an example of a held projectile and shows all the required code to implement a held projectile.
+
+## Player Owner
+If a projectile was spawned by a player, we can use `Player player = Main.player[Projectile.owner];` to retrieve that `Player`. Once we do that we are free to access any player data needed. Not every projectile will be spawned by a player, make sure to only access the player if the projectile is only spawned by a player. Incorrect usage of `Projectile.owner` will cause issues especially in multiplayer.
 
 ## Fade In/Out
 Many bullets fade in so that when they spawn they don't overlap the gun muzzle they appear from. You can set the projectile to spawn transparent with `Projectile.alpha = 255;` in `SetDefaults`. Then, in `AI`, you can decrease that transparency each update.
@@ -252,8 +253,6 @@ if (++Projectile.frameCounter >= 5)
 	Projectile.frame = ++Projectile.frame % Main.projFrames[Projectile.type];
 }
 ```
-
-## Animation/Multiple Frames
 
 ## Examples
 ### AiStyle 1
