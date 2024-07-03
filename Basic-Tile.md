@@ -11,7 +11,19 @@ It is important to clearly understand tiles in your mind. Starting out, you migh
 Confusingly, tiles exist alongside walls and wires in the `Tile` struct. Every tile coordinate in the game world corresponds to a `Tile` struct. `Main.tile` contains all of those `Tile`s. Keep in mind if you work with the `Tile` struct directly that they contain more than just the tile data. If you are curious about the `Tile` struct itself, or need to directly work with it, please see [Tile Class Documentation](https://docs.tmodloader.net/docs/stable/struct_tile.html)
 
 ## Tile-Item Pairing
-An Item will place a specific Tile when `Item.createTile` is set to the `TileType` of the `ModTile`. If a Tile has multiple styles, setting `Item.placeStyle` allows you to specify that style. See [Multiple Styles](#multiple-styles) for more details. The `ModTile` will return the `ModItem` when mined as well. This process is automated, but can be customized for special tiles if needed. Modders can use `ModTile.RegisterItemDrop` to manually register drops for specific styles. `ModTile.GetItemDrops` can be used for full control of the drops. [ExampleTrap.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleTrap.cs) is an example of a tile that uses custom styles, so custom item drop code is used.
+An Item will place a specific Tile when `Item.createTile` is set to the `TileType` of the `ModTile`. If a Tile has multiple styles, setting `Item.placeStyle` allows you to specify that style. See [Multiple Styles](#multiple-styles) for more details. The `ModTile` will return the `ModItem` when mined as well. This process is automated, but can be customized for special tiles if needed. Modders can use `ModTile.RegisterItemDrop` to manually register drops for specific styles. `ModTile.GetItemDrops` can be used for full control of the drops. `TileLoader.GetItemDropFromTypeAndStyle` can be used to query the item drop from a tile type and tile style. [ExampleTrap.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleTrap.cs) is an example of a tile that uses custom styles, so custom item drop code is used.
+
+### Basic tile placing item code
+Items that place tiles are usually very simple. The following is about all that is needed. Adding a [`Recipe`](https://github.com/tModLoader/tModLoader/wiki/Basic-Recipes) is a typical additional section of code added to a tile placing item.
+```cs
+public class MyTable : ModItem
+{
+	public override void SetDefaults() {
+		Item.DefaultToPlaceableTile(ModContent.TileType<MyMod.Tiles.Furniture.MyTable>(), 0);
+		Item.value = 150;
+	}
+}
+```
 
 # Making a Tile
 To add a tile to Terraria, we must first create a "class" that "inherits" from `ModTile`. To do so, make a .cs file in your mod's source directory (`My Games\Terraria\tModLoader\ModSources\MyModName`) and then open that file in your text editor. Paste the following into that file, replacing `NameHere` with the internal name of your tile and `ModNamespaceHere` with your mod's foldername/namespace. (A common mistake is to use apostrophes or spaces in internal names, don't do this, the computer won't understand.)
@@ -65,6 +77,8 @@ If you need help padding a sprite, you can use an external tool called [tSpriteP
 
 # SetStaticDefaults
 Now that we've gone through some preliminary info, lets focus on `SetStaticDefaults` and what to put in it. This section will explain most of the common items in `SetStaticDefaults`. The [documentation](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#documentation) further expands on these settings as well as many other more specialized settings not covered in this guide. The point of `SetStaticDefaults` is to define how the tile acts, such as is it solid, can things stand on it, and does lava kill it. Consulting similar tiles that you wish to emulate in ExampleMod is probably better than trying to do this from scratch. Many of the lines below set something to true, this means the default value is false. Don't bother including lines setting the value to the default, it just clutters your code.
+
+It is useful to reference [`ModTile` classes from ExampleMod](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod/Content/Tiles) to use as a guide when creating your own `ModTile`, especially when learning. Find the `ModTile` that is closest to what you need and copy the `SetStaticDefaults` code and then modify it if needed.
 
 For this guide, many gifs will refer to this tile sprite:    
 ![](https://i.imgur.com/b009P8f.png)
@@ -195,7 +209,11 @@ For this guide, many gifs will refer to this tile sprite:
 ![](https://i.imgur.com/b009P8f.png)    
 
 ## Multiple Styles
-You can take advantage of tile styles to simplify your code and avoid code repetition. Using this, you can have 1 `ModTile` file that places several styles. Each item that places this tile will have the same `Item.createTile` but will have different `Item.placeStyle` to differentiate which style to place. See [StyleHorizontal](#stylehorizontal), [StyleMultiplier](stylemultiplier) and [StyleWrapLimit](#stylewraplimit) below for more information.
+You can take advantage of tile styles to simplify your code and avoid code repetition. Using this, you can have 1 `ModTile` file that places several styles. Each item that places this tile will have the same `Item.createTile` but will have different `Item.placeStyle` to differentiate which style to place. The `Item.DefaultToPlaceableTile` method will set all the required properties for a tile placing item and will assign `Item.createTile` and `Item.placeStyle` as well.
+
+Tile style specific code can be added to various `ModTile` methods as well to customize the behavior of specific tile styles. [ExampleTorch.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleTorch.cs), for example, has different liquid placement properties, light color, and hover icon for the 2 styles of the tile.
+
+See [StyleHorizontal](#stylehorizontal), [StyleMultiplier](stylemultiplier) and [StyleWrapLimit](#stylewraplimit) below for more information on how tile styles are organized in the spritesheet.
 
 ![](https://i.imgur.com/O923oDq.png)    
 
@@ -296,6 +314,8 @@ Modifies the height of the tiles in tile coordinates:
 `TileObjectData.newTile.Height = 1;`    
 ![](http://i.imgur.com/ypcuohX.png)    
 
+Note that if you are modifying `Height`, you'll most likely need to modify `CoordinateHeights` in a later statement as well.
+
 ## Origin
 Modifies which part of the tile is centered on the mouse, in tile coordinates, from the top right corner:    
 `TileObjectData.newTile.Origin = new Point16(0, 0); // default`    
@@ -305,7 +325,7 @@ Note how the cursor is placing the tile using the area marked "3" which is 2 to 
 ![TileObjectData Origin 2 0](https://github.com/tModLoader/tModLoader/assets/4522492/301a6441-879b-4cba-a37b-a1f81dc8f1c2)    
 
 ## CoordinateHeights
-This int array defines how tall each row of individual tiles within the tile should be. This array must be exactly the same number of elements as the value of Height or errors will happen. Note that these values don't include the padding pixels.
+This int array defines how tall each row of individual tiles within the tile should be. This array must be exactly the same number of elements as the value of `Height` or errors will happen. Note that these values don't include the padding pixels.
 
 Basically, all values should be 16 in most cases. Use 18 on the bottom so that the texture can extend a little into the ground below. Here is a closeup of the texture, note how there is white there, this is to illustrate why we use 18 on a bottom tile sometimes.    
 ![](http://i.imgur.com/XMHqvfy.png)     
@@ -342,6 +362,7 @@ This is the padding between tiles in the tile spritesheet. Adds a padding of 2 p
 ## AnchorBottom/AnchorLeft/AnchorRight/AnchorTop
 Anchors define required neighboring tiles for the placement of the tile to be valid. The most common anchor is `AnchorBottom` anchored to solid tiles for the full width of the tile, but more complex anchors can be made, such as an anchor only covering half of the side of the tile or anchoring to the left or right. Usually you get appropriate anchors for free when you use `CopyFrom`, but be aware that you'll need to fix anchors if you change the width or height of the `TileObjectData` if that width or height is used in an Anchor:     
 ```cs
+TileObjectData.newTile.Width = 3; // This must be above the code assigning AnchorBottom
 TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile, TileObjectData.newTile.Width, 0);
 ```
 
@@ -386,13 +407,17 @@ It may be more convenient to place them horizontally. To do this:
 ![](https://i.imgur.com/MzfnM3l.png)    
  
 ## StyleWrapLimit
-If you are making a lot of styles, you should consider using `StyleWrapLimit` to keep your spritesheet files neatly laid out. This can make it easier to work with rather than a really long or tall image. `StyleWrapLimit` makes the image wrap around to the next row/column (depending on `StyleHorizontal`) to continue placing styles. In the Banner tile sprite (Tiles_91.xnb), `TileObjectData.newTile.StyleWrapLimit = 111;` means that styles 0 to 110 are on the first line, styles 111 to 221 are on the next, and so on.    
+If you are making a lot of styles, you should consider using `StyleWrapLimit` to keep your spritesheet files neatly laid out. This can make it easier to work with than a really long or tall image. `StyleWrapLimit` makes the image wrap around to the next row/column (depending on `StyleHorizontal`) to continue placing styles. In the Banner tile sprite (Tiles_91.xnb), `TileObjectData.newTile.StyleWrapLimit = 111;` means that styles 0 to 110 are on the first line, styles 111 to 221 are on the next, and so on. If you don't have additional lines of styles, you do not need to set this to anything. Note that this value is counted in placement styles, which is not necessarily tile styles if alternates or random styles are being used.    
 ![](https://i.imgur.com/pdI4S2N.png)    
 
 ## StyleMultiplier
 Used to give room for alternate placements and random styles in the spritesheet. This room is added along the style layout direction, meaning horizontally if `StyleHorizontal` is true. This should be set to the product of the alternate placement styles and `RandomStyleRange` to ensure that each alternate placement and random style placement are all considered the same tile style.    
 
 ![image](https://github.com/tModLoader/tModLoader/assets/4522492/85fe2692-6171-4bca-b217-14b99ebb1b96)    
+
+Some tiles use `StyleMultiplier` and `StyleWrapLimit` together to place each style on its own line with only its alternate placements. For example, torches set both `StyleMultiplier` and `StyleWrapLimit` to 6 while setting `StyleHorizontal` to true. The end result is each tile style is on a new row rather than on the same row as placement styles from other tile styles:
+
+![image](https://github.com/tModLoader/tModLoader/assets/4522492/3b925c97-3fd5-4c8c-887a-3c80a7b3223a)
 
 ## StyleLineSkip
 Similar to `StyleMultiplier`, but adds room between lines of styles instead of in-line with styles. If `StyleHorizontal` is true, this means that additional rows will be added between rows of styles after the `StyleWrapLimit` is reached. This extra space can be used for tile states, such as "on" or "off" states and growth states. It can also be used for tile animation. This should be set even if `StyleWrapLimit` is not used to correctly calculate tile drops.
@@ -478,6 +503,32 @@ TileObjectData.newSubTile.LavaPlacement = LiquidPlacement.Allowed;
 TileObjectData.addSubTile(1);
 
 // Other TileObjectData.newSubTile and TileObjectData.addTile(Type); code below
+```
+
+# Retrieving tile style from `Tile`
+We can retrieve the tile style of a placed `Tile` using the `TileObjectData.GetTileStyle(Tile)` method. This is mostly used to facilitate tile style specific behaviors in various `ModTile` methods. For example, in `ExampleTorch.cs` the `TileObjectData.GetTileStyle` method is used in `ModifyLight` to customize the light emitted by the `ExampleTorch` and `ExampleWaterTorch` styles:
+
+```cs
+// In ModifyLight
+int style = TileObjectData.GetTileStyle(Main.tile[i, j]);
+if (style == 0) {
+	r = 0.9f;
+	g = 0.9f;
+	b = 0.9f;
+}
+else if (style == 1) {
+	r = 0.5f;
+	g = 1.5f;
+	b = 0.5f;
+}
+```
+
+We also use it to set an appropriate cursor icon when the tile is hovered over. This code uses the `TileLoader.GetItemDropFromTypeAndStyle` method to retrieve the item type of the corresponding tile type and style:
+
+```cs
+// In MouseOver
+int style = TileObjectData.GetTileStyle(Main.tile[i, j]);
+player.cursorItemIconID = TileLoader.GetItemDropFromTypeAndStyle(Type, style);
 ```
 
 # Animation
