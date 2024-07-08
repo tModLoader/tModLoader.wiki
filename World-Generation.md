@@ -319,7 +319,7 @@ When checking conditions like this, it is important to think about whether you w
 `Main.spawnTileX` and `Main.spawnTileY` indicate the default spawn location. Typically `Main.spawnTileX` is somewhere within 5 tiles of `Main.maxTilesX / 2`, but mods can change this. The spawn location is assigned in the "Spawn Point" pass.
 
 ### Dungeon
-`Main.dungeonX` and `Main.dungeonY` point to a tile on the entrance to the dungeon. TODO: `dungeonSide` instructions, info on when dungeonXY are set.    
+`Main.dungeonX` and `Main.dungeonY` point to a tile on the entrance to the dungeon, these coordinates are generated during the `Dungeon` pass. `GenVars.dungeonSide` is also determined in the same pass, it will be `-1` if the Dungeon is on the left half of the world, and will be `1` when the Dungeon is on the right half.
 ![](https://i.imgur.com/BPxa6A0.png)    
 
 ### Temple
