@@ -327,7 +327,7 @@ Navigate to the [tModLoader install folder](https://github.com/tModLoader/tModLo
 
 </details>
 
-# Unable to load shared library libSDL2-2.0.0.dylib or one of its dependencies on Mac
+## Unable to load shared library libSDL2-2.0.0.dylib or one of its dependencies on Mac
 This has been reported to be an issue when manually downloading the tModLoader zip to install for a GOG user. When downloading files on Safari, the file is tagged by the OS as being from the internet. Users can use the `xattr -d com.apple.quarantine` command in a command prompt to clear the flag on the files mentioned. If you have more information about this particular fix, please update this section.
 
 # Audio Issues
