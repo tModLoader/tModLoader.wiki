@@ -12,33 +12,54 @@ The easiest form of cross-mod content is utilizing items or tiles in recipes, sh
 ```cs
 ModLoader.TryGetMod("ExampleMod", out Mod exampleMod);
 ```
-The exampleMod object is now either Null or a valid reference to the Mod class of ExampleMod. There are two ways to determine whether a mod is loaded when using `ModLoader.TryGetMod`, you can either use the boolean value returned by the method or check if the `Mod` instance is null. In this example, it's easier to check if the method returned `true`. We will add an item to our Town NPC's shop.
+The `exampleMod` object is now either `null` or a valid reference to the `Mod` class of `ExampleMod`. There are two ways to determine whether a mod is loaded when using `ModLoader.TryGetMod`, you can either use the boolean value returned by the method or check if the `Mod` instance is null. In this example, it's easier to check if the method returned `true`. We will add an item to our Town NPC's shop.
 ```cs
-public override void SetupShop(Chest shop, ref int nextSlot)
+public override void AddShops() 
 {
-    // other code
-    if (ModLoader.TryGetMod("ExampleMod", out Mod exampleMod) && exampleMod.TryFind("ExampleWings", out ModItem exampleWings))
-    {
-        shop.item[nextSlot].SetDefaults(exampleWings.Type);
-        nextSlot++;
-        // Add more items to the shop from Example Mod
-    }
-    // other code
+	// other code assigning npcShop
+
+	// Find mod and then find item in that mod
+	if (ModLoader.TryGetMod("ExampleMod", out Mod exampleMod)) {
+		if (exampleMod.TryFind("ExampleWings", out ModItem exampleWings)) {
+			npcShop.Add(exampleWings.Type);
+		}
+		// Add more items to the shop from Example Mod
+	}
+
+	// Alternate approach: Find item from mod directly
+	if(ModContent.TryFind("ExampleMod", "ExampleTorch", out ModItem exampleTorch)) {
+		npcShop.Add(exampleTorch.Type);
+	}
+	
+	// other code and npcShop.Register();
+}
 ```
-As you can see, we can use the exampleMod object and invoke the ItemType method to get the correct type for that item. Note that "ExampleWings" corresponds to the internal name of an item, so it may be necessary to ask the other modder so you can get the correct internal name of the items you wish to use. See [Determining Internal Names](#determining-internal-names) below for more approaches. Also be aware that if the mod you are referencing changes the internal name, your mod will break until you fix it. It is recommended that mods expecting cross-mod content refrain from changing fields, methods, and namespaces other mod expect to remain consistent.
+As you can see, we can use the `exampleMod` object and invoke the `TryFind` method to get the `ModItem` for the item. We then use `ModItem.Type` to retrieve the item type for that item. The 2nd example shows using `ModContent.TryFind` to get the `ModItem` in one step instead. Note that `"ExampleWings"` corresponds to the internal name of an item, so it may be necessary to ask the other modder so you can get the correct internal name of the items you wish to use. See [Determining Internal Names](#determining-internal-names) below for more approaches. Also be aware that if the mod you are referencing changes the internal name, your mod will break until you fix it. It is recommended that mods expecting cross-mod content refrain from changing fields, methods, and namespaces other mod expect to remain consistent.
 
 Similar code can be used for NPC loot and recipes.
 
 ## Recipe Example
 See [here](https://github.com/tModLoader/tModLoader/wiki/Intermediate-Recipes#cross-mod-recipes) for a recipe example.
 
+## NPC Loot Example
+```cs
+public override void ModifyNPCLoot(NPCLoot npcLoot) {
+	if (ModContent.TryFind("ExampleMod", "ExampleSoul", out ModItem exampleSoul)) {
+		npcLoot.Add(ItemDropRule.Common(exampleSoul.Type, 5));
+	}
+}
+```
+
 ## Determining Internal Names
-If you use the Helpful Hotkeys mod and enable the Show Developer Info setting, then use the Query Mod Origin hotkey while hovering over a modded entity in-game, you can determine the internal name of that entity. Another approach is setting a breakpoint after the `ModLoader.GetMod` method call and inspecting the resulting Mod object. For example, you could inspect the `items` dictionary to find the `Name` property of the `ModItem` you are interested.
-Another mod you can use is "Which Mod Is This From": Enable everything in its config and it tells you the internal name of that entity on hovering.
+If you use the [Helpful Hotkeys](https://steamcommunity.com/sharedfiles/filedetails/?id=2645058109) mod and enable the `Show Developer Info` setting, then use the `Query Mod Origin` hotkey while hovering over a modded entity in-game, you can determine the internal name of that entity. Another approach is setting a breakpoint after the `ModLoader.GetMod` method call and inspecting the resulting `Mod` object. For example, you could inspect the `items` dictionary to find the `Name` property of the `ModItem` you are interested.
+
+Another mod you can use is ["Which Mod Is This From"](https://steamcommunity.com/sharedfiles/filedetails/?id=2563851005): Enable everything in its config and it tells you the internal name of entities when hovered over.
 
 # Call, aka Mod.Call (Intermediate)
 
-Call is a method that requires cooperation from both the Called mod and the Calling mod. The Called mod will publish details on the variety of messages they accept and Calling mods wishing to inter-operate with those mods conform to the message format to send messages to the Called mod. To teach this concept, we will inter-operate with a popular mod utilizing Call: Census - Town NPC Checklist (This mod lets us add our mod's town NPCs to an extended housing panel which lists their conditions. Very useful for players to know when a Town NPC can move in). First, we will find a place to get the Calls in the first place. The mod has a [wiki](https://github.com/JavidPack/Census/wiki/Support-using-Mod-Call) where the calls are explained. Reading this page, we find 1 message that we can send to Census. The page also instructs us to do Call in PostSetupContent, but this could be different for other mods. We now use the same technique as we did earlier and call ModLoader.TryGetMod to check if the mod is loaded. We must also make sure to follow the message format perfectly or risk errors. Let's now do the code as if we wanted to add Census support for ExampleMod:
+Call is a method that requires cooperation from both the Called mod and the Calling mod. The Called mod will publish details on the variety of messages they accept and Calling mods wishing to inter-operate with those mods conform to the message format to send messages to the Called mod. 
+
+To teach this concept, we will inter-operate with a popular mod utilizing Call: [Census - Town NPC Checklist](https://steamcommunity.com/sharedfiles/filedetails/?id=2687866031) (This mod lets us add our mod's town NPCs to an extended housing panel which lists their conditions. Very useful for players to know when a Town NPC can move in). First, we will find a place to get the Calls in the first place. The mod has a [wiki](https://github.com/JavidPack/Census/wiki/Support-using-Mod-Call) where the calls are explained. Reading this page, we find 1 message that we can send to Census. The page also instructs us to do `Call` in `PostSetupContent`, but this could be different for other mods. We now use the same technique as we did earlier and call `ModLoader.TryGetMod` to check if the mod is loaded. We must also make sure to follow the message format perfectly or risk errors. Let's now do the code as if we wanted to add Census support for ExampleMod:
 ```cs
 public override void PostSetupContent()
 {
@@ -50,11 +71,11 @@ public override void PostSetupContent()
 ```
 Now, if we build our mod, we will see that our town NPC is added to the housing panel even if it hasn't moved in yet. 
 
-Mod.Call is very useful, and is a very easy way for mods to communicate with each other. For info on how to implement receiving Mod.Call so other mods can interact with your mod, see the source code for Census or other open source mods. A fully commented showcase of calling other mods' Mod.Calls (including the most popular mod utilizing Call: Boss Checklist) and how to organize them can be found [in ExampleMod (ModIntegrationsSystem)](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Common/Systems/ModIntegrationsSystem.cs).
+`Mod.Call` is very useful, and is a very easy way for mods to communicate with each other. For info on how to implement receiving `Mod.Call` so other mods can interact with your mod, see the source code for Census or other open source mods. A fully commented showcase of calling other mods' Mod.Calls (including the most popular mod utilizing Call: Boss Checklist) and how to organize them can be found [in ExampleMod (ModIntegrationsSystem)](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Common/Systems/ModIntegrationsSystem.cs).
 
 # Strong References, aka modReferences (Expert)
 
-Strong references are easy, but prevent your mod from being loaded if the referenced mod isn't loaded. Strong References represent a hierarchy of mods where it would make no sense for the referencing mod to be enabled without the referenced mod. To begin, let's imagine we want to reference ExampleMod. First, add a line of "modReferences = ExampleMod" to your build.txt. Second, make sure ExampleMod is downloaded and enabled. Third, we can code as normal, doing whatever you want. As an example, let's make a hotkey that sets Abomination and Purity spirit to defeated. First, we should add a using statement: `using ExampleMod;`. Next, in our ModPlayer.ProcessTriggers, where hotkeys should be processed, we can do this:
+Strong references are easy, but prevent your mod from being loaded if the referenced mod isn't loaded. Strong References represent a hierarchy of mods where it would make no sense for the referencing mod to be enabled without the referenced mod. To begin, let's imagine we want to reference ExampleMod. First, add a line of "modReferences = ExampleMod" to your `build.txt`. You may want to specify a [minimum version](#strong-and-weak-references) as well. Second, make sure ExampleMod is downloaded and enabled. Third, we can code as normal, doing whatever you want. As an example, let's make a hotkey that sets Abomination and Purity spirit to defeated. First, we should add a using statement: `using ExampleMod;`. Next, in our `ModPlayer.ProcessTriggers`, where hotkeys should be processed, we can do this:
 ```cs
 public override void ProcessTriggers(TriggersSet triggersSet)
 {
@@ -64,7 +85,7 @@ public override void ProcessTriggers(TriggersSet triggersSet)
          ExampleMod.ExampleWorld.downedPuritySpirit = true;
     // ...
 ```
-This example is extremely simple, but all manner of things can be done with a mod reference. Calling methods, accessing public variables, using the generic versions of ItemType and NPCType, and so on.
+This example is extremely simple, but all manner of things can be done with a mod reference. Calling methods, accessing public variables, using the generic versions of `ModContent.ItemType` and `ModContent.NPCType`, and so on.
 
 ## Visual Studio Steps
 
@@ -72,61 +93,61 @@ To properly code in Visual Studio, VS needs a reference to the `.dll` file conta
 
 # Weak References, aka weakReferences (Expert)
 
-Weak References have the same capabilities as Strong references, but they don't have the restriction that the referenced mod must be enabled to work. They do, however, necessitate much more careful programming. The process is largely the same, but instead of a "modReferences = ExampleMod" line in build.txt there is a "weakReferences = ExampleMod@0.10" line. The 0.10 thing there is the minimum version that you expect your code to work. For example, in 0.10, a new field might have been added. If you reference this in your mod, but the loaded version is 0.9, the game will crash. This version portion of the weakReference prevents your mod from loading with older versions of the mod. 
+Weak References have the same capabilities as Strong references, but they don't have the restriction that the referenced mod must be enabled to work. They do, however, necessitate much more careful programming. The process is largely the same, but instead of a "modReferences = ExampleMod" line in `build.txt` there is a "weakReferences = ExampleMod" line. You may want to specify a [minimum version](#strong-and-weak-references) as well.
 
-Weak References necessitate careful programming. For example, if you have the code "ExampleMod.ExampleWorld.downedAbomination = true;" in a method that is called, but ExampleMod isn't loaded, the game will crash. With Weak References, you have to make sure that variables and classes that might not be loaded are never seen by the virtual machine as it runs the c# code. Some examples:
+Weak References necessitate careful programming. For example, if you have the code `ExampleMod.ExampleWorld.downedAbomination = true;` in a method that is called, but ExampleMod isn't loaded, the game will crash. With Weak References, you have to make sure that variables and classes that might not be loaded are never seen by the virtual machine as it runs the c# code. Some examples:
 ```cs
-shop.item[nextSlot].SetDefaults(ModContent.ItemType<ExampleItem>());
-nextSlot++;
+npcShop.Add<ExampleWings>();
 
 // now for a cross-content item
-if (BossChecklist.instance.thoriumLoaded)
-{
-    if (ThoriumMod.ThoriumWorld.downedScout)
-    {
-        shop.item[nextSlot].SetDefaults(ItemID.Gel);
-        nextSlot++;
-    }
+if (ModLoader.HasMod("ThoriumMod")) {
+	if (ThoriumMod.ThoriumWorld.downedScout) {
+		npcShop.Add(ItemID.Gel);
+	}
 }
 ```
-In this example, the game will crash. You might think that the check for thoriumLoaded being true would prevent the game from crashing, but what happens is the .Net runtime will try to understand all the code mentioned in this method as it is invoked, and since it can't make sense of ThoriumMod.ThoriumWorld.downedScout, it will crash.
+In this example, the game will crash. You might think that the check for `thoriumLoaded` being `true` would prevent the game from crashing, but what happens is the .Net runtime will try to understand all the code mentioned in this method as it is invoked, and since it can't make sense of `ThoriumMod.ThoriumWorld.downedScout`, it will crash.
 
-Here is a solution that does work, moving the potentially unresolvable code to a property, effectively preventing the runtime from ever having to know about ThoriumMod.ThoriumWorld.downedScout unless that mod is actually loaded:
+Here is a solution that does work, moving the potentially unresolvable code to a property, effectively preventing the runtime from ever having to know about `ThoriumMod.ThoriumWorld.downedScout` unless that mod is actually loaded:
 ```cs
-if (BossChecklist.instance.thoriumLoaded)
+if (ModLoader.HasMod("ThoriumMod"))
 {
     if (ThoriumModDownedScout)
     {
-        shop.item[nextSlot].SetDefaults(ItemID.Gel);
-        nextSlot++;
+        npcShop.Add(ItemID.Gel);
     }
 }
 
-public bool ThoriumModDownedScout
-{
-    get { return ThoriumMod.ThoriumWorld.downedScout; }
-}
+[JITWhenModsEnabled("ThoriumMod")]
+public bool ThoriumModDownedScout => ThoriumMod.ThoriumWorld.downedScout;
 ```
-Of course, this relies on thoriumLoaded being correctly set. In Mod.Load, I suggest setting that static bool like this:
-```cs
-thoriumLoaded = ModLoader.HasMod("ThoriumMod");
-```
-Weak References are hard, but a neat to do. Many things, however, are much better off handled with Mod.Call. I hope this guide will help you choose the best approach to cross-mod content.
+
+The `JITWhenModsEnabled` attribute is required and is explained in the [JIT Considerations section](#jit-considerations) below.
+
+Weak References are hard, but a neat thing to do. Many things, however, are much better off handled with `Mod.Call`. I hope this guide will help you choose the best approach to cross-mod content.
+
+## Inheritance
+When inheriting from a class in a referenced mod, the class must be annotated with the [`ExtendsFromMod` attribute](#extendsfrommod) to prevent a crash if the reference mod is not loaded.
 
 ## Visual Studio Steps
 
 Weak References also require the `.dll` file to work properly in Visual Studio. Read the [Visual Studio Steps](#visual-studio-steps) instructions in the Strong References section above.
 
 ## Testing
-You may mistakenly think that your weak reference is working because you disabled the weakly referenced mod and your mod still loads. This is a false positive. To properly test weak references, you must disable the referenced mod and then close and re-open tModLoader.
-
-If you're having issues with using reflection to iterate types in your assembly elsewhere, make sure you're using tModLoader's AssemblyManager.GetLoadableTypes instead of directly using someAssembly.GetTypes. This stops your code from trying to load potentially unloaded types.
+You may mistakenly think that your weak reference is working because you disabled the weakly referenced mod and your mod still loads. This is a false positive. To properly test weak references, you **must** disable the referenced mod and then close and re-open tModLoader.
 
 ## Recommendations
-The best practice is to put all code that directly uses a weakReference (potentially optional one), in a separate class. This can make sure the JIT (Just-In-Time) compiler never has to resolve such references when they aren't available, preventing a crash.
+The best practice is to put all code that directly uses a weakReference (potentially optional one), in a separate class. You can annotate the class with `[JITWhenModsEnabled("ReferencedModName")]` so the whole class is excluded from the JIT process. This can simplify logic and ensure that the JIT (Just-In-Time) compiler never has to resolve unresolvable references when they aren't available, preventing a crash. [ItemChecklist's MagicStorageIntegration.cs](https://github.com/JavidPack/ItemChecklist/blob/1.4/MagicStorageIntegration.cs) shows this approach. Also note how the methods of this class are only called if MagicStorage is loaded. Another approach for self-contained logic is a `ModSystem` class using `ExtendsFromMod` to prevent the `ModSystem` from autoloading if the referenced mod doesn't exist. Using `JITWhenModsEnabled` and overriding `IsLoadingEnabled` and checking `ModLoader.HasMod` is also an option.
 
-## 1.4 Specific Instructions
-On 1.4 tModLoader, you'll additionally need to annotate these methods/properties/classes to allow your mod to load. See [JIT Exception weak references](https://github.com/tModLoader/tModLoader/wiki/JIT-Exception#weak-references) for more info.
+# No References, aka reflection (Expert)
+
+Using [reflection](https://github.com/tModLoader/tModLoader/wiki/Reflection) to do cross mod is not ideal. For one, reflection relies on strings for accessing classes and fields of the target mod. As the target mod updates and changes, your mod will fail as well unless you program defensively. This option is not cooperative and can be inefficient. It is a poor choice, but is useful when avoiding dependencies and is necessary when accessing private members of other mods. It is much better if you work together with the author(s) of the other mod(s), so they can open up their mod for modifications you want to make with your mod. Using Github together is your best bet!
+
+# JIT Considerations
+tModLoader inspects all classes and methods of each mod as it loads. This will cause issues for mods weakly referencing members of other mods. To avoid this issue, modders need to annotate members with special `Attributes`.
+
+### JITWhenModsEnabled
+`[JITWhenModsEnabled(...)]` excludes a class/method/property from the load time JIT inspection, preventing a load crash. The [JIT Exception weak references](https://github.com/tModLoader/tModLoader/wiki/JIT-Exception#weak-references) page has more info about this topic.
 
 ### ExtendsFromMod
 If you are inheriting from a base class in the mod you are weakly referencing, you can use the `[ExtendsFromMod(...)]` attribute to specify that the mod should not be autoloaded or considered at all when mods inspect other mods. Here is an example:    
@@ -139,8 +160,22 @@ public class ExampleItemSubclass : ExampleItem
 ```
 If your `ModX` class depends on another mod being loaded, but not necessarily inheriting from classes in that mod, you can still use `ExtendsFromMod` to prevent it from being loaded.
 
-TODO: mention the difference between ExtendsFromMod and JITWhenModsEnabled - https://discord.com/channels/103110554649894912/711551818194485259/1255822981242818590
+If you're having issues with using reflection to iterate types in your assembly elsewhere, make sure you're using tModLoader's `AssemblyManager.GetLoadableTypes` instead of directly using `someAssembly.GetTypes`. This stops your code from trying to load potentially unloaded types.
 
-# No References, aka reflection (Expert)
+# Minimum Reference Version
+It is useful to limit referenced mods to a minimum version. For example, if the content of the referenced mod that you wish to interact with was added in v2.0, we would only want to attempt to access that content if the user is loading v2.0 or higher of that mod. Attempting to access content or classes that do not exist in the referenced mod will lead to loading errors or bugs.
 
-Using reflection to do cross mod is not ideal. For one, reflection relies on strings for accessing classes and fields of the target mod. As the target mod updates and changes, your mod will fail as well. This option is not cooperative and can be inefficient. This approach will not be explained here as it is a poor choice. It is much better if you work together with the author(s) of the other mod(s), so they can open up their mod for modifications you want to make with your mod. Using Github together is your best bet!
+## Strong and Weak References
+For strong and weak references, we can add the minimum version to the `modReferences` or `weakReferences` line in `build.txt`. We simply add `@` and then the version number to the mod name. For example "weakReferences = ExampleMod@2.0" would specify that ExampleMod must be v2.0 or higher. This version qualifier prevents your mod from loading with older versions of the referenced mod. Make sure to update this value whenever your mod references a feature added in a newer version of the mod.
+
+## Mod.Version
+We can check the version of a referenced mod in code for more dynamic behavior. This is particularly useful for manually implementing a minimum version check for mods not using the strong or weak dependency approaches. `Mod.Call` are sometimes updated in mod updates as well, so checking a referenced mod's version ensures that you do not attempt to use an unsupported `Mod.Call` if the user is loading an older version of that mod.
+
+```cs
+if (ModLoader.TryGetMod("ExampleMod", out Mod exampleMod)) {
+	if (exampleMod.Version >= new Version(2, 0)) {
+		// ExampleMod 2.0 specific logic here.
+	}
+}
+```
+ 
