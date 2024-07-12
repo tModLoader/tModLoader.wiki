@@ -240,7 +240,27 @@ namespace ExampleMod.Common
 ```
 
 # Ordering Recipes
-// TODO
+Recipes can be placed before or after specific recipes to group them with similar recipes. To do this, use the `SortBeforeFirstRecipesOf`, `SortBefore`, `SortAfterFirstRecipesOf`, or `SortAfter` method. By default recipes will be placed at the end of the recipe listing.
+
+`SortBeforeFirstRecipesOf` and `SortAfterFirstRecipesOf` take an `ItemID` and are simple to use:
+```cs
+CreateRecipe()
+	.AddIngredient(ItemID.Terrarium)
+	.AddIngredient(ModContent.ItemType<NPCs.ExampleCritterItem>())
+	.SortAfterFirstRecipesOf(ItemID.FrogCage) // places the recipe right after vanilla frog cage recipe.
+	.Register();
+```
+
+`SortBefore` and `SortAfter` take a specific `Recipe`, which allows more complex logic. One potential use is to place a recipe between 2 recipes with the same result.
+```cs
+CreateRecipe()
+	.AddIngredient<ExampleItem>()
+	.AddTile<Tiles.Furniture.ExampleWorkbench>()
+	.SortBefore(Main.recipe.First(recipe => recipe.createItem.wingSlot != -1)) // Places this recipe before any wing so every wing stays together in the crafting menu.
+	.Register();
+```    
+![image](https://github.com/user-attachments/assets/8a9223ae-8863-41ca-ae0f-604ec0ddbb1d)    
+![image](https://github.com/user-attachments/assets/e52a6050-735d-4013-847b-0e9504575590)    
 
 # Editing Recipes
 We can edit vanilla recipes or recipes from other mods from within a `ModSystem.PostAddRecipes` method. Basically, we iterate over the recipes to find the recipe we want to tweak, then modify ingredients, tiles, or even disable the recipe entirely.
