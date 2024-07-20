@@ -40,7 +40,7 @@ https://github.com/tModLoader/tModLoader/assets/4522492/650c43d3-1bac-49e9-aa5e-
 </blockquote></details>
 
 ## Verify Game Integrity Terraria
-tModLoader loads files from the Terraria install folder. Do the same steps above but for Terraria. If you joined the `v1.0.6.1 - Undeluxe Edition` Terraria beta branch make sure to first switch back to the `None` beta branch.  
+tModLoader loads files from the Terraria install folder. Do the same steps above but for Terraria. If you joined the `v1.0.6.1 - Undeluxe Edition` or `v1.1.2 - First Final Update` Terraria beta branch make sure to first switch back to the `None` beta branch.  
 
 ## Fresh Install
 A fresh install solves many issues preventing the game from launching. After doing a fresh install, **do not** place any other files in the install directory. First, open up the [install location](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install).     
@@ -50,7 +50,7 @@ Make sure you opened the install folder, not the saves folder. The saves folder 
 * GOG install: Install as normal, to the same folder as before.
 
 ### Fresh Install Terraria
-tModLoader loads files from the Terraria install folder. Do the same steps above but for Terraria. If you joined the `v1.0.6.1 - Undeluxe Edition` Terraria beta branch make sure to first switch back to the `None` beta branch.
+tModLoader loads files from the Terraria install folder. Do the same steps above but for Terraria. If you joined the `v1.0.6.1 - Undeluxe Edition` or `v1.1.2 - First Final Update` Terraria beta branch make sure to first switch back to the `None` beta branch.
 
 ## Disable All Mods
 If you are experiencing an issue, it is useful to confirm whether the issue is caused by a Mod or by tModLoader. Usually the cause of issues can be determined by reading the error messages in-game or by [Reading client.log](#reading-clientlog), but if not, disabling all mods and confirming that the issue still happens or doesn't happen is useful. 
