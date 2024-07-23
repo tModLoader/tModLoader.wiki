@@ -90,7 +90,7 @@ This hook runs every frame and is used to automatically kill the tile entity if 
 ```cs
 public override bool IsTileValidForEntity(int x, int y)
 {
-    Tile tile = Main.tile[i, j];
+    Tile tile = Main.tile[x, y];
     //The MyTile class is shown later
     return tile.HasTile && tile.TileType == ModContent.TileType<MyTile>();
 }
