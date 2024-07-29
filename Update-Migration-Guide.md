@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2024.06](#v202406)
 - [v2024.05](#v202405)
 - [v2024.04](#v202404)
 - [v2024.03](#v202403)
@@ -39,6 +40,76 @@ To run tModPorter, visit the `Workshop->Develop Mods` menu in game and click on 
 
 ### tModPorter Notes
 Some tModPorter fixes will add comments to your mods source code for changes that might require additional work from the modder. Open Visual Studio and begin working on updating parts of the code that tModPorter either couldn't port or left a comment with instructions. To find all comments, first go to `Tools -> Options -> Environment -> Task List` and add `tModPorter` as a custom token. Then close it and open `View -> Task List`, which will list all comments. You can also use the search bar to filter specific comments. 
+
+<!-- Templates:
+Short:
+### `PR Title`
+**Pull Request:** <commit or PR link>    
+**Short Summary:** 
+**Porting Notes:** 
+
+Long:
+### `PR Title`
+**Pull Request:** <commit or PR link>
+
+**Short Summary**
+> - Line 1
+> - Line 2
+
+**Porting Notes**
+> - Line 1
+> - Line 2
+-->
+
+# v2024.06
+### `Example Rockets and explosive projectile fixes and features`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/3501>
+
+**Short Summary**
+> - `ProjectileID.Sets.Explosive[]` to match the behavior of vanilla explosives without having to use `aiStyle 16`
+> - New `Projectile.HurtPlayer(Rectangle hitbox)` method which will damage the local player if they intersect the hitbox.
+> - New `PrepareBombToBlow` hook to implement explosives correctly.
+> - A full set of rocket projectiles as well as rocket launcher and rocket ammo items, showing how they all connect to each other.
+
+**Porting Notes**
+> - If you were using `Projectile.aiStyle = ProjAIStyleID.Explosive` (16) to match the vanilla behavior of explosives, you can now use `ProjectileID.Sets.Explosive[]`. Also override `PrepareBombToBlow` and add the explosion resizing logic there.
+> - Rocket ammo should have `ProjectileID.Sets.SpecificLauncherAmmoProjectileMatches` defined for all applicable vanilla launchers.
+> - Rocket launchers should set `AmmoID.Sets.SpecificLauncherAmmoProjectileFallback` to the closest vanilla launcher to inherit ammo-specific projectiles from.
+> - If you were using `PickAmmo()` or similar to fix your rocket ammo shooting the wrong projectile for the Snowman Cannon and Celebration Mk2, double check that because it is probably not necessary anymore.
+
+### `Modify Petting, Chat Bubble, Party Hat, and Emote Bubble positions`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4222>
+
+**Short Summary**
+> - `NPCID.Sets.PlayerDistanceWhilePetting[]` to change the distance away the player stands while petting Town Pets/Slimes.
+> - `NPCID.Sets.IsPetSmallForPetting[]` to change whether the player's arm will be angled up or down while petting Town Pets/Slimes.
+> - `(Mod|Global)NPC.ChatBubblePosition(ref Vector2 position, ref SpriteEffects spriteEffects)` to change the chat bubble that appears while hovering over a Town NPC.
+> - `(Mod|Global)NPC.EmoteBubblePosition(ref Vector2 position, ref SpriteEffects spriteEffects)` to change the emote bubble on NPCs.
+> - `(Mod|Global)NPC.PartyHatPosition(ref Vector2 position, ref SpriteEffects spriteEffects)` to have more control over the party hat on Town NPCs.
+> - New `NPCID.Sets.NPCFramingGroup[Type] = 8` which has no predefined offsets for the party hat.
+
+### `ExampleFlask and EmitEnchantmentVisualsAt hook`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/commit/5108256b0839172203b1534035755e9064a7780e>
+
+**Short Summary**
+> - `(ModPlayer|ModProjectile|GlobalProjectile)EmitEnchantmentVisualsAt` hooks added. These facilitate weapon enchantment visuals.
+> - `MeleeEffects` has been used for this, but only covers items and does not cover projectiles. With both hooks it is now possible to fully support weapon enchantment visuals.
+> - `ExampleFlask` and `ExampleWeaponImbue` showcase a full implementation of a flask potion and corresponding weapon imbue, the most common type of weapon enchantment. 
+
+**Porting Notes**
+> - Mods with weapon enchantments (such as flasks, frost armor, or magma stone-type effects) should implement the `EmitEnchantmentVisualsAt` hook. The code will be quite similar to the `MeleeEffects` code you are already using, see `ExampleWeaponEnchantmentPlayer.cs` for an example.
+> - Use `Player.MeleeEnchantActive` instead of setting `Player.meleeEnchant` to a high value, if you want.
+> - Consider testing projectiles in your mod while weapon enchantments are active, set `Projectile.noEnchantments = true` for special projectiles that shouldn't be affected by weapon enchantment effects (buffs) or visuals (dust).
+> - If weapon enchantment visuals on melee projectiles seem to be incorrectly positioned, such as would likely happen on "energy swords" such as Excalibur, consider using `Projectile.noEnchantmentVisuals = true` and `Projectile.EmitEnchantmentVisualsAt` as shown in `ExampleSwingingEnergySwordProjectile` to manually position the enchantment visuals.
+
+### `Add UseItem back to QuickHeal and QuickMana, missing since 1.3`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/commit/2f6c9a25a3ac178af30f8bd58e1c411b77ab006d>
+
+**Short Summary**
+> - `ItemLoader.UseItem` (`(Mod|Global)Item.UseItem`) calls added back to `Player.QuickHeal` and `Player.QuickMana`. This was missing since 1.3.
+
+**Porting Notes**
+> - Check that UseItem logic dealing with health/mana potions still works with quick heal and quick mana hotkeys.
 
 # v2024.05
 Nothing this month.
