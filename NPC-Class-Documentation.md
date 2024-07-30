@@ -1,5 +1,7 @@
 # NPC Class Documentation
-This page lists methods and fields pertaining to the NPC class. This page is useful for understanding what to use in `ModNPC.SetDefaults` and `ModNPC.AI`. This page only lists the most basic commonly used members. The [full documentation](https://docs.tmodloader.net/docs/stable/class_n_p_c.html) should be consulted for a full listing.
+This page lists methods and fields pertaining to the NPC class. This page is useful for understanding what to use in `ModNPC.SetDefaults` and `ModNPC.AI`.
+
+Only common fields and methods are listed. The [full documentation](https://docs.tmodloader.net/docs/stable/class_n_p_c.html) should be consulted for a full listing of methods and fields not listed here. You can also see the names and documentation for these methods and fields directly in your [IDE](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#documentation) once it is setup correctly.
 
 Index|
 -----|
