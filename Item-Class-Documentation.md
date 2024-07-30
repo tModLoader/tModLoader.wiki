@@ -1,5 +1,7 @@
 # Item Class Documentation
-This page lists methods and fields pertaining to the Item class. This page is useful for understanding what to use in ModItem.SetDefaults.
+This page lists common methods and fields pertaining to the `Item` class. This page is useful for understanding what to use in `ModItem.SetDefaults`. 
+
+Only common fields and methods are listed. The [full documentation](https://docs.tmodloader.net/docs/stable/class_item.html) should be consulted for a full listing of methods and fields not listed here. You can also see the names and documentation for these methods and fields directly in your [IDE](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#documentation) once it is setup correctly.
 
 Index|
 -----|
@@ -7,7 +9,7 @@ Index|
 [Methods](https://github.com/tModLoader/tModLoader/wiki/Item-Class-Documentation#methods)|
 
 # Fields and Properties
-You can assign these fields to give your ModItem various values. Typically you'll want to refer to this page when writing code for ModItem.SetDefaults. Be sure to visit [Vanilla Item Field Values](https://github.com/tModLoader/tModLoader/wiki/Vanilla-Item-Field-Values) to see what values vanilla items use for these fields. All fields listed are public unless otherwise noted.
+You can assign these fields to give your `ModItem` various values. Typically you'll want to refer to this page when writing code for `ModItem.SetDefaults`. Be sure to visit [Vanilla Item Field Values](https://github.com/tModLoader/tModLoader/wiki/Vanilla-Item-Field-Values) to see what values vanilla items use for these fields. All fields listed are public unless otherwise noted.
 
 | Field    | Type | Default Value | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 |----------|------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
