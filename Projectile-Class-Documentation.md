@@ -3,7 +3,7 @@ This Guide has been updated to 1.4. If you need to view the old 1.3 version of t
 ***
 
 # Projectile Class Documentation
-This page lists methods and fields pertaining to the Projectile class. This page is useful for understanding what to use in `ModProjectile.SetDefaults` and `ModProjectile.AI`. Only common fields and methods are listed. More documentation for methods and fields not listed here is built into tModLoader when using your [IDE](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#documentation) properly. Feel free to add to this list if you find an important field that is missing.
+This page lists methods and fields pertaining to the Projectile class. This page is useful for understanding what to use in `ModProjectile.SetDefaults` and `ModProjectile.AI`. Only common fields and methods are listed. More documentation for methods and fields not listed here is built into tModLoader when using your [IDE](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#documentation) properly and also [online](https://docs.tmodloader.net/docs/stable/class_projectile.html). Feel free to add to this list if you find an important field that is missing.
 
 Index|
 -----|
