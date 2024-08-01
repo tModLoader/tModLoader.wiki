@@ -44,7 +44,7 @@ Some sounds play automatically, while others can be manually played.
 
 The most common usage of sounds is to play them when certain events occur. For example, when an `Item` is used, the `Item.UseSound` is played automatically. By assigning a `SoundStyle` to these existing fields, the sound will play automatically when expected. 
 
-We can assign a `SoundStyle` to `Item.UseSound`, `NPC.HitSound`, `NPC.DeathSound`, `ModWall.HitSound`, and `ModTile.HitSound`. We will do these in the corresponding `SetDefaults` override. Below are some examples using existing `SoundStyle`s:
+We can assign a `SoundStyle` to `Item.UseSound`, `NPC.HitSound`, `NPC.DeathSound`, `ModWall.HitSound`, and `ModTile.HitSound`. We will do these in the corresponding `SetDefaults` override. Below are some examples using existing `SoundStyle`s as well as an example using a custom `SoundStyle`:
 
 ```cs
 // using Terraria.ID; needed at top of .cs file
@@ -60,6 +60,14 @@ public override void SetDefaults()
 	// other code
 	NPC.HitSound = SoundID.NPCHit24; // Giant Tortoise hit sound
 	NPC.DeathSound = SoundID.NPCDeath4; // Bat death sound
+}
+
+// using Terraria.Audio; additionally needed at top of .cs file for this example
+
+public override void SetDefaults()
+{
+	// other code
+	Item.UseSound = new SoundStyle($"ExampleMod/Assets/Sounds/Items/Guns/ExampleGun"); // Sound file from this mod
 }
 ```
 Other available existing sounds to use can be found through [Intellisense](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#autocomplete--intellisense), but be aware that most sounds have fairly generic names. You'll want to consult the [Finding Sounds](#Finding-Sounds) section below if you are trying to find a specific sound.    
