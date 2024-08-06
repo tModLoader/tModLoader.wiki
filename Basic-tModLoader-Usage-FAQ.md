@@ -177,6 +177,7 @@ In the [logs folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoa
 * If it says "Fatal error. System.AccessViolationException: Attempted to read or write protected memory. This is often an indication that other memory is corrupt.
    at System.Globalization.CompareInfo.IcuCompareString(System.ReadOnlySpan'1<Char>, System.ReadOnlySpan'1<Char>, System.Globalization.CompareOptions)", then open up `tModLoader.runtimeconfig.json` in the install folder and add `"System.Globalization.UseNls": true,` before the `DEFAULT_STACK_SIZE` line and save.
 * If it says "Assertion failed: 0 && "Effect output format not supported", file C:\Games\Terraria\tModLoader\FNA\lib\FAudio\src\FAudio.c" then disable the TerrariaAmbiance mod or adjust your selected output device output rate to be 48000 Hz or 44100 Hz.
+* If the file is completely empty, you may have to try many different suggestions on this page. The most recent report of this issue was fixed by reinstalling or fixing the `Microsoft Visual C++ 2015 Redistributable Update 3` install as mentioned in the [vcruntime140.dll section above](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-FAQ/_edit#systemdllnotfoundexception-unable-to-load-dll-vcruntime140dll-or-one-of-its-dependencies-the-specified-module-could-not-be-found-0x8007007e) and then restarting the computer.
 
 ### Disable Proton    
 Do not use Proton on Linux, it will not work. If you did, you'll have to [Delete dotnet folder](#delete-dotnet-folder) after disabling Proton for tModLoader.
