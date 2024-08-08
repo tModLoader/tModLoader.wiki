@@ -36,6 +36,7 @@ This Guide has been updated to 1.4. If you need to view the old 1.3 version of t
     - [Fresh Install](#fresh-install)
     - [Delete `dotnet` folder](#delete-dotnet-folder)
     - [Check Natives.log](#check-nativeslog)
+    - [Collect Minidump Instructions](#collect-minidump-instructions)
     - [Disable Proton](#disable-proton)
     - [Check launch.log](#check-launchlog)
     - [Disable RGB Keyboard Features](#disable-rgb-keyboard-features)
@@ -279,6 +280,23 @@ In the [logs folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoa
 * If the file is completely empty, you may have to try many different suggestions on this page. 
   * The most recent report of this issue was fixed by reinstalling or fixing the `Microsoft Visual C++ 2015 Redistributable Update 3` install as mentioned in the [vcruntime140.dll section above](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-FAQ/_edit#systemdllnotfoundexception-unable-to-load-dll-vcruntime140dll-or-one-of-its-dependencies-the-specified-module-could-not-be-found-0x8007007e) and then restarting the computer. 
   * Another recent report of this issue was caused by an attached USB controller. In this user's specific case they had Xbox 360 Controller Emulator (x360ce) installed. The issue came from a related driver from mayflash, specifically a `EZFRD64.dll` driver located in `C:/Windows/USB Vibration/7906`. Disconnecting the controller fixed the issue. It may be possible to update this driver, but that was not tested.
+  * If nothing else works, you might need to come to [our Discord support forum](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-FAQ#discord-support) and ping jopojelly with a minidump file. The instructions for that are shown below.
+
+### Collect Minidump Instructions
+A minidump file can be generated to provide tModLoader developers more information about a bug causing a silent crash. A silent crash is a crash that has no errors in any of the log files. There is no need to follow these instructions for crashes that have errors reported in any of the log files.
+
+<details><summary>Expand for Minidump Instructions</summary><blockquote>
+
+To do this, download https://download.sysinternals.com/files/Procdump.zip and extract the zip into the tModLoader install folder. Make a folder called `dump` in the install folder. Open a command prompt in the tModLoader folder by typing `cmd` in the file explorer address bar and then pressing enter.      
+![image](https://github.com/user-attachments/assets/4de9dadb-c71d-4fe2-8b6d-880a66de3f85)    
+This will open a command prompt, make sure it's your install folder:      
+![image](https://github.com/user-attachments/assets/f1ccdee8-23fe-4ec1-ae0f-e9687f15c05c)     
+In the command prompt, type `procdump.exe -e -x .\dump dotnet\dotnet.exe tModLoader.dll -console` and then press enter:    
+![image](https://github.com/user-attachments/assets/f31ff6a8-ad5d-4dcc-a814-f0d09238dbed)    
+The game should start loading and then crash at the point where it crashes. Once it does, check the `dump` folder for a `.dmp` file. This is the file you'll need to upload to the Discord forum post (you can just drag and drop it into Discord). Make sure to also ping jopojelly, a tModLoader developer, for help for this particular issue. If you don't have a `.dmp` file, then we can investigate further on Discord.    
+![image](https://github.com/user-attachments/assets/4b6a5600-9cd6-4e50-aa17-fec9f2d93172)    
+
+</blockquote></details>
 
 ### Disable Proton    
 Do not use Proton on Linux, it will not work. If you did, you'll have to [Delete dotnet folder](#delete-dotnet-folder) after disabling Proton for tModLoader.
