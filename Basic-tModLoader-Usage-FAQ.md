@@ -351,6 +351,9 @@ Here's some tips that may help:
 ## NoSuitableGraphicsDeviceException: Could not find d3dcompiler_47.dll
 If you are on Windows 7, you'll need to install the [directX package from Microsoft](https://support.microsoft.com/en-us/topic/update-for-the-d3dcompiler-47-dll-component-on-windows-server-2012-windows-7-and-windows-server-2008-r2-769c6690-ed30-4dee-8bf8-dfa30e2f8088). Restart your computer after running and finishing the installer.
 
+## NoSuitableGraphicsDeviceException: Could not create swapchain! Error Code: The parameter is incorrect. (0x80070057)
+This is related to the capability of your graphics card. You can try updating video drivers, or you can try using OpenGL or Vulkan instead by following the instructions in the [Low FPS section](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-FAQ#low-fps).
+
 ## System.DllNotFoundException: Unable to load DLL 'vcruntime140.dll' or one of its dependencies: The specified module could not be found. (0x8007007E)
 If you have this issue, the [Microsoft Visual C++ 2015 Redistributable Update 3](https://www.microsoft.com/en-us/download/details.aspx?id=53587) download site should open in your web browser automatically. Click `Download` to download the installer and run it to install these libraries. This should fix the issue, you may need to restart the computer. If it doesn't fix the issue, [download and install this updated version](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022) and try again. You'll want to click on the X64 download. ([Direct link](https://aka.ms/vs/17/release/vc_redist.x64.exe))
 
