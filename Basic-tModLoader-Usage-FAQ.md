@@ -2,6 +2,104 @@
 This Guide has been updated to 1.4. If you need to view the old 1.3 version of this wiki page, click [here](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-FAQ/8a86002d330cd4aa54d17012d31322c73bacd94a)
 ***
 
+# Table of contents
+
+- [Basic Troubleshooting Information](#basic-troubleshooting-information)
+  - [Note on tModLoader 64 bit](#note-on-tmodloader-64-bit)
+  - [Note on Piracy](#note-on-piracy)
+- [General Troubleshooting Steps](#general-troubleshooting-steps)
+  - [Switch to Stable tModLoader or to Preview tModLoader](#switch-to-stable-tmodloader-or-to-preview-tmodloader)
+  - [Verify Game Integrity](#verify-game-integrity)
+  - [Verify Game Integrity Terraria](#verify-game-integrity-terraria)
+  - [Fresh Install](#fresh-install)
+    - [Fresh Install Terraria](#fresh-install-terraria)
+  - [Disable All Mods](#disable-all-mods)
+  - [Disable All Resource Packs](#disable-all-resource-packs)
+  - [Reset config.json](#reset-configjson)
+  - [Flowchart](#flowchart)
+  - [Reading client.log](#reading-clientlog)
+    - [Simple Explanation](#simple-explanation)
+    - [Complicated Explanation](#complicated-explanation)
+- [Getting Support](#getting-support)
+  - [tModLoader Support](#tmodloader-support)
+    - [GitHub Issue Tracker](#github-issue-tracker)
+    - [Discord Support](#discord-support)
+  - [Mod Issues](#mod-issues)
+    - [It has been detected that this mod was built for `tModLoader vX.Y`](#it-has-been-detected-that-this-mod-was-built-for-tmodloader-vxy)
+    - [JITException](#jitexception)
+- [Launch Issues](#launch-issues)
+  - [hostpolicy.dll error](#hostpolicydll-error)
+  - [Windows Version N and KN are missing some features / unable to load mfplat.dll](#windows-version-n-and-kn-are-missing-some-features--unable-to-load-mfplatdll)
+  - [Black windows appears and closes but nothing else](#black-windows-appears-and-closes-but-nothing-else)
+    - [Launch tModLoader Manually](#launch-tmodloader-manually)
+    - [Fresh Install](#fresh-install)
+    - [Delete `dotnet` folder](#delete-dotnet-folder)
+    - [Check Natives.log](#check-nativeslog)
+    - [Disable Proton](#disable-proton)
+    - [Check launch.log](#check-launchlog)
+    - [Disable RGB Keyboard Features](#disable-rgb-keyboard-features)
+    - [Restart Computer](#restart-computer)
+  - ["Terraria is out of date" or "Terraria is on a legacy version"](#terraria-is-out-of-date-or-terraria-is-on-a-legacy-version)
+  - [An error occurred while updating tModLoader (missing executable)](#an-error-occurred-while-updating-tmodloader-missing-executable)
+  - [Failed to start process for tModLoader: "The system cannot find the path specified"](#failed-to-start-process-for-tmodloader-the-system-cannot-find-the-path-specified)
+  - [Failed to start process for tModLoader: "The operation completed successfully." 0x0](#failed-to-start-process-for-tmodloader-the-operation-completed-successfully-0x0)
+  - [Failed to Load Asset (AssetLoadException)](#failed-to-load-asset-assetloadexception)
+  - [Texture2D creation failed! Error Code: Not enough memory resources are available to complete this operation. (0x8007000E)](#texture2d-creation-failed-error-code-not-enough-memory-resources-are-available-to-complete-this-operation-0x8007000e)
+  - [NoSuitableGraphicsDeviceException: Could not find d3dcompiler_47.dll](#nosuitablegraphicsdeviceexception-could-not-find-d3dcompiler_47dll)
+  - [System.DllNotFoundException: Unable to load DLL 'vcruntime140.dll' or one of its dependencies: The specified module could not be found. (0x8007007E)](#systemdllnotfoundexception-unable-to-load-dll-vcruntime140dll-or-one-of-its-dependencies-the-specified-module-could-not-be-found-0x8007007e)
+  - [System.BadImageFormatException: An attempt was made to load a program with an incorrect format. (0x8007000B)](#systembadimageformatexception-an-attempt-was-made-to-load-a-program-with-an-incorrect-format-0x8007000b)
+  - [Multiple extensions for asset](#multiple-extensions-for-asset)
+  - [System.Threading.SynchronizationLockException](#systemthreadingsynchronizationlockexception)
+  - [Enabling mods freezes the game/Setting controls doesn't work properly.](#enabling-mods-freezes-the-gamesetting-controls-doesnt-work-properly)
+  - [Disk Write Error](#disk-write-error)
+  - [Controlled Folder Access](#controlled-folder-access)
+  - [System.UnauthorizedAccessException: Access to the path is denied.](#systemunauthorizedaccessexception-access-to-the-path-is-denied)
+  - [Unable to load shared library libSDL2-2.0.0.dylib or one of its dependencies on Mac](#unable-to-load-shared-library-libsdl2-200dylib-or-one-of-its-dependencies-on-mac)
+  - [No Logs Folder](#no-logs-folder)
+- [Audio Issues](#audio-issues)
+    - [IAudioClient workaround](#iaudioclient-workaround)
+  - [Audio Troubleshooting](#audio-troubleshooting)
+- [Multiplayer](#multiplayer)
+  - [General Multiplayer Troubleshooting Steps](#general-multiplayer-troubleshooting-steps)
+  - [Lag](#lag)
+- [Not Responding](#not-responding)
+  - [Minidump Instructions](#minidump-instructions)
+  - [Can't Click on Anything](#cant-click-on-anything)
+- [Load Mod](#load-mod)
+    - ["A Mod is crashing when I try to open tModLoader"](#a-mod-is-crashing-when-i-try-to-open-tmodloader)
+    - [Begin cannot be called again until End has been successfully called](#begin-cannot-be-called-again-until-end-has-been-successfully-called)
+    - [OutOfMemoryException](#outofmemoryexception)
+- [Players/Worlds](#playersworlds)
+    - [Load Failed!](#load-failed)
+    - ["(LaterVersion)" on player or world](#laterversion-on-player-or-world)
+    - ["(Unknown error)" on player](#unknown-error-on-player)
+    - ["HELP, all my players and worlds are gone!"](#help-all-my-players-and-worlds-are-gone)
+    - ["Cloud storage limit reached, unable to move to cloud"](#cloud-storage-limit-reached-unable-to-move-to-cloud)
+- [Mod Browser](#mod-browser)
+    - ["Mod Browser Offline", "I can't download mods"](#mod-browser-offline-i-cant-download-mods)
+    - [Can't download mod, Mod download progress bar stuck at 0.0 bytes](#cant-download-mod-mod-download-progress-bar-stuck-at-00-bytes)
+    - [Can't redownload mod](#cant-redownload-mod)
+- [Save Data File Issues](#save-data-file-issues)
+    - [Windows 10+ OneDrive](#windows-10-onedrive)
+    - [Unable to find my tModLoader 1.4.3 save data OR Auto-migration of files failed.](#unable-to-find-my-tmodloader-143-save-data-or-auto-migration-of-files-failed)
+    - [Config.json Corrupted](#configjson-corrupted)
+    - [Attempt to Port from X to Y aborted, the Z file is corrupted.](#attempt-to-port-from-x-to-y-aborted-the-z-file-is-corrupted)
+  - [Migration Failed](#migration-failed)
+    - [Try again](#try-again)
+    - [Manually Port](#manually-port)
+    - [Illegal Filenames](#illegal-filenames)
+- [Linux / Steam Deck / Mac](#linux--steam-deck--mac)
+    - [Compatibility Options](#compatibility-options)
+    - [Fails to launch the native build - Click Start in Steam but does nothing](#fails-to-launch-the-native-build---click-start-in-steam-but-does-nothing)
+    - [Flatpak, Steam Deck Steam, and related sandboxed applications](#flatpak-steam-deck-steam-and-related-sandboxed-applications)
+    - [Arm64 Linux Workaround](#arm64-linux-workaround)
+    - [System .NET SDK Could Not Be Found, No Sandboxing](#system-net-sdk-could-not-be-found-no-sandboxing)
+- [Other Issues](#other-issues)
+    - [RGB Keyboard Bug (Port 53664)](#rgb-keyboard-bug-port-53664)
+    - [Low FPS](#low-fps)
+    - [Ghost Mouse](#ghost-mouse)
+    - [No mini-map](#no-mini-map)
+
 # Basic Troubleshooting Information
 This guide will attempt to help users fix many common issues. Please search through this document for the error you are experiencing. You can use `ctrl-F` to use your web browser to search this page for a word (such as an exception name or error message). If you can't find anything relevant, please try all the suggestions in [General Troubleshooting Steps](#general-troubleshooting-steps). If nothing there helps, you can pursue direct support in the [Getting Support section](#getting-support). Do note that this guide mostly concerns issues with tModLoader itself. If you have an issue with a specific Mod or combination of Mods, see [Mod Troubleshooting Steps](#mod-issues)
 
@@ -377,6 +475,20 @@ To `~/Library/Application Support/Steam/steamapps/common/tModLoader/Libraries/Na
 
 **Set Volume to 0**    
 If audio issues prevent the game from launching, open up [the saves folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#saves) and find `config.json`, open the file in a text editor. Find "VolumeMusic", "VolumeAmbient", and "VolumeSound". For each of these, change the number to `0`. Save the file. If this works, the issue is audio related, other steps in this guide might be able to restore audio so you can turn the volumes back up.
+
+# Multiplayer
+
+## General Multiplayer Troubleshooting Steps
+Before looking here for support, first make sure multiplayer works in Terraria itself. If Terraria multiplayer doesn't work, then you'll need to first troubleshoot that issue. There are guides for both [LAN/Internet](https://terraria.wiki.gg/wiki/Guide:Setting_up_a_Terraria_server) and [Steam invite](https://terraria.wiki.gg/wiki/Guide:Setting_up_Steam_Multiplayer) multiplayer on the official Terraria wiki that go over port forwarding, IP addresses, and other necessary steps and terminology. This FAQ only lists multiplayer issues specific to tModLoader and expects that any general networking issues have already been resolved. 
+
+Additionally, if you are looking for information on how to setup a multiplayer server, then read [this guide](https://github.com/tModLoader/tModLoader/blob/stable/patches/tModLoader/Terraria/release_extras/DedicatedServerUtils/README.md).
+
+Finally, the [Debugging Multiplayer Usage Issues wiki page](https://github.com/tModLoader/tModLoader/wiki/Debugging-Multiplayer-Usage-Issues) has most of the multiplayer-specific instructions, read that page first and then come back here if your issue is not solved yet.
+
+## Lag
+TODO: Disable mods, verify where issue is coming from.
+
+* One user reported that their anti-virus, "360 Security Guard", was causing extreme lag. They disabled it to fix the lag.
 
 # Not Responding
 When the game stops responding, that is indicative of the game logic being stuck in an infinite loop. This type of issue can be very hard to diagnose. A capable programmer can use a minidump file to investigate the cause of the issue. If the issue is in a mod, hopefully that modder will fix their mod, if it is in tModLoader we can work on fixing it.
