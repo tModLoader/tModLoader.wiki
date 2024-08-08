@@ -48,6 +48,7 @@ This Guide has been updated to 1.4. If you need to view the old 1.3 version of t
   - [Failed to Load Asset (AssetLoadException)](#failed-to-load-asset-assetloadexception)
   - [Texture2D creation failed! Error Code: Not enough memory resources are available to complete this operation. (0x8007000E)](#texture2d-creation-failed-error-code-not-enough-memory-resources-are-available-to-complete-this-operation-0x8007000e)
   - [NoSuitableGraphicsDeviceException: Could not find d3dcompiler_47.dll](#nosuitablegraphicsdeviceexception-could-not-find-d3dcompiler_47dll)
+  - [NoSuitableGraphicsDeviceException: Could not create swapchain! Error Code: The parameter is incorrect. (0x80070057)](#nosuitablegraphicsdeviceexception-could-not-create-swapchain-error-code-the-parameter-is-incorrect-0x80070057)
   - [System.DllNotFoundException: Unable to load DLL 'vcruntime140.dll' or one of its dependencies: The specified module could not be found. (0x8007007E)](#systemdllnotfoundexception-unable-to-load-dll-vcruntime140dll-or-one-of-its-dependencies-the-specified-module-could-not-be-found-0x8007007e)
   - [System.BadImageFormatException: An attempt was made to load a program with an incorrect format. (0x8007000B)](#systembadimageformatexception-an-attempt-was-made-to-load-a-program-with-an-incorrect-format-0x8007000b)
   - [Multiple extensions for asset](#multiple-extensions-for-asset)
