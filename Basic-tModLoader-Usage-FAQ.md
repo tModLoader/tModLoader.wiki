@@ -2,6 +2,7 @@
 This Guide has been updated to 1.4. If you need to view the old 1.3 version of this wiki page, click [here](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-FAQ/8a86002d330cd4aa54d17012d31322c73bacd94a)
 ***
 
+<!-- Generated with https://luciopaiva.com/markdown-toc/ -->
 # Table of contents
 
 - [Basic Troubleshooting Information](#basic-troubleshooting-information)
