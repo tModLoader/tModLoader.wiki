@@ -50,6 +50,14 @@ public override void ModifyNPCLoot(NPCLoot npcLoot) {
 }
 ```
 
+## Selectively Loading Content Example
+We can selectively load or not load content based on other mods being enabled. This can be useful to avoid content overlap or to facilitate cross-mod content. To do this, simply check if the mod is enabled in the `IsLoadingEnabled` method:
+```cs
+public override bool IsLoadingEnabled(Mod mod) {
+	return ModLoader.HasMod("SomeOtherMod"); // Only load this content if the "SomeOtherMod" is enabled as well.
+}
+```
+
 ## Determining Internal Names
 If you use the [Helpful Hotkeys](https://steamcommunity.com/sharedfiles/filedetails/?id=2645058109) mod and enable the `Show Developer Info` setting, then use the `Query Mod Origin` hotkey while hovering over a modded entity in-game, you can determine the internal name of that entity. Another approach is setting a breakpoint after the `ModLoader.GetMod` method call and inspecting the resulting `Mod` object. For example, you could inspect the `items` dictionary to find the `Name` property of the `ModItem` you are interested.
 
