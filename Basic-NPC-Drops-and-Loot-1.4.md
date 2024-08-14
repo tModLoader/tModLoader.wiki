@@ -219,7 +219,7 @@ This same approach can be used for other vanilla and modded bosses. Only `FirstT
 # Chaining Rules
 Rules can be chained together to form more complex item drop logic. For example, one of the Queen Bee drops is 1 of 4 options. 33% chance Hive Wand, 11% chance for each of Bee Hat, Bee Shirt, and Bee Pants. To form this logic, the following code is used:
 ```cs
-ItemDropRule.ByCondition(new Conditions.NotExpert(), ItemID.HiveWand, 3)).OnFailedRoll(ItemDropRule.OneFromOptionsNotScalingWithLuck(2, ItemID.BeeHat, ItemID.BeeShirt, ItemID.BeePants)
+ItemDropRule.ByCondition(new Conditions.NotExpert(), ItemID.HiveWand, 3).OnFailedRoll(ItemDropRule.OneFromOptionsNotScalingWithLuck(2, ItemID.BeeHat, ItemID.BeeShirt, ItemID.BeePants))
 ```
 First, the HiveWand is dropped with 33% chance but only if the world is not expert. Chained to that item drop rule via the `OnFailedRoll` method is a rule that drops one of the 3 bee vanity set items with a 50% chance. The rule chained via `OnFailedRoll` is only used if the original rules condition was met but the random chance failed. Since there is a 66% chance that the 50% chance will be attempted, the final chance is 33% chance for one of the bee vanity items, or 11% chance each.
 
