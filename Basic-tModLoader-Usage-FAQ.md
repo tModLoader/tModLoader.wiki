@@ -4,7 +4,7 @@ This Guide has been updated to 1.4. If you need to view the old 1.3 version of t
 
 <!-- Generated with https://luciopaiva.com/markdown-toc/ -->
 # Table of contents
-a
+
 - [Basic Troubleshooting Information](#basic-troubleshooting-information)
   - [Note on tModLoader 64 bit](#note-on-tmodloader-64-bit)
   - [Note on Piracy](#note-on-piracy)
