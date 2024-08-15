@@ -66,3 +66,7 @@ Debugging can be achieved by using VS Code's Run and Debug feature.
 2. While having a `.cs` related to the mod opened in the main editor, click `Run and Debug` button: [Big Button](https://i.imgur.com/FmKbi7z.png)
 3. tModLoader should start while enabling your current state of your mod. You can add breakpoints from here and hot reload when necessary and if enabled: [Debug Console](https://i.imgur.com/2LQIgLc.png)
 4. To add breakpoints, simply click the red dot left of the line number as so: [Red Circle Breakpoint](https://i.imgur.com/1MlX9mN.png)
+
+# Issues
+## Autocomplete, Error Reporting, or IntelliSense not working
+Assuming you followed every step in [Prerequisites](#prerequisites), the most common reason for this error is failing to open your mod's code correctly. Please follow the [Open your Mod Source](#open-your-mod-source) section. Failure to open your mod this way will make using Visual Studio Code counterproductive.
