@@ -10,6 +10,7 @@ The following covers a list of useful resources, adapted from the [help thread o
 * [tAPI docs](http://tapi.axxim.net/docs/) - This is an old documentation site, used with tAPI (WARNING: SSL SECURITY ISSUE)
 * [tModloader Discord Server](http://discord.gg/tmodloader) - You can chat with developers and fellow modders on our Discord server. This is the **best place** for feedback, issues, collaboration, help, and interacting with the tModLoader community.
 * [tModloader TCF help thread](https://forums.terraria.org/index.php?threads/official-tmodloader-help-thread.28901/)
+* [tModLoader Twitter](https://twitter.com/tModLoader) and [tModLoader Dev Twitter](https://twitter.com/tModLoader_Devs), which have occasional announcements, update posts, and mod showcases.
 
 ## Utilities/Other
 
