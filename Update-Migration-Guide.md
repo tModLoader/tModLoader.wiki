@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2024.07](#v202407)
 - [v2024.06](#v202406)
 - [v2024.05](#v202405)
 - [v2024.04](#v202404)
@@ -60,6 +61,24 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2024.07
+### `Fix several TileObjectData issues and document TileObjectData class`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4275>
+
+**Short Summary**
+> - `TileObjectData` class has been fully documented
+> - Basic Tile wiki page updated
+> - Fixed several issues related to `TileObjectData`/tile placement: 
+>  - Modded tiles with alternate placements would sometimes require a workaround to not break when placed
+>  - Fixed `TileObjectData.GetTileStyle`/`GetTileInfo` incorrectly ignoring `StyleMultiplier` when used with `StyleLineSkip`, which will allow tiles also using `StyleWrapLimit` to function correctly.
+> - `ExampleDoorOpen` fixed to not break when opened to the left.
+> - `TileObjectDataShowcase.cs` added to showcase and visualize advanced `TileObjectData` usage, such as left and right placements, random placements, animation, toggle states, custom anchors, and multiple styles.
+
+**Porting Notes**
+> - Modders should fix their open door tiles if they are using `TileObjectData.newTile.CopyFrom(TileObjectData.GetTileData(TileID.OpenDoor, 0));` or if their doors break when opening to the left.
+> - Modders should double check that tiles using placement alternates (`TileObjectData.newAlternate`/`TileObjectData.addAlternate()`) work as expected. The fixes should not cause issues, but it is possible that incorrect workarounds to issues fixed in this PR are now broken.
+> - Modders should use `StyleLineSkip` and `StyleMultiplier` where correct. This should reduce the amount of workarounds such as using `RegisterItemDrop` or `GetItemDrops` to fix item drops that are incorrectly being calculated.
 
 # v2024.06
 ### `Example Rockets and explosive projectile fixes and features`
