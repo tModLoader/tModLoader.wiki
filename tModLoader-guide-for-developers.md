@@ -28,7 +28,7 @@ Don't download from links in the column labeled "Binaries". Don't download the .
 
 </blockquote></details>
 
-To verify that you have the ".NET 8 SDK" properly installed, you can open a command prompt and type `dotnet --list-sdks` and press enter. If you see a result with a version starting with the number 8, it is installed.     
+To verify that you have the ".NET 8 SDK" properly installed, you can open a new command prompt and type `dotnet --list-sdks` and press enter. If you see a result with a version starting with the number 8, it is installed.     
 ![image](https://github.com/tModLoader/tModLoader/assets/4522492/ab93ade6-edb7-4088-881c-03f3871cd591)    
 The folders shown should show the `Program Files` folder not the `Program Files (x86)` folder. If you see the 86 folder, that means you installed the 32 bit SDK by accident. You can uninstall it and then install the correct version **OR** install the correct version and [adjust the PATH variable](https://learn.microsoft.com/en-us/dotnet/core/install/windows?tabs=net80#no-net-sdk-was-found) so that the 64 bit SDK shows up instead.
 
