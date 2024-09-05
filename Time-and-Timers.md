@@ -154,6 +154,26 @@ switch (Main.GameUpdateCount / 60 % 4)
 }
 ```
 
+### Cycling, Looping, Interpolating effects
+
+We can use a timer to control a visual effect that should change over time. For example, if we want to transition a tooltip between 2 colors, we can use a timer to control how far close we are to the 2nd color. This is called interpolation. To do this, use a modulo timer approach and divide the result by the period. `(Main.GameUpdateCount % 60) / 60f`, for example, would start at 0 and move towards 1 each game update until it looped back to 0 after 60 game updates or 1 second. We use this value to call the `Color.Lerp` method, which will return a color value suitably between the input values.
+
+**Looping**
+```cs
+float lerpAmount = (Main.GameUpdateCount % 60) / 60f;
+Color color = Color.Lerp(Color.Red, Color.Green, fade); 
+```
+As the game runs this code each game update, the colors will transition from red to green and then loop back to red over the course of a second. Change 60 to adjust the speed. There are other "Lerp" methods such as `MathHelper.Lerp` and `Utils.MultiLerp` to experiment with.
+
+**Cycling**    
+Another approach is cycling. A cycling effect is achieved by interpolating from 0 to 1 and back to 0. This approach will avoid the jumps that looping will result in. The `Utils.PingPongFrom01To010` takes a value from 0 to 1 and interpolates from 0 to 1 and back to 0 without any jumps. This example transitions from red to green and back to red, then repeats.
+
+```cs
+float lerpAmount = Utils.PingPongFrom01To010((Main.GameUpdateCount % 60) / 60f);
+Color color = Color.Lerp(Color.Red, Color.Green, fade); 
+```
+`Utils.Turn01ToCyclic010` operates the same way, but does so smoothly as a cosine wave would. Use this for an even smoother effect that avoids the transition suddenly reversing direction. 
+
 # World Time
 World Time usually advances at the same pace as Game Time, but there are several situations where the difference is critical. While the game is paused, world time does not progress. While an enchanted sundial is in use, time progresses 60 times faster than usual. Journey Mode also allows adjusting world time. Be aware that mods could also change how fast time progresses. For example, time can be paused in HerosMod, so relying on World Time for gameplay effects would fail. 
 
