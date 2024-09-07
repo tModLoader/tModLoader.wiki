@@ -39,6 +39,9 @@ You can emit the `NPC.TargetClosest();` code if you already have it in your `AI`
 ### The NPC never spawns or disappears if spawned in manually
 This can happen if you accidently wrote `NPC.life = value` instead of `NPC.lifeMax = value` in `SetDefaults`.
 
+### The NPC has much higher stats in hardmode
+This occurs if the base stats like damage, defense, and lifeMax are comparably small (equivalent to Blue Slime for example). Add `NPCID.Sets.DontDoHardmodeScaling[Type] = true` in `SetStaticDefaults`.
+
 ### The spawned projectile deals no damage/disappears immediately
 Make sure the `Owner` parameter in `Projectile.NewProjectile` is set to `Main.myPlayer`. A common misconception is setting it to `NPC.whoAmI`, which is not what the game expects. The owner exists to determine for what side/client to execute various logic on, such as dealing damage or handling projectile disappearing.
 
