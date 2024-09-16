@@ -37,7 +37,7 @@ If you're on Windows, own the game on Steam, and TML is currently up to date wit
 - Run `./DepotDownloader -app 105600 -depot 105601 -manifest <manifest ID> -username <steam login>` to download that version.
 
 ### GOG
-- We currently have way of acquiring the Steam build to recommend for GOG users, other than buying the game a second time or asking a friend for the executable. In the future we may work on support for generating patches that would allow our development environment to just support GOG/Unix executables.
+- We currently have no way of acquiring the Steam build to recommend to GOG users, other than buying the game a second time or asking a friend for the executable. In the future we may work on support for generating patches that would allow our development environment to just support GOG/Unix executables.
 
 ## Getting the tModLoader code for the first time
 **Note:** The setup GUI (Graphical User Interface) is currently Windows-only, use CLI (Command-Line Interface) on other systems!
