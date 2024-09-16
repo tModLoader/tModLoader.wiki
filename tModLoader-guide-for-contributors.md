@@ -20,24 +20,6 @@ tModLoader uses its own code patcher tool, which you will have to use if you wan
 
 ![](https://i.imgur.com/k2lX3nt.png)
 
-## Acquiring the right Terraria version
-Despite being cross-platform and supporting both Steam and GOG versions of the game, tModLoader's development is based on the **Steam Windows `1.4.4.9`** version.
-
-If you're on Windows, own the game on Steam, and TML is currently up to date with vanilla - just install the game the normal way. Otherwise, go through the following steps:
-
-### Steam (Depot Downloader)
-- Download the [DepotDownloader](https://github.com/SteamRE/DepotDownloader/releases) utility.
-
-**If TML currently targets latest version of vanilla**:
-- Run `./DepotDownloader -app 105600 -depot 105601 -username <steam login>` to download that version.
-
-**If TML is currently outdated in relation to vanilla:**
-- Head over to [this SteamDB page](https://steamdb.info/depot/105601/manifests/), select `public` branch filter, and grab the manifest ID of the version you need.
-- Run `./DepotDownloader -app 105600 -depot 105601 -manifest <manifest ID> -username <steam login>` to download that version.
-
-### GOG
-- We currently have no way of acquiring the Steam build to recommend to GOG users, other than buying the game a second time or asking a friend for the executable. In the future we may work on support for generating patches that would allow our development environment to just support GOG/Unix executables.
-
 ## Getting the tModLoader code for the first time
 **Note:** The setup GUI (Graphical User Interface) is currently Windows-only, use CLI (Command-Line Interface) on other systems!
 1. [Install .NET 8.0 SDK;](https://dotnet.microsoft.com/en-us/download/dotnet/8.0);
@@ -125,5 +107,12 @@ ___
     * Omit -b if not creating a new branch
 4. Run `git stash pop`
 
-## Further online assistance
+## Acquiring a specific Terraria version
+TModLoader development *no longer* requires downloading specific Terraria versions, but if you need them for reference, then follow these steps:
+
+- Download the [DepotDownloader](https://github.com/SteamRE/DepotDownloader/releases) utility.
+- Head over to [this SteamDB page](https://steamdb.info/app/105600/depots/), pick and remember the depot (OS) you want, navigate to Manifests, select the `public` branch in filters, and grab the manifest ID of the version you need.
+- Run `./DepotDownloader -app 105600 -depot <depot ID> -manifest <manifest ID> -username <steam login>` to download that version.
+
+# Further online assistance
 If you would like to contact us or tModLoader users, it's best to join our [Discord server](https://discord.gg/tmodloader). Discord is a chat and voice application.
