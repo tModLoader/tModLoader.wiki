@@ -22,7 +22,11 @@ tModLoader uses its own code patcher tool, which you will have to use if you wan
 ![](https://i.imgur.com/k2lX3nt.png)
 
 ## Acquiring the right Terraria version
-Despite being cross-platform and supporting both Steam and GOG versions of the game, tModLoader's development is based on the **Steam Windows `1.4.4.9`** version. If you're on Windows, own the game on Steam, and TML is currently up to date with vanilla - just install the game the normal way. Otherwise, go through the following steps:
+Despite being cross-platform and supporting both Steam and GOG versions of the game, tModLoader's development is based on the **Steam Windows `1.4.4.9`** version.
+
+If you're on Windows, own the game on Steam, and TML is currently up to date with vanilla - just install the game the normal way. Otherwise, go through the following steps:
+
+### Steam (Depot Downloader)
 - Download the [DepotDownloader](https://github.com/SteamRE/DepotDownloader/releases) utility.
 
 **If TML currently targets latest version of vanilla**:
@@ -31,6 +35,9 @@ Despite being cross-platform and supporting both Steam and GOG versions of the g
 **If TML is currently outdated in relation to vanilla:**
 - Head over to [this SteamDB page](https://steamdb.info/depot/105601/manifests/), select `public` branch filter, and grab the manifest ID of the version you need.
 - Run `./DepotDownloader -app 105600 -depot 105601 -manifest <manifest ID> -username <steam login>` to download that version.
+
+### GOG
+- We currently have way of acquiring the Steam build to recommend for GOG users, other than buying the game a second time or asking a friend for the executable. In the future we may work on support for generating patches that would allow our development environment to just support GOG/Unix executables.
 
 ## Getting the tModLoader code for the first time
 **Note:** The setup GUI (Graphical User Interface) is currently Windows-only, use CLI (Command-Line Interface) on other systems!
@@ -47,7 +54,7 @@ Despite being cross-platform and supporting both Steam and GOG versions of the g
     * `src/tModLoader/` (You will be primarily modifying files within this folder, through the patcher and `tModLoader.sln` file) 
 6. To open up the tModLoader workspace, navigate to `solutions/` and open `tModLoader.sln` with your IDE.
 
-## Recommended contributor/development cycle
+## Recommended contribution/development cycle
 **Start:**
 1. Pull the `1.4.4` branch. You HAVE to use Git for this, downloading source code as a zip file won't work;
 2. Create a new Git branch for the feature you're developing (i.e. `feature/something_new` or `fix/that_thing`);
@@ -64,7 +71,7 @@ Despite being cross-platform and supporting both Steam and GOG versions of the g
 
 **Open the pull request:**
 * When you're done, PR your branch to `1.4.4`, and **not** to `master`, `preview`, or `stable`.
-* You can and should open pull requests before they're done if you need early feedback! They can be marked as drafts if needed.
+* If you're in need of early feedback - you can and should open pull requests before they're done! They can be marked as drafts if needed.
 
 ## Testing your Code
 If you are testing bug fixes, simply debugging the `Debug` configuration is all that is required.
