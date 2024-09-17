@@ -1,4 +1,3 @@
-# Mod Loading Steps
 The following page lists the order in which tModLoader loads mods and their content.
 
 This page may become outdated if tModLoader updates. As such, every section of this page will contain a link to the file(s) the information came from.
