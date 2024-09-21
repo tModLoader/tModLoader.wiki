@@ -544,14 +544,14 @@ In this example, `Label` will display `(An icon of Wand of Starburst) tIMBALoade
 
 #### Keybinds
 
-`<KeybindName>` can display a key binded to a keybind.  
+`<KeybindName>` can display the localized name of a keybind. Only `<left>` for left click and `<right>` for right click are supported.  
 `KeybindName` is the name of the keybind. 
 
 Here is an example: 
 ```
 Tip: "<right> to use it's special attack"
 ```
-The `<right>` will be shown as the key binded to mouse right. 
+The `<right>` will be shown as the localized name of "right click".
 
 ## Comments
 `.hjson` files can contain a variety of comment styles. tModLoader uses Hjson comments to convey 2 separate concepts. 
