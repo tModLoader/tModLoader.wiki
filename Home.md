@@ -1,16 +1,16 @@
-8___
+___
 
 **Looking for install instructions? [Click here!](tModLoader-guide-for-players) (Steam and non-steam)**
 
-8___
+___
 
 **[I don't want to contribute to tModLoader, I want to play mods](tModLoader-guide-for-players)**
 
-8___
+___
 
 **[I don't want to contribute to tModLoader, I want to create mods](tModLoader-guide-for-developers)**
 
-8___
+___
 # Welcome to the tModLoader wiki!  
 This place serves as a center for guides related to tModLoader. These guides help to teach basic concepts regarding tModLoader modding and should prove as a useful resource to modders. Please feel free to contribute guides for topics not yet covered, but please refrain from editing well established guides without consulting the developers first.
 
