@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2024.08](#v202408)
 - [v2024.07](#v202407)
 - [v2024.06](#v202406)
 - [v2024.05](#v202405)
@@ -61,6 +62,19 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2024.08
+### `Multiple prefix category support`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4175>
+
+**Short Summary**
+> - `ModItem` can now belong to multiple prefix categories, either via their `DamageClass` or by overriding `ModItem.MeleePrefix/WeaponPrefix/RangedPrefix/MagicPrefix` 
+> - `DamageClass.GetPrefixInheritance` added to allow DamageClasses to declare which vanilla prefix categories weapons using it should inherit. (For example, a Melee/Magic hybrid class might want weapons to get Melee and Magic prefixes)
+
+**Porting Notes**
+> - Some existing items in your mod may now count towards multiple prefix categories, especially those using a custom `DamageClass`. Test these items and determine if their prefixes are desired. Adjust `DamageClass.GetPrefixInheritance` or `ModItem.MeleePrefix/WeaponPrefix/RangedPrefix/MagicPrefix` as appropriate.
+> - The `MultiplePrefixSupportTestMod.tmod` mod contained in the PR description can be used to easily compare prefix results, please use it to verify that the item prefixes are as expected.
+> - If using `Item.GetPrefixCategory`, use `Item.GetPrefixCategories` instead and adjust your logic
 
 # v2024.07
 ### `Fix several TileObjectData issues and document TileObjectData class`
