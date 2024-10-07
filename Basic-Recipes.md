@@ -68,6 +68,8 @@ recipe.AddIngredient(this, 5);
 ## Add Crafting Stations
 Next, we can specify the crafting stations. This follows the same patterns as items. You can [look up TileIDs here](https://github.com/tModLoader/tModLoader/wiki/Vanilla-Tile-IDs).
 
+If you want the item to be crafted by hand, you should skip this step.
+
 ```cs
 recipe.AddTile(TileID.WorkBenches);
 recipe.AddTile(TileID.Anvils);
