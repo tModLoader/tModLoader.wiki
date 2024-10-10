@@ -297,6 +297,73 @@ Many projectiles bounce when colliding with a solid tile. This behavior is techn
 
 With the above examples, you can craft the tile collision behavior you want. If you are attempting to clone a vanilla projectile behavior, search `Projectile.HandleMovement` for the `ProjectileID` number or the projectile `aiStyle` number to find the relevant code. The [Shadowbeam Staff Clone](https://github.com/tModLoader/tModLoader/wiki/Advanced-Vanilla-Code-Adaption#example-item-and-projectile-shadowbeam-staff-clone) example in the adaption guide shows this and other thought processes required to find vanilla code fragments not covered by the `AI` code.
 
+# Custom Drawing
+Sometimes the default drawing behavior is not what we want. We can override `PreDraw` or `PostDraw` to manually draw a projectile to customize it further.
+
+## Afterimage Trail
+An "afterimage trail" is when a projectile draws a faded copy of itself trailing behind it. (See also the [Dust Trail section](#dust-trail).) We can implement an afterimage trail by telling the game to remember previous projectile positions and then manually drawing the projectile at those positions. The following code is relevant code from [ExampleBullet.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ExampleBullet.cs):
+
+```cs
+public override void SetStaticDefaults() {
+	ProjectileID.Sets.TrailCacheLength[Projectile.type] = 5; // The length of old position to be recorded
+	ProjectileID.Sets.TrailingMode[Projectile.type] = 0; // The recording mode
+}
+
+public override bool PreDraw(ref Color lightColor) {
+	Texture2D texture = TextureAssets.Projectile[Type].Value;
+	Vector2 drawOrigin = new Vector2(texture.Width * 0.5f, Projectile.height * 0.5f);
+	for (int k = Projectile.oldPos.Length - 1; k > 0; k--) {
+		Vector2 drawPos = (Projectile.oldPos[k] - Main.screenPosition) + drawOrigin + new Vector2(0f, Projectile.gfxOffY);
+		Color color = Projectile.GetAlpha(lightColor) * ((Projectile.oldPos.Length - k) / (float)Projectile.oldPos.Length);
+		Main.EntitySpriteDraw(texture, drawPos, null, color, Projectile.rotation, drawOrigin, Projectile.scale, SpriteEffects.None, 0);
+	}
+
+	return true;
+}
+```
+In this code, first we make sure `ProjectileID.Sets.TrailCacheLength` and `ProjectileID.Sets.TrailingMode` have appropriate values, see their documentation for more information. Next, in `PreDraw` we iterate over the `Projectile.oldPos` entries in reverse and draw the projectile sprite with color values faded depending on their "age". The for loop makes sure not to draw entry 0, since that corresponds to the current position and will automatically be drawn since we are returning `true` from this method. Iterating in reverse, from oldest to newest, is important. It makes the overlapping draws look correct:
+
+![image](https://github.com/user-attachments/assets/1eabb7d5-2a87-472f-9cc8-6a19d97bb2a4)    
+
+Modders can experiment with changing the draw scale as well.
+
+### Afterimage Trail with `spriteDirection` and `rotation`
+`Projectile.oldSpriteDirection` and `Projectile.oldRot` can be used to facilitate a afterimage trail that needs `rotation` and `spriteDirection` information.
+
+### Afterimage Trail with `frame`
+There is no `Projectile.oldFrame` to remember previous values of `Projectile.frame`, but with some math a previous animation frame for a cycling animation can be calculated as follows:
+
+```cs
+for (int k = Projectile.oldPos.Length - 1; k > 0; k--) {
+	// Calculate the frame value of this projectile in the past 
+	int frameCountOfPrevious = Projectile.frameCounter - k;
+	int frameAdjustment = (int)MathF.Floor((float)frameCountOfPrevious / TicksPerAnimationFrame);
+	int oldFrame = Utils.ModulusPositive(Projectile.frame + frameAdjustment, Main.projFrames[Type]);
+
+	// Change the frame that will be drawn
+	Rectangle drawRectangle = texture.Frame(1, Main.projFrames[Type], 0, oldFrame);
+
+	Vector2 drawPos = (Projectile.oldPos[k] - Main.screenPosition) + drawOrigin + new Vector2(0f, Projectile.gfxOffY);
+	Color color = Projectile.GetAlpha(lightColor) * ((Projectile.oldPos.Length - k) / (float)Projectile.oldPos.Length);
+	Main.EntitySpriteDraw(texture, drawPos, drawRectangle, color, Projectile.rotation, drawOrigin, Projectile.scale, SpriteEffects.None, 0);
+}
+```
+
+https://github.com/user-attachments/assets/2307462e-b0f1-4195-a14c-b52268bd8dfc
+
+## PreDraw/PostDraw Examples
+Here are some examples of custom drawing to learn from:
+
+[ExampleBullet.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ExampleBullet.cs#L62) uses `PreDraw` to draw an afterimage trail.
+
+[MinionBossPetProjectile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Pets/MinionBossPet/MinionBossPetProjectile.cs#L67) shows off using `PostDraw` to draw additional details over the existing sprite.
+
+[ExampleWhipProjectile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ExampleWhipProjectile.cs#L88) uses `PreDraw` to draw a line and individual whip segments.
+
+[ExampleAdvancedAnimatedProjectile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ExampleAdvancedAnimatedProjectile.cs#L102) uses `PreDraw` to draw the projectile texture manually to avoid fighting against vanilla projectile drawing oddities.
+
+[ExampleSwingingEnergySwordProjectile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ExampleSwingingEnergySwordProjectile.cs#L190) uses `PreDraw` to draw an "energy sword" effect similar to the 1.4.4 changes made to Night's Edge, Excalibur, and others.
+
 # Drawing and Collision
 You may find yourself noticing that your projectile is hitting walls when it shouldn't or otherwise having a weird hitbox. First off, it is worth reiterating that `Projectile.width` and `Projectile.height` correspond to the hitbox of the projectile, NOT the sprite used. You almost never want `width` or `height` to be different, it should be square. You also never want to use `Projectile.scale` since the vanilla drawing code doesn't really take it into account correctly. The drawing of the sprite attempts to overlay the hitbox with the sprite, the drawing of this sprite is influenced by various bits of math done in the `Main.DrawProj_DrawNormalProjs` method.
 
