@@ -165,7 +165,7 @@ Here is a mix between the two:
 ```csharp
 Vector2 idlePosition = player.Center;
 idlePosition.Y -= 48f;
-float minionPositionOffsetX = (10 + projectile.minionPos * 40) * -player.direction;
+float minionPositionOffsetX = (10 + Projectile.minionPos * 40) * -player.direction;
 idlePosition.X += minionPositionOffsetX;
 ```
 `Projectile.minionPos` is its place in the summoned minion list. For further movement, we will also create these variables:
