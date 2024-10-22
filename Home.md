@@ -1,18 +1,18 @@
 ___
 
-**[需要安装指南?](tModLoader-guide-for-players) (Steam and non-steam)**
+**Looking for install instructions? [Click here!](tModLoader-guide-for-players) (Steam and non-steam)**
 
 ___
 
-**[并非想改进 tModLoader, 只是想游玩模组](tModLoader-guide-for-players)**
+**[I don't want to contribute to tModLoader, I want to play mods](tModLoader-guide-for-players)**
 
 ___
 
-**[并非想改进 tModLoader, 而是想制作模组](tModLoader-guide-for-developers)**
+**[I don't want to contribute to tModLoader, I want to create mods](tModLoader-guide-for-developers)**
 
 ___
-# 欢迎来到 tModLoader wiki!  
-这里会提供 tModloader 相关的指南的位置。这些指南会帮助你理解与tModLoader模组相关的基础概念，并且对于模组制作者来说它还会是十分实用的资源。 你可以随意提供那些未涵盖的指南, 但是在未询问发布者前，请不要随意更改已经确定并颁布的指南.
+# Welcome to the tModLoader wiki!  
+This place serves as a center for guides related to tModLoader. These guides help to teach basic concepts regarding tModLoader modding and should prove as a useful resource to modders. Please feel free to contribute guides for topics not yet covered, but please refrain from editing well established guides without consulting the developers first.
 
 The **[automatically generated documentation](http://tmodloader.github.io/tModLoader/)** documents classes and members of Terraria and the tModLoader API. It can be consulted to learn about specific methods and fields, but modders should start with the learning resources on this wiki and in ExampleMod. The documentation has separate pages corresponding to the various available versions of tModLoader.
 
