@@ -33,8 +33,6 @@ These mods are mods that add common things such as items, enemies, furniture, pe
 * [WeaponOut](https://github.com/Flashkirby/WeaponOut) -- Complicated items, custom graphics, config file system with JSON.
 * [ZoaklenMod](https://github.com/abluescarab/tModLoader-ZoaklenMod) -- Adds a bunch of different weapons and armor.
 
-
-
 ## Other Mods
 These mods cover everything except mods that are primarily about new content. Some change mechanics, others make quality of life changes, others do random things. These mods may be a bit harder to contribute to due to their nature.
 * [Terraria Overhaul](https://github.com/Mirsario/TerrariaOverhaul) -- Hundreds of mechanics implemented in readable and scalable code. Also serves as a good reference on advanced concepts such as injections, data-driven content, video playback, lighting buffers, scalable GUI, "event recording", etc.
@@ -60,7 +58,7 @@ These mods cover everything except mods that are primarily about new content. So
 * [The Deconstructor](https://github.com/Jofairden/TheDeconstructor) -- Deconstruct _any_ item back into its recipe (showcases custom UI, sound effects and more).
 * [Vanilla Tweaks](https://github.com/goldenapple3/VanillaTweaks) -- Various tweaks using GlobalItem, GlobalNPC etc, recipe editing, options system with JSON.
 * [Wireless](https://github.com/goldenapple3/Wireless) -- Wiring related code, storing custom tile information using ModSystem.
-
+* [Auto Fisher](https://github.com/Silencersn/AutoFisher) -- Modify the vanilla fishing mechanism by mainly using IL, On and Reflection. And provide players with various options to customize their own fishing experience through configs.
 
 ## Too Advanced/Specific
 These mods are _probably_ too specific or advanced to for most modders.
