@@ -43,6 +43,7 @@ tModLoader uses its own code patcher tool, which you will have to use if you wan
 
 **Develop:**
 1. Develop your contribution using `solutions/tModLoader.sln` and your IDE;
+    * Please follow the established [tModLoader Style Guide](https://github.com/tModLoader/tModLoader/wiki/tModLoader-Style-Guide) when making changes.
 2. `Diff <workspace>` (`diff <workspace>`) the workspace you developed it for to turn your code into patches;
     * **Your workspace is `tModLoader` 99% of the time.** If it isn't, we imply you know what you're doing.
 3. Create a new commit to commit the patches/ folder
