@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2024.09](#v202409)
 - [v2024.08](#v202408)
 - [v2024.07](#v202407)
 - [v2024.06](#v202406)
@@ -62,6 +63,17 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2024.09
+### `Add hook for armor set bonus activation`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4369>
+
+**Short Summary**
+> - `ModPlayer.ArmorSetBonusActivated` and `ModPlayer.ArmorSetBonusHeld` added to facilitate triggering modded armor set bonus effects without workarounds.
+> - ExampleMod updated to now showcase an armor set effect, armor set shadows, and more varied `ModKeybind` usage.
+
+**Porting Notes**
+> - If you were using a custom hotkey or detour/IL edit to activate armor set bonuses, consider migrating to `ModPlayer.ArmorSetBonusActivated` or `ModPlayer.ArmorSetBonusHeld`
 
 # v2024.08
 ### `Multiple prefix category support`
