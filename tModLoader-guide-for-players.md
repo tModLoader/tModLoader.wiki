@@ -83,7 +83,7 @@ You may also choose to setup this launch as a `non-steam game` in your library t
 On the 1.3 version, a workaround is to install tModLoader through steam as normal and then copy the `steam_appid.txt` file from the Terraria install folder to the tModLoader install folder, replacing the existing file.
 
 ## Manual Installation
-This installation is necessary for players who have purchased Terraria from GOG or who otherwise want to install a particular version of tModLoader.
+This installation is necessary for players who have purchased Terraria from GOG or who otherwise want to install a particular version of tModLoader. These steps should be repeated each time you want to update tModLoader.
 
 Installing tModLoader is relatively easy.
 
