@@ -147,7 +147,7 @@ float4 ArmorBasic(float4 sampleColor : COLOR0) : COLOR0
     return sampleColor;
 }
 ```
-What we have here is a single pass. Now, you might recognize that the `float4` in front of `ArmorMyShader` means that that is the return type. The `: COLOR0` indicates where this return type should be stored, namely in the COLOR0 register of the GPU. Put two and two together, and what this means is that this pass writes a color value consisting of four floats (red, green, blue and alpha) to the GPU.
+What we have here is a single pass. Now, you might recognize that the `float4` in front of `ArmorBasic` means that that is the return type. The `: COLOR0` indicates where this return type should be stored, namely in the COLOR0 register of the GPU. Put two and two together, and what this means is that this pass writes a color value consisting of four floats (red, green, blue and alpha) to the GPU.
 
 As for `float4 sampleColor : COLOR0`, this means you're declaring a parameter equal to what's in that COLOR0 register. So what this pass does is take the value of COLOR0 and put it in COLOR0. Not very useful, as you might imagine.
 
@@ -539,7 +539,7 @@ float2 uTargetPosition;
 float4 uLegacyArmorSourceRect;
 float2 uLegacyArmorSheetSize;
 
-float4 ArmorMyShader(float4 sampleColor : COLOR0, float2 coords : TEXCOORD0) : COLOR0
+float4 ArmorBasic(float4 sampleColor : COLOR0, float2 coords : TEXCOORD0) : COLOR0
 {
     float4 color = tex2D(uImage0, coords);
     return color * sampleColor;
@@ -547,9 +547,9 @@ float4 ArmorMyShader(float4 sampleColor : COLOR0, float2 coords : TEXCOORD0) : C
 
 technique Technique1
 {
-    pass ArmorMyShader
+    pass ArmorBasic
     {
-        PixelShader = compile ps_2_0 ArmorMyShader();
+        PixelShader = compile ps_2_0 ArmorBasic();
     }
 }
 ```
