@@ -67,7 +67,7 @@ public class DetourExample : ModSystem
 }
 ```
 
-First thing's first, let's go ahead and make it `static` to avoid capturing any instanced stuff from our class ([see here for more information](#Common-Mistakes)). Now, we have a couple more parameters than the vanilla method. This `On_Player.orig_AddBuff_DetermineBuffTimeToAdd orig` and `Player self`. This is a common pattern you'll see in detours, the first `orig` parameter is how we call the vanilla method and the second `self` parameter is the object this method is being invoked on (note: this won't be here when detouring static methods). As you may already be able to tell, these follow the pattern:
+First thing's first, let's go ahead and make it `static` to avoid capturing any instanced stuff from our class ([see here for more information](#Common-Mistakes)). Now, we have a couple more parameters than the vanilla method. This `On_Player.orig_AddBuff_DetermineBuffTimeToAdd orig` and `Player self`. This is a common pattern you'll see in detours, the first `orig` parameter is how we call the vanilla method and the second `self` parameter is the object this method is being invoked on (note: `self` won't be here when detouring static methods, as there is no instance to be passed). As you may already be able to tell, these follow the pattern:
 
 `On_Class.orig_MethodName orig` and `Class self`
 
