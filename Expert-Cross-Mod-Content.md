@@ -103,7 +103,7 @@ To properly code in Visual Studio, VS needs a reference to the `.dll` file conta
 
 Weak References have the same capabilities as Strong references, but they don't have the restriction that the referenced mod must be enabled to work. They do, however, necessitate much more careful programming. The process is largely the same, but instead of a "modReferences = ExampleMod" line in `build.txt` there is a "weakReferences = ExampleMod" line. You may want to specify a [minimum version](#strong-and-weak-references) as well.
 
-Weak References necessitate careful programming. For example, if you have the code `ExampleMod.Common.Systems.downedMinionBoss = true;` in a method that is called, but ExampleMod isn't loaded, the game will crash. With Weak References, you have to make sure that variables and classes that might not be loaded are never seen by the virtual machine as it runs the c# code. Some examples:
+Weak References necessitate careful programming. For example, if you have the code `ExampleMod.Common.Systems.DownedBossSystem.downedMinionBoss = true;` in a method that is called, but ExampleMod isn't loaded, the game will crash. With Weak References, you have to make sure that variables and classes that might not be loaded are never seen by the virtual machine as it runs the c# code. Some examples:
 ```cs
 npcShop.Add<ExampleWings>();
 
