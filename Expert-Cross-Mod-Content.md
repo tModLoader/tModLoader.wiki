@@ -103,36 +103,36 @@ To properly code in Visual Studio, VS needs a reference to the `.dll` file conta
 
 Weak References have the same capabilities as Strong references, but they don't have the restriction that the referenced mod must be enabled to work. They do, however, necessitate much more careful programming. The process is largely the same, but instead of a "modReferences = ExampleMod" line in `build.txt` there is a "weakReferences = ExampleMod" line. You may want to specify a [minimum version](#strong-and-weak-references) as well.
 
-Weak References necessitate careful programming. For example, if you have the code `ExampleMod.ExampleWorld.downedAbomination = true;` in a method that is called, but ExampleMod isn't loaded, the game will crash. With Weak References, you have to make sure that variables and classes that might not be loaded are never seen by the virtual machine as it runs the c# code. Some examples:
+Weak References necessitate careful programming. For example, if you have the code `ExampleMod.Common.Systems.downedMinionBoss = true;` in a method that is called, but ExampleMod isn't loaded, the game will crash. With Weak References, you have to make sure that variables and classes that might not be loaded are never seen by the virtual machine as it runs the c# code. Some examples:
 ```cs
 npcShop.Add<ExampleWings>();
 
 // now for a cross-content item
 if (ModLoader.HasMod("ThoriumMod")) {
-	if (ThoriumMod.ThoriumWorld.downedScout) {
+	if (ThoriumMod.ThoriumWorld.downedStarScouter) {
 		npcShop.Add(ItemID.Gel);
 	}
 }
 ```
-In this example, the game will crash. You might think that the check for `thoriumLoaded` being `true` would prevent the game from crashing, but what happens is the .Net runtime will try to understand all the code mentioned in this method as it is invoked, and since it can't make sense of `ThoriumMod.ThoriumWorld.downedScout`, it will crash.
+In this example, the game will crash. You might think that the check for `thoriumLoaded` being `true` would prevent the game from crashing, but what happens is the .Net runtime will try to understand all the code mentioned in this method as it is invoked, and since it can't make sense of `ThoriumMod.ThoriumWorld.downedStarScouter`, it will crash.
 
-Here is a solution that does work, moving the potentially unresolvable code to a property, effectively preventing the runtime from ever having to know about `ThoriumMod.ThoriumWorld.downedScout` unless that mod is actually loaded:
+Here is a solution that does work, moving the potentially unresolvable code to a property, effectively preventing the runtime from ever having to know about `ThoriumMod.ThoriumWorld.downedStarScouter` unless that mod is actually loaded:
 ```cs
 if (ModLoader.HasMod("ThoriumMod"))
 {
-    if (ThoriumModDownedScout)
+    if (ThoriumModDownedStarScouter)
     {
         npcShop.Add(ItemID.Gel);
     }
 }
 
 [JITWhenModsEnabled("ThoriumMod")]
-public bool ThoriumModDownedScout => ThoriumMod.ThoriumWorld.downedScout;
+public bool ThoriumModDownedStarScouter => ThoriumMod.ThoriumWorld.downedStarScouter;
 ```
 
 The `JITWhenModsEnabled` attribute is required and is explained in the [JIT Considerations section](#jit-considerations) below.
 
-Weak References are hard, but a neat thing to do. Many things, however, are much better off handled with `Mod.Call`. I hope this guide will help you choose the best approach to cross-mod content.
+Weak References are hard, but a neat thing to do. Many things, however, are much better off handled with `Mod.Call`. I hope this guide will help you choose the best approach to cross-mod content. In this specific example, ThoriumMod provides the `Mod.Call` documented on its [wiki](https://thoriummod.wiki.gg/wiki/Mod_Calls#GetDownedBoss).
 
 ## Inheritance
 When inheriting from a class in a referenced mod, the class must be annotated with the [`ExtendsFromMod` attribute](#extendsfrommod) to prevent a crash if the reference mod is not loaded.
