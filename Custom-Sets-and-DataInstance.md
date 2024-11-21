@@ -1,6 +1,6 @@
 This page serves as a reference to usages of named custom sets and `DataInstance` objects used in released mods. The [`RegisterCustomSet` Pull Request](https://github.com/tModLoader/tModLoader/pull/4381) has more details on how to use these custom sets and `DataInstance` objects.
 
-Feel free to update this listing with usages from your released mods. Try to be brief and try to collaborate with other mod makers to agree on set names and their intended "meaning". There is no purpose in adding custom sets unless other mods intend to collaborate with that set.
+Feel free to update this listing with usages from your released mods. Try to be brief and try to collaborate with other mod makers to agree on set names and their intended "meaning". The sets might represent a concept, not a specific effect implementation. How each mod interacts with the intended meaning of each set is up to each mod. There is no purpose in adding custom sets to your mod unless other mods intend to collaborate with that set, so try to talk to other modders.
 
 # Custom Sets
 Custom sets facilitate mod collaboration without requiring mod dependencies. This is referred to as ad-hoc collaboration. Mods can use custom sets to "tag" content in their mods, and other mods can read and act on those tags.
