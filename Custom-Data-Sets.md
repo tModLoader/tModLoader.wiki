@@ -10,11 +10,3 @@ Custom sets facilitate mod collaboration without requiring mod dependencies. Thi
 | `ItemID` | FlamingWeapon | `bool` | `false` | `ExampleMod` - Randomly outputs "Hahahah, burn!" when weapon hits anything <br> `OtherMod` - ?? |
 | `ItemID` | CantEquipWith_HiveBackpack | `bool` | `false` | `ExampleMod` - Represents Hive Backpack upgrades so multiple can't be equipped at the same time. |
 | `` | | `` | `` | `` -  |
-
-# DataInstance
-`DataInstance` entries also facilitate mod collaboration without requiring mod dependencies, but any arbitrary data can be shared. The Types exposed in `DataInstance` should only be common `Type`s, custom classes would require a real dependency and there are better approaches to sharing data with a real dependency. 
-
-| Key | Type | Usage by Mods                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|----------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| BannedWords | `HashSet<string>` | `ExampleMod` - List of words. Just a teaching example. |
-| | `` | `` - |
