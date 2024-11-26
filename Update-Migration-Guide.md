@@ -66,7 +66,7 @@ Long:
 -->
 
 # v2024.10
-### `Fix ExampleMod afterimage trails and related docs`
+### `Fix ExampleMod afterimage trail drawing and related docs`
 **Pull Request:** <https://github.com/tModLoader/tModLoader/commit/7accd386a4f795fd1df50a02abc88ec1774f8f33>    
 **Short Summary:** Afterimage example code in `ExampleMod` was incorrect. If you used it as a guide, please fix your usage of it.    
 **Porting Notes:** Change `for (int k = 0; k < Projectile.oldPos.Length; k++)` to `for (int k = Projectile.oldPos.Length - 1; k > 0; k--)` to draw afterimages from furthest to closest for the proper afterimage layering.
