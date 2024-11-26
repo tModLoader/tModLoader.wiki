@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2024.10](#v202410)
 - [v2024.09](#v202409)
 - [v2024.08](#v202408)
 - [v2024.07](#v202407)
@@ -63,6 +64,12 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2024.10
+### `Fix ExampleMod afterimage trails and related docs`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/commit/7accd386a4f795fd1df50a02abc88ec1774f8f33>    
+**Short Summary:** Afterimage example code in `ExampleMod` was incorrect. If you used it as a guide, please fix your usage of it.    
+**Porting Notes:** Change `for (int k = 0; k < Projectile.oldPos.Length; k++)` to `for (int k = Projectile.oldPos.Length - 1; k > 0; k--)` to draw afterimages from furthest to closest for the proper afterimage layering.
 
 # v2024.09
 ### `Add hook for armor set bonus activation`
