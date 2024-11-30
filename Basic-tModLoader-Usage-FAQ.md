@@ -98,6 +98,7 @@ This Guide has been updated to 1.4. If you need to view the old 1.3 version of t
     - [Arm64 Linux Workaround](#arm64-linux-workaround)
     - [System .NET SDK Could Not Be Found, No Sandboxing](#system-net-sdk-could-not-be-found-no-sandboxing)
 - [Other Issues](#other-issues)
+    - [Steam Game Recording](#steam-game-recording)
     - [RGB Keyboard Bug (Port 53664)](#rgb-keyboard-bug-port-53664)
     - [Low FPS](#low-fps)
     - [Ghost Mouse](#ghost-mouse)
@@ -741,6 +742,9 @@ Try running again.
 If this doesn't work, reach out in the Discord for further guidance
 
 # Other Issues
+### Steam Game Recording
+[Steam Game Recording](https://store.steampowered.com/gamerecording) is a feature that won't work with tModLoader due to its unique launch sequence. You can monitor [this issue](https://github.com/tModLoader/tModLoader/issues/4324) for any progress on the matter.
+
 ### RGB Keyboard Bug (Port 53664)
 Networking issues (`SocketExceptionFactory`, `WebException`, `HttpRequestException`) addressed to port `53664` are caused by RGB keyboard support bugs. You can attempt to repair the installation of your keyboard software, or disable the feature. Even if you don't think you have RGB keyboard, this can help. Close tModLoader. Open up [the saves folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#saves) and find `config.json`, open the file in a text editor. Find the "UseRazerRGB", "UseCorsairRGB", "UseLogitechRGB", and "UseSteelSeriesRGB" entries and change "true" to "false" for each of them, then save the file and finally attempt to open tModLoader.
 
