@@ -66,10 +66,63 @@ Long:
 -->
 
 # v2024.10
+### `Multi-Tile Wind Sway Capabilities`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4429>
+
+**Short Summary**
+> - Allows modders to "register" their multi-tiles to sway in the wind and with player interaction, facilitating implementing swaying multi-tiles such as banners, chandeliers, vines, etc.
+> - `ExampleWideBanner` added, `ExampleAnimatedTile`/"Red Firefly in a Bottle" (a lantern tile) updated.
+> - `TileObjectData.IsTopLeft` added. Various methods made public.
+
+**Porting Notes**
+> - Please update your banners, lanterns, chandeliers, etc to use the new tile swaying mechanics for consistency with vanilla tiles.
+> - `TileDrawing.TileCounterType`/`AddSpecialPoint`/`CrawlToTopOfVineAndAddSpecialPoint`/`CrawlToBottomOfReverseVineAndAddSpecialPoint` are all now public
+> - Consider replacing `if (tile.TileFrameX == 0 && tile.TileFrameY == 0) {` or `if (tile.TileFrameX % FullTileWidth == 0 && tile.TileFrameY % FullTileHeight == 0) {` checks with `TileObjectData.IsTopLeft(tile)` for cleaner code if appropriate.
+
+### `Increase Workshop Publication Requirements`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4424>
+
+**Short Summary**
+> - Mods are now required to have a unique icon and mod description.
+> - `icon.png` will automatically be scaled up for workshop publishing, meaning modders no longer need to create a `icon_workshop.png` for their icon on the workshop unless they want the workshop icon to be more detailed than the regular icon.
+
+**Porting Notes**
+> - Make sure your mod has a unique icon and description if you can no longer publish the mod.
+
+### `ModCloud implementation and Example Mod examples`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4367>
+
+**Short Summary**
+> - `ModCloud` added to allow custom clouds.
+> - Textures in a folder named "Clouds" will now be autoloaded as `ModCloud` unless `Mod.CloudAutoloadingEnabled` is false.
+
+**Porting Notes**
+> - If you happened to have a folder named "Clouds" that doesn't contain `ModCloud`s, you can add `CloudAutoloadingEnabled = false;` to your `Mod` class constructor.
+
+### `Docs and fixes for breath related fields`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/commit/0d55bc751d5b2b7c5fabb5ea5e3a028a2215283a>    
+**Short Summary:** `Player.breathMax` now resets to `200` and `Player.breath` is capped to `Player.breathMax`.    
+**Porting Notes:** If your mod previously reset `Player.breathMax` or `Player.breath`, it is no longer necessary.
+
 ### `Fix ExampleMod afterimage trail drawing and related docs`
 **Pull Request:** <https://github.com/tModLoader/tModLoader/commit/7accd386a4f795fd1df50a02abc88ec1774f8f33>    
 **Short Summary:** Afterimage example code in `ExampleMod` was incorrect. If you used it as a guide, please fix your usage of it.    
 **Porting Notes:** Change `for (int k = 0; k < Projectile.oldPos.Length; k++)` to `for (int k = Projectile.oldPos.Length - 1; k > 0; k--)` to draw afterimages from furthest to closest for the proper afterimage layering.
+
+### `Made DynamicSpriteFont.SpriteCharacterData public`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4427>    
+**Short Summary:** `SpriteCharacterData` is now public. Public getters for `_spriteCharacters` and `_defaultCharacterData`    
+**Porting Notes:** If your mod previously used reflection, consider updating or verifying compatibility.
+
+### `Allow Player.Hurt to be cancelled`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4403>
+
+**Short Summary**
+> - Adds `HurtModifiers.Cancel()` and `HurtInfo.Cancelled`, making it easier for mods to make a player situationally ignore certain damage instances.
+> - Cancelling a hurt has the same effect as returning true from FreeDodge, though even undodgeable hurts can be cancelled. Unlike FreeDodge, immune frames are not applied, so the player can still be hit by another attack this tick, or the same attack next hit.
+
+**Porting Notes**
+> - None. Modders do not need to check if a `HurtInfo` is `Cancelled`, tModLoader will not be passing cancelled hurts to hooks.
 
 # v2024.09
 ### `Add hook for armor set bonus activation`
