@@ -20,3 +20,13 @@
 | mountData.totalFrames (int) | The total amount of frames involved in the animation of the mount when involved in movement under various conditions. There is an order to the sequence of movement states a mount can have. The order goes: Standing, Running, Freefalling, Flying, Swimming, Dashing |
 | standingFrameStart (int) | The index of the starting frame in the mount's animation frame array
 | mountData.constantJump (boolean) | |
+| mountData.MinecartUpgradeDashSpeed | Alternate dashSpeed for this minecart while the Minecart Upgrade Kit is active. Defaults to 20f. |
+| mountData.MinecartUpgradeAcceleration | Alternate acceleration for this minecart while the Minecart Upgrade Kit is active. Defaults to 0.1f. |
+| mountData.MinecartUpgradeJumpHeight | Alternate jumpSpeed for this minecart while the Minecart Upgrade Kit is active. Defaults to 15f. |
+| mountData.MinecartUpgradeJumpSpeed | Alternate jumpSpeed for this minecart while the Minecart Upgrade Kit is active. Defaults to 5.15f. |
+| mountData.MinecartUpgradeRunSpeed | Alternate runSpeed for this minecart while the Minecart Upgrade Kit is active. Defaults to 20f. |
+
+
+
+
+
