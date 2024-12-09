@@ -70,7 +70,7 @@ The wiki does not list the internal names, those can be found on the [Vanilla Ti
 
 [Wall IDs page on the official Terraria wiki](https://terraria.wiki.gg/wiki/Wall_IDs)
 
-Wall IDs are used in `Tile.WallType`. Many walls have 2 variants, and unsafe and a safe variant. Safe variants are player placed walls that don't have the same enemy spawning properties of the unsafe variants.
+Wall IDs are used in `Tile.WallType`. Many walls have 2 variants, an unsafe and a safe variant. Safe variants are player placed walls that don't have the same enemy spawning properties of the unsafe variants.
 
 # Buff IDs
 
