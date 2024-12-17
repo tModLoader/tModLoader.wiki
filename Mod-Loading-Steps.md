@@ -9,7 +9,7 @@ The most important load order steps.
 1. Call `Mod` subclass constructor.
 2. Load mod configs (if content autoloading enabled).
 3. Load mod content (if content autoloading enabled). This also calls `ILoadable::Load()` on all autoloaded content.
-4. Load gores, music, backgrounds (if respective autoloading enabled).
+4. Load gores, music, backgrounds, clouds (if respective autoloading enabled).
 5. Call `Mod::Load()`, then `ModSystem::OnModLoad()`.
 6. Call `ModType::SetupContent()` (and by extension, `ModType::SetStaticDefaults())`.
 7. Initialize `ContentSamples`.
@@ -104,7 +104,7 @@ In order:
 	4. If `Mod::ContentAutoloadingEnabled` is `true`: Load all [autoloadable](#autoloadable-content) content by calling [`Mod::AddContent()`](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/Mod.cs#L152) on a new instance of the content's type.
 		- This is where [`ILoadable::IsLoadingEnabled()`](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/ILoadable.cs) and `Load()` are called!
 		- By extension, this is where `ModType::ValidateType()`, `InitTemplateInstance()`, `Load()`, and `Register()` are called (in that order).
-	5. If not on a dedicated server: Load all asset-only gores, music, and backgrounds if `Mod::GoreAutoloadingEnabled`, `MusicAutoLoadingEnabled`, and `BackgroundAutoloadingEnabled` (respectively) are `true`.
+	5. If not on a dedicated server: Load all asset-only gores, music, backgrounds, and clouds if `Mod::GoreAutoloadingEnabled`, `MusicAutoLoadingEnabled`, `BackgroundAutoloadingEnabled`, and `CloudAutoloadingEnabled` (respectively) are `true`.
 5. [`Mod::Load()`](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/Mod.Hooks.cs#L20) is called.
 6. [`ModSystem::OnModLoad()`](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/ModSystem.cs#L48) is called for every known `ModSystem` in the mod. **If you try to add a new `ModSystem` during this step, tModLoader won't call `OnModLoad()` on it!**
 7. `Mod::loading` is set to `false`. **At this point, no more content can be added to a mod.**
