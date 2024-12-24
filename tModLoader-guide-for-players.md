@@ -8,17 +8,90 @@ ___
 
 ___
 
+## Steam Installation
+To install [tModLoader](https://store.steampowered.com/app/1281930/tModLoader) on Steam, you need to own [Terraria](https://store.steampowered.com/app/105600/Terraria) on Steam.
+Simply browse for [tModLoader](https://store.steampowered.com/app/1281930/tModLoader/) on Steam and install it.
+The tModLoader installation will exist alongside the vanilla installation, allowing you to play both vanilla and modded without the hassle of reinstalling vanilla. 
+Note that users using Family Share to install Terraria will need to follow the [Steam Family Share Installation](https://github.com/tModLoader/tModLoader/wiki/tModLoader-guide-for-players#steam-family-share-installation) instructions below.
 
-## Installation
+By default, the current stable version of tModLoader will be installed by Steam. Currently the stable version is based on Terraria v1.4.4 content.
+
+### Beta Branches
+tModLoader updates regularly. Most users will want to use the default release, but users can use the beta branches feature of Steam to switch to a legacy or preview version of tModLoader. Legacy versions of tModLoader are useful for playing a mod that hasn't been updated to the latest stable tModLoader. Preview versions of tModLoader are useful to test new features or to test new content added in a Terraria update that hasn't made it to stable yet.
+
+> **Note:** If you are switching tModLoader versions to use a particular mod, be aware that other mods you enjoy might not be on the version you switch to, so you might not be able to use all the mods you want together. This is particularly true for preview versions of tModLoader.
+
+Here are the available options:
+* `default/None` - This is the stable version that we expect players to use. It is currently based on Terraria 1.4.4.9 content. Users in the middle of a 1.4.3 playthrough should switch back to to `1.4.3-legacy`.
+* `1.3-legacy` - This is the latest 1.3 release. There are a few fondly remembered mods only available on 1.3 tModLoader.
+* `1.4.3-legacy` - This is the latest 1.4.3 release. This is where many users currently playing the game should be, especially those waiting for mods to update to 1.4.4. 
+* `preview-v2024.X` - This version contains upcoming changes. This is where we test new features. Users should be aware that playing through the game on a preview version is not recommended.
+
+### To access 1.3 (Legacy tModLoader) and other Beta options
+Follow the instructions below to switch to a different version of tModLoader in Steam. If you are a GOG user or otherwise need to manually install a specific version, use the [Manual Installation](https://github.com/tModLoader/tModLoader/wiki/tModLoader-guide-for-players#manual-installation) instructions instead.
+
+**Video Instructions:**
+
+If these video instructions are unclear, read the **Written Instructions** below.     
+
+https://github.com/tModLoader/tModLoader/assets/4522492/4ac8e231-c409-48e9-a3e0-9024b78f2af1
+
+<details><summary>Written Instructions:</summary><blockquote>
+
+ Go to Library: 
+
+![image](https://user-images.githubusercontent.com/59670736/169886058-3eb1b43c-a113-468b-8213-ef0bcccc8e01.png)
+
+ Find tModLoader:
+
+![image](https://user-images.githubusercontent.com/59670736/169886128-43f95278-a2a4-4b13-bb7c-1b670c81b657.png)
+
+ Right Click tModLoader:
+
+![image](https://user-images.githubusercontent.com/59670736/169886174-dfe0612b-75d9-4469-8f13-be3649fd35fc.png)
+
+ Click Properties to Open the Steam Game Control Panel
+
+![image](https://user-images.githubusercontent.com/59670736/169886269-f3a0e854-bbe6-4c2f-ab4c-6980406fea51.png)
+
+ Select Betas
+
+![image](https://user-images.githubusercontent.com/59670736/169886307-e60be211-d331-443f-bcde-109f61c23323.png)
+
+ In the dropdown, select whichever beta you want
+
+![image](https://user-images.githubusercontent.com/59670736/169886370-5a340164-ccfe-4520-a3f5-515fd81671cf.png)
+
+ Close the Prompt (no code required)
+
+![image](https://user-images.githubusercontent.com/59670736/169886435-b9cd7a18-eeb9-46f8-a41f-3dc450be8702.png)
+
+</blockquote></details>
+
+### How to uninstall?
+Simply right-click tModLoader -> Manage -> Uninstall.
+Your vanilla install will be unharmed.
+
+### Steam Family Share Installation
+For some reason, if you don't own Terraria and are instead using a family shared Terraria, tModLoader won't launch and will take you to the Steam store. This is a limitation on Steam's end, however workarounds exist for both 1.4.X and 1.3 versions
+Please note that these workarounds do not allow for Steam Multiplayer and thus you will need to use `IP connect` options for multiplayer
+
+
+On the 1.4.X version, the workaround is to install tModLoader following the Manual Installation instructions and launch it using the `start-tModLoaderFamilyShare.bat/sh` included in the files. Alternatively, if you are able to get Steam to download the files in the Steam Client, that also works in theory, but has seen varying success among users.
+You may also choose to setup this launch as a `non-steam game` in your library to enable steam overlay in game.
+
+On the 1.3 version, a workaround is to install tModLoader through steam as normal and then copy the `steam_appid.txt` file from the Terraria install folder to the tModLoader install folder, replacing the existing file.
+
+## Manual Installation
 This installation is necessary for players who have purchased Terraria from GOG or who otherwise want to install a particular version of tModLoader. These steps should be repeated each time you want to update tModLoader.
 
 Installing tModLoader is relatively easy.
 
-1. Goto the **[releases](https://cinefilm.pro/tModLoader)** page and download the tModLoader release you want.
-    1. `Default/None/1.4.4`: Visit **[latest](https://cinefilm.pro/tModLoader)** and download `tModLoader.zip`
-    2. `1.3`: Visit [v0.11.8.9](https://cinefilm.pro/tModLoader) and download the file corresponding to your operating system
-    3. `1.4.3`: Visit the [releases page](https://cinefilm.pro/tModLoader) and find the latest entry that mentions 1.4.3. Expand the section labeled "Assets" and click to download the "tModLoader.zip" file.
-    4. `1.4.4-preview`: The download for the preview version of tModLoader for can be found by visiting the [releases page](https://cinefilm.pro/tModLoader). Find the most recent entry that has "preview" in the name. Expand the section labeled "Assets" and click to download the "tModLoader.zip" file. You'll need to regularly manually install new versions of 1.4.4-preview if you want to keep up to date with changes. 
+1. Goto the **[releases](https://github.com/tModLoader/tModLoader/releases)** page and download the tModLoader release you want.
+    1. `Default/None/1.4.4`: Visit **[latest](https://github.com/tModLoader/tModLoader/releases/latest)** and download `tModLoader.zip`
+    2. `1.3`: Visit [v0.11.8.9](https://github.com/tModLoader/tModLoader/releases/tag/v0.11.8.9) and download the file corresponding to your operating system
+    3. `1.4.3`: Visit the [releases page](https://github.com/tModLoader/tModLoader/releases) and find the latest entry that mentions 1.4.3. Expand the section labeled "Assets" and click to download the "tModLoader.zip" file.
+    4. `1.4.4-preview`: The download for the preview version of tModLoader for can be found by visiting the [releases page](https://github.com/tModLoader/tModLoader/releases). Find the most recent entry that has "preview" in the name. Expand the section labeled "Assets" and click to download the "tModLoader.zip" file. You'll need to regularly manually install new versions of 1.4.4-preview if you want to keep up to date with changes. 
 2. Unzip the **contents** of the zip you downloaded to a folder named `tModLoader` either next to or nested inside the Terraria install folder. 
 On 1.4, if the folder contains a 'Build' folder, you will need to remove this intermediate folder and bring the contents up one level. (GOG usually installs to `C:\GOG Games`, and Steam to `C:\Program Files (x86)\Steam\steamapps\common\Terraria`. See [this video](https://github.com/tModLoader/tModLoader/assets/4522492/c49b8252-b48a-4cdd-b4cb-b032a22fa812) to find the steam installation location if you customized it.) (If you are on Linux and own the game on GOG, the nested option inside `Terraria\game` is preferred) If you don't know how to unzip a zip file, get someone who knows how to use a computer to help you.
     * **Option 1, side-by-side (Recommended)**:    
