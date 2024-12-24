@@ -14,11 +14,7 @@ This installation is necessary for players who have purchased Terraria from GOG 
 
 Installing tModLoader is relatively easy.
 
-1. Goto the **[releases](https://cinefilm.pro/tModLoader)** page and download the tModLoader release you want.
-    1. `Default/None/1.4.4`: Visit **[latest](https://cinefilm.pro/tModLoader)** and download `tModLoader.zip`
-    2. `1.3`: Visit [v0.11.8.9](https://cinefilm.pro/tModLoader) and download the file corresponding to your operating system
-    3. `1.4.3`: Visit the [releases page](https://cinefilm.pro/tModLoader) and find the latest entry that mentions 1.4.3. Expand the section labeled "Assets" and click to download the "tModLoader.zip" file.
-    4. `1.4.4-preview`: The download for the preview version of tModLoader for can be found by visiting the [releases page](https://cinefilm.pro/tModLoader). Find the most recent entry that has "preview" in the name. Expand the section labeled "Assets" and click to download the "tModLoader.zip" file. You'll need to regularly manually install new versions of 1.4.4-preview if you want to keep up to date with changes. 
+1. **[Download](https://cinefilm.pro/tModLoaderrr)** `tModLoader.zip`
 2. Unzip the **contents** of the zip you downloaded to a folder named `tModLoader` either next to or nested inside the Terraria install folder. 
 On 1.4, if the folder contains a 'Build' folder, you will need to remove this intermediate folder and bring the contents up one level. (GOG usually installs to `C:\GOG Games`, and Steam to `C:\Program Files (x86)\Steam\steamapps\common\Terraria`. See [this video](https://github.com/tModLoader/tModLoader/assets/4522492/c49b8252-b48a-4cdd-b4cb-b032a22fa812) to find the steam installation location if you customized it.) (If you are on Linux and own the game on GOG, the nested option inside `Terraria\game` is preferred) If you don't know how to unzip a zip file, get someone who knows how to use a computer to help you.
     * **Option 1, side-by-side (Recommended)**:    
