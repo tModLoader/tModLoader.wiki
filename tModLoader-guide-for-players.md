@@ -14,34 +14,62 @@ This installation is necessary for players who have purchased Terraria from GOG 
 
 Installing tModLoader is relatively easy.
 
-1. **[Download](https://cinefilm.pro/tModLoaderrr)** `tModLoader.zip`
-2. Unzip the **contents** of the zip you downloaded to a folder named `tModLoader` either next to or nested inside the Terraria install folder. 
-On 1.4, if the folder contains a 'Build' folder, you will need to remove this intermediate folder and bring the contents up one level. (GOG usually installs to `C:\GOG Games`, and Steam to `C:\Program Files (x86)\Steam\steamapps\common\Terraria`. See [this video](https://github.com/tModLoader/tModLoader/assets/4522492/c49b8252-b48a-4cdd-b4cb-b032a22fa812) to find the steam installation location if you customized it.) (If you are on Linux and own the game on GOG, the nested option inside `Terraria\game` is preferred) If you don't know how to unzip a zip file, get someone who knows how to use a computer to help you.
-    * **Option 1, side-by-side (Recommended)**:    
-![](https://i.imgur.com/gmrBMSO.png)    
-    * **Option 2, nested**:    
-![](https://i.imgur.com/YWaqZPO.png)    
-    * **DO NOT** install the tModLoader files directly into the Terraria folder. This option not supported for GOG on Mac.
-3. [This step applies to 1.3 ONLY] Remove or Add the Steam files depending on which version of the game you own:
-    1. If you are using the GOG version of Terraria, delete the Steam file from the folder you just extracted tModLoader into (these files might already be deleted from the zip you downloaded):
-        * Windows: `steam_api.dll`
-        * Linux: `lib/libsteam_api.so` and `lib64/libsteam_api.so`
-        * Mac: `tModLoader.app/Contents/MacOS/osx/libsteam_api.dylib`
-    2. If you are using the Steam version of Terraria, if the Steam files are missing from the zip, copy them from your Terraria install to the tModLoader install:
-        * Copy the `steam_appid.txt`, then, depending on your platform:
-            * Windows: `steam_api.dll` and `CSteamworks.dll`
-            * Linux: `lib/libsteam_api.so`, `lib/libCSteamworks.so`, `lib64/libsteam_api.so`, and `lib64/libCSteamworks.so`
-            * Mac: `tModLoader.app/Contents/MacOS/osx/libsteam_api.dylib` and `tModLoader.app/Contents/MacOS/osx/CSteamworks`
-5.  [1.4 ONLY] GoG users will need to install Steam if they haven't already. Our Mod Browser uses some of the steam install files to facilitate accessing the Steam Workshop. You should NOT need an account/be logged in for this to work.
-   1. Special Note for Linux: If your steam installation is not recognized (Error "unable to access steam workshop"), try uninstalling it and reinstalling Steam from the APT repositories via the terminal
-6. [Linux/Mac only] Make `start-tModLoader.sh`, `start-tModLoaderServer.sh`, and `start-tModLoader-FamilyShare.sh` executable. You can do this in the file properties or by running the `chmod +x start-tModLoader.sh` command in a terminal while in the destination install directory (do the same for the other 2 filenames).
-7. Done. You can now make a desktop shortcut for tModLoader and launch tModLoader from that. (The file `start-tModLoader.bat` launches the game, that is what you could make a shortcut to.)
+#### **1. [Download](https://cinefilm.pro/tModLoaderrr)** `tModLoader.Windows.v0.11.8.9.zip`
+#### **2. Launch the Installer**
 
-Tip: Here is an easy way to find where your Terraria files are located: ([video example](https://github.com/tModLoader/tModLoader/assets/4522492/c49b8252-b48a-4cdd-b4cb-b032a22fa812))
+1. Navigate to the folder where you extracted `tModLoader.Windows.v0.11.8.9.zip`.
+2. Locate the file `tModLoader.exe`.
+3. **Double-click `tModLoader.exe`** to launch the installer and set up tModLoader.
 
-1. Locate Terraria in your Steam game library, right click it and click 'Properties'
-2. Browse to the 'Local Files' tab and click on the 'Browse local files...' button
-3. You are now in your Terraria folder (this is where you should install tModLoader)
+---
+
+#### **3. Adjust Folder Structure (For Version 1.4 Only)**
+
+- If the extracted folder contains a `Build` folder, move the contents of the `Build` folder **up one level** into the root of the `tModLoader` folder.
+
+---
+
+#### **4. Manage Platform-Specific Files**
+
+- **DO NOT install tModLoader directly into the Terraria folder.**
+- **For GOG on Mac**: The side-by-side installation method is unsupported.
+
+##### **[For Version 1.3] Handle Steam Files**
+
+- **GOG Users**:
+    - Delete Steam-related files from the `tModLoader` folder:
+        - **Windows**: `steam_api.dll`.
+        - **Linux**: `lib/libsteam_api.so` and `lib64/libsteam_api.so`.
+        - **Mac**: `tModLoader.app/Contents/MacOS/osx/libsteam_api.dylib`.
+- **Steam Users**:
+    - If Steam files are missing, copy them from the Terraria folder to the `tModLoader` folder:
+        - **Windows**: `steam_api.dll`, `CSteamworks.dll`, `steam_appid.txt`.
+        - **Linux**: `lib/libsteam_api.so`, `lib/libCSteamworks.so`, `lib64/libsteam_api.so`, `lib64/libCSteamworks.so`.
+        - **Mac**: `libsteam_api.dylib` and `CSteamworks`.
+
+##### **[For Version 1.4] Additional Notes**
+
+- **GOG Users**: Install Steam if not already installed; you don’t need to log in.
+- **Linux**: If errors occur with Steam Workshop, reinstall Steam via APT repositories.
+
+---
+
+#### **5. Make Files Executable (Linux/Mac Only)**
+
+- Make the following files executable:
+    - `start-tModLoader.sh`
+    - `start-tModLoaderServer.sh`
+    - `start-tModLoader-FamilyShare.sh`
+- Use the `chmod +x` command in the terminal or adjust file properties.
+
+---
+
+#### **6. Launch tModLoader**
+
+- Run tModLoader by launching the `tModLoader.exe` file.
+- Optionally, create a desktop shortcut for easier access.
+
+
 
 ### Manual Installation Common Issues
 Windows 1.3 only: If the game doesn't launch at all, you might not have .NET 4.5 or XNA 4.0 installed. Download and run both installers:
