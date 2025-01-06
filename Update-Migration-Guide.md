@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2024.11](#v202411)
 - [v2024.10](#v202410)
 - [v2024.09](#v202409)
 - [v2024.08](#v202408)
@@ -64,6 +65,17 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2024.11
+
+### `More BitsByte helper methods for reading and writing`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4352>
+
+**Short Summary**
+> - Sending and receiving bools through `BitsByte` or `BinaryWriter` was inconvenient, new methods have been added.
+
+**Porting Notes**
+> - Consider using the new `BinaryReader.ReadFlags` and `BinaryWriter.WriteFlags` methods to simplify and improve the readability of your code.
 
 # v2024.10
 ### `Multi-Tile Wind Sway Capabilities`
