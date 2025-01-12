@@ -44,6 +44,24 @@ If you have errors, the Error List will appear, otherwise, the mod will build, b
 ![](https://i.imgur.com/9vK1rvF.png)    
 More information on how to debug and the benefits of debugging are found in the [Why Use an IDE](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#debug) page, please read it, it is extremely useful.
 
+## Debugging with Family Share
+If you are launching tModLoader through Family Share on Steam, you will be required to do the following fix, otherwise it will fail to launch the game correctly through VS:
+1. Open the `Properties` folder in your mod's root folder, and open the `launchSettings.json` in a text editor.
+2. Change
+```json
+"workingDirectory": "$(tMLSteamPath)"
+```
+  to
+```json
+"workingDirectory": "$(tMLSteamPath)",
+"environmentVariables": {
+"SteamClientLaunch": "1"
+}
+```
+3. Save the file.
+
+Alternatively, you can open VS, navigate to Debug -> \<ModName\> Debug Properties, and add `SteamClientLaunch=1` into the "Environment variables" field (or `SteamClientLaunch` into Name and `1` into Value, depending on your VS version).
+
 # Edit and Continue
 While debugging, you can edit the source code and recompile the mod in-game without having to reload mods or restart the game. The [Why Use an IDE](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#edit-and-continue) page has more info on this topic, please read it, it is extremely useful. ***Anything between "Next Steps" and "Common issues" is not required to do, this has been set up by the "Create Mod" button when you made your mod. Don't touch your .csproj if you don't know EXACTLY what you are doing.***
 
