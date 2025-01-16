@@ -164,36 +164,42 @@ You can type this number in your internet browser to navigate to the router webp
 
 ### Starting server on Windows
 
-The tModLoader installation should've come with several .bat files, including:
-1. `start-tModLoaderServer.bat`
-    1. Launches a server with serverconfig.txt and some questions about Steam.
-2. If you want to customize your server start via launch args only, we recommend using the following: `start-tModLoader.bat -server <LaunchArgs>`
+The [tModLoader installation](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install) contains a script called `start-tModLoaderServer.bat`. This script will start an instance of a server on Windows. There are several ways this file can be used.
+
+1. Launch `start-tModLoaderServer.bat` directly
+    1. Launches a server with `serverconfig.txt`
+    2. Will prompt if the server should have Steam support enabled or not
+    3. If `serverconfig.txt` does not set the `world` property, will also prompt for which world to load
+2. [Make a shortcut](https://github.com/tModLoader/tModLoader/wiki/Command-Line#windows-shortcut) to `start-tModLoaderServer.bat`
+    1. Additional parameters can be added to the `Target` to customize the game launch, such as setting `-world` to automatically load a specific world, `-config` to use a specific config file, `-nosteam` to skip prompting for Steam support, or any other supported command line argument.
+3. Make a copy of `start-tModLoaderServer.bat` and edit the copy with the same command line arguments mentioned above
+    1. Edit the `LaunchUtils/busybox-sh.bat ./start-tModLoaderServer.sh %*` line, adding command line arguments before `%*`. For example `LaunchUtils/busybox-sh.bat ./start-tModLoaderServer.sh -nosteam %*` will behave exactly the same as normal except it will skip the prompt to enable Steam multiplayer support. You can create a desktop shortcut to this .bat file for convenience.
+4. Make a new `.bat` file
+    1. In the file type `start-tModLoaderServer.bat` and then add any command line arguments. For example `start-tModLoaderServer.bat -nosteam -world "C:\Documents\My Games\Terraria\tModLoader\Worlds\MyWorld.wld"` would start a server loading `MyWorld.wld` with no Steam multiplayer support. You can create a desktop shortcut to this .bat file for convenience.
 
 ### Starting server on Linux or Mac
 
-The tModLoader installation should have come with a script called `start-tModLoaderServer.sh`. This script will start an instance of a server.
-
-1. Browse to the directory of installation using `cd /desiredPath/`.
-   1. desiredPath is the installation folder path name of your Terraria Server patched with tModLoader.
-   2. For Mac, the installation folder is generally in `~/Library/Application\ Support/Steam/steamapps/common/Terraria/Terraria.app/Contents/MacOS`.
-2. Verify correct path using `pwd` or make sure the files are there by typing `ls`.
-3. Run the script using `./tModLoaderServer`.
-
-If the script is refusing to behave properly (e.g. it is not running as expected), then there might be a permission issue. Simply type `sudo chmod u+x tModLoaderServer` while being on the installation directory of tModLoader to fix this issue.
+The [tModLoader installation](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install) contains a script called `start-tModLoaderServer.sh`. This script will start an instance of a server on Linux or Mac. This script can be launched and customized in the same manner as the Windows script in the section above, just replace `.bat` with `.sh` in those instructions and add command line arguments to the `launch_args="-server"` line instead if using the 3rd approach. You may also need to make the new `.sh` file executable as well.
 
 Optional: it is recommended running the server inside of a screen or tmux session. This way, when you need to close the terminal, you don't have to close the server. This is especially useful for headless servers where the owner will only be connecting via SSH.
 
 ### Starting server headless
 
-To start the server headless (and not prompt anything) use the command:
+By default, the server will ask several questions before actually launching. The first question is if Steam multiplayer support should be enabled. If yes, it will then ask if the server should be open to friends, friends of friends, or be private. After this, mods will load and the server will ask which world to load. Once a world is selected, additional prompts for max players, server port, port forwarding, and password will be shown to the user.
 
-`start-tModLoader.sh/bat`
+With some configuration, these prompts can be skipped and the server can start "headless", or in other words it will start hosting a specific world directly with no interaction required. To start the server headless, we need to specify at least 2 things, the Steam multiplayer server support choice and the world to load.
 
-With the arguments:
+To set the Steam multiplayer server mode, we can set one of the following command line arguments:
+1. `-nosteam` - Steam multiplayer support disabled
+2. `-steam -lobby friends` - Steam multiplayer support enabled, friends allowed to join directly.
+3. `-steam -lobby friends -friendsoffriends` - Steam multiplayer support enabled, friends and friends of friends allowed to join directly.
+4. `-steam -lobby private` - Steam multiplayer support enabled, invite only.
 
-`-server -config serverconfig.txt <other parameters desired>`
+To specify a specific world to load:
+1. The `-world ".wld file path here"` command line argument can be provided. Make sure this is the full file path to the `.wld` file, not the `.twld` file. For example, `-world "C:\Documents\My Games\Terraria\tModLoader\Worlds\MyWorld.wld"`.
+2. The `world=` entry in `serverconfig.txt` or whatever `-config` file is being used can be set. Make sure this is the full file path to the `.wld` file, not the `.twld` file. For example, `world=C:\Documents\My Games\Terraria\tModLoader\Worlds\MyWorld.wld`. Make sure to save the config file. Quotes should not be used in this case and make sure to delete the preceding `#`. 
 
-For example, on windows, you can create a `start-tModLoaderServer-NoAsk-CoolWorld.bat` file in the install folder and place the text `start-tModLoader.bat -server -config serverconfig.txt -world "C:\Documents\My Games\Terraria\tModLoader\Worlds\Cool_World.wld"` in it and save. When launched, the sever will launch and load the specified world. Change the world argument filename as necessary. You can also change serverconfig.txt or another config file and use the world argument in there as well. Adding the usual `-steam -lobby friends` or `-steam -lobby private` will make the server joinable via steam invites or friends. You can create a desktop shortcut to this .bat file for convenience.
+These custom command line arguments can be added to a copy of `start-tModLoaderServer.bat/sh` as shown in the [Starting server on Windows section](#starting-server-on-windows) or [Starting server on Linux or Mac section](#starting-server-on-windows). At this point launching the new script file should start a server directly with the specified world. Further edits can be done to customize port, mods, modpack, and many other settings if desired. These changes will either be command line arguments or changes to `serverconfig.txt` or whatever `-config` file is being used.
 
 #### Additional server arguments
 ##### Set the Steam workshop content directory, useful for using SteamCMD to install workshop items to a custom directory
