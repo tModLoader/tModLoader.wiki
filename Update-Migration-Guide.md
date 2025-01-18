@@ -68,6 +68,27 @@ Long:
 
 # v2024.11
 
+### `Port ExampleBanner (EnemyBanner)`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4442>
+
+**Short Summary**
+> - Enemy banner tiles are now fully supported, and `EnemyBanner.cs` shows a fully correct implementation.
+> - `ModBannerTile` added. It contains all the code common to enemy banner tiles and should be used.
+> - Various other fixes and documentation related to banners.
+
+**Porting Notes**
+> - Read the porting notes in the pull request description to learn how to use this new feature.
+> - Existing banner tile examples in other mods have various bugs, please read the porting notes even if your mod already has banner tiles.
+
+### `Bestiary Categorization Control`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4430>
+
+**Short Summary**
+> - Allows modders to "categorize" a custom bestiary info element, giving more control over where the element will be drawn in a given Bestiary entry.
+
+**Porting Notes**
+> - Implement `ICategorizedBestiaryInfoElement` and the `ElementCategory` property to support this feature for `IBestiaryInfoElement` in your mods.
+
 ### `More BitsByte helper methods for reading and writing`
 **Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4352>
 
