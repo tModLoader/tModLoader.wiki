@@ -124,6 +124,9 @@ If you have errors, the Error List will appear, otherwise, the mod will build, b
 
 Go in game and prepare to trigger your bug.
 
+### Debugging the Server
+You can debug the server process directly by selecting the "Terraria Server" launch target instead of "Terraria" in the dropdown. You can launch a client normally and connect to the server via `localhost` as the ip address once the server loads the world.
+
 ## Breakpoint
 We need to pause the program to "inspect" the data. This is called "break mode". To do this, click in the "line number margin" on a line of code where you suspect a bug is happening. This will place a red dot. This red dot is a "breakpoint".    
 
