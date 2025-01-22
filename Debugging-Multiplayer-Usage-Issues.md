@@ -26,6 +26,8 @@ This is caused by bad mods. You must view the `server.log` file or start the ser
   * When the console shows up, look for red text or anything that looks out of place. Reading the exception messages, you should see mod names mentioned, disable those mods.
 * View `server.log` by opening the `server.log` file from the [logs folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#logs) in a text editor. Look for exception messages and stop using the mods that are causing the errors.
 
+If you are the developer of the mod that is being disabled, the most common reason for this is code accessing fields that are only assigned on the client but are `null` on the server. Another common issue is attempting to access or initialize UI fields, which also aren't initializer on the server. The error message in `server.log` should contain the file and line number of the error, but the easiest way to located and fix these issues is to [debug the server directly in the debugger](https://github.com/tModLoader/tModLoader/wiki/Learn-How-To-Debug#debugging-the-server).
+
 # I can join my server, but my friend can't
 ## Make sure you have the correct IP address
 1. If you are giving your friends an IP address that looks like `192.168.x.x`, then you have the wrong IP address. IP addresses that start with `192.168` are local IP addresses and will only work for playing with friends that are physically at your house connected to the same router as you.
