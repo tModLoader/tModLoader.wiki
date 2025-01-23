@@ -703,7 +703,7 @@ Due to how the Steam Deck is setup, the setup to build mods requires a bit of ad
 
 **Install dotnet SDK via dotnet-install script:**
 
-Note: This approach will install the `dotnet 8.0 SDK` in the user's home directory. This method should persist through Steam Deck OS updates, but it should persist.
+Note: This approach will install the `dotnet 8.0 SDK` in the user's home directory. This method should persist through Steam Deck OS updates, but it might not persist.
 
 1. Make sure you have launched tModLoader at least once on this Steam Deck recently.
 2. On the Steam Deck, switch to Desktop Mode (Steam->Power->Switch to Desktop). You should now be in the desktop environment. Plugging in a USB keyboard now will help in the coming steps.
@@ -714,10 +714,12 @@ Note: This approach will install the `dotnet 8.0 SDK` in the user's home directo
 5. Next, we will install `dotnet` to the system. Do this by running the `./dotnet-install.sh -channel 8.0` command in the terminal we just opened. This should run for a bit and then display "Installation finished successfully".    
 ![Screenshot_20231116_130858](https://github.com/tModLoader/tModLoader/assets/4522492/911672a0-7130-4aa8-b20f-08ad5ff19eca)    
 6. Having installed `dotnet`, it is not yet accessible by tModLoader. To do this, we need to make sure it is added to our `PATH`. We do this by editing our bash configuration files. Open up `/home/deck/.bashrc` in a text editor (by default this is a program called `Kate`) and add the following 2 lines to the middle of the file and then save the file:    
-> export DOTNET_ROOT=$HOME/.dotnet    
-> export PATH=$PATH:$DOTNET_ROOT:$DOTNET_ROOT/tools    
-![Screenshot_20231120_181643](https://github.com/tModLoader/tModLoader/assets/4522492/24505bf3-e50b-45de-b01a-cc2a596a233c)    
-7. Next visit the Steam properties for tModLoader. To do this, right click on tModLoader in Steam, select "Properties", and then find the "Launch Options" box in the "General" tab. Type in the following for the launch options and close the window: `DOTNET_ROOT=/home/deck/.dotnet %command%`    
+    > export DOTNET_ROOT=$HOME/.dotnet    
+    > export PATH=$PATH:$DOTNET_ROOT:$DOTNET_ROOT/tools    
+    ![Screenshot_20231120_181643](https://github.com/tModLoader/tModLoader/assets/4522492/24505bf3-e50b-45de-b01a-cc2a596a233c)   
+    
+    If you can't find the `.bashrc` file, open up the Dolphin file manager and click on `Home`. `Home` is the same as `/home/deck/`. Next, look for greyed out files beginning with a `.`, these are hidden files. If you do not see any, you'll need to click the options dropdown in the top right and check `Show Hidden Files`. You should now see the hidden files.   
+7. Next visit the Steam properties for tModLoader. To do this, right click on tModLoader in Steam, select "Properties", and then find the "Launch Options" box in the "General" tab. Type in the following for the launch options and close the window: `DOTNET_ROOT=/home/deck/.dotnet %command%` (This step is technically only necessary for supporting tModPorter in Game Mode and can be skipped if desired. This will be unnecessary in 2025.01 and later.)    
 ![20231120143425_1](https://github.com/tModLoader/tModLoader/assets/4522492/ee0fe72e-dc38-4593-9bcc-95c10b0998d2)    
 8. Launch the game and visit the `Develop Mods` menu, you should now see a listing of your mods, if any, rather than the note mentioning installing the `dotnet SDK`. 
 
