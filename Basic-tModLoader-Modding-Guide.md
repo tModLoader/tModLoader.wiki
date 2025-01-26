@@ -64,6 +64,23 @@ Continue reading to learn more about tModLoader and how to get better.
 
 One of the first things modders seek to do is shoot a custom projectile from a custom weapon, or any other similar behavior that requires classes in your mod to reference other classes. To do this, we make use of the `ModContent.SomethingType` methods, where "Something" is replaced with "Item", "Projectile", "NPC", etc. For example, if you want your `ModItem` to shoot a specific `ModProjectile`, in your `ModItem.SetDefaults` method you would write `Item.shoot = ModContent.ProjectileType<MyProjectileClassName>();`. Conversely, shooting a projectile from the original game would be `Item.shoot = ProjectileID.WoodenArrowFriendly;` or something similar.
 
+Note that when attempting to reference a modded class, you need to add a "using statement" referencing that classes namespace. For example, if you write `ModContent.ProjectileType<MyProjectile>()` in a class, and the `MyProjectile` class is in the `MyMod.Content.Projectiles` namespace, you need to add `using MyMod.Content.Projectiles;` to the top of the .cs file. A good IDE will [automate this process](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#show-potential-fixes) for you.
+
+## More examples of referencing modded content
+Here are more examples of referencing modded content. In all of these cases we are doing the same process, accessing a modded content ID through the appropriate method and using it where a content ID is expected. We use this values either is either as a method parameter or to assign a variable. In all of these cases there would also be appropriate using statements as well. You are not expected to understand the code below, it is just showing various examples of the pattern to give you a feel for how modded content is accessed and used in code.
+
+```cs
+Item.DefaultToStaff(ModContent.ProjectileType<Projectiles.SparklingBall>(), 16, 25, 12);
+Item.shoot = ModContent.ProjectileType<ExamplePiercingProjectile>();
+Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, beamVelocity, ModContent.ProjectileType<ExampleLastPrismBeam>(), damage, knockback, Projectile.owner);
+Banner = ModContent.NPCType<ExampleWormHead>();
+itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<ExampleItem>(), 1, 12, 16));
+shop.Add<ExampleRocket>(Condition.NpcIsPresent(ModContent.NPCType<ExamplePerson>()));
+Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.ExampleBar>());
+TileID.Sets.CloseDoorID[Type] = ModContent.TileType<ExampleDoorClosed>();
+Item.createTile = ModContent.TileType<ExampleCritterCage>();
+```
+
 # How do tModLoader 'hooks' work?
 
 Firstly, they are technically not hooks. We simply call them hooks because it is easy. A 'hook' is a function you can use as a modder. Which hooks are available depends on the class you're working in. For example your `Mod` class has a **[Load Hook](https://docs.tmodloader.net/docs/stable/class_mod.html#ae174f640b4281fa62e475400aad4dad6)**, which is a function special to the `Mod` class. Every one of these functions is `virtual`, this means the function has a basic implementation but can be overridden by the modder if desired. This means when you want to use a hook, you _override_ it, this is why the word `virtual` is replaced with `override`. Since the _virtual_ (partial) implementation is overridden, that implementation will be lost. To see the standard implementation of hooks you should see the **[source documentation](http://tmodloader.github.io/tModLoader/)**.
