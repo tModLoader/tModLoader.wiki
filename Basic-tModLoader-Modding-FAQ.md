@@ -27,6 +27,19 @@ Seeing the error, the novice modder will take the following steps:
 A visual explanation:  
 ![](https://i.imgur.com/XLeNQCs.png)
 
+### 'ClassName.MethodName(Parameters)': no suitable method found to override
+This means that the parameters you provided for the method do not match the parameters of the virtual method you are trying to override. This is most often the case for modders attempting to override hooks and finding outdated code samples from old tutorials or AI. For example, you might have copied  
+```cs
+public override void OnHitNPCWithProj(Projectile proj, NPC target, int damage, float knockback, bool crit)
+```
+from an outdated example, but 
+```cs
+public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
+```
+is the correct updated method parameters for the current version of tModLoader. Virtual methods or "hooks" require that the parameters match the existing method parameters provided by tModLoader, it is a template that must be followed and extra or changed parameters will not work. 
+
+The fix is easy, either look up the correct parameters in the [documentation](http://tmodloader.github.io/tModLoader/) and use them or delete what you have and use your IDE to [generate the correct parameters automatically](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#override).
+
 ### "Sequence contains no matching element" error
 ___
 This means your Mod doesn't contain any class extending from Mod. If you went through the [Basic Modding Guide](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Modding-Guide) you should notice that one of the files has `class MyMod : Mod`. Make sure you have 1 and only 1 of these classes in your mod.
@@ -80,3 +93,7 @@ Since installing over a previous installation is very easy, this is the recommen
 ### TileObjectData.AddTile Issues
 ___
 Make sure you call `TileObjectData.AddTile` after all of your statements regarding `TileObjectData.newTile`. Misordered code involving these statements will break Terraria.
+
+
+
+
