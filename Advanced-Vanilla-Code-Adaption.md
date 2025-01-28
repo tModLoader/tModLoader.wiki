@@ -1,35 +1,70 @@
 # Vanilla Code Adaption
-This guide teaches how to navigate the jungle that is Terraria source code to find or adapt code. Why? Maybe you wish to customize an aiStyle, maybe you want to know how Magma Stone works, or maybe you want to mimic a vanilla effect.
+This guide teaches how to navigate the jungle that is Terraria source code to find or adapt code. Why? Maybe you wish to customize an aiStyle, maybe you want to know how Magma Stone works, or maybe you want to mimic a vanilla effect. 
+
+After following along through these examples, you will have learned enough to be able to work out how to adapt and re-implement most other existing content. 
 
 ## TL;DR
 * Change `this.X` code to the corresponding object, such as `NPC.X` or `Player.X`
 * If you are manually copying aiStyles, you can delete all code related to other types to make the code more readable
   * For example, Projectile AiStyle 1 is 3500 lines of code, but can be pruned down to about 5 lines of code, see [Basic Projectile - AiStyle 1](https://github.com/tModLoader/tModLoader/wiki/Basic-Projectile#aistyle-1) for that code.
 * Use F2 to rename auto-generated variable names (`num233`, `flag83`, etc) as you figure out what each variable represents
+* The `num###` variables shown in this guide will likely not match the values you see in your copy of the source code due to Terraria updates how decompilation works.
 
 ## Obtaining Vanilla Source Code
-It is against the law to publish the decompiled source code, but anyone with a competent computer can decompile their personal copy of Terraria.exe no problem. Note that you may wish to end up with a decompiled tModLoader rather than a decompiled vanilla Terraria so that you know where tModLoader hooks are. See [Advanced Prerequisites](https://github.com/tModLoader/tModLoader/wiki/Advanced-Prerequisites) for more info on how to decompile tModLoader. For just adaption purposes, it might be easier to do via the "Simple Way" because it creates `this.thrownDamage += 0.15f;` instead of `thrownDamage += 0.15f;`, helping mass-replace `this` and `base` with `Player` (tModLoader setup doesn't do that).
+It is against the law to publish the decompiled source code, but anyone with a competent computer can decompile their personal copy of Terraria.exe no problem. Note that you may wish to end up with a decompiled tModLoader rather than a decompiled vanilla Terraria so that you know where tModLoader hooks are. See [Advanced Prerequisites](https://github.com/tModLoader/tModLoader/wiki/Advanced-Prerequisites) for more info on how to decompile tModLoader. For just adaption purposes, it might be easier to do via the "Simple Way" because it creates `this.allCrit += 3;` instead of `allCrit += 3;`, helping mass-replace `this` and `base` with `Player` (tModLoader setup doesn't do that).
 
-After you have a copy of the source, open the `Terraria.csproj` file so you can easily search the whole project.
+After you have a copy of the source, open the `Terraria.csproj` file in Visual Studio so you can easily search the whole project. You can do this by opening the `Terraria.csproj` file directly from the file explorer or opening up Visual Studio and using `File->Open->Project/Solution` to select the file.
+
+## Visual Studio Code Instructions
+
+<details><summary>Expand for Visual Studio Code Instructions</summary><blockquote>
+
+This guide expects the user to be using Visual Studio, not Visual Studio Code. This section lists the alternate instructions pertaining to using Visual Studio Code. Use these alternate instructions to convert the Visual Studio instructions found in this guide to instructions you can use in Visual Studio Code.
+
+### Open Terraria.csproj
+To open the project, you'll need to use `File->Open Folder...` and then select the Terraria folder itself.
+
+### Search Entire Project
+The option to search an entire project is separate from the normal find tool (`Ctrl-F`). To search the entire project, press `Ctrl-Shift-F` to bring up the `Find in Files` tool. The "Match whole word" toggle is a button on the search bar. The results will be listed in this side panel, not a panel at the bottom.
+
+![image](https://github.com/user-attachments/assets/f61ece2a-b280-4eee-87e7-c1b40e936eef)    
+
+When clicking on a search result, the method and class are listed at the top of the editor panel:
+
+![image](https://github.com/user-attachments/assets/bec8d0fa-74f1-48d2-8c84-6deacbe178fc)    
+
+### Find All References
+The `Find All References` option will be found in the right click menu still, but the keyboard shortcut is `Shift-Alt-F12` instead. The results will be in a panel to the left, not below.
+
+![image](https://github.com/user-attachments/assets/55c2d8b1-5eab-4b84-8e61-cf655029cc19)
+
+### Go To Definition
+This is the same as in Visual Studio. Either press `F12` or hold `Ctrl` and click to navigate to the definition of a member.
+
+</blockquote></details>
 
 ## Example: Armor Effects: Ninja Shirt
-A simple example for investigating vanilla code is figuring out how vanilla armor or accessories achieve their special effects. For this example, we want to know how Ninja Shirt increases throwing damage by 15%. (Follow along for whatever effect you are interested in.) The first step is to find the `ItemID`. Searching `ItemID.cs`, you will find where `NinjaShirt` is defined:
+A simple example for investigating vanilla code is figuring out how vanilla armor or accessories achieve their special effects. For this example, we want to know how Ninja Shirt achieves "3% increased critical strike chance". (Follow along for whatever effect you are interested in.) The first step is to find the `ItemID`. Searching `ItemID.cs`, you will find where `NinjaShirt` is defined:
 
 ![](http://i.imgur.com/fxnOPXA.png)
 
-We now must search the entire project for "257", using the Quick Find tool (Ctrl-F, don't mistake the "Search Solution Explorer as the search tool, that is different). Be sure to set "Match whole word" here to limit results, then select "Current Project" to search all files, and use the "Find All" button to find all results. 
+We now must search the entire project for "257", using the Quick Find tool (`Ctrl-F`, don't mistake the "Search Solution Explorer as the search tool, that is different). Be sure to set "Match whole word" here to limit results, then select "Current Project" to search all files, and use the "Find All" button to find all results. 
 ![image](https://github.com/user-attachments/assets/9630d54d-232a-4f0f-9b19-d8ff2c762ebe)    
-In the results, you will see many references to "257", you must now trim down the results to find the relevant results. You may find a result in `Item.SetDefaults1`, setting the default values for the result, but this code isn't responsible for the throwing damage bonus, so we must continue searching. Continuing down the list of results, you can skip the results in `NPC.cs`, as those probably relate to whatever `NPCID` is equal to 257, not the `ItemID` of 257. Finally, you will come to the results in `Player.cs` and your screen will show this:
+In the results, you will see many references to "257", you must now trim down the results to find the relevant results. Clicking on a search result will navigate to that line in the file. The method name of the currently selected line of code is listed in the top right.
 
-![](http://i.imgur.com/n0YKKbB.png)
+![image](https://github.com/user-attachments/assets/555ef432-ea20-4598-b522-a97f9ff1675b)    
 
-Bingo! This looks right. Now we want to bring this code, `this.thrownDamage += 0.15f;`, into our ModItem's code. First, override the UpdateAccessory hook in your ModItem class. Next, paste the code in and you'll notice that your IDE is complaining about the code you just pasted. The code has "this", which refers to the Player instance. Our code is in ModItem, not Player, so trying to use "this" and modifying the value of the "thrownDamage" field won't work, since ModItem doesn't have a "thrownDamage" field. Luckily, the UpdateAccessory hook has a Player object passed in, so we change our code to `player.thrownDamage += 0.15f;` and it all works out.
+You may find a result in `Item.SetDefaults1`, setting the default values for the result, but this code isn't responsible for the throwing damage bonus, so we must continue searching. Continuing down the list of results, you can skip the results in `NPC.cs`, as those probably relate to whatever `NPCID` is equal to 257, not the `ItemID` of 257. Finally, you will come to the results in `Player.cs` and your screen will show this:
+
+![image](https://github.com/user-attachments/assets/bfa29eb1-8e71-431b-a55c-91339df7e2f3)
+
+Bingo! This looks right. Now we want to bring this code, `this.allCrit += 3;`, into our `ModItem`'s code. First, override the `UpdateEquip` hook in your `ModItem` class. Next, paste the code in and you'll notice that your IDE is complaining about the code you just pasted. The code has "this", which refers to the Player instance. Our code is in `ModItem`, not `Player`, so trying to use "this" and modifying the value of the `allCrit` field won't work, since `ModItem` doesn't have a `allCrit` field. Luckily, the `UpdateEquip` hook has a `Player` object passed in, so we change our code to `player.allCrit += 3;`. There is still an error, however. The error message states that "`Player.allCrit` is inaccessible due to its protection level". This means that the code we are trying to use was hidden from modder use. This sometimes happens when tModLoader is changed to make Terraria more flexible and compatible with mods. If you are familiar with how damage classes are usually done in tModLoader mods, you'll know to change this line to `player.GetCritChance<GenericDamageClass>() += 3;` to fix the issue. In most cases you will not run into issues like this and simply replacing `this` with `player` will fix the issue.
 
 ## Example: Accessory Effect: Magma Stone
 
-Another example. Search `ItemID.cs` to find `MagmaStone = 1322;`. Now search for "1322", you'll find a result in `Player.UpdateAccessory` that does `this.magmaStone = true;`. (It is worth noting that this code is setting a bool field in the `Player` object and is exactly the same thing us modders would do in our `ModPlayer`.) Now we must investigate this "magmaStone" variable. Rather than searching the code using the find menu, this time we will use the Find All References feature of Visual Studio:
+Another example. Search `ItemID.cs` to find `MagmaStone = 1322;`. Now search for "1322", you'll find a result in `Player.UpdateAccessory` that does `this.magmaStone = true;`. (It is worth noting that this code is setting a bool field in the `Player` object and is exactly the same thing us modders would do in our `ModPlayer`.) Now we must investigate this "magmaStone" variable. Rather than searching the code using the find menu, this time we will use the `Find All References` feature of Visual Studio. `Shift-F12` is the keyboard shortcut:
 
-![](http://i.imgur.com/RtAjhYF.png)
+![image](https://github.com/user-attachments/assets/fb5720f4-f6f5-4d57-a347-84f6a28d67fb)
 
 Now we go through the 9 results in search of what we want to know. 2 of the results are setting the bool to true and correspond to `ModItem.UpdateAccessory`. 1 of the results sets the `magmaStone` bool to false, this is akin to `ModPlayer.ResetEffects`. The Results in `Player.StatusNPC` and `Player.StatusPvP` seem to be applying a buff to the target. Looking up 24 in `BuffID` shows us the buff is `OnFire`. These results correspond to ModPlayer.ModifyHitPvp and ModPlayer.ModifyHitNPC. The 6th result is in Player.ItemCheck and appears to be spawning some Dust. We know that Fire particles spawn when melee weapons are swung, so this code must correspond to that. How would you mimic this behavior yourself? We need to search nearby code and look for tModLoader hooks. tModLoader hooks have code like `PlayerHooks.Something` or `ItemLoader.Something`, so lets search for that. Luckily, this result is right next to the hook!
 
@@ -72,10 +107,8 @@ namespace ExampleMod.Items
 
 ![](https://i.imgur.com/ADBy27n.png)    
 Huh, something is off, the staff isn't held right. Lets find the value of `ItemID.ShadowbeamStaff` in ItemID.cs. We find that it is "1444". Lets now search the source for "1444".
-![](https://i.imgur.com/RvhdTQC.png)     
-Out of these matching results, we see an NPC loot drop, prefix assignment, `SetDefaults`, `ItemID`, and 2 pieces of code that we haven't seen before. The one in `AchievementInitializer` sounds like it is related to achievements, so lets look at this last result. This last result is a crazy mess due to the decompilation process, but we can see a switch statement here that has a goto. Goto might be new to you, so read [this](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/statements/jump-statements#the-goto-statement) first. Now that we know what goto is, lets click on the label that the goto is assigned and press `F12` on the keyboard to follow it.    
-![](https://i.imgur.com/864MpVV.png)     
-Ahah! We forgot to set `Item.staff` to true. If you studied ExampleMod's `ExampleStaff`, you would have already known about this. Lets add this to our code in SetStaticDefaults and also take this opportunity to reduce the damage of our weapon:
+![image](https://github.com/user-attachments/assets/3fffc14c-728b-48fc-b4d3-2a4f6aabc37b)     
+Out of these matching results, we see an NPC loot drop, prefix assignment, `SetDefaults`, `ItemID`, and 2 pieces of code that we haven't seen before. The one in `AchievementInitializer` sounds like it is related to achievements, so lets look at this last result. This last result is a switch statement. We follow the cases for the switch statement down until we find the code. Looks like we forgot to set `Item.staff` to true. If you studied ExampleMod's `ExampleStaff`, you would have already known about this. Lets add this to our code in `SetStaticDefaults` and also take this opportunity to reduce the damage of our weapon:
 
 ```cs
 using Microsoft.Xna.Framework;
@@ -250,7 +283,7 @@ Unfortunately, there is no easy way to change the projectile that is shot by our
 ![](https://i.imgur.com/mcDqzru.png)    
 Great, we now know to search the source code for `aiStyle == 3`:     
 ![](https://i.imgur.com/kGTeWrw.png)      
-Now follow the code into the `AI_003_Fighters` method (by clicking on `AI_003_Fighters` and pressing `F12` on your keyboard) and copy all the code and paste it into an AI method in our own `ModNPC` class. (Be careful not to mess up the `{ }` pairs) We will also set `NPC.aiStyle = -1;` in `SetDefaults` (since the `CloneDefaults` method would set that to 3) and delete `AIType = NPCID.GreekSkeleton;` since we don't want both our copy of the AI code and the vanilla code to run. Once we have copied the code into our AI method, we need to do the usual cleanup: Change `base.` and `this.` to `NPC.` everywhere they appear in the method:
+Now follow the code into the `AI_003_Fighters` method (by clicking on `AI_003_Fighters` and pressing `F12` on your keyboard or holding `Ctrl` and clicking on `AI_003_Fighters`. This is the `Go To Implementation` feature) and copy all the code and paste it into an AI method in our own `ModNPC` class. (Be careful not to mess up the `{ }` pairs) We will also set `NPC.aiStyle = -1;` in `SetDefaults` (since the `CloneDefaults` method would set that to 3) and delete `AIType = NPCID.GreekSkeleton;` since we don't want both our copy of the AI code and the vanilla code to run. Once we have copied the code into our AI method, we need to do the usual cleanup: Change `base.` and `this.` to `NPC.` everywhere they appear in the method:
 
 Before:    
 ![](https://i.imgur.com/FGLIGWO.png)  
@@ -286,7 +319,7 @@ The next few results are assigning float values, so they are likely not related.
 Finally, we come to a result that is setting a couple int variables. Looking up 508 in ProjectileID.cs, we find `JavelinHostile = 508;`, which definitely sounds correct! Great! Lets change that to some hostile projectile and then use Visual Studio to "Find all References" so we can figure out what `num151` is:    
 ![](https://i.imgur.com/qbD8jcy.png)    
 ![](https://i.imgur.com/sCz0ujk.png)    
-Ahah, using the VS hotkey of `ctrl+shift+space` or `ctrl+K, P`, we see that `num151` is passed in as the damage parameter of `NewProjectile`. Feel free to change that line as well.
+Ahah, using the VS hotkey of `Ctrl+Shift+Space`, we see that `num151` is passed in as the damage parameter of `NewProjectile`. Feel free to change that line as well.
 
 Lets test in game:    
 ![](https://i.imgur.com/kPfkhCs.png)    
