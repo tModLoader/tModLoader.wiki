@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2024.12](#v202412)
 - [v2024.11](#v202411)
 - [v2024.10](#v202410)
 - [v2024.09](#v202409)
@@ -65,6 +66,13 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2024.12
+
+### `Allow ModPlayer.DrawEffects fullBright parameter to work without modifying other variables`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4463>    
+**Short Summary:** Previously, `ModPlayer.DrawEffects`' `fullBright` parameter required modifying any of the color parameters to actually have effect. This requirement has been removed making it easier to use correctly.    
+**Porting Notes:** If using `fullBright`, you can remove any workaround code setting `r`, `g`, `b`, or `a`.
 
 # v2024.11
 
