@@ -94,7 +94,7 @@ namespace ExampleMod.Items
 {
 	class ShadowbeamStaffClone : ModItem
 	{
-		public override string Texture => "Terraria/Item_" + ItemID.ShadowbeamStaff;
+		public override string Texture => "Terraria/Images/Item_" + ItemID.ShadowbeamStaff;
 
 		public override void SetDefaults()
 		{
