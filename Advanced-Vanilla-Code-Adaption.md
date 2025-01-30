@@ -120,7 +120,7 @@ namespace ExampleMod.Items
 {
 	class ShadowbeamStaffClone : ModItem
 	{
-		public override string Texture => "Terraria/Item_" + ItemID.ShadowbeamStaff;
+		public override string Texture => "Terraria/Images/Item_" + ItemID.ShadowbeamStaff;
 
 		public override void SetStaticDefaults()
 		{
@@ -171,7 +171,7 @@ namespace ExampleMod.Items
 	class ShadowbeamStaffClone : ModItem
 	{
 		// Remove this and the Item.color line in SetDefaults once you make your own sprite/texture.
-		public override string Texture => "Terraria/Item_" + ItemID.ShadowbeamStaff;
+		public override string Texture => "Terraria/Images/Item_" + ItemID.ShadowbeamStaff;
 
 		public override void SetStaticDefaults() {
 			Item.staff[Type] = true;
@@ -200,7 +200,7 @@ namespace ExampleMod.Items
 		}
 
 		// Note, this Texture is actually just a blank texture, FYI.
-		public override string Texture => "Terraria/Projectile_" + ProjectileID.ShadowBeamFriendly;
+		public override string Texture => "Terraria/Images/Projectile_" + ProjectileID.ShadowBeamFriendly;
 
 		public override bool OnTileCollide(Vector2 oldVelocity) {
 			if (Projectile.velocity.X != oldVelocity.X) {
@@ -260,7 +260,7 @@ namespace ExampleMod.NPCs
 {
 	class SuperHoplite : ModNPC
 	{
-		public override string Texture => "Terraria/NPC_" + NPCID.GreekSkeleton;
+		public override string Texture => "Terraria/Images/NPC_" + NPCID.GreekSkeleton;
 
 		public override void SetStaticDefaults() {
 			Main.npcFrameCount[Type] = Main.npcFrameCount[NPCID.GreekSkeleton];
