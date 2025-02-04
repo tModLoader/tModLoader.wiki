@@ -22,14 +22,15 @@ To begin, we will use tModLoader to generate a basic mod skeleton. Open up tModL
 ## Mod Skeleton Contents
 Click the "Open Sources" button on the "Develop Mods" menu to open the `ModSources` folder. You can also open the `ModSources` folder in your file browser by navigating to `Documents\My Games\Terraria\tModLoader\ModSources\`. Next open the folder for your mod, if you are following the guide it should be a folder called `TutorialMod`. This folder contains all the code relating to this mod. Currently, there should be 9 basic files added by the mod skeleton generator. Here is an explanation of each of those files:    
 1. **[ModName].cs** - This is the `Mod` class. It is the central file to any mod. One and only one `Mod` class can exist in every mod. For simple mods this file will be very sparse, but in this class various global things can happen.     
-2. **description.txt** - Contains text for the description of the mod. Click the `More Info` button in the Mod menu to view in game. You can create a separate `description_workshop.txt` file with additional [BBCode formatting](https://steamcommunity.com/comment/ForumTopic/formattinghelp) that will show on the Steam workshop website if you like.    
-3. **build.txt** - Contains the version, author, and display name of your mod. Can contain other [values](https://github.com/tModLoader/tModLoader/wiki/build.txt). Necessary.  
-4. **icon.png** - The 80x80 icon that will show in-game. You can create a more detailed or higher resolution `icon_workshop.png` version of your icon for the Steam workshop website. That file can be up to 512x512.
-4. **[ModName].csproj** - A project file for Visual Studio set up for debugging your Mod. Debugging is extremely useful but takes a bit of learning, don't delete it.
-5. **Properties/launchSettings.json** - Related to `[ModName].csproj`, contains the path to the tModLoader files for debugging. Don't remove, you'll want it later as you gain experience.  
-6. **Content/Items/[ItemName].cs** - A simple Sword item. Use this as an example as you learn to make additional `ModItem` classes.  
-7. **Content/Items/[ItemName].png** - The corresponding sprite.  
-8. **Localization/en-US_Mods.[ModName].hjson** - Contains the English text for content in your mod. It currently contains the display name and tooltip for the generated sword. This file will automatically update with entries for new content you add to the mod. See [the Localization wiki page](https://github.com/tModLoader/tModLoader/wiki/Localization) to learn more about localization and how to support other languages.
+2. **description.txt** - Contains text for the description of the mod. Click the `More Info` button in the Mod menu to view in game.
+3. **description_workshop.txt** - This contains a description of this mod to be shown on the [Steam workshop website](https://steamcommunity.com/app/1281930/workshop/). The contents of this file can be formatted with additional [BBCode formatting](https://steamcommunity.com/comment/ForumTopic/formattinghelp) to make an impressive homepage for your mod and get user interested in it. One example of what is possible with BBCode formatting is the workshop page for [The Stars Above](https://steamcommunity.com/sharedfiles/filedetails/?id=2563862309) mod.    
+4. **build.txt** - Contains the version, author, and display name of your mod. Can contain other [values](https://github.com/tModLoader/tModLoader/wiki/build.txt). Necessary.  
+5. **icon.png** - The 80x80 icon that will show in-game. You can create a more detailed or higher resolution `icon_workshop.png` version of your icon for the Steam workshop website. That file can be up to 512x512.
+6. **[ModName].csproj** - A project file for Visual Studio set up for debugging your Mod. Debugging is extremely useful but takes a bit of learning, don't delete it.
+7. **Properties/launchSettings.json** - Related to `[ModName].csproj`, contains the path to the tModLoader files for debugging. Don't remove, you'll want it later as you gain experience.  
+8. **Content/Items/[ItemName].cs** - A simple Sword item. Use this as an example as you learn to make additional `ModItem` classes.  
+9. **Content/Items/[ItemName].png** - The corresponding sprite.  
+10. **Localization/en-US_Mods.[ModName].hjson** - Contains the English text for content in your mod. It currently contains the display name and tooltip for the generated sword. This file will automatically update with entries for new content you add to the mod. See [the Localization wiki page](https://github.com/tModLoader/tModLoader/wiki/Localization) to learn more about localization and how to support other languages.
 
 ![](https://i.imgur.com/tTmp0bq.png)    
 
