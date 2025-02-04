@@ -7,6 +7,8 @@ Recipes can be added to the game in 3 places. In `ModItem.AddRecipes`, `GlobalIt
 
 Recipes consist of Ingredients (Items consumed to craft the result), Tiles (Tiles you need to stand by), and Results (Item created).
 
+The "Material" tooltip is automatically added to every item that is used in at least one recipe as an ingredient, and should not be manually added.
+
 # Basic Recipe Structure
 ## Required Using Statements
 First, make sure that you have the following using statements in the .cs file. These using statements will let us access recipe related functions:    
