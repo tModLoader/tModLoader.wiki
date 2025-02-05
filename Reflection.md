@@ -48,11 +48,11 @@ Reflection for other mods is the same as above, but we need to access the `Assem
 Mod ExampleMod = ModLoader.GetMod("ExampleMod");
 FieldInfo ExampleMagicMirrorItemNameCycleColorsFieldInfo = ExampleMod.Code.GetType("ExampleMod.Content.Items.Tools.ExampleMagicMirror").GetField("itemNameCycleColors");
 
-Color[] MyItemNameCycleColors = {
+Color[] MyItemNameCycleColors = [
 	Color.Red,
 	Color.Orange,
 	Color.Yellow,
-};
+];
 ExampleMagicMirrorItemNameCycleColorsFieldInfo.SetValue(null, MyItemNameCycleColors);
 ```
 

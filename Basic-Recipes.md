@@ -175,7 +175,7 @@ If you are using the [Chain Syntax](#Chain-Syntax), then simply do the same appr
 As an aside, you may want your ModTile to count as, say, a workbench or anvil. To do this, add the following to your `ModTile.SetStaticDefaults`:
 
 ```cs
-AdjTiles = new int[]{ TileID.WorkBenches };
+AdjTiles = [TileID.WorkBenches];
 ```
 
 # Complete Examples

@@ -171,7 +171,7 @@ This second method is a lot easier to maintain. You can also assign different we
 One more way:
 
 ```c#
-int[] choices = new int[] { ModContent.ItemType<CarKey>(), ModContent.ItemType<ExampleLightPet>(), ItemID.PinkJellyfishJar };
+int[] choices = [ModContent.ItemType<CarKey>(), ModContent.ItemType<ExampleLightPet>(), ItemID.PinkJellyfishJar];
 int choice = Main.rand.Next(choices);
 Item.NewItem(npc.getRect(), choice);
 ```

@@ -285,7 +285,7 @@ For example, [ExampleChair.cs](https://github.com/tModLoader/tModLoader/blob/sta
 `TileObjectData.newTile.CopyFrom(TileObjectData.Style1x2);`    
 ....and then it makes adjustments such as:     
 ```cs
-TileObjectData.newTile.CoordinateHeights = new[] { 16, 18 }; // the default is 16, 16
+TileObjectData.newTile.CoordinateHeights = [16, 18]; // the default is 16, 16
 TileObjectData.newTile.CoordinatePaddingFix = new Point16(0, 2); // We added two more pixels
 ```
 ....and finally calls:    
@@ -329,21 +329,18 @@ This int array defines how tall each row of individual tiles within the tile sho
 
 Basically, all values should be 16 in most cases. Use 18 on the bottom so that the texture can extend a little into the ground below. Here is a closeup of the texture, note how there is white there, this is to illustrate why we use 18 on a bottom tile sometimes.    
 ![](http://i.imgur.com/XMHqvfy.png)     
-`TileObjectData.newTile.CoordinateHeights = new int[] { 16, 16, 18 }; // Extend into grass tiles.` 
+`TileObjectData.newTile.CoordinateHeights = [16, 16, 18]; // Extend into grass tiles.` 
    
 Here we see the white pixels peeking out from behind the grass. Grass tiles don't completely cover their 16x16 area, leaving tiny holes. Correctly doing this will help the tile look like it's actually there and sitting in the soil, obviously modders should draw the sprite correctly and not with white. (note that it seems solid must be false for this.)    
 ![](http://i.imgur.com/CDzrin7.png)    
-`TileObjectData.newTile.CoordinateHeights = new int[] { 16, 16, 16 }; // Don't extend into grass.`    
+`TileObjectData.newTile.CoordinateHeights = [16, 16, 16]; // Don't extend into grass.`    
 Notice how the grass doesn't completely cover its area, so our tile seems to float a little.    
 ![](http://i.imgur.com/PMBuMum.png)    
 
 ### Non 16 or 18 values
 Values other than 16 or 18 are possible, but are very rarely done, usually just for 1x1 tiles (since bigger heights would just draw over each other for larger tiles). The coral tile, for example, is 24x26 (each style, excluding padding of course.) The code defines the follow for this effect:
 ```cs
-TileObjectData.newTile.CoordinateHeights = new int[]
-{
-	26
-};
+TileObjectData.newTile.CoordinateHeights = [26];
 TileObjectData.newTile.CoordinateWidth = 24;
 TileObjectData.newTile.DrawYOffset = -8;
 ```    
