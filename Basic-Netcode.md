@@ -31,6 +31,18 @@ Terraria handles many network syncing things for us, we just have to use them ri
 ## NPC / ModNPC
 With NPC, any non-deterministic decision must be synced to the clients. The Server is the owner of all NPC. As seen in [ExampleCustomAISlimeNPC.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/NPCs/ExampleCustomAISlimeNPC.cs#L222), we use `npc.netUpdate` to trigger the NPC syncing code. Terraria will sync position, life, and other data from the server to the clients whenever `npc.netUpdate` has been set to true. We can use [ModNPC.SendExtraAI](https://docs.tmodloader.net/docs/stable/class_mod_n_p_c.html#ab97269b1204781b8cbf396c31e604154) and [ModNPC.ReceiveExtraAI](https://docs.tmodloader.net/docs/stable/class_mod_n_p_c.html#abb7c4468cbdba533146c4e35f3299a69) to sync extra data needed by all clients rather than `ModPacket`. This extra data will always be synced whenever the npc itself is synced.
 
+<details><summary>Video Example of Desync Issue</summary><blockquote>
+
+As mentioned in `ExampleCustomAISlimeNPC.cs`, non-deterministic decisions must be synced. This video shows the desync issue that happens if the random choice values in AI code are not synced properly. Notice how the slime on either client teleports to the correct position the server sends to the client when the NPC is synced at regular intervals:
+
+https://github.com/user-attachments/assets/27b289c0-37a6-47e8-9e35-ea6f641612f0
+
+Here is the correct behavior without the desync issue:
+
+https://github.com/user-attachments/assets/f2bdcea4-8fe6-4eba-aa0d-0d36ade9a16d
+
+</blockquote></details>
+
 ## Projectile / ModProjectile
 Projectiles operate the same way as NPC, with the exception that the owner of a projectile is not always the Server. Projectiles spawned by players are owned by that player/client, while all other projectiles such as NPC spawned or World spawned projectiles are owned by the server. In the case of client changes, the `projectile.netUpdate` flag will sync the client's data to the server and the server will relay that to the other clients. An example is [Magic Missile](https://terraria.wiki.gg/wiki/Magic_Missile). The AI will check `if (Main.myPlayer == projectile.owner)` and then set `projectile.netUpdate = true;` if the position has changed due to the client players mouse position.
 
