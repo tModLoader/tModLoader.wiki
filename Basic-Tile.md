@@ -221,7 +221,9 @@ Template 2:
 Other [ExampleMod examples](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod/Content/Tiles) or [Terraria tile textures](https://github.com/tModLoader/tModLoader/wiki/Intermediate-Prerequisites#vanilla-texture-file-reference) can also be used as a template.
 
 ## Variation
-By default the game will automatically randomize between 3 different options when a tile is placed. This is the `Tile.TileFrameNumber` value. This will require more art work to be done to create a working spritesheet, but the variation makes the tile look more natural.
+By default the game will automatically randomize between 3 different options when a tile is placed. This is the `Tile.TileFrameNumber` value. This will require more art work to be done to create a working spritesheet, but the variation makes the tile look more natural. 
+
+In this example each color belongs to a different variation, notice how they are randomly used.
 
 ![image](https://github.com/user-attachments/assets/1de7fda1-ba13-4806-858f-5341915534c2)     
  
