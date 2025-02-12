@@ -158,7 +158,7 @@ Prevents tiles from attaching to this tile.
 The tile can be destroyed by weapons.
 
 ### Main.tileLargeFrames[Type] = 1 or 2;
-
+See [Custom Tile Variation](#custom-tile-variation) below.
 
 ## Other
 These are more rarely used and won't be explained in this guide. See the [documentation](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#documentation) or vanilla source code if you need hints with these.
