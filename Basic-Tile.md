@@ -72,7 +72,7 @@ As you might have noticed, FrameImportant tiles can have multiple unique tile "s
 Tile coordinates are 1/16th the size of World coordinates. Remember this if you ever need to do anything involving Tiles and anything else such as NPC, Player, or Projectile. See the [Coordinates wiki page](https://github.com/tModLoader/tModLoader/wiki/Coordinates) to learn more.
 
 # Padding
-When making a sprite, it is important to know proper dimensions. For the most part, every individual tile will be 16x16 pixels with 2 pixels of padding to the right and below each, for a total of 18x18.
+When making a sprite, it is important to adhere to the proper dimensions expected. For the most part, every individual tile will be 16x16 pixels with 2 pixels of padding to the right and below each, for a total of 18x18.
 If you need help padding a sprite, you can use an external tool called [tSpritePadder](https://forums.terraria.org/index.php?threads/tspritepadder-ready-to-use-sprites-for-terraria-tiles.96177/).
 
 # SetStaticDefaults
@@ -121,7 +121,7 @@ Some tiles, such as bottles, can only be placed on "tables". Be sure to set this
 | ![tileTable false](https://github.com/tModLoader/tModLoader/assets/4522492/d66d85e0-40a6-42a8-8880-7f2eda41a4c4) |  ![tileTable true](https://github.com/tModLoader/tModLoader/assets/4522492/5b063bac-cf0d-47f2-b626-7e39e1d9a4e3) |
 
 ## Main.tileMergeDirt[Type] = true;
-This tile will merge with dirt using the extra sprites provided in the spritesheet.    
+This terrain tile will merge with dirt using the extra sprites provided in the spritesheet.    
 
 | `false` (default) | `true` |
 | - | - |
@@ -157,6 +157,9 @@ Prevents tiles from attaching to this tile.
 ### Main.tileCut[Type] = true;
 The tile can be destroyed by weapons.
 
+### Main.tileLargeFrames[Type] = 1 or 2;
+
+
 ## Other
 These are more rarely used and won't be explained in this guide. See the [documentation](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#documentation) or vanilla source code if you need hints with these.
 ### Main.tileBouncy[Type] = true;
@@ -166,7 +169,6 @@ These are more rarely used and won't be explained in this guide. See the [docume
 ### Main.tileHammer[Type] = true;
 ### Main.tileNoSunLight[Type] = true;
 ### Main.tileDungeon[Type] = true;
-### Main.tileLargeFrames[Type] = true;
 ### Main.tileRope[Type] = true;
 ### Main.tileBrick[Type] = true;
 ### Main.tileMoss[Type] = true;
@@ -199,7 +201,54 @@ AddToArray(ref TileID.Sets.RoomNeeds.CountsAsChair);
 ```    
 
 ## AddMapEntry			
-`AddMapEntry` is for setting the color and optional text associated with the Tile when viewed on the map. Explore [ExampleMod exampels](https://github.com/search?q=repo%3AtModLoader%2FtModLoader+AddMapEntry+path%3AExampleMod&type=Code) and the documentation for more info.
+`AddMapEntry` is for setting the color and optional text associated with the Tile when viewed on the map. Explore [ExampleMod examples](https://github.com/search?q=repo%3AtModLoader%2FtModLoader+AddMapEntry+path%3AExampleMod&type=Code) and the documentation for more info.
+
+<a name="terraintile"></a>
+# Terrain or Framed Tiles
+Terrain tiles make up the majority of the world, like Dirt, Sand, Wood, Stone, etc. The vast majority of framed tiles are solid and will set `Main.tileSolid[Type] = true;`. These tiles are known as "framed" tiles because the game will automatically adjust which frame of the spritesheet to use based on nearby tiles. For example, some frames correspond to a lone tile and another might correspond to a tile with a tile above and a tile below. 
+
+In this diagram we can see how several [`ExampleBlock`](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleBlock.cs) frames appear in-game when placed.    
+![image](https://github.com/user-attachments/assets/43c07625-6263-4b1b-a1cb-2c635ee6fa9c)    
+
+## Template
+Here are a couple templates to use. The colors in these templates correspond to the `TileFrameNumber` variations explained later in this guide. The first template does not merge with dirt while the other does and sets `Main.tileMergeDirt[Type] = true;`.
+
+Template 1:    
+![merge_template_2x2](https://github.com/user-attachments/assets/85654015-ccb4-40f9-8703-3d9ee9525fc8)    
+Template 2:    
+![dirt_merge_template_2x2](https://github.com/user-attachments/assets/6c8393fd-d14d-4727-8e07-0eb064377a53)    
+
+Other [ExampleMod examples](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod/Content/Tiles) or [Terraria tile textures](https://github.com/tModLoader/tModLoader/wiki/Intermediate-Prerequisites#vanilla-texture-file-reference) can also be used as a template.
+
+## Variation
+By default the game will automatically randomize between 3 different options when a tile is placed. This is the `Tile.TileFrameNumber` value. This will require more art work to be done to create a working spritesheet, but the variation makes the tile look more natural.
+
+![image](https://github.com/user-attachments/assets/1de7fda1-ba13-4806-858f-5341915534c2)     
+ 
+## Custom Framing
+It is possible to customize the tile framing logic to merge with other tiles, have completely custom framing logic, and adjust the tile variation. 
+
+[ExampleCustomFramingTile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleCustomFramingTile.cs) shows how to implement merging correctly with other non-dirt terrain tiles.
+
+## Custom Tile Variation
+The random variation is not always suitable for the desired look of a tile. Some tiles, like Lunar Rust Brick and Smooth Marble Block have custom tile variation code to instead present a consistent pattern. [ExampleCustomFramingTile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleCustomFramingTile.cs) shows a custom tile variation pattern that alternates row by row.
+
+### `Main.tileLargeFrames[Type] = 2;` or 2x2 tiled pattern
+Lunar Rust Brick has lines that are intended to connect to each other, it sets `Main.tileLargeFrames[Type] = 2;` to use a custom tile variation pattern that forces tile variations to repeat in a tiled 2x2 pattern. This pattern uses 4 variations instead of 3, so the tilesheet has a 2nd set of sprites to contain the 4th variation. The 5th and 6th variations are not actually used and are duplicates of the 4th option.
+
+![tileLargeFrames2](https://github.com/user-attachments/assets/ac9a0dba-f0e2-45ce-9192-e0f2702e51f3)    
+
+### `Main.tileLargeFrames[Type] = 1;` or 3x4 tiles pattern
+Smooth Marble Block has a large tiled 3x4 pattern, it sets `Main.tileLargeFrames[Type] = 1;` to use this tile variation pattern.
+
+![image](https://github.com/user-attachments/assets/e56b5211-3d5a-4fa6-9e5a-783b89904667)    
+
+Again the 5th and 6th variations aren't used and are just duplicated in the spritesheet for simplicity.
+
+![Tiles_357](https://github.com/user-attachments/assets/cb5a3447-f0d2-48bd-98fc-ef199f65f65b)     
+
+## Animation
+Terrain tiles that animate duplicate the whole spritesheet 1 or more times vertically. [ExampleLivingFireTile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleLivingFireTile.cs) shows the code needed and [ExampleLivingFireTile.png](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleLivingFireTile.png) shows how the spritesheet is expected to be laid out.
 
 <a name="tileobjectdata"></a>
 # TileObjectData or FrameImportant/MultiTiles
@@ -399,7 +448,7 @@ https://github.com/tModLoader/tModLoader/assets/4522492/fb2c9892-6e4f-4426-a1df-
 By default, tile styles are oriented vertically on the spritesheet:     
 ![](https://i.imgur.com/nx4asBg.png)     
 
-It may be more convenient to place them horizontally. To do this:    
+It may be more convenient to place them horizontally. In fact, most of the `TileObjectData` templates are oriented horizontally. To do this:    
 `TileObjectData.newTile.StyleHorizontal = true;`     
 ![](https://i.imgur.com/MzfnM3l.png)    
  
@@ -445,7 +494,7 @@ public override void SetSpriteEffects(int i, int j, ref SpriteEffects spriteEffe
 https://github.com/tModLoader/tModLoader/assets/4522492/7d57d23a-68ab-46f6-a53a-5d371b9e626e
 
 ## Other
-There are many more not yet explained in this guide. Many of these are explained in the actual [documentation](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#documentation). Decompile Terraria and look in `TileObjectData.Initialize` to figure out how they are used:     
+There are many more not yet explained in this guide. Many of these are explained in the actual [documentation](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#documentation) or in [ExampleMod examples](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod/Content/Tiles). Decompile Terraria and look in `TileObjectData.Initialize` to figure out how they are used:     
 ```cs
 AnchorWall
 AnchorValidTiles
@@ -529,7 +578,7 @@ player.cursorItemIconID = TileLoader.GetItemDropFromTypeAndStyle(Type, style);
 ```
 
 # Animation
-Do not change `TileFrameX` or `TileFrameY` of the tile for animation. The tile and its values should stay the same as it is animating. [ExampleAnimatedGlowmaskTile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleAnimatedGlowmaskTile.cs) shows changing state and animating a tile. [ExampleAnimatedTile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleAnimatedTile.cs) shows more animated tile options.
+Do not change `TileFrameX` or `TileFrameY` of the tile for animation. The tile and its values should stay the same as it is animating. [ExampleAnimatedGlowmaskTile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleAnimatedGlowmaskTile.cs) shows changing state and animating a tile. [ExampleAnimatedTile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleAnimatedTile.cs) shows more animated tile options. [ExampleLivingFireTile.png](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/ExampleLivingFireTile.png) shows an animated Terrain tile.
 
 # Full Examples
 ## Framed Tile
