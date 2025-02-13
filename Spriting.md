@@ -21,7 +21,7 @@ Every tModLoader sprite must be a .png file. As long as you don't mess with sett
 
 
 ## Sprite Making Tools
-You **will need** to download a capable art / spriting program. MSPaint will not work. See [](https://github.com/tModLoader/tModLoader/wiki/Basic-Prerequisites#drawing-program) to find a list of suitable programs. The rest of this guide will use Aseprite in example diagrams, but any of these programs should have similar capabilities.
+You **will need** to use a capable art / spriting program. MS Paint (pre-Windows 11) will not work for most sprites you might want to make because it can not save transparent pixels. See [](https://github.com/tModLoader/tModLoader/wiki/Basic-Prerequisites#drawing-program) to find a list of suitable programs. The rest of this guide will use Aseprite in example diagrams, but any of these programs should have similar capabilities.
 
 While the full version costs money, Aseprite does offer a free compilable version that is 100% safe and legal to use. You can compile it by using [this guide](https://github.com/aseprite/aseprite/blob/main/INSTALL.md).
 
