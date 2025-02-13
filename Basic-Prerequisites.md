@@ -20,7 +20,7 @@ Why do we need a good text editor? A good text editor can open multiple files in
 You might have heard of Visual Studio. We will discuss IDEs later in [Intermediate Prerequisites](https://github.com/tModLoader/tModLoader/wiki/Intermediate-Prerequisites). If you are familiar with programming or feel confident, feel free to skip the Text Editor stage of skill to go straight to the IDE stage.
 
 ## Drawing Program
-One last thing you will need is a picture editor. We will make all our sprites in this program. MS Paint will NOT work, as it can not save transparent pixels. See below for commonly used programs used by modders:
+One last thing you will need is a picture editor. We will make all our sprites in this program. MS Paint (pre-Windows 11) will NOT work, as it can not save transparent pixels. See below for commonly used programs used by modders:
 * [Krita](https://krita.org/en/) -- Krita is a free and Open-Source raster graphics editor capable of making pixelart sprites as refferenced on [this video](https://youtu.be/OmnpKQITm3I)
 * [GNU Image Manipulator (GIMP)](https://www.gimp.org/) -- Free and Open-Source cross-platform image editor with support for pretty much everything, but it's initial configuration is complicated. Referencing [video demonstraction](https://youtu.be/s8HDwkXq6jk?t=65)
 * [Inkscape](https://inkscape.org/) -- Free and Open-Source vector graphics editor as referenced on [this video](https://www.youtube.com/watch?v=Se7WVuyIEnU)
