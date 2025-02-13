@@ -2,7 +2,7 @@
 Before consulting any of the Intermediate-level guides, please read below so you are prepared for Intermediate-level concepts. Please also make sure that you have gone through the Basic Prerequisites and corresponding Basic level tutorials related to things you are interested in.
 
 ## Upgrade from Text Editor to an IDE
-In Basic, we used a Text Editor to write some simple code, but using an IDE (Integrated Development Environment) extremely recommended for anyone attempting anything in the Intermediate-level guides.
+In Basic, we used a Text Editor to write some simple code, but using an IDE (Integrated Development Environment) is extremely recommended for anyone attempting anything in the Intermediate-level guides.
 
 We recommend installing the latest [Visual Studio](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Visual-Studio). It is free and fully featured. If you aren't on Windows, or prefer Visual Studio Code, we recommend installing [Visual Studio Code](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Visual-Studio-Code)
 
