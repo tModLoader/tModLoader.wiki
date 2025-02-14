@@ -309,6 +309,8 @@ If you made players and worlds while launched with Proton, you'll need to move t
 ### Check launch.log    
 Open up `launch.log` found in the [logs folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#logs). If the word "FAudio" shows up in your log, you might want to try the [IAudioClient-workaround.zip](https://github.com/tModLoader/tModLoader/issues/2863#issuecomment-1221975856)
 
+If after applying the workaround, you see "Unable to load DLL 'FAudio' or one of its dependencies: The specified module could not be found. (0x8007007E)", then one possibility is you didn't follow the instructions to replace all of the files with the files from the .zip and only replaced the FAudio.dll file. All the files need to be copied over.
+
 ### Disable RGB Keyboard Features    
 Even if you don't think you have RGB keyboard, this can help. Follow the [RGB Keyboard Bug (Port 53664)](#rgb-keyboard-bug-port-53664) instructions.
 
