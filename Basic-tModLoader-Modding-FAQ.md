@@ -36,7 +36,7 @@ from an outdated example, but
 ```cs
 public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
 ```
-is the correct updated method parameters for the current version of tModLoader. Virtual methods or "hooks" require that the parameters match the existing method parameters provided by tModLoader, it is a template that must be followed and extra or changed parameters will not work. 
+is the correct updated method parameters for the current version of tModLoader. Another common mistake is taking code from one class, such as a `ModItem` class for example, and pasting it in another class directly, such as a `ModProjectile` class. While many methods are present in both base classes, their parameters will usually differ and the method parameters and the code within need to be adjusted to accommodate that. Virtual methods or "hooks" require that the parameters match the existing method parameters provided by tModLoader, it is a template that must be followed and extra or changed parameters will not work. 
 
 The fix is easy, either look up the correct parameters in the [documentation](http://tmodloader.github.io/tModLoader/) and use them or delete what you have and use your IDE to [generate the correct parameters automatically](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#override).
 
