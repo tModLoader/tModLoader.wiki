@@ -59,8 +59,12 @@ Mods: {
 		Config: {
 			# This is a comment
 			ExampleWingsToggle: {
-				/* Label: ExampleWings Toggle */
-				/* Tooltip: Enables or disables the ExampleWings item */
+				// Label: ExampleWings Toggle
+				/* Tooltip: 
+					'''
+					Enables or disables the ExampleWings item 
+					2nd Line of text
+					''' */
 			}
 		}
 
@@ -68,7 +72,7 @@ Mods: {
 	}
 }
 ```
-This example shows 3 translation entries: `Mods.ExampleMod.ExampleWingsToggle.Label`, `Mods.ExampleMod.ExampleWingsToggle.Tooltip`, and `Mods.ExampleMod.Keybinds.RandomBuff.DisplayName`. The `Label` and `Tooltip` entries are "commented out", while the `Keybinds.RandomBuff.DisplayName` entry has already been translated into Chinese. After translating the right side of the `Label` and `Tooltip` entries, the translator should remember to un-comment the entry by deleting the `/*` and `*/` surrounding the line. 
+This example shows 3 translation entries: `Mods.ExampleMod.Config.ExampleWingsToggle.Label`, `Mods.ExampleMod.Config.ExampleWingsToggle.Tooltip`, and `Mods.ExampleMod.Keybinds.RandomBuff.DisplayName`. The `Label` and `Tooltip` entries are "commented out", while the `Keybinds.RandomBuff.DisplayName` entry has already been translated into Chinese. The `Label` entry uses the single line `//` comment style, while the `Tooltip` entry uses the multiline `/* */` comment style. After translating the right side of the `Label` and `Tooltip` entries, the translator should un-comment the entry by deleting the `//` at the start of the line or the `/*` and `*/` surrounding the entry. 
 
 You will also see lines with comments in the form `# Comment here`. These lines should not be translated, they are simply there for context and other notes the original author wrote down. 
 
