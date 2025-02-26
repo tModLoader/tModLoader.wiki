@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2025.01](#v202501)
 - [v2024.12](#v202412)
 - [v2024.11](#v202411)
 - [v2024.10](#v202410)
@@ -66,6 +67,33 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2025.01
+
+### `Simple Vanilla Tree Shaking Hook`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4503>
+
+**Short Summary**
+> - `GlobalTile.PreShakeTree` and `GlobalTile.ShakeTree` added to allow customizing drops from shaking vanilla trees.
+> - `ShakeTrees.cs` showcases using these hooks.
+**Porting Notes**
+> - `ModTree` and `ModPalmTree` `CountsAsTreeType` now default to `TreeTypes.Custom` instead of `TreeTypes.Forest` and `TreeTypes.Palm` respectively. This means that modded tress no longer default to having all the vanilla tree shake drops. Adjust this back if that behavior was desired.
+
+### `Minor Decraft Fixes`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/3993>
+
+**Short Summary and Porting Notes**
+> - `ConsumeItem` hooks, callbacks and methods have been replaced with `ConsumeIngredient/IngredientQuantity` hooks which have an additional `bool isDecrafting` parameter. 
+>   - This allows you to apply discounts when shimmering to prevent infinite craft-shimmer exploits.
+>   - The current classes and hooks are marked `[Obsolete]` but remain functional
+> - Added read-only property `Recipe.DecraftDisabled`, exposing previously internal state
+> - The `internal` field `Recipe.alchemy` has been removed, as its functionality is now covered by `Recipe.IngredientQuantityRules.Alchemy`
+
+### `Added MusicID.Sets.SkipsVolumeRemap[]`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4530>
+**Short Summary**
+> - If you would like to make your mods' music slightly louder than vanilla's intended volume range, or to use old music files whose volume was adjusted for pre-1.4 TML, you are now able to opt out of the internally used XACT-matching volume remapping, via either the new `MusicID.Sets.SkipsVolumeRemap` set, or the new `Mod.MusicSkipsVolumeRemap` property.
+> - The default music volume behaviors remain unchanged. As before this PR and since TML for 1.4, by default any given music track is lowered in playback volume to better match vanilla music volume in-game, matching it best if the file had a peak amplitude of `+0.0dB`. If the volume remap is skipped for a music track, then it will be able to play at about twice the volume of vanilla tracks.
 
 # v2024.12
 
