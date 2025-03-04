@@ -781,7 +781,7 @@ You'll also want to make sure that each `LocalizedText` is accessed during mod l
 `GetLocalization` and `Language.GetOrRegister` have an optional 2nd parameter named `makeDefaultValue` that defines a function that will be used to make the default value that will be assumed if the localization does not exist. For example, passing in `() => ""`, will result in the default value being an empty string rather than the key. Modders can pass in `PrettyPrintName` to achieve the typical behavior of taking the internal name of a piece of content and adding a space between capital letters. This approach should be used if the localization is optional, or you have a sensible default value for it.
 
 ### LocalizedText[]
-We can use an array to store many related `LocalizedText`. For example, the following will load "DrawMode_0", "DrawMode_1", "DrawMode_2", "DrawMode_3", and "DrawMode_4" into the array:
+We can use an array to store many related `LocalizedText`. For example, the following will load entries for "DrawMode_0", "DrawMode_1", "DrawMode_2", "DrawMode_3", and "DrawMode_4" into the array:
 
 ```cs
 public static LocalizedText[] DrawModeText { get; private set; }
