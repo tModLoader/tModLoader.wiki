@@ -780,6 +780,17 @@ You'll also want to make sure that each `LocalizedText` is accessed during mod l
 
 `GetLocalization` and `Language.GetOrRegister` have an optional 2nd parameter named `makeDefaultValue` that defines a function that will be used to make the default value that will be assumed if the localization does not exist. For example, passing in `() => ""`, will result in the default value being an empty string rather than the key. Modders can pass in `PrettyPrintName` to achieve the typical behavior of taking the internal name of a piece of content and adding a space between capital letters. This approach should be used if the localization is optional, or you have a sensible default value for it.
 
+### LocalizedText[]
+We can use an array to store many related `LocalizedText`. For example, the following will load "DrawMode_0", "DrawMode_1", "DrawMode_2", "DrawMode_3", and "DrawMode_4" into the array:
+
+```cs
+public static LocalizedText[] DrawModeText { get; private set; }
+
+public override void SetStaticDefaults() {
+	DrawModeText = Enumerable.Range(0, 5).Select(i => this.GetLocalization($"DrawMode_{i}")).ToArray();
+}
+```
+
 # Adding a new Language
 By default, tModLoader will only generate and update localization files for languages already appearing in `.hjson` files. To add a new language, simply make a text file and name it in the same manner as your existing localization files. You only need to make one. The file or folder path needs to contain the language code for the language: English ("en-US"), German ("de-DE"), Italian ("it-IT"), French ("fr-FR"), Spanish ("es-ES"), Russian ("ru-RU"), Chinese ("zh-Hans"), Portuguese ("pt-BR"), or Polish ("pl-PL"). Once the file is made and has the correct file extension, rebuilt the mod. The file will update with entries ready for translating. Other files will also be generated following the organization of the English hjson files.
 
