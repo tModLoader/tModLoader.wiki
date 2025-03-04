@@ -791,6 +791,12 @@ public override void SetStaticDefaults() {
 }
 ```
 
+Another option is using `Language.FindAll` to load all localization keys that share a common prefix. This approach can be useful when the entries are not numbered. It also happens to load keys supplied by other mods, making the final text count non-deterministic. [ExampleTownPet.SetNPCNameList](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/NPCs/TownPets/ExampleTownPet.cs#L136) uses this approach to load keys that are not numbered, but named. 
+
+```cs
+LocalizedText[] Options = Language.FindAll(Lang.CreateDialogFilter(this.GetLocalizationKey("Options.")));
+```
+
 # Adding a new Language
 By default, tModLoader will only generate and update localization files for languages already appearing in `.hjson` files. To add a new language, simply make a text file and name it in the same manner as your existing localization files. You only need to make one. The file or folder path needs to contain the language code for the language: English ("en-US"), German ("de-DE"), Italian ("it-IT"), French ("fr-FR"), Spanish ("es-ES"), Russian ("ru-RU"), Chinese ("zh-Hans"), Portuguese ("pt-BR"), or Polish ("pl-PL"). Once the file is made and has the correct file extension, rebuilt the mod. The file will update with entries ready for translating. Other files will also be generated following the organization of the English hjson files.
 
