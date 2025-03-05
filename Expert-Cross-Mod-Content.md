@@ -97,7 +97,27 @@ This example is extremely simple, but all manner of things can be done with a mo
 
 ## Visual Studio Steps
 
-To properly code in Visual Studio, VS needs a reference to the `.dll` file contained within the `.tmod` file. Use the menus in tModLoader to extract the mod and find the `.dll` files (`Workshop`->`Manage Mods`->`More Info`->`Extract`). If no `.dll` file is extracted, the mod author has chosen not to allow it to be unpacked, so ask them nicely for it. By default, these end up in the `ModSources\ModAssemblies` folder of the [saves directory](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#saves). We recommend using this folder for referencing mod `.dll` files as it will simplify collaboration while avoiding other issues. Do not place mod `.dll` files inside your mod's source folder, it will end up packaged into the `.tmod` and bloat the file. If you do not want to use the recommended location and insist on keeping the mod `.dll` in the mod's source folder, you'll want to use [build.txt](https://github.com/tModLoader/tModLoader/wiki/build.txt) to ignore the file or the folder the file is in. Make sure that folder is not the `lib` folder, or you'll run into other issues. Add the reference by right clicking `Dependencies` in the solution explorer, then clicking `Add Reference`, then `Browse...`, then finding the dll and finally clicking `Add`. 
+To properly code in Visual Studio, VS needs a reference to the `.dll` file contained within the `.tmod` file. Use the menus in tModLoader to extract the mod and find the `.dll` files (`Workshop`->`Manage Mods`->`More Info`->`Extract`). If no `.dll` file is extracted, the mod author has chosen not to allow it to be unpacked, so ask them nicely for it. By default, these end up in the `ModSources\ModAssemblies` folder of the [saves directory](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#saves). We recommend using this folder for referencing mod `.dll` files as it will simplify collaboration while avoiding other issues. Do not place mod `.dll` files inside your mod's source folder, it will end up packaged into the `.tmod` and bloat the file. If you do not want to use the recommended location and insist on keeping the mod `.dll` in the mod's source folder, you'll want to use [build.txt](https://github.com/tModLoader/tModLoader/wiki/build.txt) to ignore the file or the folder the file is in. Make sure that folder is not the `lib` folder, or you'll run into other issues. Add the reference by right clicking `Dependencies` in the solution explorer, then clicking `Add Project Reference`, then `Browse`, then the `Browse...` button, then navigate to the .dll and finally clicking `Add` and then `OK`. You will also need to save the changes to the project, `File->Save All` should work to do that.
+
+![image](https://github.com/user-attachments/assets/5c5ebe45-b0bd-453b-94b0-21e8250c7cda)    
+![image](https://github.com/user-attachments/assets/33db3383-a451-44d7-a349-d959b41b8a1f)
+
+## Visual Studio Code Steps
+All the information in the Visual Studio Steps except how to actually add the reference applies to Visual Studio Code as well. To add the .dll reference in Visual Studio Code, first click on the `Open project file` on the `.csproj` file entry in the solution explorer. In the `.csproj` file text you should see an `ItemGroup` section nested under the `Project` section. If you do not, you can manually type it as shown or use the `Upgrade .csproj file` button in the Mod Sources menu to regenerate the `.csproj` file. 
+
+![image](https://github.com/user-attachments/assets/1b237a64-d1e5-458d-a280-90f848cbce3a)
+
+Next, we need to add a `Reference` section. Type the following, replacing the mod name and file path as appropriate for the mod .dll file you are referencing:
+```xml
+	  <Reference Include="CheatSheet">
+	    <HintPath>..\ModAssemblies\CheatSheet_v0.7.4.7.dll</HintPath>
+	  </Reference>
+```
+The file should look like this in the end. Be sure to save this file, then verify it works by attempting to access the classes in the mod and seeing if autocomplete is working correctly.
+
+![image](https://github.com/user-attachments/assets/104b81e3-ffb6-4e39-855f-90f045285eed)
+
+![image](https://github.com/user-attachments/assets/86f5717f-2fb5-4917-a09e-97e8c4471d60)
 
 # Weak References, aka weakReferences (Expert)
 
