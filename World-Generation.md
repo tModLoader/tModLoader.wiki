@@ -263,7 +263,7 @@ internal static void PlaceOresAtLocation(int x, int y) {
 # Determining a suitable index
 Consult [Vanilla World Generation Passes](https://github.com/tModLoader/tModLoader/wiki/Vanilla-World-Generation-Steps) to find a suitable place to insert your world generation pass. Doing similar code immediately after similar world gen passes is usually a good rule to follow. Some early passes have no regard for multitiles, so avoid placing chests or other multitiles too early. The same concept applies to various terrain shaping methods, as doing such methods too late runs the risk of corrupting already placed multitiles, causing them to break or appear incomplete.     
 
-**Note:** Don't group your `FindIndex` calls above your `task.Insert` code. If you do, the indexes could be wrong.
+**Note:** Don't group multiple `FindIndex` calls above your `task.Insert` lines. This is because `task.Insert` will change the indexes of passes, invalidating other `FindIndex` values. If you do, the indexes could be wrong.
 Here is an example of a potential issue that could be caused by running code at the wrong step. Here we see TileRunner code that has corrupted multitiles, such as doors, chests, and other decorative tiles:     
 ![](https://i.imgur.com/TBJgsag.png)      
 
