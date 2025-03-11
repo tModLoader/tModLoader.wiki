@@ -2,7 +2,7 @@
 
 Rider is a lightweight IDE, developed by JetBrains. It is similar to [Visual Studio](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Visual-Studio) but has a different layout more similar to those found in Intellij and PyCharm. If you have previously used other JetBrains IDEs you may have a significantly easier time using Rider than you would Visual Studio. Rider is easier to run than Visual Studio, while still having IntelliSense and code debugging.
 
-Importantly, it runs on Windows, Mac, and Linux while [Visual Studio](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Visual-Studio) is Windows only. It does, however, cost money. Students can get a [free educational licence](https://www.jetbrains.com/community/education/#students). Modders on Linux or Mac without access to a free license should use [Visual Studio Code](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Visual-Studio-Code).
+Importantly, it runs on Windows, Mac, and Linux while [Visual Studio](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Visual-Studio) is Windows only. It is free for non-commercial use, and Students can get a [free educational licence](https://www.jetbrains.com/community/education/#students).
 
 ## Table of Contents
 - [Introductory](#introductory)
@@ -20,7 +20,7 @@ Importantly, it runs on Windows, Mac, and Linux while [Visual Studio](https://gi
   * [Debugging](#debugging)
 
 ## Start
-First, install Rider. Unlike VS, Rider is a paid product, but a free 30 day trial is available. Download here: https://www.jetbrains.com/rider/
+First, install Rider. Rider is free to use non-commercially, and can be downloaded here: https://www.jetbrains.com/rider/
 
 JetBrains' entire suite of IDEs is also avaliable through [Github's education pack](https://education.github.com/pack) requiring only a recognized school email. Sign up [here](https://education.github.com/benefits?type=student).
 
