@@ -22,7 +22,7 @@ tModLoader uses its own code patcher tool, which you will have to use if you wan
 
 ## Getting the tModLoader code for the first time
 **Note:** The setup GUI (Graphical User Interface) is currently Windows-only, use CLI (Command-Line Interface) on other systems!
-1. [Install .NET 8.0 SDK;](https://dotnet.microsoft.com/en-us/download/dotnet/8.0);
+1. [Install .NET 8.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0);
 2. Fork this repository, then clone your fork onto your PC. You HAVE to use Git for this, downloading source code as a zip file won't work;
 3. **GUI:** Open `setup.bat` in the root folder;<br/>**CLI:** Open a terminal in the root folder; 
 4. **GUI:** Click on 'Setup' (top left button);<br/>**CLI:** Run `./setup-cli setup`;
@@ -58,19 +58,18 @@ tModLoader uses its own code patcher tool, which you will have to use if you wan
 ## Testing your Code
 If you are testing bug fixes, simply debugging the `Debug` configuration is all that is required.
 
-## Getting Example Mod into the `ModSources` folder
-As you add features to tModLoader, you'll want to add examples of using those features to Example Mod. Example Mod, however, needs to be located in the ModSources folder to build and test the mod. While you could copy and paste the folder back and forth between your ModSources folder and this repository folder whenever you wish to push your changes, a better approach can be achieved by using a symbolic link. A symbolic link allows a single folder to exist in 2 places at once. By creating a symbolic link in ModSources pointing to the ExampleMod folder in this repository, you can easily keep ExampleMod up to date and push changes to Github. Here is the command for creating the symbolic link on Windows. 
-1. Open the Command Prompt as Administrator by right clicking on it in the start menu and selecting "Run as Administrator" 
-2. Find the path to both your ModSources folder and the ExampleMod folder within your local copy of this repo.
-3. Make sure the ModSources folder doesn't already have an old ExampleMod folder, delete it if it exists.
-4. Run the command using your folder paths: (Below is just an example)
-```cmd
-mklink /D "C:\Documents\My Games\Terraria\tModLoader\ModSources\ExampleMod" "C:\Users\MyNameHere\Source\Repos\tModLoader\ExampleMod"
-```
-![](https://i.imgur.com/UmiWFha.png)    
-5. You should see a message "symbolic link created for ..." in the command prompt. In ModSources, you'll see that the ExampleMod folder now has a little icon similar to desktop shortcuts. Now, you can edit ExampleMod and the changes will reflect wherever you cloned this repo to.    
-![](https://i.imgur.com/pHVnAYN.png)
-6. To properly open ExampleMod.csproj, you need to navigate to `C:\Documents\My Games\Terraria\tModLoader\ModSources\ExampleMod` and open the ExampleMod.csproj file from File Explorer. Opening it from within Visual Studio with `File->Open->Project/Solution...` won't work, it will have the wrong working directory. Build ExampleMod once it is open to make sure there are no problems before starting.
+## Adding examples to Example Mod
+As you add features to tModLoader, you'll want to add examples of using those features to Example Mod. 
+* The Example Mod examples should be straightforward and minimize unrelated effects. 
+* Examples should showcase at least the most common usage of the new feature, but a more advanced example can also be added if helpful. 
+* Comments should focus on what is unique about the added example. There is no need to comment code that the reader should already have a basic understanding of, such as `SetDefaults` and `AddRecipes` methods. 
+* The name of the example should hint at what can be learned from the example. 
+* There are rare cases where multiple classes in a single file is acceptable, but for the most part each class should be in it's own file with the same name.
+* Sprites should be simple. You can reuse existing sprites directly (such as overriding `Texture`), make a sprite in the style of other Example Mod sprites, or even desaturate an existing Terraria sprite in an image editor and use that. Do not let are get in the way of making a pull request, there are plenty of contributors willing to help. You can always make a placeholder sprite for the pull request and we can help with that as the pull request is reviewed.
+
+Prior to v2025.01, the ExampleMod folder would need to have a symbolic link created in the ModSources folder to show up in the "Develop Mods" menu. This is no longer required and if you have this already it can be deleted if desired. You will, however, need to build ExampleMod at least once from `tModLoader.sln` before it will show up in-game in the "Develop Mods" menu. To do this, click the startup item dropdown and select "ExampleMod", then debug or build the ExampleMod project as normal. Make sure it builds successfully as part of your testing before making a pull request.
+
+![image](https://github.com/user-attachments/assets/b12ea982-7ac4-4925-a65f-4dafdc4cbd25)
 
 Before you're about to make a contribution, please check [this article](https://github.com/tModLoader/tModLoader/blob/stable/.github/CONTRIBUTING.md). Thanks in advance.
 
