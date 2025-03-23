@@ -1,3 +1,5 @@
+**Note:** Much of the information in this guide will be outdated in the tModLoader v2025.03 release. This guide will be updated in May 2025 with this new information, but if you are on v2025.03 preview or want to see the new approaches, see the [Basic tile entity and more pull request](https://github.com/tModLoader/tModLoader/pull/4528).
+
 # Basic Tile Entity
 This guide serves to explain common things shared among all tile entities.  
 This guide assumes that you know how to create files, create classes and know what it means for a class to "inherit from" another class.
