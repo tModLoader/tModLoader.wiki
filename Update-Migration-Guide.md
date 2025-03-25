@@ -95,7 +95,7 @@ Long:
 > - If still using a string directly, consider supporting custom death message localization by following the example shown in `ExampleOnBuyItem.SetStaticDefaults` and `OnCreated`.
 
 ### `Enable developer features for local mods built from outside of "Mod Sources" folder`
-**Pull Request:** <jhttps://github.com/tModLoader/tModLoader/pull/4548>    
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4548>    
 **Short Summary:** Mods which are built from locations outside the `Mod Sources` folder via the command line/visual studio will now show in the `Mod Sources` menu. This can give some developers more flexibility over their paths and workflows
 **Porting Notes:** Symbolic links in the `Mod Sources` folder pointing to other folders might now result in duplicate entries in the Develop Mods menu. Deleting those links will fix this.
 
@@ -107,6 +107,7 @@ Long:
 **Short Summary**
 > - `GlobalTile.PreShakeTree` and `GlobalTile.ShakeTree` added to allow customizing drops from shaking vanilla trees.
 > - `ShakeTrees.cs` showcases using these hooks.
+
 **Porting Notes**
 > - `ModTree` and `ModPalmTree` `CountsAsTreeType` now default to `TreeTypes.Custom` instead of `TreeTypes.Forest` and `TreeTypes.Palm` respectively. This means that modded tress no longer default to having all the vanilla tree shake drops. Adjust this back if that behavior was desired.
 
@@ -122,6 +123,7 @@ Long:
 
 ### `Added MusicID.Sets.SkipsVolumeRemap[]`
 **Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4530>
+
 **Short Summary**
 > - If you would like to make your mods' music slightly louder than vanilla's intended volume range, or to use old music files whose volume was adjusted for pre-1.4 TML, you are now able to opt out of the internally used XACT-matching volume remapping, via either the new `MusicID.Sets.SkipsVolumeRemap` set, or the new `Mod.MusicSkipsVolumeRemap` property.
 > - The default music volume behaviors remain unchanged. As before this PR and since TML for 1.4, by default any given music track is lowered in playback volume to better match vanilla music volume in-game, matching it best if the file had a peak amplitude of `+0.0dB`. If the volume remap is skipped for a music track, then it will be able to play at about twice the volume of vanilla tracks.
