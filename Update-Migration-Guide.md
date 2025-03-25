@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2025.02](#v202502)
 - [v2025.01](#v202501)
 - [v2024.12](#v202412)
 - [v2024.11](#v202411)
@@ -67,6 +68,31 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2025.02
+
+### `Fix ExampleRelic and add TileCounterType.CustomSolid/NonSolid support for AddSpecialDraw`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4535>
+
+**Short Summary**
+> - The ExampleMod relic, `MinionBossRelic.cs`, did not match the vanilla behavior completely. It animated at a slower frame rate and was blurry due to interpolation. This example has been fixed.
+> - `AddSpecialPoint` now supports custom rendering, which allows 60fps rendering rather than the 15fps rendering of `AddSpecialLegacyPoint`
+
+**Porting Notes**
+> - Fix your relic tiles using the changes to `MinionBossRelic.cs` in this PR as a guide.
+> - Consider using `AddSpecialPoint` instead of `AddSpecialLegacyPoint` for `ModTile.SpecialDraw` usages that would benefit from rendering at 60fps rather than 15fps. The pull request description has steps to do this.
+> - Consider adjusting `ModTile.AnimateTile` frameCounter logic to count to multiples of 4 for smoother animation. The updated `ModTile.AnimateTile` docs explain why values that are not multiples of 4 results in jerky animation
+
+### `Localize custom player death messages (PlayerDeathReason.ByCustomReason)`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4553>
+
+**Short Summary**
+> - `PlayerDeathReason.ByCustomReason(string)` is now `Obsolete`, replaced by `PlayerDeathReason.ByCustomReason(NetworkText)` to correctly support localization of death messages.
+> - Previously users would see death messages in the language of the player that died, not their own selected language.
+
+**Porting Notes**
+> - If already using `LocalizedText`, change `localizedText.Format(substitutions)` to `localizedText.ToNetworkText(substitutions)`.
+> - If still using a string directly, consider supporting custom death message localization by following the example shown in `ExampleOnBuyItem.SetStaticDefaults` and `OnCreated`.
 
 # v2025.01
 
