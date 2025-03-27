@@ -473,12 +473,12 @@ public class MyMod : Mod
 			// To bind a miscellaneous, non-filter effect, use this.
 			// If you're actually using this, you probably already know what you're doing anyway.
 			// This type of shader needs an additional parameter: float4 uShaderSpecificData;
-			GameShaders.Misc["EffectName"] = new MiscShaderData(specialShader, "PassName");
+			GameShaders.Misc["MyMod:EffectName"] = new MiscShaderData(specialShader, "PassName");
 
 			// To bind a screen shader, use this.
 			// EffectPriority should be set to whatever you think is reasonable.   
 
-			Filters.Scene["FilterName"] = new Filter(new ScreenShaderData(filterShader, "PassName"), EffectPriority.Medium);
+			Filters.Scene["MyMod:FilterName"] = new Filter(new ScreenShaderData(filterShader, "PassName"), EffectPriority.Medium);
 		}
 	}
 }
@@ -492,9 +492,9 @@ if (Main.netMode != NetmodeID.Server) // This all needs to happen client-side!
     Filters.Scene.Activate("FilterName");
 
     // Updating a filter
-    Filters.Scene["FilterName"].GetShader().UseProgress(progress);
+    Filters.Scene["MyMod:FilterName"].GetShader().UseProgress(progress);
 
-    Filters.Scene["FilterName"].Deactivate();
+    Filters.Scene["MyMod:FilterName"].Deactivate();
 }
 ```
 
