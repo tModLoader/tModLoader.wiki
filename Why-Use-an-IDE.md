@@ -41,7 +41,7 @@ Method names are also suggested in the same way. In addition, you can see the me
 https://github.com/tModLoader/tModLoader/assets/4522492/df0ed4f6-80b2-4158-b440-178b2fbfa340
 
 ## Override
-An extremely common task when making mods is to override various hooks such as SetDefaults or UpdateAccessory. Remembering the parameters to these hooks is sometimes hard to do. By using Visual Studio, you can easily write "override" followed by a space, followed by a few letters of the method you want to override, and then enter to easily override hooks. As a bonus, any missing using references will automatically be added to your code.     
+An extremely common task when making mods is to override various hooks such as `SetDefaults` or `UpdateAccessory`. Remembering the parameters to these hooks is sometimes hard to do. By using Visual Studio, you can easily write "override" followed by a space, followed by a few letters of the method you want to override, and then enter to easily override hooks. As a bonus, any missing using references will automatically be added to your code.     
 **Before:**    
 ![](https://i.imgur.com/uOQMDHx.png)    
 **After:**    
@@ -50,7 +50,7 @@ An extremely common task when making mods is to override various hooks such as S
 https://github.com/tModLoader/tModLoader/assets/4522492/2715244e-b526-46b2-bfc9-1cdd82d15c46
 
 ## Cross Mod
-By using the extract mod feature, `[Modname]_[Modversion].dll` (and optionally a `[Modname]_[Modversion].xml` documentation file if it exists) will be placed in `Terraria\ModLoader\references\mods`. This file can be added as a dll reference to your .csproj if your mod has a strong or weak reference to another mod (you'll still need the build.txt entries). This path is consistent and accessible from the Mod Sources folder, meaning that the reference added to .csproj is portable for all contributors for your mod, provided they extract the referenced mod on their computer. By doing this, you can enjoy auto-complete for the API provided by the mods you reference as well. Read more on that [here](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content).
+By using the extract mod feature, `[Modname]_v[Modversion].dll` (and optionally a `[Modname]_v[Modversion].xml` documentation file if it exists) will be placed in `Terraria\tModLoader\ModSources\ModAssemblies`. This file can be added as a dll reference to your .csproj if your mod has a strong or weak reference to another mod (you'll still need the build.txt entries). This path is consistent and accessible from the Mod Sources folder, meaning that the reference added to .csproj is portable for all contributors for your mod, provided they extract the referenced mod on their computer. By doing this, you can enjoy auto-complete for the API provided by the mods you reference as well. Read more on that [here](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content).
 
 # Debug
 With an IDE, such as VS, you can debug your mod. Debugging is the best way to pinpoint issues in your mod and solve them. While debugging, you can set 'breakpoints' which will make the application 'stop' and pause itself when it gets to that point. During this pause you can inspect what is happening, by for example looking at the values of variables in scope. You can quickly resume the application, or step over code to try to find the cause of a problem. To learn more about debugging, see its [own guide](Learn-How-To-Debug).
@@ -86,7 +86,22 @@ Note that the amount and distribution of documentation is driven by modder feedb
 Documenting your own mod can be useful, once the mod becomes complex. Try to document things that are important, but don't feel pressured to document everything, this is all for your own benefit. Writing readable code is better than documenting nonsensical code, after all. For more information on writing documentation, see [XML documentation](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/xmldoc/). The easiest way to document a method is to type `///` the line above a method, Visual Studio will autocomplete the template and you can type notes.
 
 ## Mod Documentation
-Modders making mods with API to be used by other mods can include `[ModName].xml` files in their mod and they will be automatically extracted alongside their `.dll` file and placed in `tModLoader\references\mods` for easy collaboration (provided `hideCode` is not true, which would be counter-productive for a mod expecting to be referenced by other mods.). XMLdoc files for mods can be generated in Visual Studio during a regular build and should be named [ModName].xml and placed in the root of the mod's source folder.
+Modders making mods with API to be used by other mods can include `[ModName].xml` files in their mod and they will be automatically extracted alongside their `.dll` file and placed in `Terraria\tModLoader\ModSources\ModAssemblies` for easy collaboration (provided `hideCode` is not true, which would be counter-productive for a mod expecting to be referenced by other mods.). XMLdoc files for mods can be generated in Visual Studio during a regular build and should be named [ModName].xml and placed in the root of the mod's source folder.
+
+To have Visual Studio generate documentation, add the following to the `PropertyGroup` section in your `.csproj` file:
+
+```xml
+<PropertyGroup>
+	<GenerateDocumentationFile>True</GenerateDocumentationFile>
+	<DocumentationFile>$(AssemblyName).xml</DocumentationFile>
+</PropertyGroup>
+```
+
+To edit the `.csproj` file, either right click on the project in Visual Studio and click `Edit Project file` or open the file directly in a text editor.
+
+You'll want to document any public methods and fields that you expect modders to use. To do this, type `///` on the line above the field or method. This will cause Visual Studio to generate the documentation stub, after that add any information you want to the `summary` section. You can look at the [`ModItem` source code](https://github.com/tModLoader/tModLoader/blob/stable/patches/tModLoader/Terraria/ModLoader/ModItem.cs) to see what useful documentation should look like. Whenever you update the documentation, remember to build from Visual Studio at least once before release to update the `.xml` documentation file. 
+
+To use documentation from other mods, simply follow the steps in the [Expert Cross Mod Content guide](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content#visual-studio-steps). If a `[Modname]_v[Modversion].xml` file shows up in the `ModAssemblies` folder, it included documentation. Remember that we suggest leaving the referenced `.dll` files in the `ModSources\ModAssemblies` folder rather than copying them to your mod's source code folder, but if you do move the `.dll` file make sure to copy over the `.xml` file as well. Now, hover over any documented member as you normally would and you should see documentation show up if the mod author has documented that member.
 
 # Find All References (Ctrl-K, R)
 Find all references makes it easy to locate all usages of a variable in your whole project. Simply right click on a variable and click `Find all references`. This is very useful to see where you assign and use your variables.     
