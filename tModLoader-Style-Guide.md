@@ -296,7 +296,7 @@ Always check your patches when committing and see if there's a way to minimize t
 ## Be Aware of Breaking Changes
 Some changes made to the tModLoader source code will cause issues for modders and players once they become part of an official release. For example, renaming a field used by mods will cause those mods to break when tModLoader updates. Because of this, we have various strategies for maintaining compatibility. Breaking changes come in 2 varieties, binary incompatibilities and source incompatibilities. When a change results in a binary incompatibility, mods built on an earlier version will either not load or not work properly. When a change results in a source incompatibility, the modder will have to change code the next time they build the mod, but the mod will continue to function otherwise.
 
-The lengths we go to preserve compatibility and maintain functionality depends on how stable the release should be. Currently we make breaking changes without maintaining compatibility on the 1.4 branch quite often, but as 1.4 becomes more stable we will need to adapt many of the techniques below.
+The lengths we go to preserve compatibility and maintain functionality depends on how stable the release should be. Usually, this depends on updates to the vanilla game. Breaking changes in tModLoader are much more likely while it is still catching up to a vanilla update. If there hasn't been a big Terraria update in a while, tModLoader will attempt to make previously built mods work properly when introducing new features or bug fixes.
 
 ### New Hook
 Adding a new hook is no issue.
