@@ -119,6 +119,9 @@ The file should look like this in the end. Be sure to save this file, then verif
 
 ![image](https://github.com/user-attachments/assets/86f5717f-2fb5-4917-a09e-97e8c4471d60)
 
+## Mod Documentation
+If the mod you are referencing included documentation, you should be able to see those as well when working with those classes. Read [this](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#mod-documentation) for more information.
+
 # Weak References, aka weakReferences (Expert)
 
 Weak References have the same capabilities as Strong references, but they don't have the restriction that the referenced mod must be enabled to work. They do, however, necessitate much more careful programming. The process is largely the same, but instead of a "modReferences = ExampleMod" line in `build.txt` there is a "weakReferences = ExampleMod" line. You may want to specify a [minimum version](#strong-and-weak-references) as well.
