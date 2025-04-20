@@ -123,6 +123,7 @@ Expert-level guides are not necessarily harder than advanced guides, but they mo
 - [Useful Vanilla Fields](Useful-Vanilla-Fields)
 - [Useful Vanilla Methods](Useful-Vanilla-Methods)
 - [Vanilla Content IDs](Vanilla-Content-IDs) -- ItemID, ProjectileID, TileID, NPCID, TileID, WallID, BuffID, SoundID, etc. 
+- [Base Game Wiki Data ID's](https://terraria.wiki.gg/wiki/Data_IDs)
 - [Vanilla Interface Changes](Vanilla-Class-Changes)
 - [Vanilla Interface layers values](Vanilla-Interface-layers-values)
 - [Vanilla Item Field Values](Vanilla-Item-Field-Values)
