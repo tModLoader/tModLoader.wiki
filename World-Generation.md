@@ -508,6 +508,9 @@ This example shows using `Actions.Chain` to chain together multiple `GenAction`s
 ## GenShape
 GenShapes are used to specify where the actions occur. Vanilla shapes such as `Circle` and `Rectangle` are self explanatory, others you may need to experiment with. A good example of using a GenShape is the `EnchantedSwordBiome` class. This class is responsible for the general shape of the world gen code.
 
+Here are examples of the Mound, Slime, and ShapeBranch GenShapes, respectively:
+<br><img src="https://i.imgur.com/1TCTAcr.png" height=200>  <img src="https://i.imgur.com/33DZtoj.png" height=200>  <img src="https://i.imgur.com/cKSqWIq.png" height=200>
+
 ### GenModShape
 Classes inheriting from GenModShape use input `ShapeData` points to drive their coordinates. For example, `ModShapes.InnerOutline` can be used to affect the inner outline of the set of points provided by the `ShapeData`.
 
