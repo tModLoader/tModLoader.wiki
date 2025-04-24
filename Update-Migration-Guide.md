@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2025.03](#v202503)
 - [v2025.02](#v202502)
 - [v2025.01](#v202501)
 - [v2024.12](#v202412)
@@ -68,6 +69,88 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2025.03
+
+### `Custom and Named ID Sets`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4381>
+
+**Short Summary**
+> - Custom ID sets (ID sets are arrays indexed by a content ID like `ItemID.Sets.IsDrill`) are now fully supported. Use `ModSystem.ResizeArrays` or a class annotated with `[ReinitializeDuringResizeArrays]` to correctly initialize them.
+> - Custom ID sets can be registered with a name ("named ID set") allowing multiple mods to access the same array. After registration they can be used exactly as an existing ID set would be used.
+> - You might know of this concept by other names like "content tags".
+> - See the PR description for more information.
+
+**Porting Notes**
+> - There are no breaking changes, but the custom and named ID sets supported in this PR might greatly simplify existing code, especially for cross-mod situations where data is accessed by multiple mods.
+
+### `Added Convert() hook for ModBlockTypes, Tile/WallLoader.RegisterConversion(), and other biome conversion related features` and `Modifiable chlorophyte conversions`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4566>, <https://github.com/tModLoader/tModLoader/pull/4630>
+
+**Short Summary**
+> - Adds `ModTile/ModWall.Convert` hook to allow modded tiles to be converted via clentaminator, purification powder, hardmode worldgen or infection spreading.
+> - Adds `Tile/WallLoader.RegisterConversion` methods to provide or block 'global' conversions for tiles.
+> - Adds `WorldGen.ConvertTile/Wall()` and `SpreadInfectionToNearbyTile` helper methods to cut down on repeated code
+> - Adds `BiomeConversionID.PurificationPowder` for conversion hooks.
+> - Adds `ModBiomeConversion` to register custom conversions.
+> - Adds `BiomeConversionID.Chlorophyte` and calls `Convert` hooks when chlorophyte attempts to purify nearby tiles in `hardUpdateWorld`
+
+### `Basic tile entity and more`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4528>
+
+**Short Summary**
+> - Full example of a `ModTileEntity`, `BasicTileEntity.cs`, that should be complex enough to be useful but simple enough to use as a template.
+> - Various new helper methods: `TileObjectData.TopLeft`, `TileEntity.TryGet`, `ModTileEntity.Generic_HookPostPlaceMyPlayer/Generic_Hook_AfterPlacement`, `Point16.Deconstruct`. Please see `BasicTileEntity.cs` and the PR details to see how these are used.
+> - `TileID.Sets.PreventsTileHammeringIfOnTopOfIt` added to help implement chest-like tiles that shouldn't break easily.
+> - Various bug fixes and related documentation, see PR for details.
+
+**Porting Notes**
+> - Nothing is required, but the new example and helper methods can be used to clean up existing Tile Entity code.
+> - `TileID.Sets.PreventsTileHammeringIfOnTopOfIt` can replace some workarounds.
+> - See the PR for full porting note details.
+
+### `ExampleChandelier and several new related ModTile hooks`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4551>
+
+**Short Summary**
+> - Chandeliers and other rigid swaying tiles can now customize their physics and flame visuals behaviors (`ModTile.AdjustMultiTileVineParameters` and `ModTile.GetTileFlameData`)
+> - `ModTile.EmitParticles` added to simplify spawning tile dust and gore with the correct timing and behavior
+> - `Animation.NewTemporaryAnimation` support. `ModTile`s can now use custom 1-off animations, similar to how the MushroomStatue behaves.
+> - `ExampleChandelier` added, showing off all these hooks and more.
+> - Modded torches now work with Torch God event and The Constant rain extinguishing feature.
+
+**Porting Notes**
+> - Revisit `TileDrawing.TileCounterType.MultiTileVine` tiles and see if any of the new features would help make them better.
+> - Consider moving tile dust and gore code from `DrawEffects` to `EmitParticles`. Doing so would allow simplifying code greatly by removing the boilerplate code.
+> - Update torch tiles with dust spawning if you had used `ExampleTorch` as a guide.
+
+### `ModMapLayer positioning`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4587>
+
+**Short Summary**
+> - `ModMapLayer` now supports ordering. (`GetDefaultPosition` and `GetModdedConstraints`)
+> - Previously all modded map layers would be drawn in load order after all existing layers.
+
+**Porting Notes**
+> - Adjust your `ModMapLayer` to use the new ordering methods if desired. 
+> - Many users might expect Pings to show above all layers, so adding `public override Position GetDefaultPosition() => new Before(IMapLayer.Pings);` would be recommended for that.
+
+### `Damage classes inherit generic weapon prefixes by default`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4572>
+
+**Short Summary**
+> - Fixes `ModItem.WeaponPrefix` 's default implementation to automatically include prefixes from `DamageClass.Generic`
+> - To opt-out of GenericPrefixes, set this to false
+
+### `Fix vanilla frost and pumpkin moon music priority`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4392>
+
+**Short Summary**
+> - Frost and Pumpkin moon music had higher priority than all other music and could not be overridden.
+> - They now both have the proper `Event` priority.
+
+**Porting Notes**
+> - If you had workarounds for this, they can be removed.
 
 # v2025.02
 
