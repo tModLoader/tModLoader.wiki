@@ -129,7 +129,7 @@ Expert-level guides are not necessarily harder than advanced guides, but they mo
 - [Vanilla Item Field Values](Vanilla-Item-Field-Values)
 - [Vanilla NPC Field Values](Vanilla-NPC-Field-Values)
 - [Vanilla Projectile Field Values](Vanilla-Projectile-Field-Values)
-- [Vanilla Recipes](http://bit.ly/TerrariaVanillaRecipes)
+- [Vanilla Recipes](https://terraria.wiki.gg/wiki/Recipes)
 - [Vanilla World Generation Steps](Vanilla-World-Generation-Steps)
 #### IDs / Names
 - [Vanilla Ammo IDs](Vanilla-Ammo-IDs)
