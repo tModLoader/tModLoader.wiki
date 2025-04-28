@@ -16,7 +16,10 @@ If you are going to be IL editing specifically, then the prerequisites for that 
 
 In order to make changes to another mod, we first need acquire its `.dll` file, as we cannot make changes without knowing what to target. The simplest way to do this is by extracting a mod in-game:
 
-![](https://imgur.com/XVRbD1b)
+<p align="center">
+  <img width="50%" height="50%" src="https://i.imgur.com/VKuDY6a.png">
+  <img width="50%" height="50%" src="https://i.imgur.com/TVwOPO6.png">
+</p>
 
 However, if this doesn't yield anything, using this fork of [ILSpy](https://github.com/steviegt6/ILSpy) allows `.tmod` files to be opened and extracted. After decompiling a `.dll` in ILSpy, its C# code can be saved (`File > Save Code`) for later viewing, and the IL can be viewed in ILSpy. You will need to do this with the mod's `.dll` file regardless of how it was acquired.
 ___
@@ -28,24 +31,33 @@ ___
 
 Unless your mod confers a hard dependency on the mod you are editing (i.e., it is in your mod's `modReferences` list in `build.txt`), then you cannot always assume that the target mod will be enabled, and so your code must be written defensively in order to prevent crashes if the target mod is not enabled. This guide will assume that there is no hard dependency in place.
 
+This is achieved by only applying edits when a the target is detected. To start off, let's create a `ModSystem` class responsible for handling cross-mod changes. This guide will use the Calamity mod as its target:
+
+```cs
+using Terraria.ModLoader;
+
+namespace CrossmodTest;
+
+public class CrossmodSystem : ModSystem
+{
+    public override void Load()
+    {
+        // Name used must be the target mod's internal name.
+        if (!ModLoader.HasMod("CalamityMod"))
+        {
+            return;
+        }
+
+        // Apply any edits here.
+    }
+}
+```
+
+
+
 # Using `On`
 
-
-![](https://i.imgur.com/XXp8JDC.png)
-
-As you required the mod's dll to get the MMHook one, you will be able to view its source code. You can open the dll in [ILSpy](https://github.com/icsharpcode/ILSpy) and do `File > Save Code` to save a copy of the source. If you are IL editing, you can do the same thing with [dnSpy](https://github.com/0xd4d/dnSpy) to inspect IL code. Now that you have the source code, it's time to choose what you want to change. I have no particular goal in mind here, so I'll just pick something at random - let's say we want our mod to stop the Roxcalibur from spawning and replace it with the merchant NPC, if certain conditions are true.
-
-You should have already found the method you desire, and noted its name, class and namespace. VS autocomplete can now do most of the work for us. Type in `On.` and it should bring up a list of namespaces. You can then simply type and navigate to the one you want. Once you've found the exact method you'd like to hook, type `+=` and VS will bring up a prompt to automatically generate a method. Press `TAB` to insert it:
-
-![](https://i.imgur.com/4MCov6h.png)
-
-The auto generated method should resemble this - the body containing only a `throw new NotImplementedException();`:
-
-![](https://i.imgur.com/coyNORY.png)
-
-The parameters of the method will always contain an `orig`, which is short for 'original' and represents the original method. Instance methods will also have a `self` object that represents their instance, although the method I am hooking does not have one, as it is static.
-
-The name `WorldGenerationMethods_PlaceRoxShrine` is a little long-winded, so let's rename it to something simpler - `RoxShrinePatch`. Let's also add a boolean that controls whether we touch the method:
+One of the first things you might notice when trying to patch another mod is that, unlike with patches targeted at vanilla, there are no `On_X` or `IL_X` classes that provide events to apply your patches with. This is because these are pre-generated and supplied by the dependency `MMHook_Terraria.dll`. Additionally, if you are familiar with how `On` typically works, this might seem like an obstacle as you do not have access 
 
 ![](https://i.imgur.com/r4c6gbc.png)
 
