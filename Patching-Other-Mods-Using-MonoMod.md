@@ -323,7 +323,6 @@ public class CalamityCrossmodSystem : ModSystem
 
     private delegate NPC orig_SpawnBossBetter(Vector2 relativeSpawnPosition, int bossType, BaseBossSpawnContext spawnContext = null, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, float ai3 = 0f);
 
-    [JITWhenModsEnabled("CalamityMod")]
     private void ApplyOnEdits()
     {
         // First, get the MethodInfo of the method you want to apply the On patch to.
@@ -333,7 +332,6 @@ public class CalamityCrossmodSystem : ModSystem
         MonoModHooks.Add(targetMethod, OnSpawnBossBetter);
     }
 
-    [JITWhenModsEnabled("CalamityMod")]
     private NPC OnSpawnBossBetter(orig_SpawnBossBetter orig, Vector2 relativeSpawnPosition, int bossType, BaseBossSpawnContext spawnContext = null, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, float ai3 = 0f)
     {
         // If the boss summoned would not have been supreme calamitas, run the original behaviour.
@@ -359,7 +357,6 @@ public class CalamityCrossmodSystem : ModSystem
         return npc;
     }
 
-    [JITWhenModsEnabled("CalamityMod")]
     private void ApplyILEdits()
     {
         // First, get the MethodInfo of the method you want to apply the IL patch to.
