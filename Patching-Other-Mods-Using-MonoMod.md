@@ -307,11 +307,6 @@ public class CalamityCrossmodSystem : ModSystem
 {
     public override void Load()
     {
-        if (!ModLoader.HasMod("CalamityMod"))
-        {
-            return;
-        }
-
         ApplyOnEdits();
         ApplyILEdits();
     }
