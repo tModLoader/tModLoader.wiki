@@ -244,7 +244,7 @@ Now that we have a target method, we need to set up a pair of methods to apply t
         // First, get the MethodInfo of the method you want to apply the IL patch to.
         MethodInfo targetMethod = typeof(SupremeCalamitas).GetMethod("AI", BindingFlags.Instance | BindingFlags.Public);
 
-        // Call MonoModHooks.Modifyusing the target method and your patch method.
+        // Call MonoModHooks.Modify using the target method and your patch method.
         MonoModHooks.Modify(targetMethod, ILSupremeCalamitasAI);
     }
 
