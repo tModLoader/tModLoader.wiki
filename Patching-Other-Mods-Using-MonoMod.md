@@ -46,6 +46,7 @@ using Terraria.ModLoader;
 
 namespace CrossmodTest;
 
+[ExtendsFromMod("CalamityMod")]
 public class CalamityCrossmodSystem : ModSystem
 {
     public override void Load()
@@ -59,18 +60,16 @@ public class CalamityCrossmodSystem : ModSystem
         ApplyILEdits();
     }
 
-    [JITWhenModsEnabled("CalamityMod")]
     private void ApplyOnEdits()
     {
     }
 
-    [JITWhenModsEnabled("CalamityMod")]
     private void ApplyILEdits()
     {
     }
 }
 ```
-The notable features include the `[JITWhenModsEnabled("CalamityMod")]` attribute on each method. This prevents the JIT compiler from attempting to resolve the references in these methods unless Calamity is enabled, which prevents a [JIT Exception](https://github.com/tModLoader/tModLoader/wiki/JIT-Exception) from occurring if Calamity is not loaded. Additionally, we check if Calamity is enabled using `ModLoader.HasMod` before attempting to apply patches.
+The notable features include the `[ExtendsFromMod("CalamityMod")]` attribute on the class. This prevents the JIT compiler from attempting to resolve the references in this class unless Calamity is enabled, which prevents a [JIT Exception](https://github.com/tModLoader/tModLoader/wiki/JIT-Exception) from occurring if Calamity is not loaded. Additionally, we check if Calamity is enabled using `ModLoader.HasMod` before attempting to apply patches.
 
 # Using `On`
 First, let's decide on a change to make. (All source code from Calamity shown hereon out is courtesy of the Calamity Mod Team, and can be found on their [public GitHub](https://github.com/CalamityTeam/CalamityModPublic)).
@@ -117,7 +116,6 @@ Next, we can actually apply the hook. Since there are no pregenerated `On_X` met
 
 To apply it, we need to get the `MethodInfo` of the target method, and declare another method to act as the hook. This method should have the same signature as the target, but with the `orig_SpawnBossBetter` delegate from earlier as an additional first parameter:
 ```cs
-    [JITWhenModsEnabled("CalamityMod")]
     private void ApplyOnEdits()
     {
         // First, get the MethodInfo of the method you want to apply the On patch to.
@@ -127,14 +125,12 @@ To apply it, we need to get the `MethodInfo` of the target method, and declare a
         MonoModHooks.Add(targetMethod, OnSpawnBossBetter);
     }
 
-    [JITWhenModsEnabled("CalamityMod")]
     private NPC OnSpawnBossBetter(orig_SpawnBossBetter orig, Vector2 relativeSpawnPosition, int bossType, BaseBossSpawnContext spawnContext = null, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, float ai3 = 0f)
     {
     }
 ```
 Currently, this won't compile, since `OnSpawnBossBetter` needs to return an NPC instance (which, according to the source code from earlier, is the instance of the boss that the method spawns). This means we should populate the method. Since we only want to target SCal, we need to fall back to the method's default behaviour if the `bossType` parameter is not SCal's NPC ID:
 ```cs
-    [JITWhenModsEnabled("CalamityMod")]
     private NPC OnSpawnBossBetter(orig_SpawnBossBetter orig, Vector2 relativeSpawnPosition, int bossType, BaseBossSpawnContext spawnContext = null, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, float ai3 = 0f)
     {
         // If the boss summoned would not have been supreme calamitas, run the original behaviour.
@@ -146,7 +142,6 @@ Currently, this won't compile, since `OnSpawnBossBetter` needs to return an NPC 
 ```
 Any code after this block will apply only to SCal. To mimic the original method's functionality, we can adapt some of the position calculation and `Netmode` check code from the original source code:
 ```cs
-    [JITWhenModsEnabled("CalamityMod")]
     private NPC OnSpawnBossBetter(orig_SpawnBossBetter orig, Vector2 relativeSpawnPosition, int bossType, BaseBossSpawnContext spawnContext = null, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, float ai3 = 0f)
     {
         // If the boss summoned would not have been supreme calamitas, run the original behaviour.
@@ -169,7 +164,6 @@ Any code after this block will apply only to SCal. To mimic the original method'
 ```
 Finally, we can add a method call that spawns our new NPC and returns its instance. A shorthand version of `NPC.NewNPC` is `NewNPCDirect`:
 ```cs
-    [JITWhenModsEnabled("CalamityMod")]
     private NPC OnSpawnBossBetter(orig_SpawnBossBetter orig, Vector2 relativeSpawnPosition, int bossType, BaseBossSpawnContext spawnContext = null, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, float ai3 = 0f)
     {
         // If the boss summoned would not have been supreme calamitas, run the original behaviour.
@@ -238,7 +232,6 @@ The corresponding source code snippet is shown below:
 ```
 Now that we have a target method, we need to set up a pair of methods to apply that edit using the IL counterpart of `Add`, known as `MonoModHooks.Modify`. The signature of the edit itself is the same as any other IL edit:
 ```cs
-    [JITWhenModsEnabled("CalamityMod")]
     private void ApplyILEdits()
     {
         // First, get the MethodInfo of the method you want to apply the IL patch to.
@@ -314,6 +307,7 @@ using Mono.Cecil.Cil;
 
 namespace CrossmodTest;
 
+[ExtendsFromMod("CalamityMod")]
 public class CalamityCrossmodSystem : ModSystem
 {
     public override void Load()
