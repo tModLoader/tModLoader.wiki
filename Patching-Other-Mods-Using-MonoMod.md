@@ -27,65 +27,63 @@ ___
 ILSpy must be used strictly for viewing purposes in most cases, as the license of the mod it is used on must be respected. If a mod does not have a visible license, it is All Rights Reserved.
 ___
 
+Lastly, if you want access to the classes contained within another mod (primarily for writing `On` hooks), then you will need to add the mod's `.dll` as a dependency to your project. Note that this is **not** the same as having a strong reference to another mod; it simply allows the compiler to resolve any references to classes from that mod.
+
+In VS, you can easily add a dependency by right-clicking `Dependencies` underneath your mod's `.csproj` in the solution explorer, clicking `Add Project Reference`, `Browse`, and selecting the mod's `.dll` in the file explorer. The mod in this guide will have `CalamityMod.dll` added as a reference to allow types from that mod to be resolved.
+
+If you add a mod's `.dll` as a reference, you either need to add it as a strong reference or as a weak reference (read about both of these [here](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content)). This guide will add Calamity (the mod I will be using as an example) as a weak reference (`weakReferences = CalamityMod` in `build.txt`), as when using `On` to apply patches a weak reference is required\*, and for `IL` it is recommended so that less reflection is required.
+
+<sup>\* It is required in any case where you need to reference types from the target mod. This technically isn't always, as a `static` method whose parameters are only types not from the target can be patched without needing to reference the mod, but this doesn't apply to 99% of use cases.</sup>
+
 ## Defensive Design
 
-Unless your mod confers a hard dependency on the mod you are editing (i.e., it is in your mod's `modReferences` list in `build.txt`), then you cannot always assume that the target mod will be enabled, and so your code must be written defensively in order to prevent crashes if the target mod is not enabled. This guide will assume that there is no hard dependency in place.
+You cannot always assume that the mod you're targeting will be loaded, unless your mod confers a strong reference to it (i.e., it is in your mod's `modReferences` list in `build.txt`). As a result, when using weak references or none at all, your code must be written such that it won't crash if the target mod is not enabled.
 
-This is achieved by only applying edits when a the target is detected. To start off, let's create a `ModSystem` class responsible for handling cross-mod changes. This guide will use the Calamity mod as its target:
+To start off, let's create a `ModSystem` class responsible for handling cross-mod changes to Calamity, making use of defensive features:
 
 ```cs
 using Terraria.ModLoader;
 
 namespace CrossmodTest;
 
-public class CrossmodSystem : ModSystem
+public class CalamityCrossmodSystem : ModSystem
 {
     public override void Load()
     {
-        // Name used must be the target mod's internal name.
         if (!ModLoader.HasMod("CalamityMod"))
         {
             return;
         }
 
-        // Apply any edits here.
+        ApplyOnEdits();
+        ApplyILEdits();
+    }
+
+    [JITWhenModsEnabled("CalamityMod")]
+    private void ApplyOnEdits()
+    {
+    }
+
+    [JITWhenModsEnabled("CalamityMod")]
+    private void ApplyILEdits()
+    {
     }
 }
 ```
-
-
+The notable features include the `[JITWhenModsEnabled("CalamityMod")]` attribute on each method. This prevents the JIT compiler from attempting to resolve the references in these methods unless Calamity is enabled, which prevents a [JIT Exception](https://github.com/tModLoader/tModLoader/wiki/JIT-Exception) from occurring if Calamity is not loaded. Additionally, we check if Calamity is enabled using `ModLoader.HasMod` before attempting to apply patches.
 
 # Using `On`
 
-One of the first things you might notice when trying to patch another mod is that, unlike with patches targeted at vanilla, there are no `On_X` or `IL_X` classes that provide events to apply your patches with. This is because these are pre-generated and supplied by the dependency `MMHook_Terraria.dll`. Additionally, if you are familiar with how `On` typically works, this might seem like an obstacle as you do not have access 
+One of the first things you might notice when trying to patch another mod is that, unlike with patches targeted at vanilla, there are no `On_X` or `IL_X` classes that provide events to apply your patches with. This is because these are pre-generated and supplied by the dependency `MMHook_Terraria.dll`. Additionally, if you are familiar with how `On` typically works, this might seem like an obstacle as there are no `orig_X` delegates that you can use as the `orig` parameter in your hook. Firstly though, let's decide on a change to make. 
 
-![](https://i.imgur.com/r4c6gbc.png)
 
-Obviously, under real circumstances, this bool would not simply be set to true in our class - something else would likely control it, but this is just an example. Now let's add some more code to our method:
 
-![](https://i.imgur.com/UPzGvhr.png)
 
-The `orig()` call is extremely important here. As orig represents the original, we are going to simply call the original method if we are not applying the patch. If you do not intend to outright stop the method you hook from calling - **always remember to call orig!** Here, orig does not require any parameters, but you will need to supply the correct parameters with other methods (treat it as calling the `base` of a tML hook). If the return type of the method you hook is not void, you will need to write `return orig(...)` instead of simply calling it.
 
-Now, you could write anything you wanted in the body of `if (doPatch)`, and it would execute when Calamity calls this method. As an example, I'll make it spawn a town NPC where it would normally spawn the Roxcalibur. To do this, I'll simply copy the code from Calamity and replace the tile placement with an NPC spawn. This is known as a method swap - because you are replacing a method with your own version of it.
 
-Upon pasting the code in, it is likely that you may see errors; this is when you may realize it is a good idea to strong reference the mod you are editing, as reflection can be nasty.
 
-![](https://i.imgur.com/yKyhlNq.png)
 
-Due to my use of strong references, I can simply add a using directive to fix it. Once you have identified the exact code you want to change, it is simply a matter of replacing it. Luckily for us, this method is very small and it is easy to read, but some other methods are gargantuan and as a result, IL would be easier.
 
-Aha! here's the line in question:
-
-![](https://i.imgur.com/9r9bw0D.png)
-
-Now that we've found it, commenting it out and replacing it was easy to do. Note that the coordinates for the NPC spawn were multiplied by 16, as we wish to convert from tile coordinates to world coordinates (see the [coordinates guide](https://github.com/tModLoader/tModLoader/wiki/Coordinates) for more details). The rest of the code is simply copied from the guide's spawning code in vanilla. Now that we're finished, let's build and run the mod, and generate a world to test out our changes. I'll use the Worldgen Previewer mod to watch the generation in real time.
-
-And here it is! As expected, the merchant was spawned with the same conditions as the Roxcalibur shrine:
-
-![](https://i.imgur.com/EFlh2YT.png)
-
-The code was relatively simple, too - it only involved a small amount of [vanilla adaption](https://github.com/tModLoader/tModLoader/wiki/Advanced-Vanilla-Code-Adaption) and copying from the source of the mod in order to enact our method swap.
 
 ### Example 2: Modifying other mods using `IL` editing
 IL editing is the next step up from `On` hooking, and it creates almost complete freedom - a modder who can use IL well is able to do almost anything. However, as a trade-off, it is more complex and harder to understand. You must at least have knowledge of how stacks work ([this](https://en.wikipedia.org/wiki/Stack_(abstract_data_type)) article can help), and without being able to read and understand the code of what you are trying to edit, you will fail.
