@@ -2,51 +2,34 @@ ___
 [New to IL editing? Read our other guide about IL editing first, click here!](Expert-IL-Editing)
 ___
 
-## Notice
-This guide is currently out of date with the current conventions for IL editing and On hooking. See [Expert IL Editing](https://github.com/tModLoader/tModLoader/wiki/Expert-IL-Editing) for examples of IL editing with up to date conventions.
-
-## Introduction
+# Introduction
 This guide will explore the use of MonoMod to patch the code of other mods - a very useful tool for compatibility reasons, as well as a means to allow your mod to better interact with others. Using this, you are essentially given complete freedom of choice as to what changes you wish to make. It involves using techniques that will be familiar to experienced modders - `On` and `IL`, and I recommend trying it with vanilla before moving on to other mods, so you get a grasp of how it works. The expert IL guide can be found [here](https://github.com/tModLoader/tModLoader/wiki/Expert-IL-Editing).
 
-## Word of Warning
+# Word of Warning
 Note that the third rule of the Mod Browser outlines that: **Your mod will not do anything else deemed illicit, inappropriate, or harmful.
 (Yes, we check the decompiled source of mods from time to time. If your code is obfuscated to prevent easy checking we may ban you if we decide to.) This also includes irresponsible use of reflection, Cecil, or other code that prevents harmonious mod coexistence.** This means that it is prohibited to use any of the techniques mentioned in this guide to deliberately prevent another mod from working, or otherwise compromise it. If you do, we will find out and you will be banned from the browser. There are some exceptions, for example deliberately disabling/alter a mechanic because it would crash the game etc. But don't play around!
 
-## Prerequisites
-If you are going to be IL editing specifically, then the prerequisites for that are identical to those mentioned in the IL guide (linked above). However, as we are editing other mods, there are also a few more things that need to be done, and they will be listed below.
+# Prerequisites
 
-## Step 1: Creating an MMHook dll
-An MMHook dll is a special reference file, that contains the `On` and `IL` variants of all the methods in your chosen mod. It is highly important that you have one, or it will make the process much more difficult. If you want to do this with only reflection, scroll to the bottom. To acquire one, you must follow these steps:
-* Get the dll of your chosen mod. You can do this by extracting ingame. Go to the Mods menu, and click the question mark icon on the mod of your choice, which will bring you to the Mod Info screen. Once you've done this, you will see an Extract button: ![](https://i.imgur.com/SxAm09D.png)
-* Click it, and the extraction will begin. Once it's complete, the dll will be output to the path `C:\Users\%userprofile%\Documents\My Games\Terraria\tModLoader\ModSources\ModAssemblies`.
+## Mod Extraction
+If you are going to be IL editing specifically, then the prerequisites for that are identical to those mentioned in the IL guide (linked above). However, as we are editing other mods, there are also a few more things that need to be done.
 
+In order to make changes to another mod, we first need acquire its `.dll` file, as we cannot make changes without knowing what to target. The simplest way to do this is by extracting a mod in-game:
 
-* Download MonoMod from [here](https://github.com/MonoMod/MonoMod/releases). Always download the latest version for `net50` or `net60`, rather than `net35` or `net40`. Extract it to a location of your choice.
-* Copy the mod dll you extracted previously into the MonoMod folder, and drag and drop it on top of the `MonoMod.RuntimeDetour.HookGen` executable. It should look like this: ![](https://i.imgur.com/PNElana.png)
-* This should open a CMD window, which will start creating your MMHook dll. The time taken will vary by hardware and mod size, but it shouldn't take more than a few minutes in most cases.
-* Once it is done, you should find a dll in the same folder called `MMHook_NameOfMod_VersionNumber`: ![](https://i.imgur.com/KsAcmRD.png)
-* Please note: MMHook dlls created for a specific mod version will likely only work for that particular version. It is therefore advisable to make a new MMHook dll for each new update the mod you are editing receives. 
+![](https://imgur.com/XVRbD1b)
 
-## Step 2: Adding the MMHook dll as a Reference
-Now that you have the dll, you can add it to your mod. In build.txt, add the line `dllReferences = <Name of MMHook dll>`. The dll must be put in a `lib/` folder in the highest level of your mod's directory, as per the information on `dllReferences` states [here](https://github.com/tModLoader/tModLoader/wiki/build.txt). I also recommend adding `sortAfter = <Name of mod you are editing>`, which will mitigate the risk of your mod trying to apply patches before the other mod is loaded.
+However, if this doesn't yield anything, using this fork of [ILSpy](https://github.com/steviegt6/ILSpy) allows `.tmod` files to be opened and extracted. After decompiling a `.dll` in ILSpy, its C# code can be saved (`File > Save Code`) for later viewing, and the IL can be viewed in ILSpy. You will need to do this with the mod's `.dll` file regardless of how it was acquired.
+___
+### Caution:
+ILSpy must be used strictly for viewing purposes in most cases, as the license of the mod it is used on must be respected. If a mod does not have a visible license, it is All Rights Reserved.
+___
 
- In order to facilitate development, it is advisable to add it as a Visual Studio reference as well. You can do this by navigating to the drop down menu labelled `Dependencies` in the Solution Explorer, right-clicking it, and selecting `Add Reference`. This will give you the option to Browse, and use it to select your MMHook dll and add it as a VS reference.
+## Defensive Design
 
-It is also recommended to add your chosen mod as a reference in Visual Studio, because it will give you access to namespaces and types from that mod without having to use more complex methods such as reflection to get them, although it is entirely possible to do this using only weak references. 
+Unless your mod confers a hard dependency on the mod you are editing (i.e., it is in your mod's `modReferences` list in `build.txt`), then you cannot always assume that the target mod will be enabled, and so your code must be written defensively in order to prevent crashes if the target mod is not enabled. This guide will assume that there is no hard dependency in place.
 
-Before beginning, confirm that you also have `MonoMod.RuntimeDetour` and `MonoMod.Utils` as VS references. If you don't, it's perfectly alright - they come with the copy of MonoMod that you downloaded, so simply add them and continue.
+# Using `On`
 
-In order for your mod to function, the MMHook dll must be included in the mod's `lib/` folder when you publish. This may cause file size issues with editing larger mods, but it is unlikely to be a problem. If you really cannot include the MMHook dll, or do not want any strong references at all, then see the **Addendum** subtitle below. 
-
-## Step 3: Develop!
-All the preparations are out of the way, so let's get down to development. I will lay out 2 examples here, one that makes use of `On`, and the other making use of `IL`.
-
-### Example 1: Modifying other mods using `On` hooking
-Firstly, let's choose a mod to edit. I'm going to choose the Calamity mod, simply because I have its dll files on hand, but you can do this with any mod you like. Let's start with an empty Mod class:
-
-![](https://i.imgur.com/pj8EMqS.png)
-
-This obviously isn't going to be of much use to us, so let's add some simple code that will weak reference (guide: [cross mod content](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content)) calamity, such that our patches will only be applied if it is loaded:
 
 ![](https://i.imgur.com/XXp8JDC.png)
 
