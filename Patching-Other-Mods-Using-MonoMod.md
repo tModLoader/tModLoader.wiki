@@ -22,10 +22,10 @@ In order to make changes to another mod, we first need acquire its `.dll` file, 
 </p>
 
 However, if this doesn't yield anything, using this fork of [ILSpy](https://github.com/steviegt6/ILSpy) allows `.tmod` files to be opened and extracted. After decompiling a `.dll` in ILSpy, its C# code can be saved (`File > Save Code`) for later viewing, and the IL can be viewed in ILSpy. You will need to do this with the mod's `.dll` file regardless of how it was acquired.
-___
-### Caution:
-ILSpy must be used strictly for viewing purposes in most cases, as the license of the mod it is used on must be respected. If a mod does not have a visible license, it is All Rights Reserved.
-___
+
+> [!NOTE]
+> ILSpy must be used strictly for viewing purposes in most cases, as the license of the mod it is used on must be respected. If a mod does not have a > visible license, it is All Rights Reserved.
+
 
 Lastly, if you want access to the classes contained within another mod (primarily for writing `On` hooks), then you will need to add the mod's `.dll` as a dependency to your project. Note that this is **not** the same as having a strong reference to another mod; it simply allows the compiler to resolve any references to classes from that mod.
 
@@ -73,96 +73,317 @@ public class CalamityCrossmodSystem : ModSystem
 The notable features include the `[JITWhenModsEnabled("CalamityMod")]` attribute on each method. This prevents the JIT compiler from attempting to resolve the references in these methods unless Calamity is enabled, which prevents a [JIT Exception](https://github.com/tModLoader/tModLoader/wiki/JIT-Exception) from occurring if Calamity is not loaded. Additionally, we check if Calamity is enabled using `ModLoader.HasMod` before attempting to apply patches.
 
 # Using `On`
+First, let's decide on a change to make. (All source code from Calamity shown hereon out is courtesy of the Calamity Mod Team, and can be found on their [public GitHub](https://github.com/CalamityTeam/CalamityModPublic)).
 
-One of the first things you might notice when trying to patch another mod is that, unlike with patches targeted at vanilla, there are no `On_X` or `IL_X` classes that provide events to apply your patches with. This is because these are pre-generated and supplied by the dependency `MMHook_Terraria.dll`. Additionally, if you are familiar with how `On` typically works, this might seem like an obstacle as there are no `orig_X` delegates that you can use as the `orig` parameter in your hook. Firstly though, let's decide on a change to make. 
+In Calamity, the method `CalamityUtils.SpawnBossBetter` is used several times throughout its codebase, and is used to spawn some bosses with extra parameters:
 
+```cs
+	public static NPC SpawnBossBetter(Vector2 relativeSpawnPosition, int bossType, BaseBossSpawnContext spawnContext = null, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, float ai3 = 0f)
+	{
+		if (Main.netMode == 1)
+		{
+			return null;
+		}
+		if (spawnContext == null)
+		{
+			spawnContext = new ExactPositionBossSpawnContext();
+		}
+		Vector2 spawnPosition = spawnContext.DetermineSpawnPosition(relativeSpawnPosition);
+		int bossIndex = NPC.NewNPC(NPC.GetBossSpawnSource(Player.FindClosest(spawnPosition, 1, 1)), (int)spawnPosition.X, (int)spawnPosition.Y, bossType, 0, ai0, ai1, ai2, ai3);
+		if (Main.npc.IndexInRange(bossIndex))
+		{
+			BossAwakenMessage(bossIndex);
+			return Main.npc[bossIndex];
+		}
+		return null;
+	}
+```
+One of the instances this method is called is when spawning Supreme Calamitas (SCal):
+```cs
+...
+NPC scal = CalamityUtils.SpawnBossBetter(spawnPosition, ModContent.NPCType<SupremeCalamitas>());
+...
+```
 
+The goal will be to replace SCal with another NPC on spawning; this example will use a gnome. This is therefore a good use-case for an `On` hook, as we want to change the return value of a method and replace its functionality with our own.
 
+One of the first things you might notice when trying to patch another mod is that, unlike with patches targeted at vanilla, there are no `On_X` or `IL_X` classes that provide events to apply your patches with. This is because these are pre-generated and supplied by the dependency `MMHook_Terraria.dll`. Additionally, if you are familiar with how `On` typically works, this might seem like an obstacle as there are no `orig_X` delegates that you can use as the `orig` parameter in your hook.
 
+To resolve this, you first need to declare a delegate with the same signature as the target method. This will be used as your `orig` delegate, which calls the original method when called in your hook:
+```cs
+private delegate NPC orig_SpawnBossBetter(Vector2 relativeSpawnPosition, int bossType, BaseBossSpawnContext spawnContext = null, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, float ai3 = 0f);
+```
+Next, we can actually apply the hook. Since there are no pregenerated `On_X` methods available, it must be manually applied with `MonoModHooks.Add`. This tModLoader method wraps MonoMod's `new Hook()` functionality for applying `On` hooks. If need be, you can disable a hook with `MonoModHooks.Remove`, but this is usually unnecessary as tModLoader automatically removes all hooks on unload.
 
+To apply it, we need to get the `MethodInfo` of the target method, and declare another method to act as the hook. This method should have the same signature as the target, but with the `orig_SpawnBossBetter` delegate from earlier as an additional first parameter:
+```cs
+    [JITWhenModsEnabled("CalamityMod")]
+    private void ApplyOnEdits()
+    {
+        // First, get the MethodInfo of the method you want to apply the On patch to.
+        MethodInfo targetMethod = typeof(CalamityUtils).GetMethod("SpawnBossBetter", BindingFlags.Static | BindingFlags.Public);
 
+        // Call MonoModHooks.Add using the target method and your patch method.
+        MonoModHooks.Add(targetMethod, OnSpawnBossBetter);
+    }
 
+    [JITWhenModsEnabled("CalamityMod")]
+    private NPC OnSpawnBossBetter(orig_SpawnBossBetter orig, Vector2 relativeSpawnPosition, int bossType, BaseBossSpawnContext spawnContext = null, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, float ai3 = 0f)
+    {
+    }
+```
+Currently, this won't compile, since `OnSpawnBossBetter` needs to return an NPC instance (which, according to the source code from earlier, is the instance of the boss that the method spawns). This means we should populate the method. Since we only want to target SCal, we need to fall back to the method's default behaviour if the `bossType` parameter is not SCal's NPC ID:
+```cs
+    [JITWhenModsEnabled("CalamityMod")]
+    private NPC OnSpawnBossBetter(orig_SpawnBossBetter orig, Vector2 relativeSpawnPosition, int bossType, BaseBossSpawnContext spawnContext = null, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, float ai3 = 0f)
+    {
+        // If the boss summoned would not have been supreme calamitas, run the original behaviour.
+        if (bossType != ModContent.NPCType<SupremeCalamitas>())
+        {
+            return orig(relativeSpawnPosition, bossType, spawnContext, ai0, ai1, ai2, ai3);
+        }
+    }
+```
+Any code after this block will apply only to SCal. To mimic the original method's functionality, we can adapt some of the position calculation and `Netmode` check code from the original source code:
+```cs
+    [JITWhenModsEnabled("CalamityMod")]
+    private NPC OnSpawnBossBetter(orig_SpawnBossBetter orig, Vector2 relativeSpawnPosition, int bossType, BaseBossSpawnContext spawnContext = null, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, float ai3 = 0f)
+    {
+        // If the boss summoned would not have been supreme calamitas, run the original behaviour.
+        if (bossType != ModContent.NPCType<SupremeCalamitas>())
+        {
+            return orig(relativeSpawnPosition, bossType, spawnContext, ai0, ai1, ai2, ai3);
+        }
 
+        // This code is adapted from the original source code, which preserves functionality and instantiates the right entity source.
+        if (Main.netMode == NetmodeID.MultiplayerClient)
+        {
+            return null;
+        }
 
+        spawnContext ??= new ExactPositionBossSpawnContext();
 
-### Example 2: Modifying other mods using `IL` editing
-IL editing is the next step up from `On` hooking, and it creates almost complete freedom - a modder who can use IL well is able to do almost anything. However, as a trade-off, it is more complex and harder to understand. You must at least have knowledge of how stacks work ([this](https://en.wikipedia.org/wiki/Stack_(abstract_data_type)) article can help), and without being able to read and understand the code of what you are trying to edit, you will fail.
+        Vector2 spawnPosition = spawnContext.DetermineSpawnPosition(relativeSpawnPosition);
+        IEntitySource source = NPC.GetBossSpawnSource(Player.FindClosest(spawnPosition, 1, 1));
+    }
+```
+Finally, we can add a method call that spawns our new NPC and returns its instance. A shorthand version of NPC.NewNPC is NewNPCDirect:
+```cs
+    [JITWhenModsEnabled("CalamityMod")]
+    private NPC OnSpawnBossBetter(orig_SpawnBossBetter orig, Vector2 relativeSpawnPosition, int bossType, BaseBossSpawnContext spawnContext = null, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, float ai3 = 0f)
+    {
+        // If the boss summoned would not have been supreme calamitas, run the original behaviour.
+        if (bossType != ModContent.NPCType<SupremeCalamitas>())
+        {
+            return orig(relativeSpawnPosition, bossType, spawnContext, ai0, ai1, ai2, ai3);
+        }
 
-Once again, let's select a method that we'd like to IL edit. I'm going to choose Calamity's lava geysers, with the aim of preventing them from occurring at all. Let's go back to our Mod class. Upon identifying which method controls the geysers, we can hook our IL edit method onto it:
+        // This code is adapted from the original source code, which preserves functionality and instantiates the right entity source.
+        if (Main.netMode == NetmodeID.MultiplayerClient)
+        {
+            return null;
+        }
 
-![](https://i.imgur.com/gr758f0.png)
+        spawnContext ??= new ExactPositionBossSpawnContext();
 
-The autocomplete here is identical to `On` hooking, in that it will generate a method with a body that throws a `new NotImplementedException();` - however, the parameters are different. All IL edits will only have one parameter, an `ILContext`. Knowing what it is doesn't particularly matter, but in short it simply gives our `ILCursor` object the correct context. Let's begin by creating that `ILCursor`, as you always should:
+        Vector2 spawnPosition = spawnContext.DetermineSpawnPosition(relativeSpawnPosition);
+        IEntitySource source = NPC.GetBossSpawnSource(Player.FindClosest(spawnPosition, 1, 1));
 
-![](https://i.imgur.com/TvcQFea.png)
+        // Where supreme calamitas would have spawned, spawn a gnome instead.
+        NPC npc = NPC.NewNPCDirect(source, spawnPosition, NPCID.Gnome);
 
-This code instantiates a new `ILCursor` object in the context of the method we wish to edit. Although single-character variable names are usually not good convention, cursor objects usually use them. As you can see, I have also changed the name of the method containing our IL code to make it more readable.
+        return npc;
+    }
+```
+This code will now compile, and when we attempt to summon SCal via the mod's spawning method:
 
-In order to successfully IL edit, you need to be able to view the instructions. This is done by opening the mod dll of the mod you wish to edit in dnSpy and changing the mode from C# to IL. Select the desired method on the drop-down menu on the left to view its IL code.
+<p align="center">
+  <img width="50%" height="50%" src="https://media3.giphy.com/media/i5loB6UGovmm7vqKIN/giphy.gif" alt="Description">
+</p>
 
-Now that we have a cursor, the next step is to position the cursor in the correct position such that we can emit our instructions. After examining the `NearbyEffects` method's IL code, we can find this:
+> [!NOTE]
+> The most common pitfall with using `On` is forgetting to call the `orig` delegate, which results in functionality being lost when done unintentionally. Unless you want to prevent the base method from running, always call `orig`!
 
-![](https://i.imgur.com/JNupHTZ.png)
+# Using `IL`
 
-654 is the `ProjectileID` that represents the geyser fire, and in this instruction, the value is being pushed onto the stack - the instruction `LdcI4` represents an `int32` being pushed. To move the cursor, you should always attempt to use defensive programming such that it's not going to conflict with other possible edits or crash users' games if it does not work. `TryGotoNext` is a good method to use:
+This guide assumes you already know how `IL` edits work, and if you don't, it's advisable to first read the main [IL guide](https://github.com/tModLoader/tModLoader/wiki/Expert-IL-Editing). Code-wise, `IL` edits require less boilerplate than `On`, as you do not need a delegate or even weak references - just a `MethodInfo` representing the target method.
 
-![](https://i.imgur.com/ONT0v9c.png)
+Once again, let's select a method that we'd like to IL edit. Looking at SCal again, we will change the text that is displayed in chat when she spawns. This happens in the `AI` method in her `ModNPC` class, which is over a thousand lines long. This makes it infeasible to use `On`, as it's unreasonable to replace the functionality of the entire method, so we need to make more granular edits with `IL`.
 
-This is a lot to unpack, so let's work through it slowly. Firstly, we attempt to move the cursor to an instruction that matches our predicate. The predicate is indicated by the lambda operator, `i => i.MatchLdcI4(ProjectileID.Geyser)`. This predicate will look for the instruction where an OpCode of LdcI4 is present, and its value is 654. If the instruction matches the predicate, the cursor will stop and return true. However, if it returns false, meaning it cannot find the instruction that matches the predicate, then it will execute our failsafe - logging the failure and safely exiting the method.
+The easiest way to relate IL and C# code is to use ILSpy in the mode that superimposes both IL and C#. Let's navigate to the area of the AI code that this message is sent in ILSpy, at `CalamityMod.NPCs.SupremeCalamitas.SupremeCalamitas.AI`:
 
-Due to this, we can assume that in any code that runs after the if statement, the cursor will be in the correct position. As those reading should know, stacks have 2 principal actions: push and pop. Our goal here is to pop 654 off the stack, and push onto it a value that will cause a projectile to not spawn when used as a type parameter in a `NewProjectile` call; in this case 0. Let's add some code that will do that for us:
+<p align="center">
+  <img width="50%" height="50%" src="https://i.imgur.com/d7fzRrw.png">
+</p>
+The corresponding source code snippet is shown below:
 
-![](https://i.imgur.com/7qmRTG9.png)
+```cs
+		if (!startText)
+		{
+			if (!bossRush)
+			{
+				string key = "Mods.CalamityMod.Status.Boss.SCalSummonText";
+				if (cirrus)
+				{
+					key = "Mods.CalamityMod.Status.Boss.CirrusSummonText";
+				}
+				else if (DownedBossSystem.downedCalamitas)
+				{
+					key += "Rematch";
+				}
+				CalamityUtils.DisplayLocalizedText(key, cirrus ? cirrusTextColor : textColor);
+			}
+			startText = true;
+		}
+```
+Now that we have a target method, we need to set up a pair of methods to apply that edit using the IL counterpart of `Add`, known as `MonoModHooks.Modify`. The signature of the edit itself is the same as any other IL edit:
+```cs
+    [JITWhenModsEnabled("CalamityMod")]
+    private void ApplyILEdits()
+    {
+        // First, get the MethodInfo of the method you want to apply the IL patch to.
+        MethodInfo targetMethod = typeof(SupremeCalamitas).GetMethod("AI", BindingFlags.Instance | BindingFlags.Public);
 
-In our new code, the cursor index is first incremented by 1, which will move it directly in front of the 'push 654' instruction. Next, we will pop the value 654 off the stack. `OpCodes` are crucial, as they tell the computer what you are actually doing to the stack. The full OpCode documentation can be found [here](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.emit.opcodes?redirectedfrom=MSDN&view=netcore-3.1#fields). For small edits like these, you will only need simple instructions. More complex actions such as branching will only be required on larger edits. 
+        // Call MonoModHooks.Modifyusing the target method and your patch method.
+        MonoModHooks.Modify(targetMethod, ILSupremeCalamitasAI);
+    }
 
-Now that we've removed 654 from the stack, we can push our own value in place of it, since the code still expects a value. If you remember from before, the value pushed used the instruction `LdcI4`, which we know is for an `int32`. Therefore, we need to push our new number on using the same OpCode:
+    private void ILSupremeCalamitasAI(ILContext il)
+    {
+        ILCursor c = new(il);
+    }
+```
+The easiest way to edit the text in this case would be to change the value of `key` from earlier, which we will do by replacing its value after it is first pushed onto the stack. The first step is to navigate to the instruction where that string is loaded onto the stack by matching its value to an `Ldstr`:
+```cs
+    private void ILSupremeCalamitasAI(ILContext il)
+    {
+        ILCursor c = new(il);
 
-![](https://i.imgur.com/idEomMZ.png)
+        if (!c.TryGotoNext(MoveType.After, i => i.MatchLdstr("Mods.CalamityMod.Status.Boss.SCalSummonText")))
+            throw new Exception("IL edit failed!");
+    }
+```
+In case you haven't seen this pattern before, an exception is thrown if the instruction with the matching operand could not be located. Alternatively, you could `return` here instead of throwing, which would prevent the edit from applying safely rather than preventing mods from loading. `MoveType.After` places the cursor after the target instruction, so we can insert our own and avoid having to remove instructions (this is discouraged, as it could disrupt other edits).
 
-And now, we should be finished! To confirm, let's test it ingame. Geyser projectiles only spawn in the underworld with Calamity's deathmode enabled, but they're fairly frequent, so let's see if any spawn:
+The next step is to insert our new value onto the stack. Since we can't leave unused values on the stack, we first have to `Pop` the existing value:
+```cs
+    private void ILSupremeCalamitasAI(ILContext il)
+    {
+        ILCursor c = new(il);
 
-![](https://i.imgur.com/IZnG5V8.png)
+        if (!c.TryGotoNext(MoveType.After, i => i.MatchLdstr("Mods.CalamityMod.Status.Boss.SCalSummonText")))
+            throw new Exception("IL edit failed!");
 
-As expected, none spawned with the edit active. Usually, a lot of debugging is necessary before IL edits will work, as they often do not, the first time. Errors thrown by it are almost meaningless, and so your best chance if you are stuck is asking somebody else, or attempting to use a different approach such as the simpler `On`.
+        c.Emit(OpCodes.Pop);
+    }
+```
+This will then allow us to push a new value onto the stack using `Ldstr`. Since the string itself is a localization key - `"Mods.CalamityMod.Status.Boss.SCalSummonText"` - the new string must also be a localization key in this case. For simplicity's sake, instead of adding a new one to the mod, I will use another localization key from Calamity - `"Mods.CalamityMod.Status.Boss.CryogenBossText"`. This is can be found in the public GitHub's localization file. Let's push that onto the stack:
+```cs
+    private void ILSupremeCalamitasAI(ILContext il)
+    {
+        ILCursor c = new(il);
 
-### Alternative patch setup methods
-If you don't want to use an external dll for patching, you can use `HookEndpointManager` method, which is described [here](https://github.com/tModLoader/tModLoader/wiki/Detouring-and-IL-Editing-using-HookEndpointManager). Note that it requires more Reflection knowledge.
+        if (!c.TryGotoNext(MoveType.After, i => i.MatchLdstr("")))
+            throw new Exception("IL edit failed!");
 
-### Addendum
-In rare cases, the method you want to IL edit may not be in any namespaces. This could happen under certain conditions like the method being private, or you may not want your mod to depend on strong referencing other mods. If this happens, you can still IL edit using events and reflection, which I will give an example for below.
+        c.Emit(OpCodes.Pop);
+        c.Emit(OpCodes.Ldstr, "Mods.CalamityMod.Status.Boss.CryogenBossText");
+    }
+```
+Finally, when SCal is summoned in-game (with the gnome edit disabled), the message is changed as we would expect (before vs. after):
+<p align="center">
+  <img width="50%" height="50%" src="https://i.imgur.com/3a1O0Ax.png">
+  <img width="50%" height="50%" src="https://i.imgur.com/7qnTW1X.png">
+</p>
 
-### Bonus Example: `IL` editing using only weak references and reflection
-Here, I'll show an example of how one could apply an IL patch without having to strong reference a single thing. Principally, this is achieved by using reflection to get a `MethodInfo` from another mod's type, which we can then use to apply our patches to. I'll make a new mod file for this, simply to make it easier to identify what we are doing:
+The full source of both test edits is as follows:
 
-![](https://i.imgur.com/83UOtpw.png)
+```cs
+using CalamityMod;
+using CalamityMod.DataStructures;
+using Microsoft.Xna.Framework;
+using System.Reflection;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.ModLoader;
+using Terraria.ID;
+using CalamityMod.NPCs.SupremeCalamitas;
+using MonoMod.Cil;
+using System;
+using Mono.Cecil.Cil;
 
-The method we are targeting in Calamity is called `Limits` internally, so I have named the `MethodInfo` object the same thing. It's null to start off with, as this lets us check whether we were actually able to find the method. In order to get this method, we must first get the type that it is present in. In order to do this, we must get the Calamity mod's `Assembly`, because it will contain, among other things, a list of every type present in the assembly. Let's add that to our code:
+namespace CrossmodTest;
 
-![](https://i.imgur.com/zgq2eKG.png)
+public class CalamityCrossmodSystem : ModSystem
+{
+    public override void Load()
+    {
+        if (!ModLoader.HasMod("CalamityMod"))
+        {
+            return;
+        }
 
-This is quite a substantial addition of code, so let's analyse it. Firstly, we declare a variable of type `Type` and name `calamityPlayerMiscEffects`, which will represent the class of that name from Calamity. Next, we get the `Assembly` object mentioned from before, by assigning it to `Calamity.GetType().Assembly`. `Calamity` is the `Mod` variable that represents our weak referenced mod, and `GetType()` will return its type. We can then use the `Assembly` property to get the assembly, which contains a list of all the types.
+        ApplyOnEdits();
+        ApplyILEdits();
+    }
 
-Once we have the assembly, the `foreach` statement will iterate through `Assembly.GetTypes()`(`GetTypes()` returns a `Type[]` containing all the types in the assembly). When it hits a type with the name of the Calamity class in question, we will assign our previously null type variable the value of that type.
+    private delegate NPC orig_SpawnBossBetter(Vector2 relativeSpawnPosition, int bossType, BaseBossSpawnContext spawnContext = null, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, float ai3 = 0f);
 
-Lastly, we have prepared an if statement that checks if our type is not null, so that we can extract a method from it - let's do that now:
+    [JITWhenModsEnabled("CalamityMod")]
+    private void ApplyOnEdits()
+    {
+        // First, get the MethodInfo of the method you want to apply the On patch to.
+        MethodInfo targetMethod = typeof(CalamityUtils).GetMethod("SpawnBossBetter", BindingFlags.Static | BindingFlags.Public);
 
-![](https://i.imgur.com/mHKPVoq.png)
+        // Call MonoModHooks.Add using the target method and your patch method.
+        MonoModHooks.Add(targetMethod, OnSpawnBossBetter);
+    }
 
-This is quite a simple piece of reflection, and what it will do is get a method of name `Limits` from out type, that matches our `BindingFlags` binding attributes. In this case, the method is static and private, so we used `BindingFlags.Static` and `BindingFlags.NonPublic`. Now that we have the `MethodInfo` object, we can check if it is not null and then apply the patch using an `ILContext.Manipulator` event. I'll write one up now:
+    [JITWhenModsEnabled("CalamityMod")]
+    private NPC OnSpawnBossBetter(orig_SpawnBossBetter orig, Vector2 relativeSpawnPosition, int bossType, BaseBossSpawnContext spawnContext = null, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, float ai3 = 0f)
+    {
+        // If the boss summoned would not have been supreme calamitas, run the original behaviour.
+        if (bossType != ModContent.NPCType<SupremeCalamitas>())
+        {
+            return orig(relativeSpawnPosition, bossType, spawnContext, ai0, ai1, ai2, ai3);
+        }
 
-![](https://i.imgur.com/0j6NVl5.png)
+        // This code is adapted from the original source code, which preserves functionality and instantiates the right entity source.
+        if (Main.netMode == NetmodeID.MultiplayerClient)
+        {
+            return null;
+        }
 
-Here's our event, but oh dear! It looks as though we have an error. Mouseovering it in VS will show us this: 
+        spawnContext ??= new ExactPositionBossSpawnContext();
 
-![](https://i.imgur.com/doHSrdP.png)
+        Vector2 spawnPosition = spawnContext.DetermineSpawnPosition(relativeSpawnPosition);
+        IEntitySource source = NPC.GetBossSpawnSource(Player.FindClosest(spawnPosition, 1, 1));
 
-Ah, this makes sense. Our `MethodInfo` object is not static, which means we require an object reference. Let's fix this by changing our declaration of the object to make it static:
+        // Where supreme calamitas would have spawned, spawn a gnome instead.
+        NPC npc = NPC.NewNPCDirect(source, spawnPosition, NPCID.Gnome);
 
-![](https://i.imgur.com/i0QMlgz.png)
+        return npc;
+    }
 
-As expected, the error has now disappeared. We're almost finished now! All that is required is to apply our patch by hooking our IL method onto our event, which is very simple indeed. Simply do `ModifyLimits +=`, which will prompt the insertion of an IL hook. Follow the same instructions as the IL example above to use it. Using the `+=` operand will call the `add` part of the event, while `-=` will call `remove` - useful for unloading it if you so choose. Let's see how this is done, then:
+    [JITWhenModsEnabled("CalamityMod")]
+    private void ApplyILEdits()
+    {
+        // First, get the MethodInfo of the method you want to apply the IL patch to.
+        MethodInfo targetMethod = typeof(SupremeCalamitas).GetMethod("AI", BindingFlags.Instance | BindingFlags.Public);
 
-![](https://i.imgur.com/4njH0sL.png)
+        // Call MonoModHooks.Modify using the target method and your patch method.
+        MonoModHooks.Modify(targetMethod, ILSupremeCalamitasAI);
+    }
 
-Now, you can IL edit as you normally would! Reflection is an incredibly powerful tool, as shown here, to branch out and deepen your mod's interactions with other mods - the sky is the limit.
+    private void ILSupremeCalamitasAI(ILContext il)
+    {
+        ILCursor c = new(il);
+
+        if (!c.TryGotoNext(MoveType.After, i => i.MatchLdstr("Mods.CalamityMod.Status.Boss.SCalSummonText")))
+            throw new Exception("IL edit failed!");
+
+        c.Emit(OpCodes.Pop);
+        c.Emit(OpCodes.Ldstr, "Mods.CalamityMod.Status.Boss.CryogenBossText");
+    }
+}
+```
