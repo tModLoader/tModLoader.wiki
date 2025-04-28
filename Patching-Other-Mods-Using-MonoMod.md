@@ -66,6 +66,8 @@ public class CalamityCrossmodSystem : ModSystem
 ```
 The `[ExtendsFromMod("CalamityMod")]` attribute is used on the class. This prevents tModLoader from autoloading and from attempting to resolve the references in this class unless Calamity is enabled, which prevents a [JIT Exception](https://github.com/tModLoader/tModLoader/wiki/JIT-Exception) from occurring if Calamity is not loaded.
 
+If using `ExtendsFromMod` on the class is not desirable for some reason, another option is to use `ModLoader.HasMod` to conditionally call the methods that apply patches. Each of those methods would need to be annotated with the `JITWhenModsEnabled` attribute when using this alternate approach.
+
 # Using `On`
 First, let's decide on a change to make. (All source code from Calamity shown hereon out is courtesy of the Calamity Mod Team, and can be found on their [public GitHub](https://github.com/CalamityTeam/CalamityModPublic)).
 
