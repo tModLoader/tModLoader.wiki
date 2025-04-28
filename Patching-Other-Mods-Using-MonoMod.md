@@ -51,11 +51,6 @@ public class CalamityCrossmodSystem : ModSystem
 {
     public override void Load()
     {
-        if (!ModLoader.HasMod("CalamityMod"))
-        {
-            return;
-        }
-
         ApplyOnEdits();
         ApplyILEdits();
     }
@@ -69,7 +64,7 @@ public class CalamityCrossmodSystem : ModSystem
     }
 }
 ```
-The notable features include the `[ExtendsFromMod("CalamityMod")]` attribute on the class. This prevents the JIT compiler from attempting to resolve the references in this class unless Calamity is enabled, which prevents a [JIT Exception](https://github.com/tModLoader/tModLoader/wiki/JIT-Exception) from occurring if Calamity is not loaded. Additionally, we check if Calamity is enabled using `ModLoader.HasMod` before attempting to apply patches.
+The `[ExtendsFromMod("CalamityMod")]` attribute is used on the class. This prevents tModLoader from autoloading and from attempting to resolve the references in this class unless Calamity is enabled, which prevents a [JIT Exception](https://github.com/tModLoader/tModLoader/wiki/JIT-Exception) from occurring if Calamity is not loaded.
 
 # Using `On`
 First, let's decide on a change to make. (All source code from Calamity shown hereon out is courtesy of the Calamity Mod Team, and can be found on their [public GitHub](https://github.com/CalamityTeam/CalamityModPublic)).
