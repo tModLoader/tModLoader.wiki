@@ -167,7 +167,7 @@ Any code after this block will apply only to SCal. To mimic the original method'
         IEntitySource source = NPC.GetBossSpawnSource(Player.FindClosest(spawnPosition, 1, 1));
     }
 ```
-Finally, we can add a method call that spawns our new NPC and returns its instance. A shorthand version of NPC.NewNPC is NewNPCDirect:
+Finally, we can add a method call that spawns our new NPC and returns its instance. A shorthand version of `NPC.NewNPC` is `NewNPCDirect`:
 ```cs
     [JITWhenModsEnabled("CalamityMod")]
     private NPC OnSpawnBossBetter(orig_SpawnBossBetter orig, Vector2 relativeSpawnPosition, int bossType, BaseBossSpawnContext spawnContext = null, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, float ai3 = 0f)
