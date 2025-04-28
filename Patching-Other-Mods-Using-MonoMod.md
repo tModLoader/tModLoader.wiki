@@ -24,7 +24,7 @@ In order to make changes to another mod, we first need acquire its `.dll` file, 
 However, if this doesn't yield anything, using this fork of [ILSpy](https://github.com/steviegt6/ILSpy) allows `.tmod` files to be opened and extracted. After decompiling a `.dll` in ILSpy, its C# code can be saved (`File > Save Code`) for later viewing, and the IL can be viewed in ILSpy. You will need to do this with the mod's `.dll` file regardless of how it was acquired.
 
 > [!NOTE]
-> ILSpy must be used strictly for viewing purposes in most cases, as the license of the mod it is used on must be respected. If a mod does not have a > visible license, it is All Rights Reserved.
+> ILSpy must be used strictly for viewing purposes in most cases, as the license of the mod it is used on must be respected. If a mod does not have a visible license, it is All Rights Reserved.
 
 
 Lastly, if you want access to the classes contained within another mod (primarily for writing `On` hooks), then you will need to add the mod's `.dll` as a dependency to your project. Note that this is **not** the same as having a strong reference to another mod; it simply allows the compiler to resolve any references to classes from that mod.
