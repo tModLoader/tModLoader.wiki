@@ -84,6 +84,9 @@ This Guide has been updated to 1.4. If you need to view the old 1.3 version of t
     - [Can't redownload mod](#cant-redownload-mod)
 - [Save Data File Issues](#save-data-file-issues)
     - [Windows 10+ OneDrive](#windows-10-onedrive)
+      - The Cloud File Provider is Not Running    
+      - System.IO.IOException: The cloud operation was unsuccessful
+      - System.IO.FileNotFoundException: Could not find the file ...tModLoader\Mods
     - [Unable to find my tModLoader 1.4.3 save data OR Auto-migration of files failed.](#unable-to-find-my-tmodloader-143-save-data-or-auto-migration-of-files-failed)
     - [Config.json Corrupted](#configjson-corrupted)
     - [Attempt to Port from X to Y aborted, the Z file is corrupted.](#attempt-to-port-from-x-to-y-aborted-the-z-file-is-corrupted)
@@ -408,7 +411,15 @@ tModLoader should now be able to create the save files it needs. Launch the game
 
 </blockquote></details>
 
-If you followed the directions and still can't solve the issue, a last resort is to tell tModLoader to save to the [install directory](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install) instead. You can do this by creating a `savehere.txt` file in the [install directory](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install).
+If you followed the directions and still can't solve the issue, a last resort is to tell tModLoader to save to the [install directory](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install) instead. You can do this by creating a `savehere.txt` file in the [install directory](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install). See the [savehere.txt save location workaround](#saveheretxt-save-location-workaround) instructions below.
+
+## savehere.txt save location workaround
+
+If you are unable to get the game to launch because of file access issues caused by OneDrive issues, Controlled Folder Access issues, or any other file system issue, there is a final workaround option available that will tell tModLoader to save to the [install directory](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install) instead of the `My Documents` folder. 
+
+By saving in the install directory, all complications resulting from saving in `My Documents` can be avoided, but it should be known that this will mean that OneDrive will not sync and backup your files, if you were relying on that feature. Steam cloud saves will still work (players and worlds), but mod configurations and other miscellaneous files will not be backed up as they would if you were using OneDrive to do that.
+
+To do the `savehere.txt save location workaround`, create a `savehere.txt` file in the [install directory](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#install). The video below shows how.
 
 <details><summary>savehere.txt video instructions</summary><blockquote>
 
@@ -624,6 +635,14 @@ By default, Microsoft has forced OneDrive on to the 'My Documents' folder, which
 Error Message: The Cloud File Provider is Not Running    
 ![252088854-2e17cd93-a44a-43f6-a169-c045d2c7f094](https://github.com/tModLoader/tModLoader/assets/4522492/add71bff-51ac-41d1-b2dd-bee57f9b68db)    
 
+Also applies to error message: System.IO.IOException: The cloud operation was unsuccessful
+![image](https://github.com/user-attachments/assets/5336c3d6-8e17-4779-8c0d-0d8e84937569)    
+
+Also applies to error message: System.IO.FileNotFoundException: Could not find the file ...tModLoader\Mods
+![image](https://github.com/user-attachments/assets/68001138-6894-4182-9c69-0a182d45c1e7)    
+
+Basically, these errors mean that the game is unable to save the files because OneDrive is either misconfigured or offline. The solution is usually to fix OneDrive, but uninstalling OneDrive is also an option. Just be aware that disabling/uninstalling OneDrive means the automatic backups and file sync enabled by default will no longer be active. This is a drastic option and not recommended unless you know what you are doing. If enabling OneDrive is not fixing your issue and you don't want to uninstall OneDrive, the [savehere.txt save location workaround](#saveheretxt-save-location-workaround) is another option to get the game working.
+
 <details>
 <Summary>Solution 1: Uninstall OneDrive.</Summary>
 
@@ -777,6 +796,9 @@ There are many things you should try:
 If your mouse is invisible and still highlights buttons, you might be running into an issue with "Monect Virtual Controller". If your `client.log` has "Monect Virtual Controller" in it, follow [these steps](https://community.monect.com/d/39-fuk-monect-hid-device) to uninstall that. Plugging in a separate controller has also been reported to fix this problem if you don't have "Monect Virtual Controller".
 
 Another solution is to close the game, then edit `config.json`, found in [the saves folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#saves), in a text editor and change the "InvisibleCursorForGamepad" and "SettingBlockGamepadsEntirely" settings to `false` and then save the file.
+
+### Game not launching, Webroot antivirus
+The Webroot antivirus has a false positive on the `Mono.Cecil.Rocks.dll` file included in tModLoader, you'll need to remove it from the Webroot antivirus quarantine.
 
 ### Keyboard delay
 Reported to be fixed by disabling "Game Optimization" in their Norton antivirus.
