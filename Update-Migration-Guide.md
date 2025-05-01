@@ -83,6 +83,7 @@ Long:
 
 **Porting Notes**
 > - There are no breaking changes, but the custom and named ID sets supported in this PR might greatly simplify existing code, especially for cross-mod situations where data is accessed by multiple mods.
+> - There are some situations that were incorrect before but now throw errors during loading due to this PR. The most common issue is calling `EquipLoader.AddEquipTexture` for an equip type that has already been autoloaded using `[AutoloadEquip]`. To fix, get rid of one or the other.
 
 ### `Added Convert() hook for ModBlockTypes, Tile/WallLoader.RegisterConversion(), and other biome conversion related features` and `Modifiable chlorophyte conversions`
 **Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4566>, <https://github.com/tModLoader/tModLoader/pull/4630>
