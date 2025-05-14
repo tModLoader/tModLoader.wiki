@@ -102,7 +102,7 @@ Mods can publish different builds of their mods for stable and preview simultane
 You can unpublish a mod by visiting the steam workshop page for your mod and selecting delete.
 
 ## Collaborators
-On the steam workshop page for your mod, use the `Add/remove Contributors` to add collaborators to your mod. The users must be your friend. This is mostly visual, collaborators have no control over the workshop page. To actually collaborate, modders usually use GitHub to work on code together.
+On the steam workshop page for your mod, use the `Add/remove Contributors` to add collaborators to your mod. The users must be your friend. Collaborators can publish updates to the mod to the workshop so it is extremely important that you only add collaborators that are trustworthy. To actually collaborate on the code, modders usually use GitHub to work on code together.
 
 ## .tmod File size
 If you find that your `.tmod` file is unnaturally big, check your Mod's source folder for large files that shouldn't be there. By default, all files in the folder will be packaged into the `.tmod` file. Use [`buildIgnore` in build.txt](https://github.com/tModLoader/tModLoader/wiki/build.txt) to specify folders or files to ignore, or delete the files in question. Common culprits include photoshop or other image editing project files.
