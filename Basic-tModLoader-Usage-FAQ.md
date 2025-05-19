@@ -172,7 +172,7 @@ You can do the same for the `input profiles.json` file if your issue is related 
 
 ## Flowchart
 Sometimes a mod is causing issues, but you can't tell which mod is the problem. Use this flowchart to diagnose and determine the bad mod:    
-![](https://cdn.discordapp.com/attachments/466247288331829249/481464717043564554/Untitled_Diagram1.png)
+![ModIssueFlowchart](https://github.com/user-attachments/assets/0517bb4b-6b43-4035-b798-9f726ada2ae0)    
 
 ## Reading client.log
 ### Simple Explanation
