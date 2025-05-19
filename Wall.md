@@ -9,7 +9,7 @@ An `Item` will place a specific `Wall` when `Item.createWall` is set to the `Wal
 * [ExampleMod/Content/Walls/ExampleWall.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Walls/ExampleWall.cs) is the actual `ModWall` class
 * [ExampleMod/Content/Walls/ExampleWall.png](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Walls/ExampleWall.png) is the texture for the `ModWall`
 * [ExampleMod/Content/Items/Placeable/ExampleWall.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Placeable/ExampleWall.cs) is the corresponding `ModItem` class that places the `ExampleWall` `ModWall`.
-  * Note: The code `Item.DefaultToPlacableWall((ushort)ModContent.WallType<Walls.ExampleWall>());` in `ModWall.SetStaticDefaults` automatically sets `Item.createWall` and all other properties common to wall items.
+  * Note: The code `Item.DefaultToPlacableWall(ModContent.WallType<Walls.ExampleWall>());` in `ModWall.SetStaticDefaults` automatically sets `Item.createWall` and all other properties common to wall items.
 * [ExampleMod/Content/Items/Placeable/ExampleWall.png](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Placeable/ExampleWall.png) is the texture for the `ExampleWall` `ModItem`.
 
 `ExampleWallUnsafe` in ExampleMod is also a basic example, but only has 2 files, the `ModWall` class and corresponding texture. `ExampleWallUnsafe` doesn't have an item that places it, so `RegisterItemDrop` is used to register the item drop.
@@ -41,8 +41,8 @@ If true, the wall is considered a dungeon wall.
 If true, light flows in from the background, such as fences and glass.
 ### Main.wallLargeFrames 
 If 1, the "Phlebas" pattern is used (Plating-type walls). If 2, the "Lazure" pattern is used. These both use the 4th `WallFrameNumber` option.
-### Terraria.ID.WallID.Sets.BlendType
-Assign to a known `WallID` to blend with similar walls.
+### Main.wallBlend
+Assign to a known `WallID` to blend with similar walls. For example, in an unsafe variant of a wall you would write `Main.wallBlend[Type] = ModContent.WallType<MyWallSafe>();`. You should not do the reverse on the safe variant, only on one of the walls.
 
 # Animated
 As seen above, the texture for animated walls has several copies of the template. The wall will animate in accordance with the timing and pattern provided in the `ModWall.AnimateWall` hook.
