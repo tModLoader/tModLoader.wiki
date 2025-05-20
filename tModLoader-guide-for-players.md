@@ -109,8 +109,9 @@ On 1.4, if the folder contains a 'Build' folder, you will need to remove this in
             * Windows: `steam_api.dll` and `CSteamworks.dll`
             * Linux: `lib/libsteam_api.so`, `lib/libCSteamworks.so`, `lib64/libsteam_api.so`, and `lib64/libCSteamworks.so`
             * Mac: `tModLoader.app/Contents/MacOS/osx/libsteam_api.dylib` and `tModLoader.app/Contents/MacOS/osx/CSteamworks`
-5.  [1.4 ONLY] GoG users will need to install Steam if they haven't already. Our Mod Browser uses some of the steam install files to facilitate accessing the Steam Workshop. You should NOT need an account/be logged in for this to work.
-   1. Special Note for Linux: If your steam installation is not recognized (Error "unable to access steam workshop"), try uninstalling it and reinstalling Steam from the APT repositories via the terminal
+5.  [1.4 ONLY] GoG users will need to install Steam if they haven't already. Our Mod Browser uses some of the Steam install files to facilitate accessing the Steam Workshop. You should NOT need an account/be logged in for this to work. 
+    1. Special Note for Linux: If your steam installation is not recognized (Error "unable to access steam workshop"), try uninstalling it and reinstalling Steam from the APT repositories via the terminal
+    2. If for some reason installing Steam is impossible on your system, tModLoader will still work but downloading mods in-game will not. Mods will have to be manually installed. 
 6. [Linux/Mac only] Make `start-tModLoader.sh`, `start-tModLoaderServer.sh`, and `start-tModLoader-FamilyShare.sh` executable. You can do this in the file properties or by running the `chmod +x start-tModLoader.sh` command in a terminal while in the destination install directory (do the same for the other 2 filenames).
 7. Done. You can now make a desktop shortcut for tModLoader and launch tModLoader from that. (The file `start-tModLoader.bat` launches the game, that is what you could make a shortcut to.)
 
