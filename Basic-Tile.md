@@ -388,6 +388,8 @@ Here we see the white pixels peeking out from behind the grass. Grass tiles don'
 Notice how the grass doesn't completely cover its area, so our tile seems to float a little.    
 ![](http://i.imgur.com/PMBuMum.png)    
 
+It is also possible to use [DrawYOffset](#drawyoffset) to shift a whole tile down to achieve a similar effect.
+
 ### Non 16 or 18 values
 Values other than 16 or 18 are possible, but are very rarely done, usually just for 1x1 tiles (since bigger heights would just draw over each other for larger tiles). The coral tile, for example, is 24x26 (each style, excluding padding of course.) The code defines the follow for this effect:
 ```cs
@@ -398,6 +400,18 @@ TileObjectData.newTile.DrawYOffset = -8;
 
 ![](https://i.imgur.com/65wwveE.png)       
 ![](https://i.imgur.com/ku0wQH7.png)    
+
+## DrawYOffset
+Offsets the drawing of this tile in the Y direction. Can be used to draw a tile at a location higher or lower than the default. 
+
+The most common usage of this is to push a tile into the ground a little to make it appear to be sitting in the soil rather than floating above it. (This can also be done by having the bottom tile be 18 pixels tall using [CoordinateHeights](#coordinateheights), but if your art is already 16 pixels tall this is another option.) `TileObjectData.newTile.DrawYOffset = 2;` will move the tile 2 pixels down. Another common usage is hanging tiles like banners and lanterns, these use negative values. Banner tiles, like [ExampleWideBannerTile](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/Furniture/ExampleWideBannerTile.cs) also use [alternate placements](#newalternate---alternate-placement-styles) to offset the drawing either -2 or -10 pixels depending on if it is hanging below a platform or not.
+
+This image shows several examples, note how these tiles all push into the dirt. The only exception in this screenshot is [ExampleClock](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/Furniture/ExampleClock.cs) which does not use `DrawYOffset` at all and appears to hover as a result. The background can be seen peeking through the gaps in the grass below ExampleClock.
+
+![image](https://github.com/user-attachments/assets/2c843023-abea-4e55-a93f-c784b72acf2a)
+
+## DrawXOffset
+Similar to `DrawYOffset` except applies to the X direction. The only example of this is how switches, seen in the image above, push into the tile they are placed on to appear more natural. This example also uses alternate placements to apply different `DrawXOffset` values to each orientation.
 
 ## CoordinateWidth 
 Unlike `CoordinateHeights`, all tiles in a tile share the same width, so this is an `int` not an `int array`. If you aren't copying a style, make sure to set it to 16.    
