@@ -9,9 +9,9 @@ First, let's go over things you need to have some understanding of before contin
 * **Vectors**. What is a Vector and how and when is it used? You understand Vectors used in a 2D space.
 * **Radians**. You understand radians. What are radians, and how do they relate to angles?
 * **Spheres/circles**. What is a circle? You know and understand what makes a circle and how to work with one.
-* **Scalars/Psuedo-scalar**. You know what a scalar is.
+* **Scalars/Pseudo-scalar**. You know what a scalar is.
 
-It _may_ be useful to understand what a **psuedo vector** is, since the angular velocity is one. I will explain it here. A pseudo vector or axial vector is a mathematical object that, like a "normal" vector, has a direction and a magnitude but which, in contrast to an ordinary vector, is invariant under the axis of the underlying axis while an ordinary vector would be opposed to direction to become.
+It _may_ be useful to understand what a **pseudo vector** is, since the angular velocity is one. I will explain it here. A pseudo vector or axial vector is a mathematical object that, like a "normal" vector, has a direction and a magnitude but which, in contrast to an ordinary vector, is invariant under the axis of the underlying axis while an ordinary vector would be opposed to direction to become.
 
 We will start with angular velocity, then move to linear velocity.
 
