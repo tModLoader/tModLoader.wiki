@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2025.04](#v202504)
 - [v2025.03](#v202503)
 - [v2025.02](#v202502)
 - [v2025.01](#v202501)
@@ -69,6 +70,47 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2025.04
+
+### `UpdateVisibleAccessory and UpdateItemDye hooks for items, CustomVisualEquipType example showcase`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4606>
+
+**Short Summary**
+> - `UpdateVisibleAccessory` and `UpdateItemDye` hooks added to `ModItem` and `GlobalItem`
+> - `CustomVisualEquipType` folder in ExampleMod showcases a full custom visual equip type example
+
+**Porting Notes**
+> - If you have modded visual elements that don't show up properly on the player select screen, such as a custom equip type layer, you should move code assigning those flags/fields to `UpdateVisibleAccessory` while checking that `hideVisual` if false. (Follow the examples)
+> - Existing methods like `UpdateAccessory`, `UpdateVanity`, and `UpdateEquips` couldn't perfectly work for custom draw flags like these.
+
+### `Added Player.breathEffectiveness to facilitate "extends underwater breathing" effects`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4399>
+
+**Short Summary**
+> - `Player.breathEffectiveness` added to facilitate compatibility for adjusting underwater breathing time
+> - Adjusting `Player.breath` directly to implement a Breathing Reed or Diving Helmet effect is no longer the best option.
+> - `breathMax = 200;` added to `Player.ResetEffects`, so it is no longer necessary for mods to do it.
+
+**Porting Notes**
+> - Remove `Player.breathMax = 200;` from `ModPlayer.ResetEffects`.
+> - If adjusting `Player.breath` previously, consider instead adjusting `Player.breathEffectiveness` for more compatibility.
+> - Technically `Player.breath` is the breath capacity and `Player.breathEffectiveness` is how long each unit of breath lasts, so advanced situations might warrant adjusting both, see PR for details.
+
+### `Uncapped Sound Effect Pitch`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4618>
+
+**Short Summary**
+> - This PR allows `SoundStyle`'s `Pitch`, `PitchVariance`, and `PitchRange` properties to produce pitch values outside the `-1..+1` octave range they were previously restricted to.
+
+**Porting Notes**
+> - Check if any of your code has accidentally relied on the previously present internal clamping, and alter it to always produce the pitch range you intend it to.
+> ```cs
+> // This used to produce [0.25...1.0], but will now produce [0.25...1.25]`.
+> SoundStyle { Pitch = 0.75f, PitchVariance = 1.00f }
+> // So change to this for the old behavior to remain:
+> SoundStyle { PitchRange = (0.25f, 1.0f) }
+> ```
 
 # v2025.03
 
