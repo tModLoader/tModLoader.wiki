@@ -36,6 +36,7 @@ This Guide was written for tModLoader v1.4.4, the most recent version of tModLoa
   - [Adding Localizable Properties](#adding-localizable-properties)
 - [Adding a new Language](#adding-a-new-language)
 - [Overwriting Existing Terraria Keys](#overwriting-existing-terraria-keys)
+- [Issues](#issues)
 
 # What is Localization?
 Localization provides the ability for a mod to be played and enjoyed by users who speak a language different from the language the mod author uses. Every piece of text that a user might see while playing a mod is contained in text files called localization files. For example, ExampleMod has an item called "Paper Airplane" in English, but "Бумажный самолётик" in Russian. Through the use of localization, Russian users can understand and enjoy the content of ExampleMod without learning English.
@@ -808,3 +809,12 @@ Modders can freely organize the English localization files to their liking and t
 Replacing existing Terraria localization values is also possible. The syntax is exactly the same as modded localization entries, but note that since the localization keys for Terraria keys are not prefixed by `Mods.ModNameHere`, the localizations will have to go into a localization file without a prefix, such as `en-US.hjson`. You'll need to manually type them into the file. Also note that you'll have to look up the keys themselves. The [All Localizations.csv](https://forums.terraria.org/index.php?attachments/all-localizations-csv.391802/) file from the [Official Resource Pack Guide](https://forums.terraria.org/index.php?threads/the-ultimate-guide-to-content-creation-and-use-for-the-terraria-workshop.100652/#languagepack) lists all existing localization keys. [ExampleMod/Localization/en-US.hjson](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson) shows one example of this at the very bottom of the file, editing the value of the `UI.PlayerIsNotCreativeAndWorldIsCreative` key.
 
 When multiple mods edit the same key, the mod last to load will take precedence. 
+
+# Issues
+## Why are my localization entries disappearing?
+This usually happens when your mod has the same localization key in multiple files. When the game updates localization files, it will remove duplicate entries leaving each key in only one localization file per language. Many modders do not realize that the mod template comes with a `Localization` folder with a `en-US_Mods.ModName.hjson` file in it, so they mistakenly add their own `.hjson` file elsewhere in their project directory. To avoid this issue, simply use one file or the other and delete the other.
+
+Another possibility is you tried to add a custom localization key to a non-English localization file without also adding it to the English localization file. When tModLoader loads a mod, it updates all the localization files using the English entries as a template. Any keys not present in the English files will be deleted when the game updates the files. Be sure that any custom localization entry exists in the English file.
+
+## Why is my localization file being renamed to `filename.hjson.legacy`?
+A `hjson` file that is renamed to `hjson.legacy` by tModLoader indicates that tModLoader detected that the file had no entries in it. This can be caused by issues similar to the situations mentioned in the "Why are my localization entries disappearing?" section above.
