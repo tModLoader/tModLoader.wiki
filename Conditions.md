@@ -28,7 +28,7 @@ There are many useful conditions that we can use. These including checking which
 
 * [Condition.cs](https://github.com/tModLoader/tModLoader/blob/stable/patches/tModLoader/Terraria/Condition.cs)
   * This file has all of the pre-defined Conditions as well as their predicates.
-* [Localization file for the descriptions](https://github.com/tModLoader/tModLoader/blob/stable/patches/tModLoader/Terraria/Localization/Content/en-US/tModLoader.json#L630)
+* [Localization file for the descriptions](https://github.com/tModLoader/tModLoader/blob/stable/patches/tModLoader/Terraria/Localization/Content/en-US/tModLoader.json#L762)
   * The descriptions for each of the pre-defined conditions can be found in the tModLoader localization file.
 
 # Combining Multiple Conditions
