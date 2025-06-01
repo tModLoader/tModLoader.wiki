@@ -13,7 +13,7 @@ These mods are mods that add common things such as items, enemies, furniture, pe
 * [Calamity Vanities](https://github.com/PotatoPersonThing/CalValEX) -- This mod aims to add more vanity items/pets to the Calamity mod. This is a great example of adding new more complex pets.
 * [Cave Story](https://github.com/JavidPack/CaveStory) -- Adds a bit of everything.
 * [Clicker Class](https://github.com/SamsonAllen13/ClickerClass) -- Adds a custom class and associated items. Comes with armor glowmasks, custom mod.Call API including an example mod, and translation/localization support.
-* [Dragon Ball Terraria](https://github.com/NuovaPrime/DBZMOD) -- Adds a custom energy system with some UI elements, a custom damage type, quite a few unique weapons and transformational effects.
+* [Dragon Ball Terraria](https://github.com/AlphEEE/DBZMOD) -- Adds a custom energy system with some UI elements, a custom damage type, quite a few unique weapons and transformational effects.
 * [Elemental Unleash Mod](https://github.com/blushiemagic/ElementalUnleash) -- Good resource for learning how to code Boss AI
 * [Enigma](https://github.com/Laugic/Laugicality) -- Adds a new level-up system, a few bosses, weapons, and accessories. 
 * [Example Mod](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod) -- Offers a wide variety of code examples covering Beginner to Expert.
