@@ -58,7 +58,28 @@ Items sync automatically in most relevant situations, such as when the item is d
 Owned by the server. Sent to clients when a client first visits the "chunk"/"section" of the world where it resides. Changes are applied on the server and synced from the server to client. `ModTileEntity` code can manually trigger a sync by sending the `MessageID.TileEntitySharing` message, this will cause the current values to be sent to all clients to keep the data in sync. See [BasicTileEntity](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/TileEntities/BasicTileEntity.cs#L66) for an example. Note how the `WaterFillLevel` setter triggers `MessageID.TileEntitySharing` to be sent, keeping clients in sync.
 
 ## Player / ModPlayer
-Player data is very large, so special data syncing is used to minimize how often and which Player data must be synced. See `SyncPlayer`, `CopyClientState`, and `SendClientChanges` in the [ModPlayer Documentation](https://docs.tmodloader.net/docs/stable/class_mod_player.html) and [ExampleStatIncreasePlayer](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Common/Players/ExampleStatIncreasePlayer.cs) to learn their purpose and see them in use. Vanilla `Player` data such as inventory slots, health, position, and selected item are all synced automatically, so changing those in code will automatically sync to the server and be relayed to the other clients. Biome flags will be synced automatically. Failure to use SyncPlayer and SendClientChanges will lead to desync and many other problems, they are very important to get right. 
+Player data is very large, so special data syncing is used to minimize how often and which Player data must be synced. See `SyncPlayer`, `CopyClientState`, and `SendClientChanges` in the [ModPlayer Documentation](https://docs.tmodloader.net/docs/stable/class_mod_player.html) and [ExampleStatIncreasePlayer](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Common/Players/ExampleStatIncreasePlayer.cs) to learn their purpose and see them in use. Vanilla `Player` data such as inventory slots, health, position, and selected item are all synced automatically, so changing those in code will automatically sync to the server and be relayed to the other clients. Every client's accessories are updated on each client, so there is no need to sync the effects equipped accessories apply either. Biome flags will be synced automatically. Failure to use `SyncPlayer` and `SendClientChanges` will lead to desync and many other problems, they are very important to get right. 
+
+### CopyClientState and SendClientChanges
+`CopyClientState` and `SendClientChanges` are responsible for ensuring that the server and remote clients are kept in sync with a local client's changes. If there is `ModPlayer` data that must be present on the server and remote clients to run the game logic correctly, that data must be synced. The following diagram shows how they work together. 
+
+First, `CopyClientState` is used to create a snapshot of the `ModPlayer` data. Next, the rest of the game update happens. During this time item usage, UI interactions, or many other things can happen, potentially changing `ModPlayer` data. Next, `SendClientChanges` is called and that snapshot is used to compare the current `ModPlayer` values against the snapshot `ModPlayer` values. If any changes are detected, the mod makes a `ModPacket` and sends the changed data to the server. The server receives that data, applies it to the local instance of that player's `ModPlayer`, and relays it to all other clients with a new `ModPacket`. All other clients receive that data and apply the contained data to the local instance of that player's `ModPlayer`.
+
+```mermaid
+sequenceDiagram
+    actor L as Local Client ("Player 1")
+    participant S as Server
+    actor R as Remote Client ("Player 2")
+    Note over L: CopyClientState
+    Note over L,R: Game Update
+    Note over L: Player 1's ModPlayer field change occurs<br/>(For example, ModItem usage)
+    Note over L: SendClientChanges<br/>If any changes, send ModPacket to server
+    L->>+S: ModPacket with changed ModPlayer data<br/>about Player 1
+
+    Note over S: Mod.HandlePacket:<br/>Apply changes to local instance<br/>of Player 1's ModPlayer,<br/>then send ModPacket to other clients
+    S->>+R: Relayed ModPacket with changed ModPlayer data<br/>about Player 1 
+    Note over R: Mod.HandlePacket:<br/>Apply changes to local instance<br/>of Player 1's ModPlayer
+```
 
 # Hooks in Multiplayer
 You'll want to be aware of where various "hooks" are executed. For example, some hooks only run on the server, like `ModSystem.PostUpdateWorld`. Some hooks only run on clients, like `ModProjectile.PreDraw`. Some hooks run on the server and clients, like `ModProjectile.AI`. Some hooks only run for the client that "owns" the entity, which we refer to as the "local client", such as `ModProjectile.CutTiles`. When a hook differentiates between the local client and other clients, the other clients are referred to as "remote clients".
