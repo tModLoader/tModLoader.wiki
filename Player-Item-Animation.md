@@ -83,7 +83,7 @@ To better illustrate how `itemTime`, `itemAnimation` and `reuseDelay` work toget
 
 In the following spreadsheet, we can see the values of `itemTime`, `itemAnimation`, `reuseDelay`, and others through time ("Game Updates" column) as a player uses the Clockwork Assault Rifle item. Note that the values shown are from the start of the game update before the events occur.
 
-In this example we see that as the player clicks to use the item on game update 34, the `itemTime` and `itemAnimation` values are set to their max values and count down from there. Each time `itemTime` would reach 0 before `itemAnimation` does it resets back to `itemTimeMax`. Once `itemTime` and `itemAnimation` both reach 0 at the end of game update 46 the `reuseDelay` value is applied to both. After the `reuseDelay` expires during update 60 the item usage is once again begun anew.
+In this example we see that as the player clicks to use the item on game update 34, the `itemTime` and `itemAnimation` values are set to their max values and count down from there. Each time `itemTime` would reach 0 before `itemAnimation` does it resets back to `itemTimeMax`, resulting in a 3 shot volley. Once `itemTime` and `itemAnimation` both reach 0 at the end of game update 46 the `reuseDelay` value is applied to both. After the `reuseDelay` expires during update 60 the item usage is once again begun anew, starting a new volley of shots.
 
 ![ClockworkAssualtRifleSpreadsheet](https://github.com/user-attachments/assets/bac681ec-bb3d-4b1e-94dd-8b8fc0c43fb9)
 
