@@ -95,6 +95,9 @@ public override void ProcessTriggers(TriggersSet triggersSet)
 ```
 This example is extremely simple, but all manner of things can be done with a mod reference. Calling methods, accessing public variables, using the generic versions of `ModContent.ItemType` and `ModContent.NPCType`, and so on.
 
+### Access Modifiers
+If you find that you cannot access a specific class, method, or field, but others are working, that member might have a non-public access modifier. If you are unfamiliar with the meaning of access modifiers such as private and public, please read the [Access Modifiers (C# Programming Guide)](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/access-modifiers) to familiarize yourself. Something being non-public can either be an intentional design decision by the author of the mod you are referencing, or an oversight. Ask the mod author to update the mod to fix the issue if it is an oversight. 
+
 ## Visual Studio Steps
 
 To properly code in Visual Studio, VS needs a reference to the `.dll` file contained within the `.tmod` file. Use the menus in tModLoader to extract the mod and find the `.dll` files (`Workshop`->`Manage Mods`->`More Info`->`Extract`). If no `.dll` file is extracted, the mod author has chosen not to allow it to be unpacked, so ask them nicely for it. By default, these end up in the `ModSources\ModAssemblies` folder of the [saves directory](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#saves) with a filename of `[ModName]_v[version].dll`. We recommend using this folder for referencing mod `.dll` files as it will simplify collaboration while avoiding other issues. Do not place mod `.dll` files inside your mod's source folder, it will end up packaged into the `.tmod` and bloat the file. If you do not want to use the recommended location and insist on keeping the mod `.dll` in the mod's source folder, you'll want to use [build.txt](https://github.com/tModLoader/tModLoader/wiki/build.txt) to ignore the file or the folder the file is in. Make sure that folder is not the `lib` folder, or you'll run into other issues. Add the reference by right clicking `Dependencies` in the solution explorer, then clicking `Add Project Reference`, then `Browse`, then the `Browse...` button, then navigate to the .dll and finally clicking `Add` and then `OK`. You will also need to save the changes to the project, `File->Save All` should work to do that.
@@ -103,9 +106,9 @@ To properly code in Visual Studio, VS needs a reference to the `.dll` file conta
 ![image](https://github.com/user-attachments/assets/33db3383-a451-44d7-a349-d959b41b8a1f)
 
 ## Visual Studio Code Steps
-All the information in the Visual Studio Steps except how to actually add the reference applies to Visual Studio Code as well. To add the .dll reference in Visual Studio Code, first click on the `Open project file` on the `.csproj` file entry in the solution explorer. In the `.csproj` file text you should see an `ItemGroup` section nested under the `Project` section. If you do not, you can manually type it as shown or use the `Upgrade .csproj file` button in the Mod Sources menu to regenerate the `.csproj` file. 
+All the information in the Visual Studio Steps except how to actually add the reference applies to Visual Studio Code as well. To add the .dll reference in Visual Studio Code, first navigate to the solution explorer and then click on the `.csproj` file entry. This will open the `csproj` file for editing. In the `.csproj` file text you should see an `ItemGroup` section nested under the `Project` section. If you do not, you can manually type it as shown or use the `Upgrade .csproj file` button in the Mod Sources menu to regenerate the `.csproj` file. 
 
-![image](https://github.com/user-attachments/assets/1b237a64-d1e5-458d-a280-90f848cbce3a)
+![NVIDIA_Share_2025-06-10_12-11-04](https://github.com/user-attachments/assets/f6680bf7-6c6c-4d4f-8217-443e75ef90cd)
 
 Next, we need to add a `Reference` section. We will now need the filename of the .dll file, if you are unsure of the filename open up the `ModSources\ModAssemblies` folder in your file browser and find the .dll file. Next, type the following, replacing the mod name, version, and file path as appropriate for the mod .dll file you are referencing:
 ```xml
@@ -113,11 +116,17 @@ Next, we need to add a `Reference` section. We will now need the filename of the
 	    <HintPath>..\ModAssemblies\CheatSheet_v0.7.4.7.dll</HintPath>
 	  </Reference>
 ```
-The file should look like this in the end. Be sure to save this file, then verify it works by attempting to access the classes in the mod and seeing if autocomplete is working correctly.
+The file should look like this in the end. Be sure to save this file, then verify it works by attempting to access the classes in the mod and seeing if autocomplete is working correctly. You can also verify by seeing if autocomplete will suggest the namespace.
 
 ![image](https://github.com/user-attachments/assets/104b81e3-ffb6-4e39-855f-90f045285eed)
 
 ![image](https://github.com/user-attachments/assets/86f5717f-2fb5-4917-a09e-97e8c4471d60)
+
+![image](https://github.com/user-attachments/assets/abab2ca8-f44b-41c7-b030-f914866cd58f)
+
+You can also expand the `Dependencies->Assemblies` section and look for the mod name. It should be there, but if it has a ⚠️ icon, you made a typo that needs fixing. If it is there without that icon it should be working.
+
+![image](https://github.com/user-attachments/assets/39978c2c-c664-485b-9085-c61eac3ec735)
 
 ## Mod Documentation
 If the mod you are referencing included documentation, you should be able to see those as well when working with those classes. Read [this](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#mod-documentation) for more information.
