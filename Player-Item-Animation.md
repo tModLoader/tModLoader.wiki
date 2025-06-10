@@ -76,6 +76,18 @@ if (itemAnimation == 0 && reuseDelay > 0){
 
 Thus, the player has to wait this additional time *and* an additional item use doesn't occur since `player.itemAnimation > 0 && player.itemTime == 0` will never be true after the above code snippet runs.
 
+### itemTime vs itemAnimation
+The item animation (`itemAnimation`) doesn't necessarily match or sync with the item use time (`itemTime`). For example, the iron pickaxe has `useAnimation = 20` and `useTime = 13`. This means that over 2 visual swings of the pickaxe (2 * 20, or 40 frames), the pickaxe will finish 3 usages (3 * 13, or 39 frames) and be starting on the 4th usage at frame 40.
+
+An item being animated does not necessarily mean the item is being "used". For example when swinging a pickaxe, if the user click in an empty location, the item will animate but `itemTime` will not be affected. If the user clicks on a mineable tile, both will be set at the same time. If the mouse moves from an empty location to a mineable tile during the swing, the usage can even start off sync from the animation. 
+
+There are some types of items that require manually triggering an "item usage". Projectile weapons, tiles, wall, tools, potions, and some others all automatically trigger and item usage when the user clicks, but items that don't fit into normal categories might not trigger an "item usage".
+
+For example, `ExampleManaCrystal` and `ExampleLifeFruit` will both play the animation when the player clicks and `CanUseItem` is `true`, but the result of `UseItem` determines if the game will consider the item as being used or not, ultimately setting `itemTime`. `ExampleMagicMirror` is another example, it calls `player.ApplyItemTime(Item);` in the `UseStyle` method to start an item usage. 
+
+### Manually setting itemTime or itemAnimation
+Sometimes it is useful to assign `itemTime` or `itemAnimation` directly. This is usually done with held projectiles to tell the game that the player is currently using an item and should appear as such. The `Player.SetDummyItemTime` method sets both conveniently. 
+
 ### Case Study - Clockwork Assault Rifle
 To better illustrate how `itemTime`, `itemAnimation` and `reuseDelay` work together, please expand and read the following section:
 
