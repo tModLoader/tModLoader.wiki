@@ -19,10 +19,10 @@ if (mouseItemIndex != -1) layers.Insert(mouseItemIndex, ...);
 | Vanilla: Tile Grid Option            | Draws the radial tile grid overlay for the tile grid option. |
 | Vanilla: Town NPC House Banners      | Draws NPC home banners and handles logic for manually kicking out NPCs from their home. |
 | Vanilla: Hide UI Toggle              | Handles logic for hiding UI based on the hide UI toggle. |
-| Vanilla: Wire Selection              | Draws and handles logic for the wire selection radial menu and wire mode cursor preview. Also draws the golf swing power gague and golf ball indicator arrow. |
+| Vanilla: Wire Selection              | Draws and handles logic for the wire selection radial menu and wire mode cursor preview. Also draws the golf swing power gauge and golf ball indicator arrow. |
 | Vanilla: Capture Manager Check       | Draws and handles logic for camera mode. |
 | Vanilla: Ingame Options              | Draws and handles logic for the ingame options menu. |
-| Vanilla: Fancy UI                    | Draws Fancy UIs such as the Achievements UI, Virutal Keyboard UI, and Mod Config UI. |
+| Vanilla: Fancy UI                    | Draws Fancy UIs such as the Achievements UI, Virtual Keyboard UI, and Mod Config UI. |
 | Vanilla: Achievement Complete Popups | Draws ingame notifications for Achievements and Join Requests. |
 | Vanilla: Entity Health Bars          | Draws health bars for NPCs and other players. |
 | Vanilla: Invasion Progress Bars      | Draws invasion progress bars and boss health bars. |
