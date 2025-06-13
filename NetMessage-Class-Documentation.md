@@ -1,7 +1,8 @@
-# NetMessage Class Documentation
-This page lists methods pertaining to the NetMessage class.  You can consult this page to get a better understanding of how NetMessage works.  If you want to create custom netcode for your mod, this page is not relevant, see [Basic netcode](https://github.com/tModLoader/tModLoader/wiki/Basic-Netcode) and [Intermediate netcode](https://github.com/tModLoader/tModLoader/wiki/Intermediate-netcode) for that.
+# This page is Outdated
+Some of this page's contents contain outdated 1.3 information. The up-to-date information is contained in the [NetMessage documentation](https://docs.tmodloader.net/docs/stable/class_net_message.html) and the [MessageID documentation](https://docs.tmodloader.net/docs/stable/class_message_i_d.html) pages.
 
-Some of this page's contents may contain outdated 1.3 information.
+# NetMessage Class Documentation
+This page lists methods pertaining to the `NetMessage` class.  You can consult this page to get a better understanding of how `NetMessage` works.  If you want to create custom netcode for your mod, this page is not relevant, see [Basic netcode](https://github.com/tModLoader/tModLoader/wiki/Basic-Netcode) and [Intermediate netcode](https://github.com/tModLoader/tModLoader/wiki/Intermediate-netcode) for that.
 
 Index|
 -----|
