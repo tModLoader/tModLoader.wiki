@@ -50,7 +50,7 @@ These pages tend to describe certain files or folders.
 These pages aim to aid you to learn how to develop mods properly, how to setup your developing environment, etc.
 - [Developing with Visual Studio](Developing-with-Visual-Studio) -- Recommended, but Windows only.
 - [Developing with Visual Studio Code](Developing-with-Visual-Studio-Code) -- Lightweight, cross-platform, lacks a few features.
-- [Developing with Rider](Developing-with-Rider) -- Cross-platform, costs money unless student or open source license requested.
+- [Developing with Rider](Developing-with-Rider) -- Cross-platform.
 - [Why Use an IDE](Why-Use-an-IDE) -- Learn how Visual Studio and other IDEs help modders make mods more easily.
 - [Learn How To Debug](Learn-How-To-Debug) -- Debugging is how we find and fix errors and bugs.
 - [Update Migration Guide](Update-Migration-Guide) -- Contains info on code updates required for updating (aka porting) mods to each new tModLoader release.
