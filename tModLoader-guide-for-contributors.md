@@ -9,7 +9,7 @@ If you still need to install tModLoader refer to the [tModLoader guide for playe
 ### IDE
 You will need an IDE (Integrated Development Environment) to help develop tModLoader.
 - For Windows users, we recommend [Visual Studio 2022 Community Edition](https://visualstudio.microsoft.com/vs/community).
-- A prevalent cross-platform alternative would be Jetbrains' [**Rider**](https://www.jetbrains.com/rider), but unlike VS2022 it is not free (unless you acquire a FOSS Contributor or Student license).
+- A prevalent cross-platform alternative would be Jetbrains' [**Rider**](https://www.jetbrains.com/rider). Rider is free for non-commercial use such as this project.
 
 ### Git
 If you've never used Git before, checkout our [guide on how to use it](https://github.com/tModLoader/tModLoader/wiki/Intermediate-Git-&-mod-management). If you ever come across something in this guide you don't recognize, just Google it. You should be easily able to find something relevant to your problem. You can also checkout [this little snippet](#further-online-assistance).
