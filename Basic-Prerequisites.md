@@ -21,8 +21,8 @@ You might have heard of Visual Studio. We will discuss IDEs later in [Intermedia
 
 ## Drawing Program
 One last thing you will need is a picture editor. We will make all our sprites in this program. MS Paint (pre-Windows 11) will NOT work, as it can not save transparent pixels. See below for commonly used programs used by modders:
-* [Krita](https://krita.org/en/) -- Krita is a free and Open-Source raster graphics editor capable of making pixelart sprites as refferenced on [this video](https://youtu.be/OmnpKQITm3I)
-* [GNU Image Manipulator (GIMP)](https://www.gimp.org/) -- Free and Open-Source cross-platform image editor with support for pretty much everything, but it's initial configuration is complicated. Referencing [video demonstraction](https://youtu.be/s8HDwkXq6jk?t=65)
+* [Krita](https://krita.org/en/) -- Krita is a free and Open-Source raster graphics editor capable of making pixelart sprites as referenced on [this video](https://youtu.be/OmnpKQITm3I)
+* [GNU Image Manipulator (GIMP)](https://www.gimp.org/) -- Free and Open-Source cross-platform image editor with support for pretty much everything, but it's initial configuration is complicated. Referencing [video demonstration](https://youtu.be/s8HDwkXq6jk?t=65)
 * [Inkscape](https://inkscape.org/) -- Free and Open-Source vector graphics editor as referenced on [this video](https://www.youtube.com/watch?v=Se7WVuyIEnU)
 * [Adobe Photoshop](www.adobe.com/products/photoshop.html) -- Very capable, but expensive and not intended for sprite work
 * [Piskel](http://www.piskelapp.com/) -- Free and quite popular amongst spriters
