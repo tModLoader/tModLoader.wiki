@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2025.05](#v202505)
 - [v2025.04](#v202504)
 - [v2025.03](#v202503)
 - [v2025.02](#v202502)
@@ -70,6 +71,56 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2025.05
+
+### `Add equipment loadouts support for ModAccessorySlot`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4340>
+
+**Short Summary**
+> - `ModAccessorySlot` now supports loadouts by default.
+
+**Porting Notes**
+> - If loadout support is not wanted for a `ModAccessorySlot`, set `HasEquipmentLoadoutSupport` to false
+> - `ModAccessorySlot` without custom backgrounds that support loadouts will be tinted with loadout colors as normal. If using a custom slot background, however, they will not be affected. A new hook, `ModAccessorySlot.BackgroundDrawColor`, can be used to further customize the color.
+> - `Player.DropItem` is now obsolete, use `Player.TryDroppingSingleItem` instead.
+> - `(Mod|Global)CanAccessoryBeEquippedWith/CanEquipAccessory` and `ModAccessorySlot.CanAcceptItem` can now be called on the server and remote clients instead of just the local client. This might mean some syncing issues need to be addressed.
+
+### `Finish implementing deleting unloaded tiles feature, add VanillaFallbackOnModDeletion examples`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4325>
+
+**Short Summary**
+> - `ModTile/ModWall.VanillaFallbackOnModDeletion` has finally been implemented. See the PR description for images depicting what this means.
+> - Users can use the `/purgeunloaded` chat command to remove tiles in a world from mods they are no longer using.
+> - Modders can assign values to `VanillaFallbackOnModDeletion` to dictate which vanilla tile a deleted tile should revert back to.
+
+**Porting Notes**
+> - Nothing is required, but if you want to make it possible for your mod to be removed from a world, consider assigning values to `VanillaFallbackOnModDeletion`.
+> - The default fallback of `Dirt` should work, but if something is more appropriate it can be used.
+
+### `ModNPC.DeathMessage, ModNPC.ModifyDeathMessage(), and NPCID.Sets.IsTownChild`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4629>
+
+**Short Summary**
+> - Adds customization for town NPC and boss death messages.
+> - Adds `ModNPC.DeathMessage` which modifies the message broadcasted when a town NPC or boss dies. This also affects what the town NPC's tombstone says in hardcore mode. This allows custom death messages similar to "The Twins", which were previously not possible. Color can also be modified with `ModNPC.ModifyDeathMessage`.
+> - Adds `NPCID.Sets.IsTownChild` which prevents tombstones from being spawned in hardcore and sets the death message to "X has left!" unless specified otherwise by the method above. This is what the Angler and Princess use.
+
+**Porting Notes**
+> - `ModNPC.BossLoot(name, potionType)` became obsoleted and replaced with `ModNPC.BossLoot(potionType)`. Both will still be called for now but you should consider changing to `DeathMessage` ahead of time.
+> - If you had a workaround for paired or group bosses, you can get rid of it and use `DeathMessage` instead to prevent duplicate boss defeat messages.
+
+### `Fix wall blending (Main.wallBlend) issues for modded walls`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4655>
+
+**Short Summary**
+> - Wall blending has been fixed to work as intended for modded walls. Wall blending is when the border between different types of walls don't have a thin black line between them.
+> - Previously all modded walls blended with each other, but that has been fixed and each wall will now only blend with walls they are intended to blend with.
+> - Please see the pull request for more information, there are images and animations that show the original issue and fixed behaviors.
+
+**Porting Notes**
+> - Add `Main.wallBlend[Type] = ModContent.WallType<OtherWall>();` to any `ModWall` where blending was intended. This only needs to be done on one of the walls in a pair, since this is indicating that this wall should be considered to be the other wall for the purposes of blending.
+> - `WallID.Sets.BlendType` never worked in the first place, despite being recommended on our wiki previously. If you were using it, remove it and use `Main.wallBlend` instead.
 
 # v2025.04
 
