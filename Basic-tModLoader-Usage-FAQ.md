@@ -47,6 +47,7 @@ This Guide has been updated to 1.4. If you need to view the old 1.3 version of t
   - [Failed to start process for tModLoader: "The operation completed successfully." 0x0](#failed-to-start-process-for-tmodloader-the-operation-completed-successfully-0x0)
   - [Failed to Load Asset (AssetLoadException)](#failed-to-load-asset-assetloadexception)
   - [Texture2D creation failed! Error Code: Not enough memory resources are available to complete this operation. (0x8007000E)](#texture2d-creation-failed-error-code-not-enough-memory-resources-are-available-to-complete-this-operation-0x8007000e)
+  - [Texture2D creation failed! Error Code: The GPU will not respond to more commands, most likely because of an invalid command passed by the calling application. (0x887A0006)](#texture2d-creation-failed-error-code-the-gpu-will-not-respond-to-more-commands-most-likely-because-of-an-invalid-command-passed-by-the-calling-application-0x887a0006)
   - [NoSuitableGraphicsDeviceException: Could not find d3dcompiler_47.dll](#nosuitablegraphicsdeviceexception-could-not-find-d3dcompiler_47dll)
   - [NoSuitableGraphicsDeviceException: Could not create swapchain! Error Code: The parameter is incorrect. (0x80070057)](#nosuitablegraphicsdeviceexception-could-not-create-swapchain-error-code-the-parameter-is-incorrect-0x80070057)
   - [System.DllNotFoundException: Unable to load DLL 'vcruntime140.dll' or one of its dependencies: The specified module could not be found. (0x8007007E)](#systemdllnotfoundexception-unable-to-load-dll-vcruntime140dll-or-one-of-its-dependencies-the-specified-module-could-not-be-found-0x8007007e)
@@ -355,6 +356,9 @@ Here's some tips that may help:
 * Task Manager's `Performance -> GPU 0` tab can show you VRAM usage and other graphics information.
 * Close programs like browsers, perhaps even Discord as an extreme measure, and try again.
 * Skip loading mods by holding left shift while the game is opening.
+
+## Texture2D creation failed! Error Code: The GPU will not respond to more commands, most likely because of an invalid command passed by the calling application. (0x887A0006)
+This is the same as [above](#texture2d-creation-failed-error-code-not-enough-memory-resources-are-available-to-complete-this-operation-0x8007000e). It has been reported that using OpenGL or Vulkan by following the instructions in the [Low FPS section](#low-fps) has solved this issue for some users.
 
 ## NoSuitableGraphicsDeviceException: Could not find d3dcompiler_47.dll
 If you are on Windows 7, you'll need to install the [directX package from Microsoft](https://support.microsoft.com/en-us/topic/update-for-the-d3dcompiler-47-dll-component-on-windows-server-2012-windows-7-and-windows-server-2008-r2-769c6690-ed30-4dee-8bf8-dfa30e2f8088). Restart your computer after running and finishing the installer.
