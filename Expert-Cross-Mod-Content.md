@@ -218,4 +218,44 @@ if (ModLoader.TryGetMod("ExampleMod", out Mod exampleMod)) {
 	}
 }
 ```
- 
+
+# Dependency Mod Considerations
+There are several things an author of a mod intended to be used as a dependency should keep in mind. Read this section if you are making a library mod or a content mod you expect other mods to expand on.
+
+## Access Modifiers
+Declaring appropriate access modifiers is an important step for preparing your mod to be used as a dependency of other mods. If you are unfamiliar with the meaning of access modifiers such as private and public, please read the [Access Modifiers (C# Programming Guide)](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/access-modifiers) to familiarize yourself. 
+
+Mods should use `public` to exposed classes and members to other mods while using `internal` and `private` for things that are not intended to be accessed. You should also try to keep the names of classes, fields, and methods that are `public` unchanged in updates to your mod. The `Type`s and parameters as well should remain unchanged. The reason for this is any mod depending on your mod will break if it was using any of those changed things, and your users will be disappointed because they can no longer continue their playthrough. Some might refer to these public members as the "public API" of a mod. On the other hand, it is perfectly fine to change `internal` and `private` members in updates, since no mod should be accessing them directly unless they are deliberately bypassing the design of how your mod operates.
+
+### Library Mod
+When making a library mod, you'll want to expose as `public` only the methods those mods should be using. This makes is easier for those authors to know how to use your library. 
+
+If you need to change the parameters of a method, consider keeping the current method around and annotating it with `[Obsolete("Use X instead", error: true)]`. The `error` parameter being `true` will force dependent mods to update to the new method the next time they build the mod, but the mod will still work as-is as long as the obsolete method still has the functionality. This approach is used in tModLoader as well, see [the tModLoader Style Guide](https://github.com/tModLoader/tModLoader/wiki/tModLoader-Style-Guide#adding-a-parameter-to-a-hook) for more information about marking methods as obsolete.
+
+### Content Mod
+For content mods, dependent mods will likely want to access all of the content classes directly, such as `ModContent.ItemType<YourModItem>()`. This will make it easier to make recipes using your items and reuse projectiles and other content from your mod. For this reason, we suggest that content classes are declared as `public`. 
+
+## Mod.Version
+The intention of `Mod.Version` is to indicate how "big" of changes had occurred since the previous release. If your mod needs a complete redesign, it should most likely be accompanied by a change in the `Major` number of the `Version`. For example, `v1.3` changing to `v2.0` would indicate that the mod has changed significantly and likely has a new "public API".
+
+## ModType
+A `ModType` can greatly simplify loading content from other mods. The [Custom ModType Example pull request](https://github.com/tModLoader/tModLoader/pull/4611) is a great resource for learning about implementing a custom `ModType`.
+
+## Mod.Call
+Exposing a `Mod.Call` API can be useful, see the information in the [Call, aka Mod.Call (Intermediate) section](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content#call-aka-modcall-intermediate).
+
+## Documentation
+Including documentation directly in your mod means that modders will see that documentation in their IDE. Be sure to read [this wiki section](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#mod-documentation) to learn how to include documentation in your mod.
+
+## Wiki
+A developer facing wiki can be useful, especially for library mods. A wiki can include information for using the `Mod.Call`, inheriting from base classes, and other things. The [Boss Checklist GitHub wiki](https://github.com/JavidPack/BossChecklist/wiki) is a good example of a such a wiki.
+
+## Inheritance
+If you expose a class with the intention of it being inherited in other mods, there are a few small things to be aware of, especially if you have `abstract` classes other mods might inherit from:
+
+### ModType.Mod
+`ModType.Mod` refers to the `Mod` the class belongs to, this is not necessarily your mod when other mods are inheriting from content in your mod! 
+
+For example, calling `Mod.GetLocalization("CommonMessage")` will return the `Mods.MyMod.CommonMessage` localization entry when called on content from your mod, but will return the `Mods.OtherMod.CommonMessage` localization entry when called on content from other mods inheriting from your class. This behavior is desired in some situations, and undesired in others. If this is not what you intend, be sure to use `ModContent.GetInstance<MyMod>().GetLocalization("CommonMessage")` in these situations.
+
+It is up to you as the author of the dependency mod to ensure that the logic in your code works as intended for content in your mod and from other mods inheriting from your classes.
