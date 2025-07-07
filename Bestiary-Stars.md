@@ -29,7 +29,7 @@ To manually set the rating for an NPC, set `ContentSamples.NpcBestiaryRarityStar
 ```cs
 public override void SetStaticDefaults() {
     // Sets the rarity of ExamplePerson to 5 stars
-    ContentSamples.NpcBestiaryRarityStars[ModContent.NPCType<ExamplePerson>()] = 5;
+    ContentSamples.NpcBestiaryRarityStars[Type] = 5;
 }
 ```
 Setting an NPC's rating to less than `0` is treated as if the NPC's rating were `0`.  
