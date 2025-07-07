@@ -24,6 +24,19 @@ Below is the general formula (found in `Terraria.ID.ContentSamples.GetNPCBestiar
 ## How can I add a custom stars rating to my NPC?
 The dictionary `ContentSamples.NpcBestiaryRarityStars` stores the stars rating for all NPCs, including modded ones.
 
+To manually set the rating for an NPC, set `ContentSamples.NpcBestiaryRarityStars[Type] = stars;` in `ModNPC/GlobalNPC.SetStaticDefaults()`.  
+**Example:**
+```cs
+public override void SetStaticDefaults() {
+    // Sets the rarity of ExamplePerson to 5 stars
+    ContentSamples.NpcBestiaryRarityStars[ModContent.NPCType<ExamplePerson>()] = 5;
+}
+```
+Setting an NPC's rating to less than `0` is treated as if the NPC's rating were `0`.  
+Setting an NPC's rating to more than `5` is treated as if the NPC's rating were `5`.
+
+## v2025.06 and earlier
+
 To manually set the rating for an NPC, set `ContentSamples.NpcBestiaryRarityStars[type] = stars;` in `GlobalNPC.SetBestiary()`.  
 **Example:**
 ```cs
@@ -32,5 +45,3 @@ public override void SetBestiary(NPC npc, BestiaryDatabase database, BestiaryEnt
     ContentSamples.NpcBestiaryRarityStars[ModContent.NPCType<ExamplePerson>()] = 5;
 }
 ```
-Setting an NPC's rating to less than `0` is treated as if the NPC's rating were `0`.  
-Setting an NPC's rating to more than `5` is treated as if the NPC's rating were `5`.
