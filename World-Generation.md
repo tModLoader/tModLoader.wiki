@@ -284,7 +284,7 @@ We use the `WorldGen.genRand.Next` method to choose a random number. It is impor
 TODO: Center of map, safe zone around spawn, ocean position
 
 ## Depth
-From to to bottom, here are the depths available during worldgen: `0, Worldgen.worldSurfaceLow, Worldgen.worldSurfaceHigh, Worldgen.rockLayerLow, Worldgen.rockLayerHigh, Main.maxTilesY`. By adjusting the min and max provided to the `WorldGen.genRand.Next` method, we can tell the game the range of depths that we want our ore to spawn. The following is the copper ore spawning code from the game, it uses 3 separate for loops with differing parameters and loop multipliers to make ore deposits larger and more frequent the deeper you are:
+From top to bottom, here are the depths available during worldgen: `0, Worldgen.worldSurfaceLow, Worldgen.worldSurfaceHigh, Worldgen.rockLayerLow, Worldgen.rockLayerHigh, Main.maxTilesY`. By adjusting the min and max provided to the `WorldGen.genRand.Next` method, we can tell the game the range of depths that we want our ore to spawn. The following is the copper ore spawning code from the game, it uses 3 separate for loops with differing parameters and loop multipliers to make ore deposits larger and more frequent the deeper you are:
 
 ```cs
 for (int i = 0; i < (int)((double)(Main.maxTilesX * Main.maxTilesY) * 6E-05); i++) {
