@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2025.06](#v202506)
 - [v2025.05](#v202505)
 - [v2025.04](#v202504)
 - [v2025.03](#v202503)
@@ -71,6 +72,45 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2025.06
+
+### `More sound fixes and new SoundStyle options`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/2566>
+
+**Short Summary**
+> - Many vanilla sound behaviors have been fixed
+> - Sounds no longer stop when pausing the game by default
+> - Sounds using the same `SoundStyle.SoundPath` now properly honor `SoundStyle.Identifier` and won't be seen as the same sound
+> - `SoundStyle` now has `LimitsArePerVariant`, `RerollAttempts`, and `PauseBehavior` fields to further customize sound behavior.
+
+**Porting Notes**
+> - In fixing various bugs, this PR does change some existing behaviors some modders might have unwittingly relied on. We recommend that modders test the sounds in their mod that relate to the following:
+> - Sounds now continue playing when the game is paused by default. If this is not desired, consider setting setting `SoundStyle.PauseBehavior` to `PauseBehavior.StopWhenGamePaused` (or `PauseBehavior.PauseWithGame`).
+> - Various changes to `IsTheSameAs` now means that some `SoundStyle` that previously were seen as the same are now seen as different and vice versa. If you have multiple `SoundStyle` using the same `SoundPath` but want them to behave independently for sound limiting purposes, make sure to set `Identifier`.
+> - Consider setting `SoundStyle.LimitsArePerVariant` if making use of the variants feature to allow each variant to have an independent instance limit.
+
+### `Add ModConfig.SaveChanges`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4212>
+
+**Short Summary**
+> - `ModConfig.SaveChanges` has been added to allow mod code to safely modify and save changes to `ModConfig`.
+> - `ModConfig.HandleAcceptClientChangesReply` added to facilitate reacting to the reply of save requests for `ServerSide` configs.
+> - `ModConfig.AcceptClientChanges` can now make changes to the pending config values before accepting.
+> - `ExampleFullscreenUI.cs` has been updated to showcase using `ModConfig.SaveChanges` correctly.
+
+**Porting Notes**
+> - If using reflection to access `UIModConfig.SaveConfig`, use `ModConfig.SaveChanges` instead.
+> - If your mod has UI, consider using `ModConfig.SaveChanges` to save user preferences to preserve UI positioning and toggles.
+
+### `Negative NPCIDs now compatible with NPCDefinition`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4684>
+
+**Short Summary**
+> - Negative NPCIDs, such as Pinky, are now usable with NPCDefinition
+
+**Porting Notes**
+> - Due to some negative values now being valid for `NPCDefinition.Type`, the `NPCDefinition.Type` for an "unloaded" `NPCDefinition` has changed from `-1` to `-66`. If you have code checking `NPCDefinition.Type == -1` directly, it would be better to check `NPCDefinition.IsUnloaded` instead.
 
 # v2025.05
 
