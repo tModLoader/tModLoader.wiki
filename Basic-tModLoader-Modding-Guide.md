@@ -26,11 +26,12 @@ Click the "Open Sources" button on the "Develop Mods" menu to open the `ModSourc
 3. **description_workshop.txt** - This contains a description of this mod to be shown on the [Steam workshop website](https://steamcommunity.com/app/1281930/workshop/). The contents of this file can be formatted with additional [BBCode formatting](https://steamcommunity.com/comment/ForumTopic/formattinghelp) to make an impressive homepage for your mod and get user interested in it. One example of what is possible with BBCode formatting is the workshop page for [The Stars Above](https://steamcommunity.com/sharedfiles/filedetails/?id=2563862309) mod.    
 4. **build.txt** - Contains the version, author, and display name of your mod. Can contain other [values](https://github.com/tModLoader/tModLoader/wiki/build.txt). Necessary.  
 5. **icon.png** - The 80x80 icon that will show in-game. You can create a more detailed or higher resolution `icon_workshop.png` version of your icon for the Steam workshop website. That file can be up to 512x512.
-6. **[ModName].csproj** - A project file for Visual Studio set up for debugging your Mod. Debugging is extremely useful but takes a bit of learning, don't delete it.
-7. **Properties/launchSettings.json** - Related to `[ModName].csproj`, contains the path to the tModLoader files for debugging. Don't remove, you'll want it later as you gain experience.  
-8. **Content/Items/[ItemName].cs** - A simple Sword item. Use this as an example as you learn to make additional `ModItem` classes.  
-9. **Content/Items/[ItemName].png** - The corresponding sprite.  
-10. **Localization/en-US_Mods.[ModName].hjson** - Contains the English text for content in your mod. It currently contains the display name and tooltip for the generated sword. This file will automatically update with entries for new content you add to the mod. See [the Localization wiki page](https://github.com/tModLoader/tModLoader/wiki/Localization) to learn more about localization and how to support other languages.
+6. **icon_small.png** - The 30x30 icon that will show in the bestiary mod source filter and the mod configuration list. To match the look of existing bestiary icons, you can add a black drop shadow to the bottom right at 40% opacity. See [ExampleMod's icon_small.png](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/icon_small.png) for an example.
+7. **[ModName].csproj** - A project file for Visual Studio set up for debugging your Mod. Debugging is extremely useful but takes a bit of learning, don't delete it.
+8. **Properties/launchSettings.json** - Related to `[ModName].csproj`, contains the path to the tModLoader files for debugging. Don't remove, you'll want it later as you gain experience.  
+9. **Content/Items/[ItemName].cs** - A simple Sword item. Use this as an example as you learn to make additional `ModItem` classes.  
+10. **Content/Items/[ItemName].png** - The corresponding sprite.  
+11. **Localization/en-US_Mods.[ModName].hjson** - Contains the English text for content in your mod. It currently contains the display name and tooltip for the generated sword. This file will automatically update with entries for new content you add to the mod. See [the Localization wiki page](https://github.com/tModLoader/tModLoader/wiki/Localization) to learn more about localization and how to support other languages.
 
 ![](https://i.imgur.com/tTmp0bq.png)    
 
