@@ -388,7 +388,7 @@ public class ExampleCustomResourceWeapon : ModItem
 ### Multiple Formattable Substitutions
 When a localization references multiple substitutions, there might be an issue of repeated placeholders. For example, an accessory that uses `CommonItemTooltip.IncreasesMaxManaBy` and `CommonItemTooltip.IncreasesMaxMinionsBy` will find that they both use the `{0}` placeholder. Attempting to bind values to a tooltip that uses both of these text substitutions will not work without additional work. Modders can use special syntax to offset indexes within a specific substitution key. Adding an `@` followed by a number after a substitution key will increase the placeholders within that key by the number specified. In short, the syntax is `{$KeyHere@OffsetNumberHere}`. [ExampleBreastplate.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Armor/ExampleBreastplate.cs) serves as a good example of this feature:
 
-**Existing CommonItemTooltip Entries**
+**Existing CommonItemTooltip Entries from [tModLoader.json](https://github.com/tModLoader/tModLoader/blob/stable/patches/tModLoader/Terraria/Localization/Content/en-US/tModLoader.json)**
 ```
 "CommonItemTooltip": {
 	"IncreasesMaxManaBy": "Increases maximum mana by {0}",
