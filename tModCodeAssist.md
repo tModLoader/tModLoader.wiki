@@ -6,7 +6,7 @@ The purpose of `tModCodeAssist` is to help modders create readable code. For exa
 Another purpose is to prevent modders from mixing up IDs. For example, new modders frequently mix up `ItemID` and `TileID` when making a Recipe for their items, leading to the mod not working for no discernable reason. `tModCodeAssist` detects these misused ID values and reports an error to the modder.
 
 All of these issues will be reported in the `Error List` tab in your IDE:
-<img width="877" height="222" alt="image" src="https://github.com/user-attachments/assets/34422bb7-81db-4514-9b67-9be15fd570e9" />
+![Error List tab](https://github.com/user-attachments/assets/34422bb7-81db-4514-9b67-9be15fd570e9)
 
 ## Applying Code Fixes
 To use the code fix suggestions, simply hover over the green underlined code and click "Show potential fixes" and then the appropriate suggestion. (Or, place the cursor, type the `ctrl-.` hotkey, then click the appropriate suggestion) This works in the exact same manner as the [code fixes provided by your IDE](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#show-potential-fixes).
