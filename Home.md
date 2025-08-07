@@ -115,6 +115,7 @@ Expert-level guides are not necessarily harder than advanced guides, but they mo
 - [Expert IL Editing Another Mod](Patching-Other-Mods-Using-MonoMod)
 - [Expert IL Editing with HookEndpointManager](Detouring-and-IL-Editing-using-HookEndpointManager)
 - [Expert Shader Guide](Expert-Shader-Guide) -- Armor dyes and screen shaders
+- [tModCodeAssist](tModCodeAssist) -- Information about configuring and implementing new code fixes for tModLoader's custom code analyzer.
 
 ## Vanilla References
 #### Guides / Value References / Changes
