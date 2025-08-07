@@ -13,11 +13,11 @@ To use the code fix suggestions, simply hover over the green underlined code and
 
 <blockquote>
 
-### Show potential fixes:
-<img width="1022" height="289" alt="image" src="https://github.com/user-attachments/assets/7e5c9397-8593-46ea-a820-28b2821e97e1" />
+### **Show potential fixes:**
+![Show potential fixes](https://github.com/user-attachments/assets/7e5c9397-8593-46ea-a820-28b2821e97e1)
 
-### Change magic number...:
-<img width="1391" height="370" alt="image" src="https://github.com/user-attachments/assets/698e3353-1379-488e-b719-390193a5eee1" />
+### **Change magic number:**
+![Change magic number](https://github.com/user-attachments/assets/698e3353-1379-488e-b719-390193a5eee1)
 </blockquote>
 
 In the above example, `Item.rare = 3;` was changed to `Item.rare = ItemRarityID.Orange;`. You can still hover over `ItemRarityID.Orange` to see that it has the value of `3`.
@@ -27,7 +27,8 @@ In the above example, `Item.rare = 3;` was changed to `Item.rare = ItemRarityID.
 Clicking the "Fix all occurrences in: Project" option is a great choice for applying these code fixes to the whole mod all at once.
 
 <blockquote>
-<img width="1084" height="571" alt="image" src="https://github.com/user-attachments/assets/26d03366-a946-4925-adb4-b8f488ba195d" />
+
+![Fix all occurrences](https://github.com/user-attachments/assets/26d03366-a946-4925-adb4-b8f488ba195d)    
 </blockquote>
 
 
@@ -38,7 +39,7 @@ There are extremely rare situations where the code fixes suggestions might not b
 
 The modder can configure the code fixes using their IDE. Code fixes can be suppressed to varying scopes using the options provided.
 
-<img width="1634" height="283" alt="image" src="https://github.com/user-attachments/assets/80a61eb0-f147-43d9-8bdd-44fe17b4382a" />
+![Suppress](https://github.com/user-attachments/assets/80a61eb0-f147-43d9-8bdd-44fe17b4382a)
 
 </blockquote></details>
 
@@ -55,11 +56,12 @@ We will be using [this pull request](https://github.com/tModLoader/tModLoader/pu
 3. Add new lines to existing tests in `ChangeMagicNumberToIDUnitTest.cs` that demonstrate the new code fix. In this file you'll see 2 versions of a code snippet in each test. The first is the original code and the second is the code after the code fixes from this analyzer have been applied. Adding a single line to test your new binding is usually sufficient. Take note of the special `[|number|]` syntax in the original code snippet indicating where the code fix should be applied.
 4. Run the tests to ensure they work:
     <details><summary>Expand for instructions </summary><blockquote>
-    Right click on the `tModCodeAssist.Tests` project in the solution explorer and click `Run Tests`.
-    <img width="535" height="265" alt="image" src="https://github.com/user-attachments/assets/628dee98-c215-488f-bf43-e56c0c39a061" />
     
-    This will open the `Test Explorer` window. Verify that the tests all pass. You might want to deliberately sabotage the test as a sanity check to confirm that it fails as expected as well.    
-    <img width="774" height="511" alt="image" src="https://github.com/user-attachments/assets/cdf97bde-1541-4222-a572-c9e20b4d3002" />
+    Right click on the `tModCodeAssist.Tests` project in the solution explorer and click `Run Tests`.
+    ![Run Tests Button](https://github.com/user-attachments/assets/628dee98-c215-488f-bf43-e56c0c39a061)
+    
+    This will open the `Test Explorer` window. Verify that the tests all pass. You might want to deliberately sabotage the test as a sanity check to confirm that it fails as expected as well.   
+    ![Test Explorer window](https://github.com/user-attachments/assets/cdf97bde-1541-4222-a572-c9e20b4d3002)    
     </blockquote></details>
 
 5. If ExampleMod has any missing ID values, we want to fix these and add them to our pull request. To do this, first build the `Terraria` project. This should result in ExampleMod seeing the updated `tModCodeAssist.dll` file. You should now see the fix suggestion.
