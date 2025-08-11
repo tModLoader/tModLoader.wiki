@@ -209,3 +209,21 @@ If you would like to help translate the monthly release announcements posted on 
 
 ### Localizing ExampleMod
 We do not localized [`ExampleMod`](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod/Localization) at this time, the other languages present are there simply to demonstrate how the mod localization process works.
+
+### Localizing tModCodeAssist
+The [tModCodeAssist](https://github.com/tModLoader/tModLoader/wiki/tModCodeAssist) messages can also be localized. Editing these requires setting up the [tModLoader project](https://github.com/tModLoader/tModLoader/wiki/tModLoader-guide-for-contributors), and since there are only a few messages to localize, it is usually easier to just ping a tModLoader team member on Discord with the translation. 
+
+If you want to contribute it directly, read the following:
+
+<details><summary>Localizing tModCodeAssist details</summary><blockquote>
+
+First, open up the `tModLoader.sln` and then open up the `Resources.resx` files in the `tModCodeAssist` and the `tModCoseAssist.CodeFixes` projects. 
+
+![](https://github.com/user-attachments/assets/421ed1d5-e171-41e3-8276-fb82303445de)    
+
+In the "Neutral Value" column you'll find the English values. Scroll to the right to find your language, then type in the translations. After you are done editing both files, make a commit and pull request as usual.    
+
+![](https://github.com/user-attachments/assets/997b1197-31c4-4adf-848d-e91c2868e800)    
+
+
+</blockquote></details>
