@@ -194,8 +194,18 @@ If you wish to contribute translations to tModLoader itself, there are a few dif
 
 tModLoader doesn't use `.hjson` files seen in mods, but `.json` files, so the syntax is slightly different. The process is roughly the same, except for the structure of the files. Navigate to the [tModLoader source folder](https://github.com/tModLoader/tModLoader/tree/1.4.4/patches/tModLoader/Terraria/Localization/Content) and find the `.json` file you want to edit. Open the file and look for entries that have `//` before them. These are missing translations. Follow the same procedure as translating a mod with a GitHub. Fork, edit, and create a pull request. You should be able to do all of these steps directly on GitHub.com if you are logged in. Remember to only change the right side and remove the `//` from the lines you localize. Unlike with `.hjson` files, the quotes (`"`) are needed, so don't delete them.
 
-In addition to the in-game text, we also localize the tModLoader store page itself. These files are found in the [SteamPageLocalization](https://github.com/tModLoader/tModLoader/tree/1.4.4/solutions/SteamWorkshopLocalization/SteamPageLocalization) folder and missing languages can be supplied through creating the files in a pull request.
-
 If you wish to test your changes in-game, you would need to follow [this guide](https://github.com/tModLoader/tModLoader/wiki/tModLoader-guide-for-contributors) to build tModLoader. For many non-technical users, this is an involved process, so it is not necessary.
 
 If you need guidance on any of these instructions we are always willing to help on the [tModloader Discord Server](http://discord.gg/tmodloader). 
+
+### Localizing tModLoader Steam Store Page
+In addition to the in-game text, we also localize the [tModLoader store page](https://store.steampowered.com/app/1281930/tModLoader/) itself. These files are found in the [SteamPageLocalization](https://github.com/tModLoader/tModLoader/tree/1.4.4/solutions/SteamWorkshopLocalization/SteamPageLocalization) folder and missing languages can be supplied through creating the files in a pull request.
+
+### Localizing tModLoader Steam Workshop Page
+The mod "tags" that the user can click while visiting the [tModLoader Steam Workshop page](https://steamcommunity.com/app/1281930/workshop/) are derived from the `.hjson` files mentioned above. If those files have been updated but they do not yet show on the workshop page, please let a tModLoader developer know and we will upload them.
+
+### Localizing tModLoader News Announcements
+If you would like to help translate the monthly release announcements posted on Steam, please come to the [Steam Announcement Localization Thread](https://discord.com/channels/103110554649894912/1163229998614855740) on Discord and let us know.
+
+### Localizing ExampleMod
+We do not localized [`ExampleMod`](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod/Localization) at this time, the other languages present are there simply to demonstrate how the mod localization process works.
