@@ -225,5 +225,7 @@ In the "Neutral Value" column you'll find the English values. Scroll to the righ
 
 ![](https://github.com/user-attachments/assets/997b1197-31c4-4adf-848d-e91c2868e800)    
 
+This screenshot shows where the description, title, and message text are shown to the user, for reference.    
+![](https://github.com/user-attachments/assets/507dd9af-9633-400f-a29f-8061bf2c32aa)    
 
 </blockquote></details>
