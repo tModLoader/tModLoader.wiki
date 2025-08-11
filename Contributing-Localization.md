@@ -211,7 +211,7 @@ If you would like to help translate the monthly release announcements posted on 
 We do not localized [`ExampleMod`](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod/Localization) at this time, the other languages present are there simply to demonstrate how the mod localization process works.
 
 ### Localizing tModCodeAssist
-The [tModCodeAssist](https://github.com/tModLoader/tModLoader/wiki/tModCodeAssist) messages can also be localized. Editing these requires setting up the [tModLoader project](https://github.com/tModLoader/tModLoader/wiki/tModLoader-guide-for-contributors), and since there are only a few messages to localize, it is usually easier to just ping a tModLoader team member on Discord with the translation. 
+The [tModCodeAssist](https://github.com/tModLoader/tModLoader/wiki/tModCodeAssist) messages can also be localized. Editing these requires setting up the [tModLoader project](https://github.com/tModLoader/tModLoader/wiki/tModLoader-guide-for-contributors), and since there are only a few messages to localize, it is usually easier to just ping a tModLoader team member on Discord with the translations. 
 
 If you want to contribute it directly, read the following:
 
