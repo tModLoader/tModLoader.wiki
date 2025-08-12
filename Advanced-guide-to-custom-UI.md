@@ -8,7 +8,7 @@ In this guide you will learn about the various UI classes present in vanilla you
 UI in Terraria consists of various classes, most notably: UIElement, UIState, and UserInterface. We will go over each class and its importance in the process of creating a UI.
 
 # Object relation
-A custom UI is nothing more than a custom `UserInterface` which's state is set to a custom `UIState`. In general, a UserInterface can have one _active_ UIState (it can however hold a history of states, up to a cap, which you can go back to), that state is then currently shown in that UserInterface. 
+A custom UI is nothing more than a custom `UserInterface` with its state set to a custom `UIState`. In general, a UserInterface can have one _active_ UIState (it can however hold a history of states, up to a cap, which you can go back to), that state is then currently shown in that UserInterface. 
 
 # UserInterface
 There is no reason to create a custom class that derives from `UserInterface`. (Although you could, since the class isn't sealed) For most cases, simply declare a new field of type UserInterface in your ModSystem class. We will come back to this later.
