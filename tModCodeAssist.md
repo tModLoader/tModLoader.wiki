@@ -31,6 +31,39 @@ Clicking the "Fix all occurrences in: Project" option is a great choice for appl
 ![Fix all occurrences](https://github.com/user-attachments/assets/26d03366-a946-4925-adb4-b8f488ba195d)    
 </blockquote>
 
+# Diagnostics
+Below are the current diagnostics and code fixes provided by tModCodeAssist. You can easily navigate to these entries by clicking the hyperlink in the Code column of the Error List panel in your IDE:    
+
+![](https://github.com/user-attachments/assets/0b23bd60-a5f6-4b38-a741-a24c26f42744)
+
+## ChangeMagicNumberToID
+Severity: ⚠️ Warning
+
+This diagnostic will warn of ["magic numbers"](https://en.wikipedia.org/wiki/Magic_number_(programming)) and suggest changing them to their appropriate value from their corresponding ID class. For example, `Item.useStyle = 1;` will be changed to `Item.useStyle = ItemUseStyleID.Swing;`. Since modders deal with decompiled Terraria, we usually end up with raw numbers when [adapting vanilla code](https://github.com/tModLoader/tModLoader/wiki/Advanced-Vanilla-Code-Adaption). This diagnostic and code fix will restore the original meaning of those values for the modder and leave the code much more readable. [PR](https://github.com/tModLoader/tModLoader/pull/4727).
+
+## BadIDType
+Severity: ⛔ Error
+
+This diagnostic will error if an incorrect ID class is used in a place where another ID class is expected. For example, `recipe.AddTile(ItemID.WorkBench)` will error because the modder has mistakenly used an `ItemID` value for a method that expects a `TileID`. Since ID values are just numbers, without the error this code would result in the Presents tile being the crafting station instead of the Workbenches tile because `ItemID.WorkBench` has a value of 36 and that is the same as `TileID.Presents`. 
+
+To fix this issue, change the ID class and let [Autocomplete / Intellisense](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#autocomplete--intellisense) help you find the correct entry. If you can't find the entry in the correct ID class, consulting the [Vanilla Content IDs](https://github.com/tModLoader/tModLoader/wiki/Vanilla-Content-IDs) might help. There are several ID class entries that don't match the English name, so you might need to look them up. Also note that tiles can have multiple styles in the same TileID, such as how `TileID.MythrilAnvil` corresponds to both the Mythril Anvil and the Orichalcum Anvil. [PR](https://github.com/tModLoader/tModLoader/pull/4742).
+
+## CommonCollisionName
+Severity: ⛔ Error
+
+This diagnostic will error if a namespace or classname matches one of several frequently used Terraria classes. For example, attempting to make a namespace named `MyMod.Item` will error. The reserved names currently include: "Main", "Mod", "Player", "Item", "NPC", "Projectile", "Gore", "Dust", "Entity", "Liquid", "Mount", "Tile", "Recipe", "ModPlayer", "ModItem", "ModNPC", "ModProjectile", "ModGore", "ModDust", "ModType", "ModMount", "ModTile", and "ModWall". New modders frequently make an `Item` namespace, which in turn leads to situations where the compiler can't rectify the name collision and will throw errors with lines of code like `Item.value = Item.buyPrice(gold: 12);`. 
+
+We recommend that modders name their namespaces with plural nouns, such as `Items` or `Projectiles` to prevent namespace collisions with Terraria classes (which are usually singular nouns). [PR](https://github.com/tModLoader/tModLoader/pull/4746).
+
+## SimplifyUnifiedRandom
+Severity: ℹ️ Info
+
+This diagnostic suggests changing `if (Main.rand.Next(3) == 0)` to `if (Main.rand.NextBool(3))`. These are logically the same, but the `NextBool` approach is more expressive of code intent and helps avoid mistakes for new modders who might not understand what the original code was doing. [PR](https://github.com/tModLoader/tModLoader/pull/4727).
+
+## SimplifyLocalPlayer
+Severity: ℹ️ Info
+
+This diagnostic suggest changing `Main.player[Main.myPlayer]` to `Main.LocalPlayer`. These two are logically the same but `Main.LocalPlayer` is more expressive of code intent. [PR](https://github.com/tModLoader/tModLoader/pull/4748).
 
 # Configuring Code Fixes
 There are extremely rare situations where the code fixes suggestions might not be desired by the modder. 
