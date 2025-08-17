@@ -80,7 +80,7 @@ The modder can configure the code fixes using their IDE. Code fixes can be suppr
 We welcome community contributions that add new features to `tModCodeAssist`. Writing Code Analyzer code is quite different from writing "normal" C# code and the process can be quite daunting, but there are simple templates modders can follow to easily add capabilities to the existing code fixes. 
 
 ## Adding to the `ChangeMagicNumberToID` Analyzer
-This section will teach how to add to the `ChangeMagicNumberToID` code fix feature of `tModCodeAssist`. This means if some field or method parameter isn't currently being fixed to a ID class entry, we can add it and it will then work as expected. This guide assumes you already know how to setup the tModLoader source code and make pull requests. See the [tModLoader guide for contributors guide](https://github.com/tModLoader/tModLoader/wiki/tModLoader-guide-for-contributors) if that is not the case.
+This section will teach how to add to the `ChangeMagicNumberToID` code fix feature of `tModCodeAssist`. This means if some field or method parameter isn't currently being fixed to a ID class entry, we can add it and it will then work as expected. This guide assumes you already know how to [setup the tModLoader source code](https://github.com/tModLoader/tModLoader/wiki/tModLoader-guide-for-contributors#getting-the-tmodloader-code-for-the-first-time) and make pull requests. See the [tModLoader guide for contributors guide](https://github.com/tModLoader/tModLoader/wiki/tModLoader-guide-for-contributors) if that is not the case.
 
 We will be using [this pull request](https://github.com/tModLoader/tModLoader/pull/4747) as a guide for the rest of this section. Open up the "Files Changed" tab and follow along:
 
