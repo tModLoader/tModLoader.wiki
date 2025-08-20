@@ -241,7 +241,26 @@ public override void LoadData(TagCompound tag)
 **TODO: Finish this section with an example.**
 
 # Item Example
-A common task for modders is saving an Item. Don't attempt to hack out your own approach by saving the itemid or name of the item and then attempting to restore it during Load. The Item class is natively supported by `TagCompound`. Unloaded items will persist through mods unloading and loading as expected.
+A common task for modders is saving an `Item`. Don't attempt to hack out your own approach by saving the itemid or name of the item and then attempting to restore it during `LoadData`. The `Item` class is natively supported by `TagCompound`. Unloaded items will persist through mods unloading and loading as expected.
+
+Do note that saving `null` entries in a List or array of `Item` is not supported. Each entry must be an instantiated `Item`. Missing tags will be loaded as a `new Item()` as well.
+
+```
+public Item SingleItem = new Item();
+public List<Item> ItemsToSave = new List<Item>();
+
+public override void SaveData(TagCompound tag) {
+	tag[nameof(SingleItem)] = SingleItem;
+	tag[nameof(ItemsToSave)] = ItemsToSave;
+}
+
+public override void LoadData(TagCompound tag) {
+	SingleItem = tag.Get<Item>(nameof(SingleItem));
+	ItemsToSave = tag.Get<List<Item>>(nameof(ItemsToSave));
+}
+```
+
+If you only need to save the identity of items, it might be better (more efficient and easier to work with) to save and load an `ItemDefinition` instead. `ItemDefinition` is a special class that can be used to safely store and restore an item type. Do not store `Item.type` values directly, that will not work for modded item types which can change from game launch to game launch. `ItemDefinition` also works to preserve item identities even when a mod is unloaded. 
 
 # Custom TagCompound Example
 
