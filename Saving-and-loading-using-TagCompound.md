@@ -260,7 +260,7 @@ public override void LoadData(TagCompound tag) {
 }
 ```
 
-If you only need to save the identity of items, it might be better (more efficient and easier to work with) to save and load an `ItemDefinition` instead. `ItemDefinition` is a special class that can be used to safely store and restore an item type. Do not store `Item.type` values directly, that will not work for modded item types which can change from game launch to game launch. `ItemDefinition` also works to preserve item identities even when a mod is unloaded. 
+If you only need to save the identity of items, it might be better (more efficient and easier to work with) to save and load an `ItemDefinition` instead. `ItemDefinition` is a special class that can be used to safely store and restore an item type. Do not store `Item.type` values directly, that will not work for modded item types which can change if a mod or the mod list is changed or updated. `ItemDefinition` also works to preserve item identities even when a mod is unloaded. 
 
 # Custom TagCompound Example
 
