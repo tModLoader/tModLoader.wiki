@@ -52,6 +52,9 @@ https://github.com/tModLoader/tModLoader/assets/4522492/2715244e-b526-46b2-bfc9-
 ## Cross Mod
 By using the extract mod feature, `[Modname]_v[Modversion].dll` (and optionally a `[Modname]_v[Modversion].xml` documentation file if it exists) will be placed in `Terraria\tModLoader\ModSources\ModAssemblies`. This file can be added as a dll reference to your .csproj if your mod has a strong or weak reference to another mod (you'll still need the build.txt entries). This path is consistent and accessible from the Mod Sources folder, meaning that the reference added to .csproj is portable for all contributors for your mod, provided they extract the referenced mod on their computer. By doing this, you can enjoy auto-complete for the API provided by the mods you reference as well. Read more on that [here](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content).
 
+# Build
+You can build the mod from your IDE. In VS, find the `Build->Build [ModName]` menu to build the mod. Note that this is usually less useful than just debugging, but it can have some uses. Also note that attempting to build the mod while it is loaded in an open client won't work.
+
 # Debug
 With an IDE, such as VS, you can debug your mod. Debugging is the best way to pinpoint issues in your mod and solve them. While debugging, you can set 'breakpoints' which will make the application 'stop' and pause itself when it gets to that point. During this pause you can inspect what is happening, by for example looking at the values of variables in scope. You can quickly resume the application, or step over code to try to find the cause of a problem. To learn more about debugging, see its [own guide](Learn-How-To-Debug).
 
