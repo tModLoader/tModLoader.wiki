@@ -313,7 +313,7 @@ Long:
 
 ### `Enable developer features for local mods built from outside of "Mod Sources" folder`
 **Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4548>    
-**Short Summary:** Mods which are built from locations outside the `Mod Sources` folder via the command line/visual studio will now show in the `Mod Sources` menu. This can give some developers more flexibility over their paths and workflows    
+**Short Summary:** Mods which are built from locations outside the `Mod Sources` folder via the command line/visual studio will now show in the `Mod Sources` menu. See the "How to use" section of the PR to learn how to use this feature. This can give some developers more flexibility over their paths and workflows    
 **Porting Notes:** Symbolic links in the `Mod Sources` folder pointing to other folders might now result in duplicate entries in the Develop Mods menu. Deleting those links will fix this.
 
 # v2025.01
