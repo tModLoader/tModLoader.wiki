@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2025.07](#v202507)
 - [v2025.06](#v202506)
 - [v2025.05](#v202505)
 - [v2025.04](#v202504)
@@ -72,6 +73,55 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2025.07
+
+### `tModCodeAssist port`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4727>
+
+**Short Summary**
+> - The `tModCodeAssist` code analyzer (formally `tModLoader.CodeAssist`) has been reworked and is now directly included in tModLoader releases.
+> - This new implementation will be much easier to update and we intend to add more requested code fixes to the analyzer. We welcome suggestions and feedback at [the thread](https://discord.com/channels/103110554649894912/1215350228786479204).
+> - If you are unaware, this feature is responsible for the suggestions in your IDE to change code like `item.useStyle = 5;` to `item.useStyle = ItemUseStyleID.Shoot;`.
+> - This also fixes the issue where the old `tModLoader.CodeAssist` would cause issues for users who had bad nuget settings.
+
+**Porting Notes**
+> - If you run into issues in your IDE after this update, you likely need to run "Upgrade .csproj file" from the `Mod Sources` menu. (To remove the old reference to `tModLoader.CodeAssist`)
+
+### `ProjectileID.Sets.IsInteractable and ExampleInteractableProjectile`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4701>
+
+**Short Summary**
+> - Support for interactable projectiles added. Projectiles can now be targeted by smart select and draw a smart select highlight.
+> - Use `ProjectileID.Sets.IsInteractable` and follow the logic in `ExampleInteractableProjectile` to make an interactable projectile.
+
+**Porting Notes**
+> - Replace any detours or IL edits on the `Projectile.IsInteractible` method with `ProjectileID.Sets.IsInteractable` usage
+> - Consider upgrading existing projectiles that can be right clicked directly with this smart cursor support for better compatibility and user experience.
+
+### `PreHoverInteract hook for NPCs`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4539>
+
+**Short Summary**
+> - Add `(Mod|GlobalNPC).PreHoverInteract` hooks. Lets modders override or piggyback off of right clicking on or hovering over an NPC
+
+### `Add ExampleVine`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4704>
+
+**Short Summary**
+> - Adds `ExampleVine` and some documentation.
+
+**Porting Notes**
+> - We encourage any mod with vine tiles to compare your code against `ExampleVine` and `ExampleVineGlobalTile`. It is possible your vines do not match the vanilla behavior, such as converting properly when the grass tile changes (Clentaminator), rendering properly (offset and flipping), not cutting when the user is using the staff of regrowth, breaking when the tile above is block swapped, incorrectly growing on activated tiles, incorrectly growing on bottom slope tiles, not propagating paint to newly grown vines, etc.
+
+### `Properly support manually setting bestiary stars`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4702>
+
+**Short Summary**
+> - Fixes manually setting bestiary stars. Mods can now set `ContentSamples.NpcBestiaryRarityStars` in `SetStaticDefaults`.
+
+**Porting Notes**
+> - Mods setting `ContentSamples.NpcBestiaryRarityStars` in `GlobalNPC.SetBestiary` currently work by accident, but we recommend setting `ContentSamples.NpcBestiaryRarityStars` in `SetStaticDefaults` instead.
 
 # v2025.06
 
