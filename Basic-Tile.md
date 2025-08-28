@@ -444,6 +444,11 @@ By default, all anchors are empty, but if you used `CopyFrom` to copy from an ex
 TileObjectData.newTile.AnchorBottom = AnchorData.Empty;
 ```
 
+### Multiple AnchorType
+The 1st parameter of the `AnchorData` constructor can be provided with multiple `AnchorType`s by combining them using the logical `OR` operator (`|`). When multiple `AnchorType`s are combined, the tile's anchor will be satisfied by anchored tiles matching ANY of the provided `AnchorType`.
+
+For example, [ExampleWideBannerTile](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/Furniture/ExampleWideBannerTile.cs) uses `TileObjectData.newTile.AnchorTop = new AnchorData(AnchorType.SolidTile | AnchorType.SolidSide | AnchorType.SolidBottom | AnchorType.PlanterBox, TileObjectData.newTile.Width, 0);`. This allows the tile to anchor to solid tiles, terrain tiles that are not sloped on the face being anchored to, tiles with a solid bottom, and planter boxes. `ExampleWideBannerTile` also uses [alternate placements](#newalternate---alternate-placement-styles) to define another placement that only anchors to `AnchorType.Platform`. It uses this approach to provide a custom `DrawYOffset` value to the placement specifically below platforms.
+
 ## Direction
 The direction this tile will be eligible to be placed in. By default this is set to `None` meaning the tile can be placed when the player is facing either direction. When used with alternate placements, a tile can be given separate sprites when the player is facing left and placing the tile or facing right and placing the tile. This is how chairs and bed tiles typically work. By convention, the normal placement is usually left and the alternate is right.   
 
