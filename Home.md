@@ -73,6 +73,7 @@ These guides are easy and should be used if you are new to the tModLoader API. T
 - [Basic ModDust Guide](Basic-Dust)
 - [Basic ModItem Guide](Basic-Item)
 - [Basic ModProjectile Guide](Basic-Projectile)
+- [ModPlayer Guide](ModPlayer)
 - [Basic Recipe Guide](Basic-Recipes)
 - [Basic ModTile Guide](Basic-Tile)
 - [Basic ModTileEntity Guide](Basic-Tile-Entity)
