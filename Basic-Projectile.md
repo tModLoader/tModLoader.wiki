@@ -351,6 +351,9 @@ for (int k = Projectile.oldPos.Length - 1; k > 0; k--) {
 
 https://github.com/user-attachments/assets/2307462e-b0f1-4195-a14c-b52268bd8dfc
 
+## Glowmask
+A file named `[TextureName]_Glow.png` will automatically be used as a glowmask texture for this projectile, meaning it will draw at full brightness over the normal texture.
+
 ## PreDraw/PostDraw Examples
 Here are some examples of custom drawing to learn from:
 
