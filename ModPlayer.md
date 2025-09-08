@@ -11,7 +11,7 @@ First, we need to add a field to the `ModPlayer` to track if the effect is activ
 public bool FrostBurnSummon;
 ```
 Next, we need to use the `ResetEffects` method to reset it to the default value. The game is designed in such a way that all gameplay effects and stats are recalculated each game update, this method facilitates that:
-```
+```cs
 public override void ResetEffects() {
 	FrostBurnSummon = false;
 }
