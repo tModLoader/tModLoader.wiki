@@ -47,7 +47,7 @@ namespace MyMod
 	public class MyGlobalNPC : GlobalNPC
 	{
 		public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot) {
-			// First, we need to check the npc.type to see if the code is running for the vanilla NPCwe want to change
+			// First, we need to check the npc.type to see if the code is running for the vanilla NPC we want to change
 			if (npc.type == NPCID.VampireBat) {
 				// This is where we add item drop rules for VampireBat, here is a simple example:
 				npcLoot.Add(ItemDropRule.Common(ItemID.Shackle, 50));
