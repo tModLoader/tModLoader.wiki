@@ -93,7 +93,7 @@ The following guides are more advanced than the easy ones, but not advanced or e
 - [Intermediate Modding with C#6 Guide](Intermediate-modding-with-c%236)
 - [Intermediate Modding with C#7 Guide](Intermediate-modding-with-c%237)
 - [Intermediate Netcode Guide](Intermediate-netcode)
-- [Intermediate Recipe Guide](Intermediate-Recipes): RecipeGroups, RecipeFinder/RecipeEditor
+- [Intermediate Recipe Guide](Intermediate-Recipes): RecipeGroups, Custom Conditions, Shimmer, Ordering, Editing
 - [Intermediate Saving and loading Guide](Saving-and-loading-using-TagCompound)
 - [Assets](Assets) -- Accessing and Loading textures and shaders
 
