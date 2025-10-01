@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2025.08](#v202508)
 - [v2025.07](#v202507)
 - [v2025.06](#v202506)
 - [v2025.05](#v202505)
@@ -73,6 +74,82 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2025.08
+
+### `ModAchievement implementation and Example Mod examples`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4515>
+
+**Short Summary**
+> - `ModAchievement` has been added, allowing mods to add new achievements to the game. (Note that these are not actual steam achievements and won't appear on steam)
+> - Achievement menu has been updated with search, additional filters, and the option to reset all achievements.
+> - ExampleMod has been updated with plenty of examples, please read them and the PR description before starting to make your own `ModAchievement`, there are several important nuances to `ModAchievement` that are taught in the examples. 
+
+**Porting Notes**
+> - If you have manually manipulated the achievements previously, please use this new system.
+
+### `Tile Conversion Fallback/Inheritance`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4709>
+
+**Short Summary**
+> - Tiles and walls can now specify a 'conversion fallback tile'. When a modded conversion attempts to convert a tile but there is no registered conversion for that tile, the tile will be converted as if it was the fallback tile.
+> - Use `(Tile|Wall)Loader.RegisterConversionFallback` and `(Tile|Wall)Loader.RegisterSimpleConversion` as described in the PR description to indicate tile conversion fallback types.
+> - Overriding `Mod(Tile|Wall).Convert` is now only required for advanced use cases where `RegisterSimpleConversion` doesn't suffice.
+
+**Porting Notes**
+> - If your mod already implements tile conversion logic, consider adapting to the new options in this PR where appropriate for better compatibility and easier to maintain code:
+> - Use `(Tile|Wall)Loader.RegisterSimpleConversion` for conversions which don't need any additional logic beyond converting the tile/wall.
+> - Use `(Tile|Wall)Loader.RegisterConversionFallback` for conversions which do need special logic but should still be treated as a pure counterpart for other conversions.
+> - Remove explicit conversion code when the fallback conversion would produce the same result.
+
+### `Add hook for when a tile is being replaced via block swap`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4686>
+
+**Short Summary**
+> - `(Global|Mod)Tile.ReplaceTile` added, it is called when a tile is being replaced via the block swap feature.
+
+**Porting Notes**
+> - If a block-swappable tile has `KillMultiTile` or `KillTile` logic, you might want to test it with block swap and decide if `ReplaceTile` should be used to implement some or all of the same effects.
+
+### `Added ExampleCustomUseStyleWeapon, an example of a custom useStyle`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/3760>
+
+**Short Summary**
+> - Added `ExampleCustomUseStyleWeapon`, showcasing an implementation of `UseStyle` and `UseItemHitbox`, and `UseItemFrame` to implement a custom item use style.
+> - Added `ItemLoader.RegisterUseStyle` to allow mods to safely determine a unique custom use style ID.
+> - Added helper methods: `Utils.CornerRectangle`, `Utils.BoundingRectangle`, and `Utils.Including`
+
+**Porting Notes**
+> - Replace magic numbers (made up numbers) for custom `Item.useStyle` values with the result of `ItemLoader.RegisterUseStyle`. This will allow greater compatibility and will avoid the potential of conflicting values between mods.
+
+### `Add new workshop tag for translation mods`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/3860>
+
+**Short Summary**
+> - A "Translation" tag has been added to the Steam Workshop for mods, allowing users to filter by (or filter out) mods that add translations. It will automatically be set during publishing for mods setting `translationMod = true` in build.txt.
+
+**Porting Notes**
+> - The tag will be applied the next time the mod is published. Upload a new release if you want the tag right away.
+
+### `Add ModSystem.PostWorldLoad and TileID.Sets.ClearedOnWorldLoad`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4776>
+
+**Short Summary**
+> - `TileID.Sets.ClearedOnWorldLoad` added to support properly cleaning up temporary tiles similar to the tiles placed by Ice Rod.
+> - `ModSystem.PostWorldLoad` added for situations where `ModSystem.OnWorldLoad` is too early.
+
+**Porting Notes**
+> - If currently using a detour, IL edit, or the `WorldFile.OnWorldLoad` event for code covered by the new features in this PR, consider using these new features instead.
+
+### `Add opt-out of mod building in tModLoader.targets`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4731>
+
+**Short Summary**
+> - Projects can import `tModLoader.targets` to reference tModLoader without being built as a mod by setting the property `BuildMod` instead of redefining the target that would build a mod.
+> - This feature is intended for non-mod tools or libraries that need access to tModLoader references but shouldn't be packaged as a mod when the project is built.
+
+**Porting Notes**
+> - Replace `<Target Name="BuildMod"></Target>` with `<BuildMod>false</BuildMod>` within a `PropertyGroup`.
 
 # v2025.07
 
