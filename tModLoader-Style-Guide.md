@@ -211,6 +211,7 @@ if (exampleItem != null) {
 ```
 
 ## Comment out vanilla code, rather than removing it
+Use `/*` and `/*` to comment multiple lines. They should each be on their own lines.
 ```cs
 else if (buffType[j] == 117) {
 	allDamage += 0.1f;
