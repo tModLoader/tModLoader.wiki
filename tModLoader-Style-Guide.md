@@ -326,6 +326,14 @@ public static void PickAmmo(Item weapon, Item ammo, Player player, ref int type,
 ### Changing a return type
 Changing a return type causes incompatibilities. TODO, more info.
 
+### Adding a parameter to a vanilla method
+We don't usually do this since it will break compatibility. Instead, we add a new overload and mark the current method as `Obsolete`. See below.
+
+### Adding an overload to a vanilla method
+When we add an overload to a vanilla method, this is usually because we need to add a new parameter to pass in additional context. If the intention is for all modders to use the new method, we mark the original method as `Obsolete` and make the original method a forwarder with some default value for the new parameters. 
+
+If there was previously only one overload for a method, we also need to make sure to mark the original method with `[OriginalOverload]` to preserve MonoMod compatibility. (This is because the existing events have their parameters omitted from the event if they are the only overload, which will no longer be true.) The [Added PressurePlate set, HitSwitch and SwitchTiles hooks](https://github.com/tModLoader/tModLoader/pull/4774/files#top)](https://github.com/tModLoader/tModLoader/pull/4774/files) PR is an example of this, see how the original `Collision.SwitchTiles` method has been changed. See the [Preserve backwards compatibility for MonoMod hooks](https://github.com/tModLoader/tModLoader/pull/4795) PR for information on this process.
+
 ### Examples
 - [Rename ModProjectile.Kill to ModProjectile.OnKill](https://github.com/tModLoader/tModLoader/pull/3770) - This example shows a typical hook renaming situation. We want the mods built to continue working, but want to move mods being built to the new approach immediately The old hook is set as `Obsolete` and the new hook is added with the new name. The PR makes sure to call the old hook to keep existing behavior. Note how `ProjectileLoader.Kill_Obsolete` is set as `Obsolete` while `ModProjectile.Kill` is set as `Obsolete` and flagged as a compile error. An `Obsolete` method can call a compile error flagged `Obsolete` method by design. `tModPorter` is used as well. The code ports to the new method name using `RenameMethod`, applies changes to ExampleMod, and has tests to verify their effect.
 - [GlobalInfoDisplay.ModifyDisplayParameters refactor](https://github.com/tModLoader/tModLoader/commit/3ca9bf16a3722c35ea86377b7a28f4456b072743) - This example shows making several methods obsolete and replacing with a new combined method. This example showcases using tModPorter to both rename methods and change their signatures: `RenameMethod` and `ChangeHookSignature` 
