@@ -101,6 +101,6 @@ This guide has focused on the technical details of how sprites are structured an
 
 # Premultipying Sprite Alphas
 
-Most of Terraria's drawing is configured to require that semi-transparent sprites have their RGB components multiplied by the A component. You can find a more detailed explanation of this concept [here](https://en.wikipedia.org/wiki/Alpha_compositing#Straight_versus_premultiplied). Basically, if your semi-transparent sprite looks strange in-game, you need to premultiply its alphas. This process is different depending what spriting software you use:
+On the code side of things, Terraria's drawing is usually configured to require that semi-transparent sprites have their RGB components multiplied by their A component. You can find a more detailed explanation of this concept [here](https://en.wikipedia.org/wiki/Alpha_compositing#Straight_versus_premultiplied). Basically, if your semi-transparent sprite looks strange in-game, you need to premultiply its alphas. This process is different depending what spriting software you use:
 - For Paint.NET, you can use [a plugin for this](https://forums.getpaint.net/topic/113378-premultiply-alpha/)
 - For Aseprite, you can use [this script](https://pastebin.com/stujFj2Z)
