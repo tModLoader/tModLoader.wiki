@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2025.09](#v202509)
 - [v2025.08](#v202508)
 - [v2025.07](#v202507)
 - [v2025.06](#v202506)
@@ -74,6 +75,67 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2025.09
+
+### `Adjustable Potion Delay APIs`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4786>
+
+**Short Summary**
+> - Adds a new `StatModifier` field, `Player.PotionDelayModifier`, for adjusting the modifier of healing potion delay alongside hooks for modifying the behavior behind applying delays.
+> - `(GlobalItem|ModItem).ModifyPotionDelay` allows for dynamically modifying potion sickness delay calculations.
+> - `(ModPlayer|GlobalItem|ModItem).ApplyPotionDelay` allows for skipping potion sickness delay application.
+
+**Porting Notes**
+> - Mods that currently adjust potion sickness/cooldown times should consider using the new methods and fields in this PR.
+> - Potion delay fields (`Player.potionDelayTime`, `Player.restorationDelayTime`, `Player.mushroomDelayTime`) no longer get set to their reduced values when Philosopher's Stone is equipped, it's instead calculated in ApplyPotionDelay. They are still used so any current mods adjusting them will still work, but they should consider using the new hooks for better compatibility.
+> - API and ABI breakage for any users referencing the private method `AdjustRemainingPotionSickness`.
+
+### `New dropdown style (and more) Enum ModConfig elements`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4785>
+
+**Short Summary**
+> - New UI elements for enums in ModConfigs added. 
+> - Options include an expanded panel, a dropdown, and a cycle button.
+> - The new expanded panel element will become the new default, applying to all mods built on this stable.
+> - The slider option will still be available if the modder desires it.
+
+**Porting Notes**
+> - The new expanded panel element will be the default for any mod built after this is in stable. If you want the new element, publish a new updated to your mod.
+> - If you want the old slider approach, add `[Slider]` to your enum field/property to keep using it. If you want the dropdown or cycle button, use `[Dropdown]` or `[Cycle]`.
+> - Your localization files will automatically update with tooltip entries for each enum entry.
+
+### `Touch-ups and bugfixes regarding biome conversion registries and biome spread`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4782>
+
+**Short Summary**
+> - Fix an issue that allowed modded infection blocks to spread over other infected blocks
+> - Added `TileID.Sets.Infectables` to indicated if a tile can be infected by naturally spreading biomes
+> - Added `TileLoader.RegisterConversion(int tileType, int conversionType, int toType)` overload to simplify code for simple biome tile conversions
+
+**Porting Notes**
+> - Use `TileLoader.RegisterConversion(int tileType, int conversionType, int toType)` instead of registering a delegate for simple use-cases.
+
+### `Better Liquid Slope Rendering`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4714>
+
+**Short Summary**
+> - Liquid touching tiles, slopes and half bricks has been integrated into the standard liquid renderer, providing a bunch of visual consistency improvements.
+> - Tiles with partial transparency (thin ice in vanilla) no longer have bits of liquid drawing behind them.
+> - It is now possible to make custom shaped tiles with transparent parts (like glass) without bits of liquid drawing behind them. See `ExampleTransparentShapedTile` for details.
+
+**Porting Notes**
+> - This change should be fairly stable. Mods which were tampering with liquid rendering in an attempt to fix some of these issues may now be broken (and hopefully unnecessary).
+
+### `Forward port Item.material sensibility fixes from 1.4.5`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4806>
+
+**Short Summary**
+> - `Item.material` is now set at the start of `SetDefaults`, so mods can change it in `Mod/GlobalItem.SetDefaults`
+> - `ItemID.Sets.IsAMaterial` now only includes items which are used in a non-disabled recipe (or in a recipe group of a non disabled recipe), and is not updated after load time.
+
+**Porting Notes**
+> - If you were previously setting `ItemID.Sets.IsAMaterial`, leave it alone and set `Item.material` in `Mod/GlobalItem.SetDefaults` instead
 
 # v2025.08
 
