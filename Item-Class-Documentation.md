@@ -3,6 +3,8 @@ This page lists common methods and fields pertaining to the `Item` class. This p
 
 Only common fields and methods are listed. The [full documentation](https://docs.tmodloader.net/docs/stable/class_item.html) should be consulted for a full listing of methods and fields not listed here. You can also see the names and documentation for these methods and fields directly in your [IDE](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#documentation) once it is setup correctly.
 
+Note that the full documentation linked above and in your IDE will have more details and is more up-to-date. The information on this page is a small selection of important fields and can potentially be out of date to changes.
+
 Index|
 -----|
 [Fields](https://github.com/tModLoader/tModLoader/wiki/Item-Class-Documentation#fields-and-properties)|
@@ -56,7 +58,7 @@ You can assign these fields to give your `ModItem` various values. Typically you
 | [bait](#bait)<a name="bait"></a><br>[fishingPole](#fishingpole )<a name="fishingpole"></a>|int | 0| Correspond to fishing power of bait or poles respectively. |
 | [questItem](#questitem)<a name="questitem"></a>|bool |false | Whether this item's tooltip will mention it is a quest item. |
 | [mech](#mech)<a name="mech"></a>| bool |false | Whether this item will show wires when held. |
-| [material](#material)<a name="material"></a>| bool | false | If this item is a an ingredient in any recipe. Automatically assigned. |
+| [material](#material)<a name="material"></a>| bool | false | Indicates that an item should be considered a "material". This includes showing the material tooltip and supporting shift-clicking into the guide's "crafting" menu. This will default to the value of `ItemID.Sets.IsAMaterial`, indicating that it is used in at least 1 non-disabled recipe. Some items, like coins for example, manually set this to false so that the item is not treated as a material. |
 | [backSlot](#backslot)<a name="backslot"></a><br>[balloonSlot](#balloonslot)<a name="balloonslot"></a><br>[bodySlot](#bodyslot)<a name="bodyslot"></a><br>[faceSlot](#faceslot)<a name="faceslot"></a><br>[frontSlot](#frontslot)<a name="frontslot"></a><br>[handOffSlot](#handoffslot)<a name="handoffslot"></a><br>[handOnSlot](#handonslot)<a name="handonslot"></a><br>[headSlot](#headslot)<a name="headslot"></a><br>[legSlot](#legslot)<a name="legslot"></a><br>[neckSlot](#neckslot)<a name="neckslot"></a><br>[shieldSlot](#shieldslot)<a name="shieldslot"></a><br>[shoeSlot](#shoeslot)<a name="shoeslot"></a><br>[waistSlot](#waistslot)<a name="waistslot"></a><br>[wingSlot](#wingslot)<a name="wingslot"></a><br>| sbyte| -1 | These values indicate which equipment slots the accessory or armor will show. These slots correspond the the textures that are shown while equipped. tModLoader automatically will assign your item the correct values based on the AutoloadEquip attribute. |
 
 | Field    | Type | Default Value | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
