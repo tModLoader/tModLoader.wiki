@@ -99,7 +99,7 @@ Here we will make a sprite for a sword. First, I'll look at a similar vanilla sw
 This guide has focused on the technical details of how sprites are structured and how to integrate them into your mod. If you find making sprites difficult, it may be worth finding an artist friend to collaborate with. If, however, you want to further develop your artistic skills, there are many learning resources on the internet to guide you. Joining the [tModLoader Discord server](https://discord.gg/tmodloader) and visiting the `#spriting` channel is a great way to get advice and feedback from other spriters. Here are some links to other learning resources:
 * [The Ultimate Pixel Art Tutorial (Video)](https://www.youtube.com/watch?v=lfR7Qj04-UA)
 
-# Premultipying Sprite Alphas
+# Premultiplying Sprite Alphas
 
 On the code side of things, Terraria's drawing is usually configured to require that semi-transparent sprites have their RGB components multiplied by their A component. You can find a more detailed explanation of this concept [here](https://en.wikipedia.org/wiki/Alpha_compositing#Straight_versus_premultiplied). Basically, if your semi-transparent sprite looks strange in-game, you need to premultiply its alphas. This process is different depending what spriting software you use:
 - For Paint.NET, you can use [a plugin for this](https://forums.getpaint.net/topic/113378-premultiply-alpha/)
