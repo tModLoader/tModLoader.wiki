@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2025.10](#v202510)
 - [v2025.09](#v202509)
 - [v2025.08](#v202508)
 - [v2025.07](#v202507)
@@ -75,6 +76,45 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2025.10
+
+### `ModPlayer.DrawPlayer hook to facilitate custom player "shadow" visuals`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4823>
+
+**Short Summary**
+> - Adds hooks that facilitate custom armor set shadow effects and transforming the full player rendering.
+> - Adds a `ModPlayer.DrawPlayer` hook that is called during `LegacyPlayerRenderer.DrawPlayerFull`. This hook is suitable for calling `Main.PlayerRenderer.DrawPlayer` to draw additional copies of the player, allowing mods to implement custom player "shadow" effects.
+> - `ModPlayer.TransformDrawData` has also been added, allowing an effect to affect all `PlayerDrawLayer` immediately before being drawn. This can be used for tinting the clones or other transformations.
+
+**Porting Notes**
+> - Replace any relevant IL edits or detours of `LegacyPlayerRenderer.DrawPlayerFull` by using `ModPlayer.DrawPlayer`.
+> - Replace any relevant IL edits or detours of `LegacyPlayerRenderer.DrawPlayerInternal` by using `ModPlayer.TransformDrawData`.
+
+### `Added PressurePlate set, HitSwitch and SwitchTiles hooks`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4774>
+
+**Short Summary**
+> - Added `TileID.Sets.PressurePlate` to support modded pressure plates
+> - Added `(Mod|Global)Tile.SwitchTiles` to allow acting on entities colliding with tiles.
+> - Added `(Mod|Global)Tile.HitSwitch` to facilitate tile interaction effects that should run on all clients and the server.
+
+**Porting Notes**
+> - If you are playing sounds or spawning dust in `ModTile.HitWire` or `ModTile.RightClick`, they likely don't work correctly in multiplayer. You might want to use `ModTile.HitTile` instead by calling `Wiring.HitSwitch(i, j);` and `NetMessage.SendData(MessageID.HitSwitch, number: i, number2: j);` or just `Wiring.HitSwitchAndSync(i, j);`
+> - `Collision.SwitchTiles` has a new `Entity` parameter and the old method is `Obsolete`, adjust MonoMod hooks or method calls as appropriate.
+> - Replace IL edits with setting the appropriate pressure plate type in `TileID.Sets.PressurePlate`
+
+### `Preserve backwards compatibility for MonoMod hooks when a method receives a new overload, inherit Obsolete from origin method`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4795>
+
+**Short Summary**
+> - Fixes an issue where MonoMod hooks could become renamed in tModLoader updates when a method receives a 2nd overload, preventing mods using it from loading.
+> - MonoMod hooks now inherit the `Obsolete` attribute from their target method. This will force modders to migrate to hooking the correct method.
+> - `Obsolete` MonoMod hooks will also no longer run, and will instead log a message to the logs. This is to prevent mods from behaving inconsistently.
+
+**Porting Notes**
+> - Several MonoMod hooks (Both Detours and IL Edits) are now marked as `Obsolete` since the corresponding method is also `Obsolete`. These will no longer function and will result in a compile error. Consult the error message to fix these to use the correct hook.
+> - Existing mods hooking these `Obsolete` methods that require a rebuild will be logged to the logs. If you see these error messages in other mods please inform the mod author.
 
 # v2025.09
 
