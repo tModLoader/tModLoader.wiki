@@ -322,6 +322,8 @@ public static void PickAmmo(Item weapon, Item ammo, Player player, ref int type,
 
 ```
 
+### Modifying an abstract method
+This method and the new method need to be changed to `virtual` instead of `abstract`. All the instructions above still apply.
 
 ### Changing a return type
 Changing a return type causes incompatibilities. TODO, more info.
