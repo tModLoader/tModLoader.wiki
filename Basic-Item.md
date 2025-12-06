@@ -23,7 +23,7 @@ namespace ModNamespaceHere
         {
             Item.width = 20;
             Item.height = 20;
-            Item.maxStack = 999;
+            Item.maxStack = 9999;
             Item.value = 100;
             Item.rare = ItemRarityID.Blue;
             // Set other Item.X values here
