@@ -189,7 +189,7 @@ if (Projectile.soundDelay == 0)
 ```
 
 ## Splitting/Spawning Projectiles
-The Crystal Bullet and the Scourge of the Corruptor projectile (EatersBite) both spawn new projectiles when they die. We typically see spawning projectiles in `Kill` or `OnTileCollide`, but we can do it in `AI` as well. When spawning projectiles, we need to be aware of Multiplayer Compatibility and be sure to only spawn projectiles when `Main.myPlayer == Projectile.owner` is true to prevent issues. Scaling down Projectile.damage is typical. See [Projectile.NewProjectile](https://github.com/tModLoader/tModLoader/wiki/Projectile-Class-Documentation#public-static-int-newprojectilefloat-x-float-y-float-speedx-float-speedy-int-type-int-damage-float-knockback-int-owner--255-float-ai0--0f-float-ai1--0f-) to see the parameters and usage with multiplayer in mind.
+The Crystal Bullet and the Scourge of the Corruptor projectile (EatersBite) both spawn new projectiles when they die. We typically see spawning projectiles in `OnKill` or `OnTileCollide`, but we can do it in `AI` as well. When spawning projectiles, we need to be aware of Multiplayer Compatibility and be sure to only spawn projectiles when `Main.myPlayer == Projectile.owner` is true to prevent issues. Scaling down Projectile.damage is typical. See [Projectile.NewProjectile](https://github.com/tModLoader/tModLoader/wiki/Projectile-Class-Documentation#public-static-int-newprojectilefloat-x-float-y-float-speedx-float-speedy-int-type-int-damage-float-knockback-int-owner--255-float-ai0--0f-float-ai1--0f-) to see the parameters and usage with multiplayer in mind.
 ```cs
 // This code spawns 3 projectiles in the opposite direction of the projectile, with random variance in velocity.
 if (OptionallySomeCondition && Projectile.owner == Main.myPlayer) 
@@ -275,7 +275,7 @@ if (Projectile.velocity.Y > 16f)
 As you can see, the Projectile AiStyle of 1 without all the ProjectileID specific code is only a few lines of code, and matches up with the fade-in and rotation examples above.
 
 # Limited Projectile Count
-Boomerang weapons are limited to spawning 1 or maybe a few projectiles at a time. This isn't part of the projectile code, but rather a behavior of the item spawning the projectiles. The item usually checks how many projectiles owned by the player are in the game world and prevents the item from being used if it is greater than the desired limit. The following code is an example of this typical effect in a `ModItem` spawning a specific `ModProjectile`:
+Most boomerang weapons have a limit to the number of active projectiles they can have "out" at one time (usually only 1). This isn't part of the projectile code, but rather a behavior of the item spawning the projectiles. The item usually checks how many projectiles owned by the player are in the game world and prevents the item from being used if it is greater than the desired limit. The following code is an example of this typical effect in a `ModItem` spawning a specific `ModProjectile`:
 ```cs
 public override bool CanUseItem(Player player) {
 	return player.ownedProjectileCounts[Item.shoot] < 1;
@@ -283,13 +283,13 @@ public override bool CanUseItem(Player player) {
 ```
 
 # Bounce and OnTileCollide
-Many projectiles bounce when colliding with a solid tile. This behavior is technically not part of the `AI` as it happens in a method called `OnTileCollide`. By default, when a projectile collides with a tile, the velocity is quickly reduced so that the projectile will come to a stop and the projectile will be killed. By overriding `ModProjectile.OnTileCollide` and returning `false`, we can avoid that logic and implement our own logic. If we return `true`, we can add additional logic while keeping the vanilla logic. The most common use of this is to allow your projectile to bounce. Some projectiles bounce realistically by losing some velocity, while others bounce unrealistically and maintain their original speed in a new direction. Some projectiles have limited bounces, this is done usually through taking advantage of `Projectile.penetrate` to count down bounces. When overriding `ModProjectile.OnTileCollide`, killing the projectile, spawning tile collision dust, and playing collision sounds are all things that might need to be implemented. 
+Many projectiles bounce when colliding with a solid tile. This behavior is technically not part of the `AI` as it happens in a method called `OnTileCollide`. By default, when a projectile collides with a tile, the velocity is quickly reduced so that the projectile will come to a stop and the projectile will be killed. By overriding `ModProjectile.OnTileCollide` and returning `false`, we can avoid that logic and implement our own logic. If we return `true`, we can add additional logic while keeping the vanilla logic. The most common use of this is to allow your projectile to bounce. Some projectiles bounce realistically by losing some velocity, while others bounce unrealistically and maintain their original speed in a new direction. Some projectiles have limited bounces, which is usually done by taking advantage of `Projectile.penetrate` to count down bounces. When overriding `ModProjectile.OnTileCollide`, killing the projectile, spawning tile collision dust, and playing collision sounds are all things that might need to be implemented. 
 
 ## OnTileCollide Examples
 
 [ExampleBullet.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ExampleBullet.cs#L37) shows off limited bounces, tile collision dust, tile collision sounds, and bouncing while preserving the velocity completely.
 
-[ExampleCloneProjectile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ExampleCloneProjectile.cs#L51) shows off multiple random collision sounds and returning true to keep the original collision logic. `Kill` shows off spawning a small eruption of secondary projectiles.
+[ExampleCloneProjectile.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ExampleCloneProjectile.cs#L51) shows off multiple random collision sounds and returning true to keep the original collision logic. `OnKill` shows off spawning a small eruption of secondary projectiles.
 
 [SparklingBall.cs](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/SparklingBall.cs#L28) is similar to ExampleBullet.cs except the velocity is scaled by `0.75f`, thereby slowing the projectile down on every bounce.
 
