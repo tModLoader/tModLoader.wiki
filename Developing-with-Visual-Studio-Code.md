@@ -10,7 +10,7 @@
 
 1. Download [Visual Studio Code](https://code.visualstudio.com/). 
 1. Install Visual Studio Code by running the downloaded installer. Allow the program to run and accept license agreements as you would normally do. The default options should be suitable.
-1. Install the [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) by downloading the installer, running it, and following the instructions. Download the installer for the latest SDK release labeled "x64" corresponding to your operating system. Don't download the .NET 6.0 or .NET 7.0 versions, those will not work. ([Visual Guide](https://github.com/tModLoader/tModLoader/assets/4522492/75a9299b-0e1a-41cd-acd0-e6d8ffcfe591)) 
+1. Install the [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) by downloading the installer, running it, and following the instructions. Download the installer for the latest SDK release labeled "x64" corresponding to your operating system. Don't download the .NET 10.0 or .NET 9.0 versions, those will not work. ([Visual Guide](https://github.com/tModLoader/tModLoader/assets/4522492/75a9299b-0e1a-41cd-acd0-e6d8ffcfe591)) 
 1. Launch Visual Studio Code.
 1. Install the **C# Dev Kit** extension.
     1. You should see something similar to the following: [Welcome Page](https://i.imgur.com/YwNh3x6.png)
