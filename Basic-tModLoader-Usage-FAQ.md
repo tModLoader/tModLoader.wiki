@@ -121,11 +121,11 @@ If you pirated Terraria, we can't help you. tModLoader won't work. Please don't 
 These steps should be followed if your specific issue is not found in the later sections of this guide.
 
 ## Switch to Stable tModLoader or to Preview tModLoader
-If you are on a `preview` version of tModLoader, there is a greater possibility of tModLoader breaking, so you should switch back to `stable` tModLoader (The `None` beta branch) to see if that solves your problem. Conversely, sometimes bugs are fixed in `preview` versions, so you can switch to the `preview-v2024.X` from `None` to test and see if the upcoming monthly release has a fix for your issue.
+If you are on a `preview` version of tModLoader, there is a greater possibility of tModLoader breaking, so you should switch back to `stable` tModLoader (The `None` beta branch) to see if that solves your problem. Conversely, sometimes bugs are fixed in `preview` versions, so you can switch to the `preview-v2025.X` from `None` to test and see if the upcoming monthly release has a fix for your issue.
 
 <details><summary>Switching tModLoader branches</summary><blockquote>
 
-In Steam, right click on `tModLoader`, select `Properties`, select `Betas`, then select `preview-v2024.X` or `None` in the dropdown. Ignore the access code section. Close the Properties window, you should see tModLoader downloading an update, once it finishes you can launch it.    
+In Steam, right click on `tModLoader`, select `Properties`, select `Betas`, then select `preview-v2025.X` or `None` in the dropdown. Ignore the access code section. Close the Properties window, you should see tModLoader downloading an update, once it finishes you can launch it.    
 ![image](https://i.imgur.com/aoy3HEp.png)     
 
 Video instructions:
