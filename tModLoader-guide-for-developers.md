@@ -20,7 +20,7 @@ Choose your favorite IDE to mod with tModLoader. Refer to the [development secti
 
 ### .NET SDK
 Install the [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) by downloading the installer, running it, and following the instructions. Download the installer for the latest SDK release labeled "x64" corresponding to your operating system. 
-Don't download from links in the column labeled "Binaries". Don't download the .NET 9.0, .NET 7.0, or .NET 6.0 versions, those will not work.
+Don't download from links in the column labeled "Binaries". Don't download the .NET 10.0 or .NET 9.0 versions, those will not work.
 
 <details><summary>Click to view visual instructions</summary><blockquote>
 
