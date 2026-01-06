@@ -214,6 +214,47 @@ PURIFY_ENTIRE_WORLD
 TO_INFINITY_AND_BEYOND
 ```
 
+In addition, `ModAchievement`s can also be added to the Achievement Advisor, which is the UI that shows the next suggested achievement to work towards next to the inventory. The achievement advisor contains a subset of achievements mainly focused on game progression. Their order is also different from the Achievements menu ordering and is listed below.
+
+```
+TIMBER
+BENCHED
+OBTAIN_HAMMER
+NO_HOBO
+YOU_CAN_DO_IT
+OOO_SHINY
+HEAVY_METAL
+MATCHING_ATTIRE
+HEART_BREAKER
+I_AM_LOOT
+HOLD_ON_TIGHT
+STAR_POWER
+EYE_ON_YOU
+SMASHING_POPPET
+WHERES_MY_HONEY
+STING_OPERATION
+BONED
+DUNGEON_HEIST
+ITS_GETTING_HOT_IN_HERE
+MINER_FOR_FIRE
+STILL_HUNGRY
+ITS_HARD
+BEGONE_EVIL
+EXTRA_SHINY
+HEAD_IN_THE_CLOUDS
+BUCKETS_OF_BOLTS
+DRAX_ATTAX
+PHOTOSYNTHESIS
+GET_A_LIFE
+THE_GREAT_SOUTHERN_PLANTKILL
+TEMPLE_RAIDER
+LIHZAHRDIAN_IDOL
+ROBBING_THE_GRAVE
+OBSESSIVE_DEVOTION
+STAR_DESTROYER
+CHAMPION_OF_TERRARIA
+```
+
 </blockquote></details>
 
 
