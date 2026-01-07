@@ -214,7 +214,7 @@ PURIFY_ENTIRE_WORLD
 TO_INFINITY_AND_BEYOND
 ```
 
-In addition, `ModAchievement`s can also be added to the Achievement Advisor, which is the UI that shows the next suggested achievement to work towards next to the inventory. The achievement advisor contains a subset of achievements mainly focused on game progression. Their order is also different from the Achievements menu ordering and is listed below.
+In addition, `ModAchievement`s can also be optionally added to the Achievement Advisor, which is the UI that shows the next suggested achievement to work towards next to the inventory. The achievement advisor contains a subset of achievements mainly focused on game progression. Their order is also different from the Achievements menu ordering and is listed below.
 
 ```
 TIMBER
