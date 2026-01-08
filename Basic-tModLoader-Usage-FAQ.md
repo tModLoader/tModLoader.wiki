@@ -808,7 +808,7 @@ The Webroot antivirus has a false positive on the `Mono.Cecil.Rocks.dll` file in
 Reported to be fixed by disabling "Game Optimization" in their Norton antivirus.
 
 ### Console stays open on Windows 11
-If the console stays open even after you've reached the main menu: Open up Windows Settings > System > For developers > Terminal > Set it to Windows Console Host.
+If the console stays open even after you've reached the main menu: Open up Windows Settings > System > Advanced > Terminal > Set it to Windows Console Host.
 
 ### No mini-map
 The game will disable the mini-map when it detects a mini-map related error. This may be caused by a mod throwing errors. To revert this, go to `Settings->General` and toggle the map option to `Map Enabled`. If the issue happens frequently, it may be worthwhile to investigate your `client.log` and try to identify which mod is causing the errors.
