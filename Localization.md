@@ -798,6 +798,12 @@ Another option is using `Language.FindAll` to load all localization keys that sh
 LocalizedText[] Options = Language.FindAll(Lang.CreateDialogFilter(this.GetLocalizationKey("Options.")));
 ```
 
+Note that you might see the `Language.RandomFromCategory` method while looking at vanilla code. The method selects and returns a random `LocalizedText` from all entries that share the same "category"/prefix. This method is not suitable for modded usage. Modders should instead use `Lang.CreateDialogFilter` and `Language.SelectRandom` to achieve the same effect:
+
+```cs
+LocalizedText randomOption = Language.SelectRandom(Lang.CreateDialogFilter(this.GetLocalizationKey("Options.")));
+```
+
 # Adding a new Language
 By default, tModLoader will only generate and update localization files for languages already appearing in `.hjson` files. To add a new language, simply make a text file and name it in the same manner as your existing localization files. You only need to make one. The file or folder path needs to contain the language code for the language: English ("en-US"), German ("de-DE"), Italian ("it-IT"), French ("fr-FR"), Spanish ("es-ES"), Russian ("ru-RU"), Chinese ("zh-Hans"), Portuguese ("pt-BR"), or Polish ("pl-PL"). Once the file is made and has the correct file extension, rebuilt the mod. The file will update with entries ready for translating. Other files will also be generated following the organization of the English hjson files.
 
