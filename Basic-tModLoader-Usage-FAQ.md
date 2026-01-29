@@ -476,6 +476,9 @@ Navigate to the [tModLoader install folder](https://github.com/tModLoader/tModLo
 ## Unable to load shared library libSDL2-2.0.0.dylib or one of its dependencies on Mac
 This has been reported to be an issue when manually downloading the tModLoader zip to install for a GOG user. When downloading files on Safari, the file is tagged by the OS as being from the internet. Users can use the `xattr -d com.apple.quarantine` command in a command prompt to clear the flag on the files mentioned. If you have more information about this particular fix, please update this section.
 
+## busybox64.exe The application was unable to start correctly (0xc0000142)
+It has been reported that this can be solved by reinstalling or fixing the `Microsoft Visual C++ 2015 Redistributable Update 3` install as mentioned in the [vcruntime140.dll section](#systemdllnotfoundexception-unable-to-load-dll-vcruntime140dll-or-one-of-its-dependencies-the-specified-module-could-not-be-found-0x8007007e).
+
 ## No Logs Folder
 If you are having a launch issue and can't find the logs folder, it has been reported that some antivirus like Comodo are the cause of the logs folder not being generated. This issue has been reported alongside "SteamAPI.Init failed. Try logging out of Steam and restarting it." errors. Another possibility is that you have 2 tModLoader install folders accidentally and are looking in the wrong place for the [logs folder](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide#logs).
 
