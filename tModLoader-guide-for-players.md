@@ -90,7 +90,7 @@ Installing tModLoader is relatively easy.
 1. Go to the **[releases](https://github.com/tModLoader/tModLoader/releases)** page and download the tModLoader release you want.
     1. `Default/None/1.4.4`: Visit **[latest](https://github.com/tModLoader/tModLoader/releases/latest)** and download `tModLoader.zip`.
     2. `Older 1.4.4 stable release`: Visit the **["stable" releases page](https://github.com/tModLoader/tModLoader/releases?q=stable&expanded=true)** and find version you want. Expand the section labeled "Assets" and download `tModLoader.zip`.
-    3. `1.3`: Visit [v0.11.8.9](https://github.com/tModLoader/tModLoader/releases/tag/v0.11.8.9) and download the file corresponding to your operating system
+    3. `1.3`: Visit the ["1.3" releases page](https://github.com/tModLoader/tModLoader/releases?q=%22v0.11.8%22) and find the newest entry. Expand the section labeled "Assets" and download the `tModLoader.OS.Version.zip` file corresponding to your operating system
     4. `1.4.3`: Visit the ["1.4.3" releases page](https://github.com/tModLoader/tModLoader/releases?q=%221.4.3%22) and find the newest entry. Expand the section labeled "Assets" and download `tModLoader.zip`.
     5. `1.4.4-preview`: Visit the ["preview" releases page](https://github.com/tModLoader/tModLoader/releases?q=preview) and find the newest entry. Expand the section labeled "Assets" and download `tModLoader.zip`. You'll need to regularly manually install new versions of 1.4.4-preview if you want to keep up to date with changes. 
 2. Unzip the **contents** of the zip you downloaded to a folder named `tModLoader` either next to or nested inside the Terraria install folder. 
