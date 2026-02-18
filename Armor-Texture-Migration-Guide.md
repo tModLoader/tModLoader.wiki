@@ -18,14 +18,32 @@ You can see examples of these Use Styles on the [Terraria Wiki](https://terraria
 * [Sprite Transformer](https://forums.terraria.org/index.php?threads/96210/): A tool to quickly convert the old Body, Arms, and FemaleBody textures into the new format. As stated on the forum page, the tool is not 100% accurate because many of the new textures were hand drawn by Re-Logic. You will need to do some additional editing.
 
 Use these templates as a reference when creating your new texture.
-* [Sheet reference (by Mirsario)](https://cdn.discordapp.com/attachments/176975207800504321/852404448847986718/armor-template-3.png)
 * [Sheet reference (by Re-Logic)](https://imgur.com/ZbAsfkn.png)
+<img width="180" height="112" alt="Body Armor Reference - Relogic" src="https://github.com/user-attachments/assets/c3fd1952-76dc-47c4-bae5-c9ec730f65ad" />
+
 * [Sheet reference (full player)](https://imgur.com/8dzJAr3.png)
+<img width="360" height="224" alt="Body Armor Reference - Full Player" src="https://github.com/user-attachments/assets/34a41e7c-6abd-4027-a67c-a8050a3085a5" />
+
 * [Sheet reference (full player with Copper Armor)](https://imgur.com/0iw2Tw2.png)
+<img width="360" height="224" alt="Body Armor Reference - Copper Armor" src="https://github.com/user-attachments/assets/6713b02a-ccb0-4a35-9e8a-dcdae569e89c" />
+
 * [Sheet reference (full player with Scarecrow Shirt)](https://imgur.com/H5P8qN4.png)
+<img width="360" height="224" alt="Body Armor Reference - Scarecrow Shirt" src="https://github.com/user-attachments/assets/560c1ee1-08d6-49bd-b5e8-bd60cf2d1643" />
+
 * [Sheet reference (full player, dim)](https://imgur.com/UIyCVN2.png)
+<img width="360" height="224" alt="Body Armor Reference - Full Player Dim" src="https://github.com/user-attachments/assets/cda23755-86aa-45bc-a24a-eb5739b38005" />
+
 * [Colored areas reference](https://imgur.com/Xsxt4EF.png)
+<img width="360" height="224" alt="Body Armor Reference - Colored Areas" src="https://github.com/user-attachments/assets/6491d08e-43ac-4393-97d8-dc8d982cf23e" />
+
 * [Colored areas reference (labeled)](https://imgur.com/3nhay8x.png)
+<img width="360" height="224" alt="Body Armor Reference - Colored Areas Labeled" src="https://github.com/user-attachments/assets/5e0b2bd1-5f28-4b9f-ad39-601a951bc29c" />
+
+* Head Armor reference
+<img width="20" height="560" alt="Head Armor Reference" src="https://github.com/user-attachments/assets/8bd0439d-dfc7-47a3-a96b-233663941e85" />
+
+* Leg Armor reference
+<img width="20" height="560" alt="Leg Armor Reference" src="https://github.com/user-attachments/assets/878952fb-b49e-4854-9995-5f323bdf6d77" />
 
 # Full Porting Example
 
