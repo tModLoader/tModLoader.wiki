@@ -72,6 +72,7 @@ These guides are easy and should be used if you are new to the tModLoader API. T
 - [Basic ModConfig Guide](Basic-JSON-&-ModConfigs)
 - [Basic ModDust Guide](Basic-Dust)
 - [Basic ModItem Guide](Basic-Item)
+  - [Armor and Equipment Textures](Armor-Texture-Migration-Guide)
 - [Basic ModProjectile Guide](Basic-Projectile)
 - [ModPlayer Guide](ModPlayer)
 - [Basic Recipe Guide](Basic-Recipes)
