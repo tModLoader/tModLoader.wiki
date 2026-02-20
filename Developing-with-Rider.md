@@ -29,6 +29,8 @@ JetBrains' entire suite of IDEs is also avaliable through [Github's education pa
 ## Opening an existing VS project
 After launching Rider, simply select "Open Solution or Project". Then navigate to your project's `.csproj` or `.sln` file and open it. Rider will open a new window and load the project.
 
+**Note:** Make sure you navigate to the project files directly, without symlinks (symbolic links) on the path. Otherwise, it can cause issues such as not counting files in the "Problems" view towards the project, or Hot Reload not working.
+
 [Back to TOC](#table-of-contents)
 
 ## Creating a new Rider project
@@ -132,5 +134,7 @@ To do this, right click the tab you wish to split and then select "Split Vertica
 
 # Debugging
 To debug your mod, make sure tModLoader is closed and then click the green arrow button to build and launch your mod. Debugging should work similarly to how it does in Visual Studio. The guides on this wiki show screenshots and examples using Visual Studio, but the same options are all present in Rider. See the [Learn How To Debug guide](https://github.com/tModLoader/tModLoader/wiki/Learn-How-To-Debug#debugger-debugging) for more information.
+
+You will also gain access to "Hot Reload", a powerful tool allowing you to edit the code while the game is already running. Make sure to [open the project](#opening-an-existing-vs-project), correctly otherwise it will not work.
 
 [Back to TOC](#table-of-contents)
