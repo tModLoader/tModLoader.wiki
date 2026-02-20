@@ -27,7 +27,7 @@ public override float SpawnChance(NPCSpawnInfo spawnInfo)
 Only for townNPC ModNPC. Note that this class returns a bool not a float. Use this to let your townNPC spawn after certain conditions, such as defeating bosses, have been met.
 
 ```c#
-public override bool CanTownNPCSpawn(int numTownNPCs, int money)
+public override bool CanTownNPCSpawn(int numTownNPCs)
 {
 	// Code goes here
 }
@@ -47,7 +47,7 @@ Read up [here](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference
 Read up on [&&](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/conditional-and-operator) and [||](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/conditional-or-operator). Note that && has higher precedence than ||. We will use this to combine conditions.
 
 ### = vs ==
-Don't mix these two up. `=` assigns a value to a variable and `==` compares two values. Make sure to never do things like `if(Main.hardMode = true)` or you'll be confused why your world is suddenly in hard mode.
+Don't mix these two up. `=` assigns a value to a variable and `==` compares two values. Make sure to never do things like `if(Main.hardMode = true)` or you'll be confused why your world is suddenly in hardmode.
 
 ### Ternary
 A more compact version of an if-else conditional is a ternary. Read up on it [here](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/conditional-operator). Basically it changes: 
@@ -87,13 +87,13 @@ On the right side of the image we see the Zones that are predefined for us, and 
 if(spawnInfo.Player.ZoneRockLayerHeight)
 ```   
 ```c#
-if(spawnInfo.spawnTileY <= Main.maxTilesY - 200 && spawnInfo.spawnTileY > Main.rockLayer)
+if(spawnInfo.SpawnTileY <= Main.maxTilesY - 200 && spawnInfo.SpawnTileY > Main.rockLayer)
 ```
 
-We can use simple math to make more precise Height-based spawn conditions. For example `if(spawnInfo.spawnTileY <= Main.maxTilesY - 200 && spawnInfo.spawnTileY > (Main.rockLayer + Main.maxTilesY - 200) / 2)` could be used to specify a spawn condition of the lower half of the ZoneRockLayerHeight as seen above. The predefined height based zones are easy to use, but remember that you can use math for more specific behavior. Also remember that the Y coordinates start at 0 in the sky and increase in value as you go down in the world. Do not be fooled by WorldGen.lavaLine, WorldGen.waterLine, WorldGen.worldSurfaceHigh, and other values not mentioned here, they are not saved in the world file and will not be applicable to NPC spawning.
+We can use simple math to make more precise Height-based spawn conditions. For example `if(spawnInfo.spawnTileY <= Main.maxTilesY - 200 && spawnInfo.SpawnTileY > (Main.rockLayer + Main.maxTilesY - 200) / 2)` could be used to specify a spawn condition of the lower half of the ZoneRockLayerHeight as seen above. The predefined height based zones are easy to use, but remember that you can use math for more specific behavior. Also remember that the Y coordinates start at 0 in the sky and increase in value as you go down in the world. Do not be fooled by WorldGen.lavaLine, WorldGen.waterLine, WorldGen.worldSurfaceHigh, and other values not mentioned here, they are not saved in the world file and will not be applicable to NPC spawning.
 
 ## Lateral Positions
-Some enemies rarely use X position for spawn chance. For example Goblin Scout and King Slime only spawn on the edges of the world. `Main.maxTilesX` can be used in logic to accomplish this. For example, `SpawnCondition.GoblinScout` internally uses the following logic to only spawn in the far left and right sixths of the map: `Math.Abs(info.SpawnTileX - Main.spawnTileX) > Main.maxTilesX / 3` 
+Some enemies rarely use X position for spawn chance. For example Goblin Scout and King Slime only spawn on the edges of the world. `Main.maxTilesX` can be used in logic to accomplish this. For example, `SpawnCondition.GoblinScout` internally uses the following logic to only spawn in the far left and right sixths of the map: `Math.Abs(spawnInfo.SpawnTileX - Main.spawnTileX) > Main.maxTilesX / 3` 
 
 # Other Values
 In addition to NPCSpawnInfo, we can also use other fields in our SpawnChance logic:
@@ -106,10 +106,10 @@ In addition to NPCSpawnInfo, we can also use other fields in our SpawnChance log
   * The `Utils.GetDayTimeAs24FloatStartingFromMidnight` method can be used to simplify world time based spawn conditions. Example: `Utils.GetDayTimeAs24FloatStartingFromMidnight() < 6.00f` - Before 6:00 AM
 * `Main.raining` - true if currently raining
 * `NPC.AnyNPCs(NPCID.IceGolem)` - true if any Ice Golem is in the world. Use with ! to prevent duplicate spawns of mini-bosses.
-  * `NPC.AnyNPCs(mod.NPCType<PartyZombie>())` or `NPC.AnyNPCs(mod.NPCType("PartyZombie"))` - same, but for modded NPC
+  * `NPC.AnyNPCs(ModContent.NPCType<PartyZombie>())` - same, but for modded NPC
 * `NPC.CountNPCS(NPCID.AngryNimbus) < 2` - true if less than 2 of the NPC exist in the world
-* `TileID.Sets.Conversion.Sand[spawnInfo.spawnTileType]` - true if the spawn tile is any type of sand tile. There are other sets in TileID.Sets.Conversion that might be useful
-* `Math.Abs(spawnInfo.spawnTileX - Main.spawnTileX) > Main.maxTilesX / 3` - true if spawn tile is on one of the outer thirds of the map
+* `TileID.Sets.Conversion.Sand[spawnInfo.SpawnTileType]` - true if the spawn tile is any type of sand tile. There are other sets in TileID.Sets.Conversion that might be useful
+* `Math.Abs(spawnInfo.SpawnTileX - Main.spawnTileX) > Main.maxTilesX / 3` - true if spawn tile is on one of the outer thirds of the map
 * `NPC.waveNumber` - the wave number during an event
 * Need More? Ask for help from us on Discord and we can add more to this list.
 
@@ -120,7 +120,7 @@ return SpawnCondition.OverworldDaySlime.Chance * 0.1f;
 ```
 as opposed to
 ```c#
-return Main.dayTime && info.spawnTileY <= Main.worldSurface ? 0.1f : 0f;
+return Main.dayTime && spawnInfo.SpawnTileY <= Main.worldSurface ? 0.1f : 0f;
 ```
 # Examples
 Each of the following examples will be as if they were inside a ModNPC.SpawnChance method:
@@ -131,22 +131,22 @@ Each of the following examples will be as if they were inside a ModNPC.SpawnChan
     }
 
 ### Spawn on my ModTile
-    return spawnInfo.spawnTileType == mod.TileType<Tiles.CrystalBlock>() ? .1f : 0f;
+    return spawnInfo.SpawnTileType == ModContent.TileType<Tiles.CrystalBlock>() ? .1f : 0f;
 ### Spawn if player in custom Biome/Zone
     return spawnInfo.Player.GetModPlayer<CrystalPlayer>().ZoneCrystal ? .1f : 0f;
 ### Spawn in Jungle Temple
-    return spawnInfo.spawnTileType == TileID.LihzahrdBrick && spawnInfo.lihzahrd ? .1f : 0f;
+    return spawnInfo.SpawnTileType == TileID.LihzahrdBrick && spawnInfo.lihzahrd ? .1f : 0f;
     // or
     return SpawnCondition.JungleTemple.Chance * 0.1f;
 ### Spawn during Solar Eclipse
-    return spawnInfo.spawnTileY <= Main.worldSurface && Main.dayTime && Main.eclipse
+    return spawnInfo.SpawnTileY <= Main.worldSurface && Main.dayTime && Main.eclipse
     // or
     return SpawnCondition.SolarEclipse.Chance * 0.05f; // Remember to test this value for balance
 ### Player standing on Sunplate tile
     // Here I show off 2 ways of converting a boolean to an int. (False is 0, True is 1)
-    return (Main.tile[spawnInfo.playerFloorX, spawnInfo.PlayerFloorY].type == TileID.Sunplate).ToInt() * 0.2f;
+    return (Main.tile[spawnInfo.PlayerFloorX, spawnInfo.PlayerFloorY].TileType == TileID.Sunplate).ToInt() * 0.2f;
     // or
-    return Convert.ToInt32(Main.tile[spawnInfo.PlayerFloorX, spawnInfo.PlayerFloorY].type == TileID.Sunplate) * 0.2f; // using System;
+    return Convert.ToInt32(Main.tile[spawnInfo.PlayerFloorX, spawnInfo.PlayerFloorY].TileType == TileID.Sunplate) * 0.2f; // using System;
 
 # Combining Snippets
 Just like in Examples above, we combine pieces of logic to construct our final decision. See !, &&, and || above.
@@ -178,16 +178,16 @@ return (!Main.dayTime).ToInt() * SpawnCondition.SpiderCave.Chance * 0.1f;
 ### Why is my world in HardMode suddenly?
 Many new programmers confuse `=` and `==`. `=` assigns a value to a variable and `==` compares values. 
 
-If you do `if(Main.hardMode = true)` you are assigning true to hardMode, essentially progressing the world straight into hardmode, not what you want. Make sure to do `if(Main.hardMode == true)` or better yet, `if(Main.hardMode)`. 
+If you do `if (Main.hardMode = true)` you are assigning true to hardMode, essentially progressing the world straight into hardmode, not what you want. Make sure to do `if (Main.hardMode == true)` or better yet, `if (Main.hardMode)`. 
 
 ### CS0161 '[ClassName].SpawnChance(NPCSpawnInfo)': not all code paths return a value
 This means your code has a chance to not return a value. For example.
 
-    if (spawnInfo.granite)
+    if (spawnInfo.Granite)
         return 0.2f;
 would need to be fixed like this:
 
-    if (spawnInfo.granite)
+    if (spawnInfo.Granite)
         return 0.2f;
     return 0f;
 
