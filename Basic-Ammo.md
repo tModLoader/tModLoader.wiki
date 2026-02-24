@@ -20,25 +20,51 @@ A new ammo class can be made by designating one of your ammo items as the AmmoID
 Any further ammo would have `Item.ammo = ModContent.ItemType<ExampleCustomAmmo>()` and any other weapons using that ammo would have `Item.useAmmo = ModContent.ItemType<ExampleCustomAmmo>()`.
 
 # How can I make a new ammo class out of vanilla items?
-Use a GlobalItem class to set `Item.ammo` and `Item.shoot` to a new projectile that you've made.
+Use a GlobalItem class to set `Item.ammo` in `SetDefaults`, and `type` to a new projectile that you've made in `PickAmmo`. If the item places walls or blocks by default, you have to readd the "Ammo" tooltip manually as vanilla logic prevents it by default.
 
 ```cs
 public class AmmoModificationsGlobalItem : GlobalItem
 {
-	public override void SetDefaults(Item item)
+	public override void SetDefaults(Item entity)
 	{
-		// We type "item" here instead of "Item" because this item is a parameter named "item".
-		if (item.type == ItemID.Rope)
+		if (entity.type == ItemID.Rope)
 		{
-			item.ammo = ItemID.Rope;
-			item.shoot = ModContent.ProjectileType<RopeShot>();
+			entity.ammo = ItemID.Rope;
 		}
-		if (item.type == ItemID.VineRope)
+		if (entity.type == ItemID.VineRope)
 		{
-			item.ammo = ItemID.Rope;
-			item.shoot = ModContent.ProjectileType<VineRopeShot>();
+			entity.ammo = ItemID.Rope;
 		}
 		// and so on, for SilkRope and WebRope
+	}
+
+	public override void PickAmmo(Item weapon, Item ammo, Player player, ref int type, ref float speed, ref StatModifier damage, ref float knockback)
+	{
+		if (ammo.type == ItemID.Rope)
+		{
+			type = ModContent.ProjectileType<RopeShot>();
+		}
+		if (ammo.type == ItemID.VineRope)
+		{
+			type = ModContent.ProjectileType<VineRopeShot>();
+			// Ammo items usually have shootSpeed assigned which gets added to the shootSpeed of the weapon, we can replicate this behavior like this.
+			// Similar thing can be done for damage and knockback, it's up to you to include this in the item tooltip though (see below)
+			speed += 2f;
+		}
+	}
+
+	public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
+	{
+		// Add ammo tooltip since it doesn't have it because the Placeable ("Can be placed") tooltip replaces it
+		// Only needs to be done for placeable items (walls/blocks)
+		if (item.type == ItemID.Rope || item.type == ItemID.VineRope)
+		{
+			int index = tooltips.FindLastIndex(tt => tt.Mod.Equals("Terraria") && tt.Name.Equals("Placeable"));
+			if (index != -1)
+			{
+				tooltips.Insert(index + 1, new TooltipLine(Mod, "Ammo", Language.GetTextValue("LegacyTooltip.34")));
+			}
+		}
 	}
 }
 ```
