@@ -154,10 +154,10 @@ Prevents tiles from attaching to this tile.
 | - | - |
 | ![tileNoAttach false](https://github.com/tModLoader/tModLoader/assets/4522492/7de72b32-7696-4d54-b946-97a3512509c5) | ![tileNoAttach true](https://github.com/tModLoader/tModLoader/assets/4522492/5c31bd62-9872-4add-aaf2-451000fe78fd) |
 
-### Main.tileCut[Type] = true;
+## Main.tileCut[Type] = true;
 The tile can be destroyed by weapons.
 
-### Main.tileLargeFrames[Type] = 1 or 2;
+## Main.tileLargeFrames[Type] = 1 or 2;
 See [Custom Tile Variation](#custom-tile-variation) below.
 
 ## Other
