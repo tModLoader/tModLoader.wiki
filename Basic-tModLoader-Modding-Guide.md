@@ -123,7 +123,7 @@ tModLoader provides a number of classes you can use to create your own mod conte
 
 # Learning from Example Mod
 
-Example Mod is a mod made by the tModLoader developers to show off various modding capabilities. It would be wise to enable Example Mod and play around with it for a while. Use a mod like [Cheat Sheet](https://steamcommunity.com/sharedfiles/filedetails/?id=2563784437) to spawn in its various items and find something it does that you want to learn. 
+Example Mod is a mod made by the tModLoader developers to show off various modding capabilities. It would be wise to enable Example Mod and play around with it for a while. Use a mod like [Cheat Sheet](https://steamcommunity.com/sharedfiles/filedetails/?id=2563784437) or [Dragon Lens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) to spawn in its various items and find something it does that you want to learn. 
 
 ![image](https://github.com/tModLoader/tModLoader/assets/4522492/432af918-22ad-4cf7-b13b-1b265c66b73b)
 
