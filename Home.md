@@ -9,7 +9,7 @@ ___
 ___
 
 **[I don't want to contribute to tModLoader, I want to create mods](tModLoader-guide-for-developers)**
-[Rules for Uploading Mods](https://github.com/tModLoader/tModLoader/blob/1.4.5/ModUploadRules.md)
+**[Rules for Uploading Mods](https://github.com/tModLoader/tModLoader/blob/1.4.5/ModUploadRules.md)**
 
 ___
 # Welcome to the tModLoader wiki!  
