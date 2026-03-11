@@ -23,7 +23,7 @@ The following are typical approaches for text debugging in tModLoader. With all 
 ### Main.NewText
 This method outputs text to the in-game chat window. This is simple and straightforward. The text will be easily visible and will disappear after some time.   
 
-`Main.NewText($"Using Main.NewText: Current health: {player.statLife}.");`:    
+`Main.NewText($"Using Main.NewText: Current health: {player.statLife}.");`
 
 ![image](https://github.com/tModLoader/tModLoader/assets/4522492/6eacdbe3-9b39-4e0e-8c54-1fc7b0aefdc8)        
 
