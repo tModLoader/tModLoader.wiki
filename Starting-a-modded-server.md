@@ -27,6 +27,8 @@ GameServers - Add `-savedirectory ./` to server command line
 
 [AleForge](https://aleforge.net/games/terraria.html)
 
+[WinterNode](https://winternode.com/games/terraria/)
+
 -----
 
 # Dedicated Server Setup Pre-word
