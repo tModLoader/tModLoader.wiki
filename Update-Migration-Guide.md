@@ -83,7 +83,18 @@ Long:
 
 # v2026.02
 
-No breaking changes.
+### New interfaces to allow more customizable and lower boilerplate autoloading options
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/5009>
+
+**Short Summary**
+> - New interfaces allow implementation of custom autoloading that isn't just `mod.AddContent(Activator.CreateInstance(type))`
+> - Existing `ILoadable` approach requires the class to have a default constructor. This is sometimes needless boilerplate for some use cases.
+> - See the pull request for a more detailed explanation.
+
+**Porting Notes**
+> - No porting is required, but using the new feature can make your code more readable and concise.
+> - If you're a library mod author, see the `ILoadable` code snippet in the pull request description.
+> - If you're a typical modder, see the ExampleMod updates section in the pull request description.
 
 # v2026.01
 
