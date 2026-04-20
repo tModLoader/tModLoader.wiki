@@ -218,6 +218,18 @@ Template 1:
 Template 2:    
 ![dirt_merge_template_2x2](https://github.com/user-attachments/assets/6c8393fd-d14d-4727-8e07-0eb064377a53)    
 
+Another template option is the Gemspark layout. This option is framed by considering all 8 neighbors instead of just 4 neighbors, and has several additional frames for layouts without neighbors in the corners. These additional options allow edge lines to properly tile.
+
+<img width="324" height="90" alt="DiamondGemsparkTemplate" src="https://github.com/user-attachments/assets/04278cad-c7ff-4370-a268-9195de190753" />
+
+With this option, you'll need to add the following to work correctly:
+```cs
+public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak) {
+	Framing.SelfFrame8Way(i, j, Main.tile[i, j], resetFrame);
+	return false;
+}
+```
+
 Other [ExampleMod examples](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod/Content/Tiles) or [Terraria tile textures](https://github.com/tModLoader/tModLoader/wiki/Intermediate-Prerequisites#vanilla-texture-file-reference) can also be used as a template.
 
 ## Variation
