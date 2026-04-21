@@ -229,6 +229,7 @@ public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBre
 	return false;
 }
 ```
+See [ExampleGemsparkBlock.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Tiles/ExampleGemsparkBlock.cs) for a full example.
 
 Other [ExampleMod examples](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod/Content/Tiles) or [Terraria tile textures](https://github.com/tModLoader/tModLoader/wiki/Intermediate-Prerequisites#vanilla-texture-file-reference) can also be used as a template.
 
