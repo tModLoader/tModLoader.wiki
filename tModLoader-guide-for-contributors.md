@@ -8,7 +8,7 @@ If you still need to install tModLoader refer to the [tModLoader guide for playe
 
 ### IDE
 You will need an IDE (Integrated Development Environment) to help develop tModLoader.
-- For Windows users, we recommend [Visual Studio 2022 Community Edition](https://visualstudio.microsoft.com/vs/community).
+- For Windows users, we recommend [Visual Studio 2026 Community Edition](https://visualstudio.microsoft.com/vs/community).
 - A prevalent cross-platform alternative would be Jetbrains' [**Rider**](https://www.jetbrains.com/rider). Rider is free for non-commercial use such as this project.
 
 ### Git
@@ -26,33 +26,33 @@ tModLoader uses its own code patcher tool, which you will have to use if you wan
 2. Fork this repository, then clone your fork onto your PC. You HAVE to use Git for this, downloading source code as a zip file won't work;
 3. **GUI:** Open `setup.bat` in the root folder;<br/>**CLI:** Open a terminal in the root folder; 
 4. **GUI:** Click on 'Setup' (top left button);<br/>**CLI:** Run `./setup-cli setup`;
-    * If asked, select your vanilla `Steam Windows 1.4.4.9` `Terraria.exe`.
-    * If you want to work on the 1.4.3 or 1.3 version of tModLoader, you need `Terraria_1.4.3.6.exe` and `TerrariaServer_1.4.3.6.exe`, or `Terraria_1.3.5.3.exe` and `TerrariaServer_1.3.5.3.exe`.
+    * If asked, select your vanilla `Steam Windows 1.4.5.6` `Terraria.exe`.
+    * If you want to work on the 1.4.4, 1.4.3, or 1.3 version of tModLoader, you need `Terraria_1.4.4.9.exe` and `TerrariaServer_1.4.4.9.exe`, `Terraria_1.4.3.6.exe` and `TerrariaServer_1.4.3.6.exe`, or `Terraria_1.3.5.3.exe` and `TerrariaServer_1.3.5.3.exe`.
 5. When decompilation is complete, verify that you have these folders:
     * `src/decompiled/`
     * `src/Terraria/`
     * `src/TerrariaNetCore/`
     * `src/tModLoader/` (You will be primarily modifying files within this folder, through the patcher and `tModLoader.sln` file) 
-6. To open up the tModLoader workspace, navigate to `solutions/` and open `tModLoader.sln` with your IDE.
+6. To open up the tModLoader workspace, navigate to the root folder and open `tModLoader.sln` with your IDE.
 
 ## Recommended contribution/development cycle
 **Start:**
-1. Pull the `1.4.4` branch. You HAVE to use Git for this, downloading source code as a zip file won't work;
+1. Pull the `1.4.5` branch. You HAVE to use Git for this, downloading source code as a zip file won't work;
 2. Create a new Git branch for the feature you're developing (i.e. `feature/something_new` or `fix/that_thing`);
 3. Run **Setup** (`setup`) or **Regenerate Source** (`regen-source`) in the development GUI/CLI;
 
 **Develop:**
-1. Develop your contribution using `solutions/tModLoader.sln` and your IDE;
+1. Develop your contribution using `tModLoader.sln` and your IDE;
     * Please follow the established [tModLoader Style Guide](https://github.com/tModLoader/tModLoader/wiki/tModLoader-Style-Guide) when making changes.
 2. `Diff <workspace>` (`diff <workspace>`) the workspace you developed it for to turn your code into patches;
     * **Your workspace is `tModLoader` 99% of the time.** If it isn't, we imply you know what you're doing.
 3. Create a new commit to commit the patches/ folder
-    * Before you push your commit, please check our [contribution article](https://github.com/tModLoader/tModLoader/blob/1.4.4/.github/CONTRIBUTING.md). Thanks!
+    * Before you push your commit, please check our [contribution article](https://github.com/tModLoader/tModLoader/blob/1.4.5/.github/CONTRIBUTING.md). Thanks!
 4. If the branch was modified by someone else - pull the patches in Git and `Regen Source`(`regen-source`) in setup to apply them to your code.
 5. Repeat.
 
 **Open the pull request:**
-* When you're done, PR your branch to `1.4.4`, and **not** to `master`, `preview`, or `stable`.
+* When you're done, PR your branch to `1.4.5`, and **not** to `master`, `preview`, or `stable`.
 * If you're in need of early feedback - you can and should open pull requests before they're done! They can be marked as drafts if needed.
 
 ## Testing your Code
@@ -95,7 +95,7 @@ upstream        https://github.com/tModLoader/tModLoader (push)
    * You should verify that you now have the latest patches, located in patches/
 4. Open setup.bat in the root folder
 5. Click on 'Regenerate Source' (bottom right corner)
-   * After this process you can open solutions/tModLoader.sln as usual with the updated code
+   * After this process you can open `tModLoader.sln` as usual with the updated code
 
 ### HELP! I accidentally committed on a wrong branch!
 Simply stash changes and checkout.
