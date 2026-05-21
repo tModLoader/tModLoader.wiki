@@ -23,17 +23,18 @@ tModLoader uses its own code patcher tool, which you will have to use if you wan
 ## Getting the tModLoader code for the first time
 **Note:** The setup GUI (Graphical User Interface) is currently Windows-only, use CLI (Command-Line Interface) on other systems!
 1. [Install .NET 8.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0);
-2. Fork this repository, then clone your fork onto your PC. You HAVE to use Git for this, downloading source code as a zip file won't work;
-3. **GUI:** Open `setup.bat` in the root folder;<br/>**CLI:** Open a terminal in the root folder; 
-4. **GUI:** Click on 'Setup' (top left button);<br/>**CLI:** Run `./setup-cli setup`;
+2. [Install .NET 10.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0);
+3. Fork this repository, then clone your fork onto your PC. You HAVE to use Git for this, downloading source code as a zip file won't work;
+4. **GUI:** Open `setup.bat` in the root folder;<br/>**CLI:** Open a terminal in the root folder; 
+5. **GUI:** Click on 'Setup' (top left button);<br/>**CLI:** Run `./setup-cli setup`;
     * If asked, select your vanilla `Steam Windows 1.4.5.6` `Terraria.exe`.
     * If you want to work on the 1.4.4, 1.4.3, or 1.3 version of tModLoader, you need `Terraria_1.4.4.9.exe` and `TerrariaServer_1.4.4.9.exe`, `Terraria_1.4.3.6.exe` and `TerrariaServer_1.4.3.6.exe`, or `Terraria_1.3.5.3.exe` and `TerrariaServer_1.3.5.3.exe`.
-5. When decompilation is complete, verify that you have these folders:
+6. When decompilation is complete, verify that you have these folders:
     * `src/decompiled/`
     * `src/Terraria/`
     * `src/TerrariaNetCore/`
     * `src/tModLoader/` (You will be primarily modifying files within this folder, through the patcher and `tModLoader.sln` file) 
-6. To open up the tModLoader workspace, navigate to the root folder and open `tModLoader.sln` with your IDE.
+7. To open up the tModLoader workspace, navigate to the root folder and open `tModLoader.sln` with your IDE.
 
 ## Recommended contribution/development cycle
 **Start:**
