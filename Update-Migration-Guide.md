@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2026.04](#v202604)
 - [v2026.03](#v202603)
 - [v2026.02](#v202602)
 - [v2026.01](#v202601)
@@ -82,13 +83,24 @@ Long:
 > - Line 2
 -->
 
+# v2026.04
+
+### `Remove mushroom grass fallback conversion`
+**Pull Request:** https://github.com/tModLoader/tModLoader/pull/5113    
+
+**Short Summary**
+> - Mushroom grass no longer registers jungle grass as a conversion fallback    
+
+**Porting Notes**
+> - If your modded biome conversion is intended to convert mushroom grass in the same way as jungle grass then you must now call `TileLoader.RegisterConversion(TileID.MushroomGrass, ...)`    
+
 # v2026.03
 
 No breaking changes.
 
 # v2026.02
 
-### New interfaces to allow more customizable and lower boilerplate autoloading options
+### `New interfaces to allow more customizable and lower boilerplate autoloading options`
 **Pull Request:** <https://github.com/tModLoader/tModLoader/pull/5009>
 
 **Short Summary**
