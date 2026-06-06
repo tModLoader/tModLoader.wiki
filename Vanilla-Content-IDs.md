@@ -90,7 +90,7 @@ Sound IDs can be used to play specific existing sounds in a mod. The [Adapting V
 
 # Achievement Identifiers
 
-The [Achievements page on the official Terraria wiki](https://terraria.wiki.gg/wiki/Achievements) lists the vanilla achievements. When positioning a `ModAchievement`, you'll need the internal name to reference the correct vanilla achievement. While that wiki page does not list their internal names, the internal names can be derived by taking the name of the achievement, removing punctuation, capitalizing all letters, and replacing spaces with underscores. For example, "Ooo! Shiny!" would become "OOO_SHINY". A complete listing is provided below.
+The [Achievements page on the official Terraria wiki](https://terraria.wiki.gg/wiki/Achievements) lists the vanilla achievements. When positioning a `ModAchievement`, you'll need the internal name to reference the correct vanilla achievement. While that wiki page does not list their internal names, the internal names can be found on the page for [chat tags](https://terraria.wiki.gg/wiki/Chat#Achievement) or derived by taking the name of the achievement, removing punctuation, capitalizing all letters, and replacing spaces with underscores. For example, "Ooo! Shiny!" would become "OOO_SHINY". A complete listing is provided below.
 
 <details><summary>Vanilla Achievement Identifiers</summary><blockquote>
 
