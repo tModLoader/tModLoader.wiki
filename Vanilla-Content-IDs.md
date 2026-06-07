@@ -212,6 +212,28 @@ ALL_TOWN_SLIMES
 TRANSMUTE_ITEM
 PURIFY_ENTIRE_WORLD
 TO_INFINITY_AND_BEYOND
+BOOK_WORM
+BOULDER_LORD
+QUEEN_MACHINE
+ROLLIN_IN_YOUR_GRAVE
+FEAR_THE_SUN
+ITS_SHALING_OUTSIDE
+EXTRA_LIFE
+GRAVE_MISTAKE
+SPICY_LICKS
+ORGANIZED_CHAOS
+ON_FLEEK
+FORTUNE_FAVORS_THE_BOULD
+TRAINING_DAY
+MINI_ME
+TERRARIST
+NEW_DIGS
+MY_PEOPLE_NEED_ME
+GOING_OLDSCHOOL
+SEA_YOU_LATER
+TRASH_COMPACTOR
+CONSERVATIONIST
+INTERDIMENSIONAL_RECYCLING
 ```
 
 In addition, `ModAchievement`s can also be optionally added to the Achievement Advisor, which is the UI that shows the next suggested achievement to work towards next to the inventory. The achievement advisor contains a subset of achievements mainly focused on game progression. Their order is also different from the Achievements menu ordering and is listed below.
