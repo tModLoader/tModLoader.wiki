@@ -760,9 +760,9 @@ For the sake of completeness, it should also be mentioned that the dotnet sdk ca
 </blockquote></details>
 
 ### Arm64 Linux Workaround
-(This workaround is 1.4.3 only, it will not work on 1.4.4) At this time, the Steamworks.NET library used by tModLoader doesn't support ARM in it's managed code.
-Please use the 20.1.0 Release build on [this fork](https://github.com/MikolajKolek/Steamworks.NET-arm64/releases/tag/20.1.0) by [MikolajKolek](https://github.com/MikolajKolek) to download a replacement Steamworks.NET.dll.
-Please install the ARM64 Linux Steamworks.NET.dll by replacing the existing .dll in Libraries/Steamworks.net/20.1.0/lib/netstandard2.1
+Linux ARM64 (aarch64) is natively supported as of tModLoader 1.4.4. No extra workarounds are required for standard installs from Steam or GitHub releases.
+
+If you are using tModLoader 1.4.3 or earlier, the Steamworks.NET library didn't support ARM in its managed code. For those legacy versions, use the 20.1.0 Release build on [this fork](https://github.com/MikolajKolek/Steamworks.NET-arm64/releases/tag/20.1.0) by [MikolajKolek](https://github.com/MikolajKolek) to download a replacement Steamworks.NET.dll. Install the ARM64 Linux Steamworks.NET.dll by replacing the existing .dll in `Libraries/Steamworks.net/20.1.0/lib/netstandard2.1`.
 
 ### System .NET SDK Could Not Be Found, No Sandboxing
 If the application is sandboxed, see the appropriate section here.
