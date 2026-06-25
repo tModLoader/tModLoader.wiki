@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2026.05](#v202605)
 - [v2026.04](#v202604)
 - [v2026.03](#v202603)
 - [v2026.02](#v202602)
@@ -82,6 +83,17 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2026.05
+
+### `Add support for modded crowd control effects`
+**Pull Request:** https://github.com/tModLoader/tModLoader/pull/5140
+
+**Short Summary**
+> - Adds `Player.SetCCed`, allowing for modded effects to be considered as "crowd control" effects, affecting `Player.CCed`.
+
+**Porting Notes**
+> - Consider using `Player.SetCCed` for debuffs that should limit player actions.
 
 # v2026.04
 
