@@ -795,7 +795,7 @@ There are many things you should try:
 7. Try Host&Play instead of singleplayer. 
 8. Try Lighting overhaul mods to see if one better uses your computer resources.
 9. Try Optimizerarria resource pack from Terraria Workshop
-10. Try increasing the stack size "DEFAULT_STACK_SIZE" in "tModLoader.runtimeconfig.json" in the game's install folder to a value like 3200000 or 6400000 (WARNING: This increases RAM usage but can improve performance for some models of CPUs)
+10. Try increasing the stack size "DEFAULT_STACK_SIZE" in "tModLoader.runtimeconfig.json" in the game's install folder to a value like 3200000 or 6400000 (WARNING: This increases RAM usage but can improve performance for some models of CPUs; the default of 400000 is roughly 4 MB per thread and game runs with dozens of threads. 3200000 is around 52 MB per thread for a ballpark of 0.5 GB extra RAM usage)
 11. Try reducing Graphics: Disable waves, Disable Backgrounds, quality Low
 12. If using Retro or Trippy lighting modes, try zooming in from 100% to something like 102%. At 100% zoom Retro and Trippy lighting modes counterintuitively need to do a lot more work due to how the code is organized, any greater value than 100% works.
 13. Come to [tModLoader Discord Support](#discord-support).
