@@ -29,6 +29,7 @@ This Guide has been updated to 1.4. If you need to view the old 1.3 version of t
     - [It has been detected that this mod was built for `tModLoader vX.Y`](#it-has-been-detected-that-this-mod-was-built-for-tmodloader-vxy)
     - [JITException](#jitexception)
 - [Launch Issues](#launch-issues)
+  - [Please ensure Steam is logged in and running](#please-ensure-steam-is-logged-in-and-running)
   - [hostpolicy.dll error](#hostpolicydll-error)
   - [Windows Version N and KN are missing some features / unable to load mfplat.dll](#windows-version-n-and-kn-are-missing-some-features--unable-to-load-mfplatdll)
   - [Black windows appears and closes but nothing else](#black-windows-appears-and-closes-but-nothing-else)
@@ -234,6 +235,15 @@ If you see this, the mod might be out of date. tModLoader updates every month an
 
 # Launch Issues
 Some users have reported issues when Terraria or tModLoader are installed on an external drive. If you are having issues not mentioned below, please try installing on your normal hard drive. 
+
+## Please ensure Steam is logged in and running
+<img width="634" height="214" alt="image" src="https://github.com/user-attachments/assets/903e6359-35e4-4b20-baac-a58a3314c154" />
+
+This error is usually one of two things:
+
+1. You own Terraria on GOG and didn't follow the manual installation instructions correctly. Please revisit the [installation instructions](https://github.com/tModLoader/tModLoader/wiki/tModLoader-guide-for-players#manual-installation) and make sure that you install tModLoader to the correct folder as described in the guide. Also make sure that Steam is installed and running. Even though you bought Terraria on GOG, tModLoader still requires Steam to be installed and running to download and update mods.
+
+2. You pirated Terraria. Please do not ask for help with this issue.
 
 ## hostpolicy.dll error
 Follow the instructions in the [Black windows appears and closes but nothing else](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-FAQ#black-windows-appears-and-closes-but-nothing-else) section.
