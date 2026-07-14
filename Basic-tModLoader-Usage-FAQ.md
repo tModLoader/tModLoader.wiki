@@ -245,6 +245,8 @@ This error is usually one of two things:
 
 2. You pirated Terraria. Please do not ask for help with this issue.
 
+If you feel that you followed the installation instructions correctly, you can find more information about why you are seeing this error by [reading client.log](#reading-clientlog).
+
 ## hostpolicy.dll error
 Follow the instructions in the [Black windows appears and closes but nothing else](https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-FAQ#black-windows-appears-and-closes-but-nothing-else) section.
 
