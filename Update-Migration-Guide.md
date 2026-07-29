@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2026.06](#v202606)
 - [v2026.05](#v202605)
 - [v2026.04](#v202604)
 - [v2026.03](#v202603)
@@ -83,6 +84,39 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2026.06
+
+### `ModifyEquipTextureDraw and ModifyItemDraw hooks`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4264>
+
+**Short Summary**
+> - Adds new hooks for modifying equipment and item drawing on the player: `EquipTexture.ModifyDraw`, `GlobalItem.PreModifyItemDraw`, `GlobalItem.PostModifyItemDraw`, `ModItem.ModifyEquipTextureDraw`, `ModItem.ModifyItemDraw`
+> - Mods can now easily modify armor and accessory visuals, as well as the visuals of in-use weapons.
+
+**Porting Notes**
+> - Modders can use the new hooks to simplify code. Custom `PlayerDrawLayer` classes can be removed and simplified in favor of the new hooks.
+
+### `Refactor mod icon code`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/4937>
+
+**Short Summary**
+> - `Mod.ModIcon` provides access to a mod's `icon.png`
+> - `Mod.SmallModIcon` provides access to a mod's `icon_small.png`
+> - `icon.png` is now required, `icon_small.png` is highly encouraged and will be required later. For now it will be logged if it is missing.
+
+**Porting Notes**
+> - Mods without a valid `icon.png` will not load. They will need to add an `icon.png` and rebuild/republish.
+> - Mods without a valid `icon_small.png` will be logged. This is to encourage them to add an `icon_small.png` soon.
+
+### `Fix NPC.CloneDefaults applying difficulty scaling incorrectly`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/5027>
+
+**Short Summary**
+> - `NPC.CloneDefaults` used to cause difficulty modifiers to NPC value, max life, damage, and knockback resistance to be applied twice, causing inflated stats. This has been fixed.
+
+**Porting Notes**
+> - If you have done workarounds for this issue, those can be removed. If you avoided using `NPC.CloneDefaults` because of this issue, you can use it now and be more compatible with changes other mods make to the NPC being cloned.
 
 # v2026.05
 
