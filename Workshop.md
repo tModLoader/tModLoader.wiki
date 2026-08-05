@@ -24,7 +24,7 @@ Modders must accept the [Steam Subscriber Agreement](https://steamcommunity.com/
 ### Rules
 In addition, the modder should read the rules. Mods violating rules will be removed:
 * [Terraria Player-Created Game Enhancements: Rules & Guidelines](https://forums.terraria.org/index.php?threads/player-created-game-enhancements-rules-guidelines.286/)
-* tModLoader Rules (TBD)
+* [tModLoader Rules](https://store.steampowered.com/workshopeula/1281930/)
 
 ## Publishing Mods
 After making sure your mod is ready for release, visit `Workshop->Develop Mods`. You should see a `Publish` button, if you don't, build and reload your mod and it should appear. After pressing `Publish`, a menu will appear with some additional options. After selecting those options, click `Publish` and the mod will be published to the workshop. Before publishing, however, do the following:
