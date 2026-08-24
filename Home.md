@@ -151,3 +151,4 @@ These are pages that we have so far failed to categorize or simply do not belong
 - [Open Source Mods](Open-Source-Mods)
 - [Command Line Arguments and Server Config](Command-Line)
 - [.tmod File format](https://github.com/tModLoader/tModLoader/wiki/.tmod-File-format)
+- [Links to old versions of wiki pages relevant to outdated tModLoader versions](https://github.com/tModLoader/tModLoader/wiki/Outdated-Wiki-Pages)
