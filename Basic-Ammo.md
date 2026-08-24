@@ -1,7 +1,3 @@
-***
-This Guide has been updated to 1.4. If you need to view the old 1.3 version of this wiki page, click [here](https://github.com/tModLoader/tModLoader/wiki/Basic-Ammo/3ac8255f8a511bc25d15090d52fcd045febccb4f)
-***
-
 # What is Ammo?
 Ammo is a system that links Weapon items, ammo items, and projectiles together. The basic idea is this: Weapon items have `Item.useAmmo` set to an AmmoID, Ammo items that weapon should use have `Item.ammo` set to that same AmmoID, and that Ammo item has `Item.shoot` set to the particular projectile that will be shot by the weapon when the ammo is used.
 
