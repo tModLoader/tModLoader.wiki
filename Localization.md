@@ -64,6 +64,13 @@ Currently, tModLoader supports the following locales. Listed here are the corres
 | Brazilian Portuguese | pt-BR        | pt-BR.hjson   |
 | Polish               | pl-PL        | pl-PL.hjson   |
 
+Only available in 1.4.5:
+| Language             | Abbreviation | Filename
+|---------------------:|:-------------|---------------|
+| Japanese             | ja-JP        | ja-JP.hjson   |
+| Korean               | ko-KR        | ko-KR.hjson   |
+| Traditional Chinese  | zh-Hant      | zh-Hant.hjson |
+
 # Migrating from 1.4.3 to 1.4.4
 If you are updating a mod last updated during 1.4.3, expand this section and read carefully. 
 
