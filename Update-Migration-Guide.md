@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2026.07](#v202607)
 - [v2026.06](#v202606)
 - [v2026.05](#v202605)
 - [v2026.04](#v202604)
@@ -84,6 +85,10 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2026.07
+
+No breaking changes.
 
 # v2026.06
 
