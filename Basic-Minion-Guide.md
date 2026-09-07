@@ -182,7 +182,7 @@ Now we can move on to the important bits: Actually doing something!
 NOTE: In 1.4, you can simply use Minion_FindTargetInRange in most cases
 
 ```
-int startAttackRange = 700f;
+int startAttackRange = 700;
 int attackTarget = -1;
 Projectile.Minion_FindTargetInRange(startAttackRange, ref attackTarget, false);
 ```
