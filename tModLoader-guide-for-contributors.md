@@ -8,7 +8,7 @@ If you still need to install tModLoader refer to the [tModLoader guide for playe
 
 ### IDE
 You will need an IDE (Integrated Development Environment) to help develop tModLoader.
-- For Windows users, we recommend [Visual Studio 2026 Community Edition](https://visualstudio.microsoft.com/vs/community).
+- For Windows users, we recommend [Visual Studio 2026 Community Edition](https://visualstudio.microsoft.com/vs/community). (Older versions don't support the .NET versions we use.)
 - A prevalent cross-platform alternative would be Jetbrains' [**Rider**](https://www.jetbrains.com/rider). Rider is free for non-commercial use such as this project.
 
 ### Git
@@ -27,8 +27,8 @@ tModLoader uses its own code patcher tool, which you will have to use if you wan
 3. Fork this repository, then clone your fork onto your PC. You HAVE to use Git for this, downloading source code as a zip file won't work;
 4. **GUI:** Open `setup.bat` in the root folder;<br/>**CLI:** Open a terminal in the root folder; 
 5. **GUI:** Click on 'Setup' (top left button);<br/>**CLI:** Run `./setup-cli setup`;
-    * If asked, select your vanilla `Steam Windows 1.4.5.6` `Terraria.exe`.
-    * If you want to work on the 1.4.4, 1.4.3, or 1.3 version of tModLoader, you need `Terraria_1.4.4.9.exe` and `TerrariaServer_1.4.4.9.exe`, `Terraria_1.4.3.6.exe` and `TerrariaServer_1.4.3.6.exe`, or `Terraria_1.3.5.3.exe` and `TerrariaServer_1.3.5.3.exe`.
+    * If asked, select your vanilla `Steam Windows 1.4.5.8` `Terraria.exe`.
+    * If you want to work on the `1.4.4`, `1.4.3`, or `1.3` version of tModLoader, you need `Terraria_1.4.4.9.exe` and `TerrariaServer_1.4.4.9.exe`, `Terraria_1.4.3.6.exe` and `TerrariaServer_1.4.3.6.exe`, or `Terraria_1.3.5.3.exe` and `TerrariaServer_1.3.5.3.exe` respectively.
 6. When decompilation is complete, verify that you have these folders:
     * `src/decompiled/`
     * `src/Terraria/`
