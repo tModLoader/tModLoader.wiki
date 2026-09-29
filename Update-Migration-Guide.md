@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2026.08](#v202608)
 - [v2026.07](#v202607)
 - [v2026.06](#v202606)
 - [v2026.05](#v202605)
@@ -85,6 +86,14 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2026.08
+
+### `Support forward slash in localization key substitutions`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/commit/7255212d73374eab7130d8014d805730dd7a08ed>
+
+**Short Summary**
+> - The forward slash character, `/`, is now supported in localization substitutions. This will help if you use the usual pattern of referencing modded content in the form `ModName/ContentName`.
 
 # v2026.07
 
