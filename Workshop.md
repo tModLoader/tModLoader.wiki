@@ -72,7 +72,7 @@ Increment the version in your build.txt. Your Version should be 2 to 4 numbers s
 Update your `description.txt` and `description_workshop.txt` with any new info you'd like potential users to know about. A brief recent changelog might be nice here.
 
 ### Update changelog.txt
-If a file named `changelog.txt` is found, it will be used to populate the `Change Notes` section of a mod's workshop page. Before publishing an update, clear out exiting text and type up the changes made since the last version published.
+If a file named `changelog.txt` is found, it will be used to populate the `Change Notes` section of a mod's workshop page. Before publishing an update, clear out existing text and type up the changes made since the last version published.
 
 ### Update Mod Icon
 A Mod icon can be added to a mod by adding an 80x80 `icon.png` to the root of the Mod's source folder. This is the icon shown to the user in-game. In addition, the workshop website also supports a higher resolution `icon_workshop.png`. This file can be up to 512x512 pixels. If you want to keep the pixel art of the 80x80 icon consistent, you can upscale to 480x480 by scaling up by 600% and using the nearest neighbor upscaling option.
