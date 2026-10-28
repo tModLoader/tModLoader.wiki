@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [1.4.5](#v145)
 - [v2026.09](#v202609)
 - [v2026.08](#v202608)
 - [v2026.07](#v202607)
@@ -87,6 +88,10 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v1.4.5
+
+For information about porting to 1.4.5 tModLoader, which is currently in development, see [this page](https://github.com/tModLoader/tModLoader/issues/5070). We encourage interested modders in experimenting on the 1.4.5 tModLoader branch to help progress development with bug reports and other feedback.
 
 # v2026.09
 
