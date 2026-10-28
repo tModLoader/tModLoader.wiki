@@ -4,6 +4,7 @@ This page contains guides for migrating your code to new methods and functionali
 # Table of contents
 
 - [tModPorter](#tmodporter)
+- [v2026.09](#v202609)
 - [v2026.08](#v202608)
 - [v2026.07](#v202607)
 - [v2026.06](#v202606)
@@ -86,6 +87,19 @@ Long:
 > - Line 1
 > - Line 2
 -->
+
+# v2026.09
+
+### `Separate the library mods from the regular mods`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/5382>
+
+**Short Summary**
+> - Library mods can set "libraryMod = true" in build.txt to be considered a library mod
+> - Library mods will be filtered out of the default mods view and will disable automatically when all dependent mods are disabled
+
+**Porting Notes**
+> - If you have a library mod that doesn't add content or change gameplay, consider adding "libraryMod = true" in build.txt to take advantage of these changes and other changes that might affect library mods.
+> - If your library mod might be something a user might want to enable directly without any dependents, don't set "libraryMod".
 
 # v2026.08
 
