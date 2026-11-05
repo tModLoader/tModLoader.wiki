@@ -9,6 +9,10 @@ ___
 * Follow the [tModLoader Style Guide](https://github.com/tModLoader/tModLoader/wiki/tModLoader-Style-Guide) and match the style/formatting of surrounding code and documentation
 * Come to the [tModLoader Discord](https://discord.com/invite/tmodloader) to discuss new features or complicated fixes in depth
 
+tModLoader follows use-case-driven development. A use case is a concrete piece of content or a feature that a mod actually wants to deliver, described from the player's or modder's point of view (eg a minion that purifies blocks it stands on, a boss that is immune to magic damage, a UI that describes the crafting conditions for each item). 
+
+New features and complicated fixes should give concrete use case examples in the PR or issue description to set the scope. We recommend writing a concise, detailed proposal on GitHub first, then taking it to the tModLoader Discord to discuss it and gather opinions. Drafts and proofs of concept are welcome as part of that discussion.
+
 # Installation
 If you still need to install tModLoader refer to the [tModLoader guide for players](tModLoader-guide-for-players).
 
