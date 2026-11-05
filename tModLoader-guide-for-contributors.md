@@ -5,7 +5,7 @@ ___
 
 # Pull Request Guidelines
 * Usage of AI must follow the [Bevy AI Contribution Policy](https://bevy.org/learn/contribute/policies/ai/)
-* Functional changes must be tested by a human in-game (eg, as a player/modder using the feature/encountering the bug would).
+* Functional changes must be tested by a human in-game (as a player/modder using the feature/encountering the bug)
 * Follow the [tModLoader Style Guide](https://github.com/tModLoader/tModLoader/wiki/tModLoader-Style-Guide) and match the style/formatting of surrounding code and documentation
 * Come to the [tModLoader Discord](https://discord.com/invite/tmodloader) to discuss new features or complicated fixes in depth
 
