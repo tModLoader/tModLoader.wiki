@@ -821,6 +821,8 @@ Modders can freely organize the English localization files to their liking and t
 # Overwriting Existing Terraria Keys
 Replacing existing Terraria localization values is also possible. The syntax is exactly the same as modded localization entries, but note that since the localization keys for Terraria keys are not prefixed by `Mods.ModNameHere`, the localizations will have to go into a localization file without a prefix, such as `en-US.hjson`. You'll need to manually type them into the file. Also note that you'll have to look up the keys themselves. The [All Localizations.csv](https://forums.terraria.org/index.php?attachments/all-localizations-csv.391802/) file from the [Official Resource Pack Guide](https://forums.terraria.org/index.php?threads/the-ultimate-guide-to-content-creation-and-use-for-the-terraria-workshop.100652/#languagepack) lists all existing localization keys. [ExampleMod/Localization/en-US.hjson](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Localization/en-US.hjson) shows one example of this at the very bottom of the file, editing the value of the `UI.PlayerIsNotCreativeAndWorldIsCreative` key.
 
+**Important:** For this to work, the vanilla keys have to be in the `en-US.hjson` file, custom prefixes (see [Prefix](#prefix)) cause the vanilla key to be prefixed, and thus won't work. If you don't have this file, you can safely create it.
+
 When multiple mods edit the same key, the mod last to load will take precedence. 
 
 # Issues
