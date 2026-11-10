@@ -155,10 +155,13 @@ If you are repeating yourself a lot in your code accessing the same object via f
 
 https://github.com/tModLoader/tModLoader/assets/4522492/7f8be194-6862-4056-b91d-70e611320cab
 
-# Format Document (Ctrl-E, D or Edit->Advanced->Format Document)
+# Format Document (Ctrl-K, D or Edit->Advanced->Format Document)
 Properly formatted code is key for readability. Make sure to run this command before asking for help with your code as nothing is more annoying that poorly formatted code. 
 
 https://github.com/tModLoader/tModLoader/assets/4522492/03e49732-da87-454f-8ab8-5b71c578f752
+
+## Format Selection (Ctrl-K, F or Edit->Advanced->Format Selection)
+If you only want to format some code in a document, this shortcut will format selected lines only.
 
 # Structure Guide Lines
 Sometimes, especially in Projectile and NPC AI, you might get lost within your code. This is especially true with nested if statements. Hover over the dotted lines to quickly see where you currently are in your code. For example, here I easily see at a glance where in the logic of my AI I currently am.         
