@@ -1,9 +1,6 @@
 ___
 
-**[I don't want to create mods, I just want to play with them](tModLoader-guide-for-players)**
-
-___
-
+**[I don't want to create mods, I just want to play with them](tModLoader-guide-for-players)**     
 **[I don't want to create mods, I want to contribute to tModLoader another way](tModLoader-guide-for-contributors)**
 
 ___
