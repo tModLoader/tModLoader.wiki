@@ -23,6 +23,7 @@ If something is not listed in this guide, use your best judgement to pick betwee
   * [Comments](#comments)
   * [Comment out vanilla code, rather than removing it](#comment-out-vanilla-code-rather-than-removing-it)
   * [Keep Patches Small](#keep-patches-small)
+* [Formatting](#formatting)
 * [Be Aware of Breaking Changes](#be-aware-of-breaking-changes)
 
 ## Names and Members
@@ -467,6 +468,14 @@ private static void ReInitialize() {
 ```
 
 New methods typically go in a `Foo.TML.cs` partial class. Method splits and public wrappers for internal vanilla functions may be best placed before vanilla function.
+
+## Formatting
+
+We use `.editorconfig` files that contain our formatting guidelines to keep file and code formatting consistent both in tModLoader and ExampleMod. Your IDE will automatically adhere to those formatting guidelines as you write code, provided you opened the solution properly. You can run the [Format Document command](https://github.com/tModLoader/tModLoader/wiki/Why-Use-an-IDE#format-document-ctrl-k-d-or-edit-advanced-format-document) to format the current file once again.
+
+One example of such guidelines is that we use tabs that are 4 spaces wide. 
+
+We expect all code contributions to adhere to the formatting guidelines. For this reason, we encourage you to make code changes in your IDE. Attempting to make changes in a text editor, even if that change is small, is likely to lead to formatting issues.
 
 ## Be Aware of Breaking Changes
 Some changes made to the tModLoader source code will cause issues for modders and players once they become part of an official release. For example, renaming a field used by mods will cause those mods to break when tModLoader updates. Because of this, we have various strategies for maintaining compatibility. Breaking changes come in 2 varieties, binary incompatibilities and source incompatibilities. When a change results in a binary incompatibility, mods built on an earlier version will either not load or not work properly. When a change results in a source incompatibility, the modder will have to change code the next time they build the mod, but the mod will continue to function otherwise.
