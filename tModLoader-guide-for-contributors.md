@@ -4,6 +4,27 @@ ___
 
 This page contains information about contributing to tModLoader. Before you create a pull request, please review the information on this page. Thank you in advance.
 
+# Table of contents
+
+- [Pull Request Guidelines](#pull-request-guidelines)
+- [Installation](#installation)
+    - [IDE](#ide)
+    - [Git](#git)
+- [Development Process](#development-process)
+  - [Code patcher](#code-patcher)
+  - [Getting the tModLoader code for the first time](#getting-the-tmodloader-code-for-the-first-time)
+  - [Recommended contribution/development cycle](#recommended-contributiondevelopment-cycle)
+    - [Start](#start)
+    - [Develop](#develop)
+    - [Inspect the diffs (patches)](#inspect-the-diffs-patches)
+    - [Open the pull request](#open-the-pull-request)
+  - [Testing your Code](#testing-your-code)
+  - [Adding examples to Example Mod](#adding-examples-to-example-mod)
+  - [Keeping your code up-to-date](#keeping-your-code-up-to-date)
+    - [HELP! I accidentally committed on a wrong branch!](#help-i-accidentally-committed-on-a-wrong-branch)
+  - [Acquiring a specific Terraria version](#acquiring-a-specific-terraria-version)
+- [Further online assistance](#further-online-assistance)
+
 # Pull Request Guidelines
 * Usage of AI must follow the [Bevy AI Contribution Policy](https://bevy.org/learn/contribute/policies/ai/)
 * Functional changes must be tested by a human in-game (as a player/modder using the feature/encountering the bug)
