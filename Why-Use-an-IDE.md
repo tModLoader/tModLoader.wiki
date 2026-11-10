@@ -1,4 +1,3 @@
-# Why Use an IDE
 This page will hopefully convince you to abandon making mods in Notepad. Be sure to click the links below to watch the videos. All info presented corresponds to [Visual Studio](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Visual-Studio), but other IDEs such as [Rider](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Rider) and [Visual Studio Code](https://github.com/tModLoader/tModLoader/wiki/Developing-with-Visual-Studio-Code) have similar functionality.
 
 # Syntax Error Checking    
