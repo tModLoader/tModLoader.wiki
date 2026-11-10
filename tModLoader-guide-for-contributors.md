@@ -26,7 +26,9 @@ You will need an IDE (Integrated Development Environment) to help develop tModLo
 If you've never used Git before, checkout our [guide on how to use it](https://github.com/tModLoader/tModLoader/wiki/Intermediate-Git-&-mod-management). If you ever come across something in this guide you don't recognize, just Google it. You should be easily able to find something relevant to your problem. You can also checkout [this little snippet](#further-online-assistance).
 Further, if command line inherently scares you, additional tools such as [GitHub desktop](https://desktop.github.com/) and [Github Extension for VisualStudio](https://marketplace.visualstudio.com/items?itemName=GitHub.GitHubExtensionforVisualStudio) can provide most of the functionality you need in a user friendly interface.
 
-# Code patcher
+# Development Process
+
+## Code patcher
 tModLoader uses its own code patcher tool, which you will have to use if you want to contribute to tModLoader. We are required to use a patches system because we are not allowed to upload vanilla source code publicly. It also allows for relatively easy code maintenance.
 
 ![](https://i.imgur.com/k2lX3nt.png)
@@ -48,12 +50,12 @@ tModLoader uses its own code patcher tool, which you will have to use if you wan
 7. To open up the tModLoader workspace, navigate to the root folder and open `tModLoader.sln` with your IDE.
 
 ## Recommended contribution/development cycle
-**Start:**
+### Start
 1. Pull the `1.4.5` branch. You HAVE to use Git for this, downloading source code as a zip file won't work;
 2. Create a new Git branch for the feature you're developing (i.e. `feature/something_new` or `fix/that_thing`);
 3. Run **Setup** (`setup`) or **Regenerate Source** (`regen-source`) in the development GUI/CLI;
 
-**Develop:**
+### Develop
 1. Develop your contribution using `tModLoader.sln` and your IDE;
     * Please follow the established [tModLoader Style Guide](https://github.com/tModLoader/tModLoader/wiki/tModLoader-Style-Guide) when making changes.
 2. `Diff <workspace>` (`diff <workspace>`) the workspace you developed it for to turn your code into patches;
@@ -63,7 +65,7 @@ tModLoader uses its own code patcher tool, which you will have to use if you wan
 4. If the branch was modified by someone else - pull the patches in Git and `Regen Source`(`regen-source`) in setup to apply them to your code.
 5. Repeat.
 
-**Inspect the diffs (patches):**    
+### Inspect the diffs (patches)
 After writing code but before making a commit, you should inspect your patches. Please make sure that the changes shown are what you intended. If you notice any unintentional changes, such as a whitespace change in some unrelated method, please undo those changes, save and diff, and finally verify the diffs once again in your Git client.
 
 Shown here is an example of an unintentional whitespace change shown in the Git diff:    
@@ -75,7 +77,7 @@ Since tModLoader operates on patches, and your Git client shows the commit chang
 
 The ["Comments and Patching" section of the tModLoader Style Guide](https://github.com/tModLoader/tModLoader/wiki/tModLoader-Style-Guide#comments-and-patching) goes into more details about how we write code to minimize patches to keep them readable and maintainable. Do note that the tModLoader team is very experienced with dealing with patches and can help finalize your pull request to adhere to these guidelines if needed.
 
-**Open the pull request:**
+### Open the pull request
 * When you're done, PR your branch to `1.4.5`, and **not** to `master`, `preview`, or `stable`.
 * If you're in need of early feedback - you can and should open pull requests before they're done! They can be marked as drafts if needed.
 
@@ -138,4 +140,4 @@ TModLoader development *no longer* requires downloading specific Terraria versio
 - Run `./DepotDownloader -app 105600 -depot <depot ID> -manifest <manifest ID> -username <steam login>` to download that version.
 
 # Further online assistance
-If you would like to contact us or tModLoader users, it's best to join our [Discord server](https://discord.gg/tmodloader). Discord is a chat and voice application.
+If you would like to contact us (the tModLoader team) or consult with other modders and users, it's best to join our [Discord server](https://discord.gg/tmodloader). Discord is a chat and voice application. The vast majority of tModLoader development discussions happen on the Discord server. 
