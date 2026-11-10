@@ -33,15 +33,16 @@ These pages tend to describe certain files or folders.
 - [Information about build.txt](build.txt)
 - [Information about description.txt](description.txt)
 - [The tModLoader development pipeline](The-tModLoader-development-pipeline) (Learn about how tModLoader is built)
-- [Contribute translations to mods or tML](Contributing-Localization)
+- [Contribute translations to mods or tModLoader](Contributing-Localization)
 - [Information about the Workshop](Workshop) (How to publish and update your mod)
-- [Licensing information](Licensing-information) (Among other things: how to license your mod, about tML's license)
+- [Licensing information](Licensing-information) (Among other things: how to license your mod, about tModLoader's license)
 
 ## Getting started
 - [tModLoader guide for players](tModLoader-guide-for-players) -- Learn tModLoader if you want to play mods
 - [tModLoader guide for developers](tModLoader-guide-for-developers) -- Learn how to work with tModLoader to create mods
 - [tModLoader guide for contributors](tModLoader-guide-for-contributors) -- Learn how to contribute to tModLoader
-- [Basic tModLoader Usage Guide](Basic-tModLoader-Usage-Guide) -- Learn the basics of using tML
+  - [tModLoader Style Guide](tModLoader-Style-Guide) -- Code style information for contributions
+- [Basic tModLoader Usage Guide](Basic-tModLoader-Usage-Guide) -- Learn the basics of using tModLoader
 - [Basic tModLoader Usage FAQ](Basic-tModLoader-Usage-FAQ) -- Find fixes to common usage issues and bugs
 - [Basic tModLoader Modding Starter Guide](Basic-tModLoader-Modding-Guide) - Start here if you want to make a mod.
 - [Basic tModLoader Modding FAQ](Basic-tModLoader-Modding-FAQ)
