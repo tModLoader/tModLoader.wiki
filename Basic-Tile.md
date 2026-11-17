@@ -83,7 +83,8 @@ For this guide, many gifs will refer to this tile sprite:
 `MinPick` controls the minimum pickaxe power that a pickaxe needs to break a tile. For example, setting `MinPick` to 50 for a tile will mean a pickaxe needs a pickaxe power higher than 50% to break it. `MinPick` defaults to 0, so any pickaxe can break the tile. Very few vanilla tiles use `MinPick` as it is often set for progression reasons, for example, Lihzahrd Brick has a `MinPick` of 210 to stop people breaking into the Jungle Temple early. For vanilla pickaxe powers, see the vanilla wiki: [Pickaxe Power](https://terraria.wiki.gg/wiki/Pickaxe_power), [Pickaxes](https://terraria.wiki.gg/wiki/Pickaxes), [Drills](https://terraria.wiki.gg/wiki/Drills).
 
 ## MineResist
-`MineResist` controls how hard the tile is to mine by making it have more hitpoints, which normally would be 100 hitpoints. `MineResist` is a multiplier, so a `MineResist` of 2f will double the hitpoints of a tile to 200, and a `MineResist` of 0.5f will half it to 50. `MineResist` defaults to 1f, so the hitpoints of your tile stay at 100. `MineResist` is often set on tiles that also set a `MinPick` value. For vanilla `MineResist` values, see the table below or the [Vanilla Wiki](https://terraria.wiki.gg/wiki/Pickaxe_power).
+`MineResist` controls how hard the tile is to mine by making it have more hitpoints, which normally would be 100 hitpoints. `MineResist` is a multiplier, so a `MineResist` of 2f will double the hitpoints of a tile to 200, and a `MineResist` of 0.5f will half it to 50. `MineResist` defaults to 1f, so the hitpoints of your tile stay at 100. `MineResist` is often set on tiles that also set a `MinPick` value. For vanilla `MineResist` values, see the table below (which was taken from the Terraria 1.4.4 source code) or the [Vanilla Wiki](https://terraria.wiki.gg/wiki/Pickaxe_power).
+
 | Tile | MineResist |
 |-|-|
 | Default | 1f |
