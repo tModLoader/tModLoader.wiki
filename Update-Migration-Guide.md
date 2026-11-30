@@ -5,6 +5,7 @@ This page contains guides for migrating your code to new methods and functionali
 
 - [tModPorter](#tmodporter)
 - [1.4.5](#v145)
+- [v2026.10](#v202610)
 - [v2026.09](#v202609)
 - [v2026.08](#v202608)
 - [v2026.07](#v202607)
@@ -92,6 +93,20 @@ Long:
 # v1.4.5
 
 For information about porting to 1.4.5 tModLoader, which is currently in development, see [this page](https://github.com/tModLoader/tModLoader/issues/5070). We encourage interested modders in experimenting on the 1.4.5 tModLoader branch to help progress development with bug reports and other feedback.
+
+# v2026.10
+
+#### `Modded grass support and ExampleGrass examples`
+**Pull Request:** <https://github.com/tModLoader/tModLoader/pull/5258>
+
+**Short Summary**
+> - Adds modded Grass support and ExampleGrass.
+> - ExamplePlant is also added and showcases many more vanilla behaviors that mods would want to emulate.
+> - Lots of new hooks and sets to support grass and plant behaviors.
+
+**Porting Notes**
+> - We've noticed that many mods have been using various workarounds to implement grass tiles and grass seed items. This includes ILEdits and detours, as well as using ModItem.UseItem in the grass seed item to place the grass. In out testing, there were various shortcomings and bugs when using these workarounds and there were also some behaviors of grass tiles completely missed by the workarounds used by the mods.
+> - These workarounds should no longer be necessary. We recommend modders rework their existing grass seed items and grass tiles to follow the examples shown in this pull request. Some changes and fixes made in this pull request might adversely affect the behavior of grass tiles in mods that do not update.
 
 # v2026.09
 
