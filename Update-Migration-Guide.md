@@ -96,7 +96,7 @@ For information about porting to 1.4.5 tModLoader, which is currently in develop
 
 # v2026.10
 
-#### `Modded grass support and ExampleGrass examples`
+### `Modded grass support and ExampleGrass examples`
 **Pull Request:** <https://github.com/tModLoader/tModLoader/pull/5258>
 
 **Short Summary**
