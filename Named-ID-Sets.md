@@ -9,4 +9,8 @@ Named ID sets facilitate mod collaboration without requiring mod dependencies. T
 |----------|----------|------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `ItemID` | ExampleMod/FlamingWeapon | `bool` | `false` | `ExampleMod` - Randomly outputs "Hahahah, burn!" when weapon hits anything. <br> `OtherMod` - ?? <br> <b>Note: this is the teaching example, please don't actually use it. </b> |
 | `ProjectileID` | HolyLight/IndestructibleProj | `bool` | `false` | `HolyLight` - When removing enemy barrage, it will not be removed |
+| `NPCID` | Origins/TargetDummies | `bool` | `false` | `Origins` - Used to prevent exploits from some on-hit effects |
+| `PrefixID` | Origins/SpecialPrefix | `bool` | `false` | `Origins` - Denotes prefixes which have effects other than stat changes, such as applying a buff or debuff |
+| `ProjectileID` | Origins/CanBeDeflected | `bool` | `true` | `Origins` - Controls whether projectile deflection and reflection effects will affect the projectile |
+| `ProjectileID` | Origins/IsEnemyOwned | `bool` | `false` | `Origins` - Controls whether projectile deflection and reflection effects will affect the projectile |
 | `` | | `` | `` | `` -  |
