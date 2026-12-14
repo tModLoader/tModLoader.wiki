@@ -12,5 +12,5 @@ Named ID sets facilitate mod collaboration without requiring mod dependencies. T
 | `NPCID` | Origins/TargetDummies | `bool` | `false` | `Origins` - Used to prevent exploits from some on-hit effects |
 | `PrefixID` | Origins/SpecialPrefix | `bool` | `false` | `Origins` - Denotes prefixes which have effects other than stat changes, such as applying a buff or debuff |
 | `ProjectileID` | Origins/CanBeDeflected | `bool` | `true` | `Origins` - Controls whether projectile deflection and reflection effects will affect the projectile |
-| `ProjectileID` | Origins/IsEnemyOwned | `bool` | `false` | `Origins` - Controls whether projectile deflection and reflection effects will affect the projectile |
+| `ProjectileID` | Origins/IsEnemyOwned | `bool` | `false` | `Origins` - Controls whether the spawning NPC will be tracked |
 | `` | | `` | `` | `` -  |
